@@ -463,7 +463,7 @@
                 "conditions": [
                   {
                     "id": "cmd-51",
-                    "leftValue": "={{ /^/(start|vincular)(@w+)?s+S+/i.test(($json.message?.text ?? '').trim()) }}",
+                    "leftValue": "={{ /^[/](start|vincular)(@[A-Za-z0-9_]+)?[ ]+[^ ]+/i.test(($json.message?.text ?? '').trim()) }}",
                     "rightValue": "",
                     "operator": {
                       "type": "boolean",
@@ -488,7 +488,7 @@
                 "conditions": [
                   {
                     "id": "cmd-52",
-                    "leftValue": "={{ /^/meuid(@w+)?$/i.test(($json.message?.text ?? '').trim()) }}",
+                    "leftValue": "={{ /^[/]meuid(@[A-Za-z0-9_]+)?$/i.test(($json.message?.text ?? '').trim()) }}",
                     "rightValue": "",
                     "operator": {
                       "type": "boolean",
@@ -513,7 +513,7 @@
                 "conditions": [
                   {
                     "id": "cmd-53",
-                    "leftValue": "={{ /^/(start|vincular|ajuda|help)(@w+)?$/i.test(($json.message?.text ?? '').trim()) }}",
+                    "leftValue": "={{ /^[/](start|vincular|ajuda|help)(@[A-Za-z0-9_]+)?$/i.test(($json.message?.text ?? '').trim()) }}",
                     "rightValue": "",
                     "operator": {
                       "type": "boolean",
@@ -559,7 +559,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ codigo: ($json.message.text || '').trim().split(/s+/)[1], chatId: $json.message.chat.id }) }}",
+        "jsonBody": "={{ JSON.stringify({ codigo: ($json.message.text || '').trim().split(' ').filter(Boolean)[1], chatId: $json.message.chat.id }) }}",
         "options": {
           "timeout": 10000
         }

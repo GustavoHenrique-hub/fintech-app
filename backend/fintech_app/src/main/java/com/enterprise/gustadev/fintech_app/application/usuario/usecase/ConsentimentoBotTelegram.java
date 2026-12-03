@@ -15,8 +15,13 @@ final class ConsentimentoBotTelegram {
     private ConsentimentoBotTelegram() {}
 
     static boolean ativo(ConsentimentoLgpdRepositoryPort repository, Long usuarioId) {
+        return ativo(repository, usuarioId, TipoConsentimentoLgpd.bot_telegram);
+    }
+
+    /** Mesma regra para qualquer canal externo ({@code bot_whatsapp}, {@code bot_telegram}). */
+    static boolean ativo(ConsentimentoLgpdRepositoryPort repository, Long usuarioId, TipoConsentimentoLgpd tipo) {
         return repository.listarPorUsuario(usuarioId).stream()
-                .filter(c -> c.getTipo() == TipoConsentimentoLgpd.bot_telegram)
+                .filter(c -> c.getTipo() == tipo)
                 .max(Comparator.comparing(ConsentimentoLgpd::getCriadoEm))
                 .map(c -> c.isConsentido() && c.getRevogadoEm() == null)
                 .orElse(false);

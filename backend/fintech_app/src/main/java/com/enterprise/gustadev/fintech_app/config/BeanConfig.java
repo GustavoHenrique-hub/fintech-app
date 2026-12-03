@@ -39,6 +39,7 @@ import com.enterprise.gustadev.fintech_app.application.snapshotfinanceiro.usecas
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.AlterarSenhaUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.AtualizarUsuarioUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.BuscarUsuarioPorTelegramUseCase;
+import com.enterprise.gustadev.fintech_app.application.usuario.usecase.BuscarUsuarioPorWhatsappUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.BuscarUsuarioUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.CriarUsuarioUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.DesvincularTelegramUseCase;
@@ -136,6 +137,14 @@ public class BeanConfig {
             ConsentimentoLgpdRepositoryPort consentimentoRepository,
             ContaFinanceiraRepositoryPort contaRepository) {
         return new BuscarUsuarioPorTelegramUseCase(usuarioRepository, consentimentoRepository, contaRepository);
+    }
+
+    @Bean
+    public BuscarUsuarioPorWhatsappUseCase buscarUsuarioPorWhatsappUseCase(
+            UsuarioRepositoryPort usuarioRepository,
+            ConsentimentoLgpdRepositoryPort consentimentoRepository,
+            ContaFinanceiraRepositoryPort contaRepository) {
+        return new BuscarUsuarioPorWhatsappUseCase(usuarioRepository, consentimentoRepository, contaRepository);
     }
 
     // ── ContaFinanceira ──────────────────────────────────────────────────

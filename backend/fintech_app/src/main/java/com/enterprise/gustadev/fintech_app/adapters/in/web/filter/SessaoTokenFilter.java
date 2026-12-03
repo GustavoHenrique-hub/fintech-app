@@ -25,7 +25,7 @@ public class SessaoTokenFilter extends OncePerRequestFilter {
 
     /** Rotas da automação (N8N): não têm usuário logado, autenticam por X-Internal-Api-Key. */
     private static final Pattern ROTAS_AUTOMACAO = Pattern.compile(
-            "^/extratos/\\d+/(status|callback)$|^/usuarios/telegram/(vincular|-?\\d+)$");
+            "^/extratos/\\d+/(status|callback)$|^/usuarios/telegram/(vincular|-?\\d+)$|^/usuarios/whatsapp/\\d+$");
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {

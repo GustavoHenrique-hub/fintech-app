@@ -1,11 +1,12 @@
 import { useState } from "react";
 import {
   Mail, Phone, CreditCard, Bell, Languages, Lock, ShieldCheck,
-  LogOut, Trash2, ChevronRight, Pencil, AlertTriangle, Send,
+  LogOut, Trash2, ChevronRight, Pencil, AlertTriangle, Send, MessageCircle,
 } from "lucide-react";
 
 import { useUsuario } from "@/hooks/use-usuario";
 import { useContas } from "@/hooks/use-contas";
+import { useConsentimentos, consentimentoAtivo } from "@/hooks/use-consentimentos";
 import { useAuth } from "@/context/AuthContext";
 import { formatCPF, getInitials, maskEmail, maskCPF } from "@/lib/format";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,7 @@ import { AlterarSenhaModal } from "@/components/finsight/AlterarSenhaModal";
 import { ContasVinculadasModal } from "@/components/finsight/ContasVinculadasModal";
 import { IdiomaModal } from "@/components/finsight/IdiomaModal";
 import { TelegramVinculoModal } from "@/components/finsight/TelegramVinculoModal";
+import { WhatsappVinculoModal } from "@/components/finsight/WhatsappVinculoModal";
 import { IDIOMAS } from "@/lib/idiomas";
 
 const Row = ({
@@ -91,10 +93,13 @@ export const ProfileScreen = () => {
   const [contasModalAberto, setContasModalAberto] = useState(false);
   const [idiomaModalAberto, setIdiomaModalAberto] = useState(false);
   const [telegramModalAberto, setTelegramModalAberto] = useState(false);
+  const [whatsappModalAberto, setWhatsappModalAberto] = useState(false);
 
   const { logout } = useAuth();
   const { data: usuario, isLoading: loadingUsuario } = useUsuario();
   const { data: contas = [], isLoading: loadingContas } = useContas();
+  const { data: consentimentos, isLoading: loadingConsentimentos } = useConsentimentos(usuario?.id);
+  const whatsappAtivo = consentimentoAtivo(consentimentos, "bot_whatsapp");
 
   const isLoading = loadingUsuario || loadingContas;
 
@@ -237,6 +242,14 @@ export const ProfileScreen = () => {
             value={usuario?.telegramChatId ? "Vinculado" : "Não vinculado"}
             onClick={() => setTelegramModalAberto(true)}
           />
+          <Row
+            icon={MessageCircle}
+            iconBg="bg-surface-green"
+            iconColor="text-success"
+            label="WhatsApp"
+            value={loadingConsentimentos ? "…" : whatsappAtivo ? "Ativo" : "Inativo"}
+            onClick={() => setWhatsappModalAberto(true)}
+          />
         </div>
       </section>
 
@@ -327,6 +340,17 @@ export const ProfileScreen = () => {
         onOpenChange={setTelegramModalAberto}
         usuarioId={usuario?.id}
         telegramChatId={usuario?.telegramChatId}
+      />
+      <WhatsappVinculoModal
+        open={whatsappModalAberto}
+        onOpenChange={setWhatsappModalAberto}
+        usuarioId={usuario?.id}
+        telefone={usuario?.telefone}
+        ativo={whatsappAtivo}
+        onEditarTelefone={() => {
+          setWhatsappModalAberto(false);
+          setCampoContatoAberto("telefone");
+        }}
       />
       <IdiomaModal
         open={idiomaModalAberto}

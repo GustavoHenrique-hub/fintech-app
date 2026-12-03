@@ -116,7 +116,7 @@
           "timeout": 10000
         },
         "method": "GET",
-        "url": "={{ $env.FINTECH_API_URL || 'http://backend:8080' }}/usuarios/whatsapp/{{ $('Webhook · WhatsApp').first().json.body.data.key.remoteJid.split('@')[0] }}",
+        "url": "={{ $env.FINTECH_API_URL || 'http://backend:8082' }}/usuarios/whatsapp/{{ $('Webhook · WhatsApp').first().json.body.data.key.remoteJid.split('@')[0] }}",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -175,7 +175,7 @@
           "timeout": 30000
         },
         "method": "POST",
-        "url": "={{ $env.FINTECH_API_URL || 'http://backend:8080' }}/extratos/upload",
+        "url": "={{ $env.FINTECH_API_URL || 'http://backend:8082' }}/extratos/upload",
         "sendQuery": true,
         "queryParameters": {
           "parameters": [
