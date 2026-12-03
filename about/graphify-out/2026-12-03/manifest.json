@@ -1056,9 +1056,9 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/screens/ProfileScreen.jsx": {
-    "mtime": 1790699450.1064656,
-    "seen": 1796305047.5399435,
-    "ast_hash": "b445224c791bea6480fd8b6805e9a82d",
+    "mtime": 1796308738.0810106,
+    "seen": 1796308811.8726094,
+    "ast_hash": "4b8b201d026474dbcd51ff5ff8d4fb4a",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/screens/TransactionsScreen.jsx": {
@@ -2016,9 +2016,9 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/EditarContatoModal.jsx": {
-    "mtime": 1786469344.6570458,
-    "seen": 1796305047.5399196,
-    "ast_hash": "6ff33b306eb4c271ecc0f38384e56cab",
+    "mtime": 1796308737.9818294,
+    "seen": 1796308811.8725781,
+    "ast_hash": "29d8c7affb48cf81e9e66a583c70e92a",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/IdiomaModal.jsx": {
@@ -2937,6 +2937,36 @@
     "mtime": 1796305022.5101576,
     "seen": 1796305047.5401142,
     "ast_hash": "5f8d95f8ce4431fc4134c7e71fd98b50",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/WhatsappVinculoModal.jsx": {
+    "mtime": 1796306744.6329505,
+    "seen": 1796307019.2220385,
+    "ast_hash": "f2f950f21ddcb68c58864cf390dac5c5",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/hooks/use-consentimentos.js": {
+    "mtime": 1796306744.4751675,
+    "seen": 1796307019.222123,
+    "ast_hash": "b11f50b11eb23c74c8d8057f2f1db600",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/.claude/launch.json": {
+    "mtime": 1796308753.4079745,
+    "seen": 1796308811.8725524,
+    "ast_hash": "b4991edd0077989b5dc98521ac6f2e1f",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/input-telefone.jsx": {
+    "mtime": 1796308734.1993656,
+    "seen": 1796308811.8726268,
+    "ast_hash": "c6c6947c692aa049bfe5ffa13ac05004",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/lib/telefone.js": {
+    "mtime": 1796308734.0929415,
+    "seen": 1796308811.8727033,
+    "ast_hash": "304d161a4faa8f95c92f751c0425cf2b",
     "semantic_hash": ""
   },
   "frontend/fintech_app/package-lock.json": {

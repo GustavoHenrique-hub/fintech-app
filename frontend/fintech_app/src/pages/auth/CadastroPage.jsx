@@ -7,6 +7,8 @@ import {
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { InputCPF } from "@/components/ui/input-cpf";
+import { InputTelefone } from "@/components/ui/input-telefone";
+import { telefoneValido } from "@/lib/telefone";
 import { PasswordStrengthMeter } from "@/components/ui/password-strength-meter";
 import { InputMonetario } from "@/components/ui/input-monetario";
 import { usuarioService, contaFinanceiraService, bancoService, authService } from "@/services";
@@ -141,7 +143,10 @@ export default function CadastroPage() {
   const erroCpf    = touched && !cpfValido;
   const erroEmail  = touched && !email.trim().includes("@");
   const erroNasc   = touched && !dataNascimento;
-  const step1Valid = nome.trim().split(" ").filter(Boolean).length >= 2 && cpfValido && email.includes("@") && !!dataNascimento;
+  // Telefone é opcional, mas se preenchido precisa estar completo.
+  const telefoneOk = !telefone || telefoneValido(telefone);
+  const erroTelefone = touched && !telefoneOk;
+  const step1Valid = nome.trim().split(" ").filter(Boolean).length >= 2 && cpfValido && email.includes("@") && !!dataNascimento && telefoneOk;
 
   // Validações step 2
   const erroSenhaFraca = touched && senhaInfo.level === "weak";
@@ -204,7 +209,7 @@ export default function CadastroPage() {
       cpf: cpf.replace(/\D/g, ""),
       email: email.trim(),
       senha,
-      telefone: telefone.trim() || undefined,
+      telefone: telefone || undefined, // já em E.164: "+5511987654321"
       dataNascimento: dataNascimento || undefined,
     });
   };
@@ -265,16 +270,14 @@ export default function CadastroPage() {
                   placeholder="voce@email.com" autoComplete="email" className={inputClass(erroEmail)} />
               </InputField>
 
-              <div className="grid grid-cols-2 gap-3">
-                <InputField label="Data de nascimento" error={erroNasc && "Obrigatório"}>
-                  <input type="date" value={dataNascimento} onChange={(e) => setDataNascimento(e.target.value)}
-                    max={maxNasc} className={inputClass(erroNasc)} />
-                </InputField>
-                <InputField label="Telefone (opcional)">
-                  <input type="tel" value={telefone} onChange={(e) => setTelefone(e.target.value)}
-                    placeholder="+55 11 9 ..." autoComplete="tel" className={inputClass(false)} />
-                </InputField>
-              </div>
+              <InputField label="Telefone (opcional)" error={erroTelefone && "Número incompleto: informe o DDD e o número"}>
+                <InputTelefone value={telefone} onChange={setTelefone} invalid={erroTelefone} />
+              </InputField>
+
+              <InputField label="Data de nascimento" error={erroNasc && "Obrigatório"}>
+                <input type="date" value={dataNascimento} onChange={(e) => setDataNascimento(e.target.value)}
+                  max={maxNasc} className={inputClass(erroNasc)} />
+              </InputField>
 
               <Button type="submit" className="w-full !mt-6" size="lg">Continuar</Button>
             </form>

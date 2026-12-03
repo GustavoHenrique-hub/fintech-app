@@ -10,6 +10,7 @@ import { useConsentimentos, consentimentoAtivo } from "@/hooks/use-consentimento
 import { useAuth } from "@/context/AuthContext";
 import { formatCPF, getInitials, maskEmail, maskCPF } from "@/lib/format";
 import { Button } from "@/components/ui/button";
+import { formatarTelefone } from "@/lib/telefone";
 import {
   Modal, ModalTrigger, ModalContent, ModalHeader, ModalTitle,
   ModalDescription, ModalFooter, ModalClose,
@@ -178,7 +179,7 @@ export const ProfileScreen = () => {
             iconBg="bg-surface-green"
             iconColor="text-success"
             label="Telefone"
-            value={usuario?.telefone ?? "—"}
+            value={formatarTelefone(usuario?.telefone) || "—"}
             onClick={() => setCampoContatoAberto("telefone")}
           />
           <Row
