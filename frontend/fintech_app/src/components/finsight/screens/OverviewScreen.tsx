@@ -275,8 +275,10 @@ export const OverviewScreen = ({ onNavigate }: OverviewScreenProps) => {
                 Visão geral
               </h2>
             </div>
-            <p className="shrink-0 pb-1 text-[13px] font-semibold capitalize text-muted-foreground">
-              {new Date().toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "short" })}
+            {/* "capitalize" deixava "Sáb., 05 De Dez."; só a primeira letra sobe. */}
+            <p className="shrink-0 pb-1 text-[13px] font-semibold text-muted-foreground first-letter:uppercase lg:text-[14px]">
+              <span className="lg:hidden">{new Date().toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "short" })}</span>
+              <span className="hidden lg:inline">{new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}</span>
             </p>
           </header>
 

@@ -14,7 +14,7 @@ import { useUsuario } from "@/hooks/use-usuario";
 import { useContas } from "@/hooks/use-contas";
 import { useConsentimentos, consentimentoAtivo } from "@/hooks/use-consentimentos";
 import { useAuth } from "@/context/AuthContext";
-import { formatCPF, getInitials, maskCPF, maskEmail } from "@/lib/format";
+import { formatBRL, formatCPF, getInitials, maskCPF, maskEmail } from "@/lib/format";
 import { formatarTelefone } from "@/lib/telefone";
 import { IDIOMAS } from "@/lib/idiomas";
 import { cn } from "@/lib/utils";
@@ -102,7 +102,8 @@ export const ProfileScreen = () => {
   const { data: consentimentos, isLoading: loadingConsentimentos } = useConsentimentos(usuario?.id);
   const whatsappAtivo = consentimentoAtivo(consentimentos, "bot_whatsapp");
 
-  const contasAtivas = contas.filter((c) => c.ativa).length;
+  const listaAtivas = contas.filter((c) => c.ativa);
+  const contasAtivas = listaAtivas.length;
   const idiomaLabel = IDIOMAS.find((i) => i.value === idioma)?.label ?? "Português (Brasil)";
 
   if (loadingUsuario || loadingContas || !usuario) {
@@ -119,80 +120,124 @@ export const ProfileScreen = () => {
 
   return (
     <div className="screen-scroll">
-      <div className="mx-auto w-full max-w-5xl space-y-6 lg:space-y-7">
+      <div className="mx-auto w-full max-w-6xl space-y-6">
         <h1 className="text-[24px] font-extrabold leading-tight tracking-tight text-foreground lg:text-[28px]">Perfil</h1>
 
-        {/* Cartão de identidade */}
-        <section className="card-soft flex items-center gap-4 p-4 lg:p-5">
-          <span
-            aria-hidden="true"
-            className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary text-[20px] font-extrabold text-primary-foreground"
-          >
-            {getInitials(usuario.nome)}
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-[17px] font-extrabold leading-tight text-foreground">{usuario.nome}</p>
-            <p className="mt-0.5 truncate text-[13px] text-muted-foreground">{maskEmail(usuario.email)}</p>
-            <p className="mt-1 text-[12px] font-medium text-muted-foreground">
-              {contasAtivas} {contasAtivas === 1 ? "conta ativa" : "contas ativas"}
-            </p>
-          </div>
-        </section>
+        {/* Celular: identidade em cima e grupos empilhados.
+            Web: identidade e contas numa coluna fixa à esquerda, ajustes à direita. */}
+        <div className="space-y-6 lg:grid lg:grid-cols-[300px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0">
+          <aside className="space-y-5 lg:sticky lg:top-0" aria-label="Sua conta">
+            {/* Cartão de identidade */}
+            <section className="card-soft flex items-center gap-4 p-4 lg:flex-col lg:items-center lg:gap-3 lg:p-6 lg:text-center">
+              <span
+                aria-hidden="true"
+                className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary text-[20px] font-extrabold text-primary-foreground lg:h-20 lg:w-20 lg:text-[26px]"
+              >
+                {getInitials(usuario.nome)}
+              </span>
+              <div className="min-w-0 flex-1 lg:w-full">
+                <p className="truncate text-[17px] font-extrabold leading-tight text-foreground lg:text-[19px]">{usuario.nome}</p>
+                <p className="mt-0.5 truncate text-[13px] text-muted-foreground">{maskEmail(usuario.email)}</p>
+                <div className="mt-2 flex flex-wrap items-center gap-1.5 lg:justify-center">
+                  <span className="rounded-full bg-surface-purple px-2.5 py-0.5 text-[12px] font-semibold text-primary">
+                    {contasAtivas} {contasAtivas === 1 ? "conta ativa" : "contas ativas"}
+                  </span>
+                  <span className="hidden rounded-full bg-secondary px-2.5 py-0.5 text-[12px] font-semibold text-foreground lg:inline">
+                    Usuário {usuario.usercode}
+                  </span>
+                </div>
+              </div>
+            </section>
 
-        <div className="grid gap-6 lg:grid-cols-2">
-          <Grupo titulo="Dados pessoais" nota="O CPF é dado sensível e não pode ser alterado pelo app.">
-            <Linha icon={Mail} tom="bg-surface-purple text-primary" label="E-mail"
-              value={maskEmail(usuario.email)} onClick={() => setCampoContatoAberto("email")} />
-            <Linha icon={Phone} tom="bg-surface-green text-success" label="Telefone"
-              value={formatarTelefone(usuario.telefone) || "Adicionar"} onClick={() => setCampoContatoAberto("telefone")} />
-            <Linha
-              icon={CreditCard}
-              tom="bg-surface-yellow text-foreground"
-              label="CPF"
-              estatica
-              value={<span className="money">{mostrarCPF ? formatCPF(usuario.cpf) : maskCPF(usuario.cpf)}</span>}
-              trailing={
-                <button
-                  type="button"
-                  onClick={() => setMostrarCPF((v) => !v)}
-                  aria-pressed={mostrarCPF}
-                  aria-label={mostrarCPF ? "Ocultar CPF" : "Mostrar CPF completo"}
-                  className="-mr-2 flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground"
-                >
-                  {mostrarCPF ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
-                </button>
-              }
-            />
-            <Linha icon={Wallet} tom="bg-surface-purple text-primary" label="Contas vinculadas"
-              value={`${contasAtivas} ${contasAtivas === 1 ? "ativa" : "ativas"}`} onClick={() => setContasModalAberto(true)} />
-          </Grupo>
+            {/* Contas vinculadas — só no desktop; no celular estão em "Dados pessoais". */}
+            {listaAtivas.length > 0 && (
+              <section className="card-soft hidden overflow-hidden lg:block" aria-labelledby="contas-perfil">
+                <div className="flex items-center justify-between gap-3 px-5 pb-2 pt-4">
+                  <h2 id="contas-perfil" className="section-label">Contas</h2>
+                  <button
+                    type="button"
+                    onClick={() => setContasModalAberto(true)}
+                    className="rounded-lg px-2 py-1 text-[13px] font-semibold text-primary hover:bg-surface-purple"
+                  >
+                    Gerenciar
+                  </button>
+                </div>
+                <ul className="divide-y divide-border">
+                  {listaAtivas.map((c) => (
+                    <li key={c.id} className="flex items-center gap-3 px-5 py-3">
+                      <span
+                        className="h-8 w-1.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: c.corHex ?? "#64748B" }}
+                        aria-hidden="true"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[14px] font-semibold text-foreground">
+                          {c.nome ?? c.banco}
+                          {c.padrao && <span className="ml-1.5 text-[12px] font-medium text-muted-foreground">· padrão</span>}
+                        </p>
+                        <p className="text-[12px] capitalize text-muted-foreground">{c.tipo === "poupanca" ? "poupança" : c.tipo}</p>
+                      </div>
+                      <span className="money text-[13px] font-semibold text-foreground">{formatBRL(c.saldoAtual)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </aside>
 
-          <div className="space-y-6">
-            <Grupo titulo="Integrações">
-              <Linha icon={Send} tom="bg-surface-purple text-primary" label="Telegram"
-                value={usuario.telegramChatId ? "Vinculado" : "Não vinculado"} onClick={() => setTelegramModalAberto(true)} />
-              <Linha icon={MessageCircle} tom="bg-surface-green text-success" label="WhatsApp"
-                value={loadingConsentimentos ? "…" : whatsappAtivo ? "Ativo" : "Inativo"} onClick={() => setWhatsappModalAberto(true)} />
+          <div className="grid gap-6 xl:grid-cols-2">
+            <Grupo titulo="Dados pessoais" nota="O CPF é dado sensível e não pode ser alterado pelo app.">
+              <Linha icon={Mail} tom="bg-surface-purple text-primary" label="E-mail"
+                value={maskEmail(usuario.email)} onClick={() => setCampoContatoAberto("email")} />
+              <Linha icon={Phone} tom="bg-surface-green text-success" label="Telefone"
+                value={formatarTelefone(usuario.telefone) || "Adicionar"} onClick={() => setCampoContatoAberto("telefone")} />
+              <Linha
+                icon={CreditCard}
+                tom="bg-surface-yellow text-foreground"
+                label="CPF"
+                estatica
+                value={<span className="money">{mostrarCPF ? formatCPF(usuario.cpf) : maskCPF(usuario.cpf)}</span>}
+                trailing={
+                  <button
+                    type="button"
+                    onClick={() => setMostrarCPF((v) => !v)}
+                    aria-pressed={mostrarCPF}
+                    aria-label={mostrarCPF ? "Ocultar CPF" : "Mostrar CPF completo"}
+                    className="-mr-2 flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground"
+                  >
+                    {mostrarCPF ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
+                  </button>
+                }
+              />
+              <Linha icon={Wallet} tom="bg-surface-purple text-primary" label="Contas vinculadas"
+                value={`${contasAtivas} ${contasAtivas === 1 ? "ativa" : "ativas"}`} onClick={() => setContasModalAberto(true)} />
             </Grupo>
 
-            <Grupo titulo="Preferências">
-              <Linha icon={Languages} tom="bg-surface-yellow text-foreground" label="Idioma"
-                value={idiomaLabel} onClick={() => setIdiomaModalAberto(true)} />
-              <Linha icon={Bell} tom="bg-surface-pink text-destructive" label="Notificações no celular" emBreve />
+            <div className="space-y-6">
+              <Grupo titulo="Integrações">
+                <Linha icon={Send} tom="bg-surface-purple text-primary" label="Telegram"
+                  value={usuario.telegramChatId ? "Vinculado" : "Não vinculado"} onClick={() => setTelegramModalAberto(true)} />
+                <Linha icon={MessageCircle} tom="bg-surface-green text-success" label="WhatsApp"
+                  value={loadingConsentimentos ? "…" : whatsappAtivo ? "Ativo" : "Inativo"} onClick={() => setWhatsappModalAberto(true)} />
+              </Grupo>
+
+              <Grupo titulo="Preferências">
+                <Linha icon={Languages} tom="bg-surface-yellow text-foreground" label="Idioma"
+                  value={idiomaLabel} onClick={() => setIdiomaModalAberto(true)} />
+                <Linha icon={Bell} tom="bg-surface-pink text-destructive" label="Notificações no celular" emBreve />
+              </Grupo>
+            </div>
+
+            <Grupo titulo="Segurança">
+              <Linha icon={Lock} label="Alterar senha" onClick={() => setSenhaModalAberto(true)} />
+              <Linha icon={ShieldCheck} tom="bg-surface-green text-success" label="Verificação em duas etapas" emBreve />
+            </Grupo>
+
+            <Grupo titulo="Sessão" nota={<span className="lg:hidden">Usuário <span className="font-semibold">{usuario.usercode}</span></span>}>
+              <Linha icon={LogOut} label="Sair" onClick={logout} />
+              <Linha icon={Trash2} tom="bg-surface-pink text-destructive" label="Excluir conta" danger emBreve />
             </Grupo>
           </div>
-        </div>
-
-        <div className="grid gap-6 lg:grid-cols-2">
-          <Grupo titulo="Segurança">
-            <Linha icon={Lock} label="Alterar senha" onClick={() => setSenhaModalAberto(true)} />
-            <Linha icon={ShieldCheck} tom="bg-surface-green text-success" label="Verificação em duas etapas" emBreve />
-          </Grupo>
-
-          <Grupo titulo="Sessão" nota={<>Usuário <span className="font-semibold">{usuario.usercode}</span></>}>
-            <Linha icon={LogOut} label="Sair" onClick={logout} />
-            <Linha icon={Trash2} tom="bg-surface-pink text-destructive" label="Excluir conta" danger emBreve />
-          </Grupo>
         </div>
       </div>
 

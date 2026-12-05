@@ -1,157 +1,189 @@
+// Estornos: lista os lançamentos confirmados que ainda podem ser revertidos.
+//
+// Celular: linhas em cartão com o botão "Estornar" (44px de alvo) à direita.
+// Web (≥ lg): tabela Descrição · Conta · Data · Valor · Ação, num cartão só.
+//
+// O texto antigo prometia "até 7 dias após a transação", mas nem o front nem o
+// backend aplicam esse prazo — por isso saiu.
 import { useMemo, useState } from "react";
-import { RotateCcw, Inbox, Search, X } from "lucide-react";
+import { ArrowLeft, Inbox, RotateCcw, Search, X } from "lucide-react";
 
 import { useTransacoes } from "@/hooks/use-transacoes";
 import { useCategorias } from "@/hooks/use-categorias";
+import { useContaSelecionada } from "@/context/ContaSelecionadaContext";
 import { formatBRLSigned, formatDataRelativa, formatHora } from "@/lib/format";
 import { valorComSinal } from "@/lib/transacoes";
 import { getIconeCategoria } from "@/lib/categoria-icones";
+import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { StatusBadge } from "@/components/ui/status-badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { SkeletonRow } from "@/components/ui/skeleton";
 import { EstornarTransacaoModal } from "../EstornarTransacaoModal";
 import type { Categoria, Transacao } from "@/types/api";
 
-/**
- * @param {() => void} [onCancelar]  sai da tela sem estornar nada (volta para Transações)
- */
-export const EstornoTransacaoScreen = ({ onCancelar }: { onCancelar: () => void }) => {
+/** Colunas da tabela no desktop (cabeçalho e linhas usam a mesma grade). */
+const GRADE = "lg:grid lg:grid-cols-[minmax(0,1fr)_150px_130px_130px_120px] lg:items-center lg:gap-4";
+
+function normalize(s: string | null | undefined): string {
+  return (s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+}
+
+interface EstornoTransacaoScreenProps {
+  /** Sai da tela sem estornar nada (volta para Transações). */
+  onCancelar?: () => void;
+}
+
+export const EstornoTransacaoScreen = ({ onCancelar }: EstornoTransacaoScreenProps) => {
   const [query, setQuery] = useState("");
   const [selecionada, setSelecionada] = useState<Transacao | null>(null);
 
   const { data: transacoes = [], isLoading: loadingTx } = useTransacoes();
   const { data: categorias = [], isLoading: loadingCat } = useCategorias();
+  const { contas } = useContaSelecionada();
 
   const isLoading = loadingTx || loadingCat;
 
-  const categoriasPorId = useMemo(
-    () => Object.fromEntries(categorias.map((c) => [c.id, c])) as Record<number, Categoria>,
-    [categorias],
-  );
+  const categoriasPorId = useMemo(() => new Map<number, Categoria>(categorias.map((c) => [c.id, c])), [categorias]);
+  const bancoPorConta = useMemo(() => new Map(contas.map((c) => [c.id, c.banco ?? `Conta ${c.id}`])), [contas]);
 
   const elegiveis = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = normalize(query.trim());
     return transacoes
       .filter((t) => t.statusRevisao === "CONFIRMADA" && !t.estornadoAt && t.indEstorno !== "S")
-      .filter((t) => {
-        if (!q) return true;
-        const h = [t.descricao, t.estabelecimento]
-          .filter(Boolean).join(" ").toLowerCase();
-        return h.includes(q);
-      })
-      .sort((a, b) => (a.dataTransacao < b.dataTransacao ? 1 : -1));
+      .filter((t) => !q || normalize([t.descricao, t.estabelecimento].filter(Boolean).join(" ")).includes(q))
+      .sort((a, b) => (a.dataTransacao < b.dataTransacao ? 1 : a.dataTransacao > b.dataTransacao ? -1 : 0));
   }, [query, transacoes]);
 
   return (
     <div className="screen-scroll">
-     <div className="max-w-5xl mx-auto w-full space-y-5 lg:space-y-6">
-
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-[22px] lg:text-[28px] font-extrabold tracking-tight text-foreground leading-tight">
-            Estornar transações
-          </h1>
-          <p className="text-[12px] lg:text-[13px] text-muted-foreground mt-0.5">
-            Reverta cobranças confirmadas em até 7 dias após a transação.
-          </p>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
+      <div className="mx-auto w-full max-w-6xl space-y-5 lg:space-y-6">
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <h1 className="text-[24px] font-extrabold leading-tight tracking-tight text-foreground lg:text-[28px]">Estornos</h1>
+            <p className="mt-0.5 text-[13px] leading-snug text-muted-foreground">
+              Reverta um lançamento já confirmado. Ele sai do saldo e dos relatórios.
+            </p>
+          </div>
           {onCancelar && (
-            <Button variant="secondary" size="sm" leftIcon={X} onClick={onCancelar}>
-              Cancelar
+            <Button variant="secondary" size="sm" leftIcon={ArrowLeft} onClick={onCancelar} className="shrink-0">
+              <span className="sm:hidden">Voltar</span>
+              <span className="hidden sm:inline">Voltar para transações</span>
             </Button>
           )}
-          <div className="hidden sm:flex w-10 h-10 lg:w-11 lg:h-11 rounded-2xl bg-surface-purple text-primary items-center justify-center">
-            <RotateCcw className="w-5 h-5" strokeWidth={2.25} />
-          </div>
         </div>
-      </div>
 
-      {/* Busca */}
-      <div className="relative">
-        <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-1/2 -translate-y-1/2" strokeWidth={2.25} />
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Buscar transações elegíveis..."
-          aria-label="Buscar transações elegíveis"
-          className="w-full bg-secondary rounded-full pl-8 pr-8 py-2 text-[12.5px] outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30 transition-all"
-        />
-        {query && (
-          <button
-            onClick={() => setQuery("")}
-            className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-            aria-label="Limpar busca"
-          >
-            <X className="w-3.5 h-3.5" strokeWidth={2.25} />
-          </button>
-        )}
-      </div>
-
-      {/* Lista de elegíveis */}
-      <div>
-        <p className="section-label mb-2">
-          {isLoading ? "Carregando..." : `${elegiveis.length} transação(ões) elegível(eis) ao estorno`}
-        </p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="relative w-full sm:max-w-md">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" strokeWidth={2.25} aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Buscar por descrição"
+              aria-label="Buscar lançamentos que podem ser estornados"
+              className="h-11 w-full rounded-full border border-transparent bg-secondary pl-10 pr-11 text-[14px] text-foreground outline-none transition-[box-shadow,background-color] placeholder:text-muted-foreground focus:bg-card focus:ring-2 focus:ring-primary/40 lg:border-border lg:bg-card [&::-webkit-search-cancel-button]:hidden"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                className="absolute right-1 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:text-foreground"
+                aria-label="Limpar busca"
+              >
+                <X className="h-4 w-4" strokeWidth={2.25} />
+              </button>
+            )}
+          </div>
+          <p className="px-1 text-[13px] font-medium text-muted-foreground" aria-live="polite">
+            {isLoading
+              ? "Carregando…"
+              : `${elegiveis.length} ${elegiveis.length === 1 ? "lançamento pode" : "lançamentos podem"} ser estornado${elegiveis.length === 1 ? "" : "s"}`}
+          </p>
+        </div>
 
         {isLoading ? (
           <div className="card-soft divide-y divide-border">
             {[0, 1, 2].map((i) => <SkeletonRow key={i} />)}
           </div>
         ) : elegiveis.length === 0 ? (
-          <EmptyState
-            icon={Inbox}
-            title="Nenhuma transação elegível"
-            description="Apenas transações confirmadas dentro do prazo aparecem aqui."
-            action={query ? <Button variant="secondary" onClick={() => setQuery("")}>Limpar busca</Button> : null}
-          />
+          <div className="card-soft p-6 lg:py-14">
+            <EmptyState
+              icon={Inbox}
+              title={query ? "Nada encontrado" : "Nenhum lançamento para estornar"}
+              description={query ? "Tente outra busca." : "Só lançamentos confirmados e ainda não estornados aparecem aqui."}
+              action={query ? <Button variant="secondary" onClick={() => setQuery("")}>Limpar busca</Button> : null}
+            />
+          </div>
         ) : (
-          <div className="card-soft divide-y divide-border">
-            {elegiveis.map((t) => {
-              const categoria = t.categoriaId != null ? categoriasPorId[t.categoriaId] : undefined;
-              const Icone = getIconeCategoria(categoria?.icone);
-              const valor = valorComSinal(t);
+          <div className="card-soft overflow-hidden">
+            <div
+              className={cn("hidden border-b border-border px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.06em] text-muted-foreground", GRADE)}
+              aria-hidden="true"
+            >
+              <span>Descrição</span>
+              <span>Conta</span>
+              <span>Data</span>
+              <span className="text-right">Valor</span>
+              <span className="sr-only">Ação</span>
+            </div>
+            <ul className="divide-y divide-border">
+              {elegiveis.map((t) => {
+                const categoria = t.categoriaId != null ? categoriasPorId.get(t.categoriaId) : undefined;
+                const Icone = getIconeCategoria(categoria?.icone);
+                const cor = categoria?.corHex ?? "#64748B";
+                const valor = valorComSinal(t);
+                const titulo = t.descricao ?? t.estabelecimento ?? "Lançamento";
+                const data = formatDataRelativa(t.dataTransacao);
 
-              return (
-                <div key={t.id} className="flex items-center gap-3 px-3.5 py-3 row-press">
-                  <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center shrink-0"
-                    style={{ backgroundColor: `${categoria?.corHex ?? "#94a3b8"}22` }}
-                  >
-                    <Icone
-                      className="w-[17px] h-[17px]"
-                      strokeWidth={2.25}
-                      style={{ color: categoria?.corHex ?? "var(--foreground)" }}
-                    />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="font-semibold text-[13.5px] text-foreground truncate leading-tight">
-                      {t.descricao ?? t.estabelecimento ?? "Lançamento"}
-                    </p>
-                    <p className="text-[12px] text-muted-foreground mt-0.5 truncate">
-                      {categoria?.nome ?? "Sem categoria"} · {formatDataRelativa(t.dataTransacao)} · {formatHora(t.criadoEm)}
-                    </p>
-                    <div className="mt-1.5">
-                      <StatusBadge kind="revisao" value="CONFIRMADA" />
+                return (
+                  <li key={t.id} className={cn("flex items-center gap-3 px-4 py-3 lg:px-5", GRADE)}>
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
+                      <span
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+                        style={{ backgroundColor: `${cor}1F` }}
+                        aria-hidden="true"
+                      >
+                        <Icone className="h-[18px] w-[18px]" strokeWidth={2.25} style={{ color: cor }} />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-[14px] font-semibold leading-tight text-foreground" title={titulo}>{titulo}</p>
+                        <p className="mt-0.5 truncate text-[12px] text-muted-foreground">
+                          {categoria?.nome ?? "Sem categoria"}
+                          <span className="lg:hidden"> · {data}</span>
+                        </p>
+                        <p className={cn("money mt-1 text-[14px] font-extrabold lg:hidden", valor > 0 ? "text-success" : "text-foreground")}>
+                          {formatBRLSigned(valor)}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <div className="text-right shrink-0 flex flex-col items-end gap-1.5">
-                    <p className={`text-[13.5px] font-extrabold tabular-nums ${valor > 0 ? "text-success" : "text-foreground"}`}>
+                    <span className="hidden truncate text-[13px] font-medium text-foreground lg:block">
+                      {bancoPorConta.get(t.contaId) ?? "—"}
+                    </span>
+                    <span className="hidden text-[13px] text-muted-foreground lg:block">
+                      <span className="first-letter:uppercase">{data}</span> · {formatHora(t.criadoEm)}
+                    </span>
+                    <span className={cn("money hidden text-right text-[14px] font-extrabold lg:block", valor > 0 ? "text-success" : "text-foreground")}>
                       {formatBRLSigned(valor)}
-                    </p>
-                    <Button variant="secondary" size="sm" leftIcon={RotateCcw} onClick={() => setSelecionada(t)}>
-                      Estornar
-                    </Button>
-                  </div>
-                </div>
-              );
-            })}
+                    </span>
+                    <div className="flex shrink-0 justify-end">
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        leftIcon={RotateCcw}
+                        onClick={() => setSelecionada(t)}
+                        aria-label={`Estornar ${titulo}`}
+                        className="h-11 lg:h-9"
+                      >
+                        Estornar
+                      </Button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         )}
       </div>
-
-     </div>
 
       <EstornarTransacaoModal transacao={selecionada} onClose={() => setSelecionada(null)} />
     </div>

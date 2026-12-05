@@ -13,6 +13,8 @@ import { useCategorias } from "@/hooks/use-categorias";
 import { transacaoService, economiaService } from "@/services";
 import { useAuth } from "@/context/AuthContext";
 import { cn } from "@/lib/utils";
+import { corTextoSobre } from "@/lib/cor";
+import { formatBRL, formatData } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { InputMonetario } from "@/components/ui/input-monetario";
 import { Combobox } from "@/components/ui/combobox";
@@ -200,7 +202,7 @@ export const AddTransactionScreen = () => {
   if (isLoading) {
     return (
       <div className="screen-scroll">
-        <div className="mx-auto w-full max-w-2xl space-y-5">
+        <div className="mx-auto w-full max-w-2xl space-y-5 lg:max-w-5xl">
           <Skeleton className="h-8 w-48 rounded-lg" />
           <Skeleton className="h-12 w-full rounded-2xl" />
           <Skeleton className="h-36 w-full rounded-2xl" />
@@ -217,10 +219,16 @@ export const AddTransactionScreen = () => {
     ? direcaoEconomia === "APORTE" ? "Guardar dinheiro" : "Resgatar dinheiro"
     : tipo === "RECEITA" ? "Salvar receita" : "Salvar gasto";
 
+  const IconeTipo = tipoAtual.icon;
+  const corConta = contaSelecionada?.corHex ?? "#5B3FD9";
+  const textoConta = corTextoSobre(corConta);
+  const categoriaEscolhida = categorias.find((c) => c.id === categoriaId);
+  const rotuloTipo = tipo === "GUARDAR" ? (direcaoEconomia === "APORTE" ? "Guardar no cofrinho" : "Resgatar do cofrinho") : tipoAtual.label;
+
   return (
     <form onSubmit={handleSubmit} noValidate className="flex min-h-0 flex-1 flex-col">
       <div className="screen-scroll">
-        <div className="mx-auto w-full max-w-2xl space-y-5">
+        <div className="mx-auto w-full max-w-2xl lg:max-w-5xl">
           <div className="flex items-end justify-between gap-3">
             <div>
               <h1 className="text-[24px] font-extrabold leading-tight tracking-tight text-foreground lg:text-[28px]">Nova transação</h1>
@@ -229,97 +237,166 @@ export const AddTransactionScreen = () => {
             <Button type="button" variant="ghost" size="sm" onClick={resetar}>Limpar</Button>
           </div>
 
-          {/* Tipo: Gasto | Receita | Guardar */}
-          <div role="tablist" aria-label="Tipo de lançamento" className="grid grid-cols-3 gap-1 rounded-2xl bg-secondary p-1">
-            {TIPOS.map((t) => {
-              const Icon = t.icon;
-              const ativo = tipo === t.value;
-              return (
-                <button
-                  key={t.value}
-                  type="button"
-                  role="tab"
-                  aria-selected={ativo}
-                  onClick={() => { setTipo(t.value); setCategoriaId(undefined); }}
-                  className={cn(
-                    "flex h-11 items-center justify-center gap-1.5 rounded-xl text-[14px] font-semibold transition-[background-color,color,box-shadow] duration-250",
-                    ativo ? cn("bg-card shadow-sm", t.cor) : "text-muted-foreground hover:text-foreground",
-                  )}
-                >
-                  <Icon className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" /> {t.label}
-                </button>
-              );
-            })}
-          </div>
-
-          {tipo === "GUARDAR" && (
-            <Segmentado
-              opcoes={[{ value: "APORTE", label: "Guardar" }, { value: "RESGATE", label: "Resgatar" }] as const}
-              value={direcaoEconomia}
-              onChange={setDirecaoEconomia}
-              rotulo="Direção da movimentação"
-              largo
-            />
-          )}
-
-          {/* Valor em destaque */}
-          <div className="card-soft px-5 py-6">
-            <label htmlFor="valor" className="block text-center text-[13px] font-semibold text-muted-foreground">Valor</label>
-            <div className="mt-3 flex items-center justify-center gap-2">
-              <span className={cn("text-[26px] font-extrabold", tipoAtual.cor)} aria-hidden="true">{sinal}</span>
-              <div className="w-full max-w-[240px]">
-                <InputMonetario
-                  id="valor"
-                  value={valor}
-                  onChange={setValor}
-                  className="h-14 text-center !text-[24px] font-extrabold"
-                />
+          {/* Celular: uma coluna. Web: formulário à esquerda, resumo fixo à direita. */}
+          <div className="mt-5 lg:mt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start lg:gap-6">
+            <div className="space-y-5 lg:card-soft lg:p-6">
+              {/* Tipo: Gasto | Receita | Guardar */}
+              <div role="tablist" aria-label="Tipo de lançamento" className="grid grid-cols-3 gap-1 rounded-2xl bg-secondary p-1">
+                {TIPOS.map((t) => {
+                  const Icon = t.icon;
+                  const ativo = tipo === t.value;
+                  return (
+                    <button
+                      key={t.value}
+                      type="button"
+                      role="tab"
+                      aria-selected={ativo}
+                      onClick={() => { setTipo(t.value); setCategoriaId(undefined); }}
+                      className={cn(
+                        "flex h-11 items-center justify-center gap-1.5 rounded-xl text-[14px] font-semibold transition-[background-color,color,box-shadow] duration-250",
+                        ativo ? cn("bg-card shadow-sm", t.cor) : "text-muted-foreground hover:text-foreground",
+                      )}
+                    >
+                      <Icon className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" /> {t.label}
+                    </button>
+                  );
+                })}
               </div>
-            </div>
-            {touched && !valorValido ? (
-              <p className="mt-2 text-center text-[12px] font-medium text-destructive" role="alert">Informe um valor maior que zero</p>
-            ) : (
-              <p className="mt-2 text-center text-[12px] text-muted-foreground">
-                {contaSelecionada?.banco ?? contaSelecionada?.nome ?? "Escolha a conta abaixo"}
-              </p>
-            )}
-          </div>
 
-          <Campo id="conta" label="Conta" erro={touched && !contaSelecionada && "Selecione uma conta"}>
-            <Combobox id="conta" items={itensConta} value={contaId} onChange={setContaId} placeholder="Selecione uma conta" />
-          </Campo>
-
-          {precisaCategoria && (
-            <Campo id="categoria" label="Categoria" erro={touched && !categoriaId && "Selecione uma categoria"}>
-              <Combobox id="categoria" items={itensCategoria} value={categoriaId} onChange={setCategoriaId} placeholder="Selecione uma categoria" />
-            </Campo>
-          )}
-
-          <div className="grid gap-5 sm:grid-cols-2">
-            {precisaCategoria && (
-              <Campo id="data" label="Data" erro={touched && !data && "Escolha a data"}>
-                <DatePicker id="data" value={data} onChange={setData} />
-              </Campo>
-            )}
-            <div className={cn(!precisaCategoria && "sm:col-span-2")}>
-              <Campo id="descricao" label="Descrição (opcional)">
-                <input
-                  id="descricao"
-                  value={descricao}
-                  onChange={(e) => setDescricao(e.target.value)}
-                  placeholder={tipo === "GUARDAR" ? "Ex.: Reserva de emergência" : "Ex.: Almoço com cliente"}
-                  maxLength={120}
-                  autoComplete="off"
-                  className={inputClasse}
+              {tipo === "GUARDAR" && (
+                <Segmentado
+                  opcoes={[{ value: "APORTE", label: "Guardar" }, { value: "RESGATE", label: "Resgatar" }] as const}
+                  value={direcaoEconomia}
+                  onChange={setDirecaoEconomia}
+                  rotulo="Direção da movimentação"
+                  largo
                 />
-              </Campo>
-            </div>
-          </div>
+              )}
 
-          {/* Desktop: botão no fluxo do formulário */}
-          <Button type="submit" className="hidden w-full sm:flex" size="lg" leftIcon={tipo === "GUARDAR" ? PiggyBank : Save} loading={isPending}>
-            {rotuloSalvar}
-          </Button>
+              {/* Valor em destaque */}
+              <div className="card-soft px-5 py-6 lg:bg-secondary/50 lg:shadow-none">
+                <label htmlFor="valor" className="block text-center text-[13px] font-semibold text-muted-foreground">Valor</label>
+                <div className="mt-3 flex items-center justify-center gap-2">
+                  <span className={cn("text-[26px] font-extrabold", tipoAtual.cor)} aria-hidden="true">{sinal}</span>
+                  <div className="w-full max-w-[240px] lg:max-w-[280px]">
+                    <InputMonetario
+                      id="valor"
+                      value={valor}
+                      onChange={setValor}
+                      className="h-14 text-center !text-[24px] font-extrabold"
+                    />
+                  </div>
+                </div>
+                {touched && !valorValido ? (
+                  <p className="mt-2 text-center text-[12px] font-medium text-destructive" role="alert">Informe um valor maior que zero</p>
+                ) : (
+                  <p className="mt-2 text-center text-[12px] text-muted-foreground lg:hidden">
+                    {contaSelecionada?.banco ?? contaSelecionada?.nome ?? "Escolha a conta abaixo"}
+                  </p>
+                )}
+              </div>
+
+              <div className="grid gap-5 lg:grid-cols-2">
+                <Campo id="conta" label="Conta" erro={touched && !contaSelecionada && "Selecione uma conta"}>
+                  <Combobox id="conta" items={itensConta} value={contaId} onChange={setContaId} placeholder="Selecione uma conta" />
+                </Campo>
+
+                {precisaCategoria && (
+                  <Campo id="categoria" label="Categoria" erro={touched && !categoriaId && "Selecione uma categoria"}>
+                    <Combobox id="categoria" items={itensCategoria} value={categoriaId} onChange={setCategoriaId} placeholder="Selecione uma categoria" />
+                  </Campo>
+                )}
+              </div>
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                {precisaCategoria && (
+                  <Campo id="data" label="Data" erro={touched && !data && "Escolha a data"}>
+                    <DatePicker id="data" value={data} onChange={setData} />
+                  </Campo>
+                )}
+                <div className={cn(!precisaCategoria && "sm:col-span-2")}>
+                  <Campo id="descricao" label="Descrição (opcional)">
+                    <input
+                      id="descricao"
+                      value={descricao}
+                      onChange={(e) => setDescricao(e.target.value)}
+                      placeholder={tipo === "GUARDAR" ? "Ex.: Reserva de emergência" : "Ex.: Almoço com cliente"}
+                      maxLength={120}
+                      autoComplete="off"
+                      className={inputClasse}
+                    />
+                  </Campo>
+                </div>
+              </div>
+
+              {/* Tablet: botão no fluxo do formulário (no desktop ele fica no resumo) */}
+              <Button type="submit" className="hidden w-full sm:flex lg:hidden" size="lg" leftIcon={tipo === "GUARDAR" ? PiggyBank : Save} loading={isPending}>
+                {rotuloSalvar}
+              </Button>
+            </div>
+
+            {/* Resumo (≥ lg): confere antes de salvar, sem rolar */}
+            <aside className="hidden lg:sticky lg:top-0 lg:block" aria-label="Resumo do lançamento">
+              <div className="card-soft overflow-hidden">
+                {/* A conta escolhida aparece na cor do banco */}
+                <div className="relative overflow-hidden px-5 py-4" style={{ backgroundColor: corConta, color: textoConta }}>
+                  <p className="text-[12px] font-bold uppercase tracking-[0.08em]">Conta</p>
+                  <p className="mt-0.5 truncate text-[17px] font-extrabold">
+                    {contaSelecionada ? (contaSelecionada.nome ?? contaSelecionada.banco) : "Nenhuma conta"}
+                  </p>
+                  {contaSelecionada && (
+                    <p className="mt-1 text-[13px] font-medium">
+                      Saldo atual <span className="money font-bold">{formatBRL(contaSelecionada.saldoAtual)}</span>
+                      {tipo === "GUARDAR" && (
+                        <> · Guardado <span className="money font-bold">{formatBRL(contaSelecionada.saldoEconomias)}</span></>
+                      )}
+                    </p>
+                  )}
+                </div>
+
+                <div className="p-5">
+                  <div className="flex items-center gap-3">
+                    <span className={cn("flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary", tipoAtual.cor)}>
+                      <IconeTipo className="h-[18px] w-[18px]" strokeWidth={2.5} aria-hidden="true" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="text-[13px] font-semibold text-muted-foreground">{rotuloTipo}</p>
+                      <p className={cn("money text-[26px] font-extrabold leading-tight", valorValido ? tipoAtual.cor : "text-muted-foreground")}>
+                        {sinal} {formatBRL(valor ?? 0)}
+                      </p>
+                    </div>
+                  </div>
+
+                  <dl className="mt-4 space-y-2.5 border-t border-border pt-4 text-[13px]">
+                    {precisaCategoria && (
+                      <div className="flex items-baseline justify-between gap-3">
+                        <dt className="text-muted-foreground">Categoria</dt>
+                        <dd className={cn("truncate font-semibold", categoriaEscolhida ? "text-foreground" : "text-muted-foreground")}>
+                          {categoriaEscolhida?.nome ?? "Não escolhida"}
+                        </dd>
+                      </div>
+                    )}
+                    {precisaCategoria && (
+                      <div className="flex items-baseline justify-between gap-3">
+                        <dt className="text-muted-foreground">Data</dt>
+                        <dd className="font-semibold text-foreground">{data ? formatData(data) : "—"}</dd>
+                      </div>
+                    )}
+                    <div className="flex items-baseline justify-between gap-3">
+                      <dt className="shrink-0 text-muted-foreground">Descrição</dt>
+                      <dd className={cn("truncate font-semibold", descricao ? "text-foreground" : "text-muted-foreground")} title={descricao || undefined}>
+                        {descricao || "Sem descrição"}
+                      </dd>
+                    </div>
+                  </dl>
+
+                  <Button type="submit" className="mt-5 w-full" size="lg" leftIcon={tipo === "GUARDAR" ? PiggyBank : Save} loading={isPending}>
+                    {rotuloSalvar}
+                  </Button>
+                </div>
+              </div>
+            </aside>
+          </div>
         </div>
       </div>
 
