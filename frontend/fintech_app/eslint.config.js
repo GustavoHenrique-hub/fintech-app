@@ -1,25 +1,22 @@
-// Configuração do ESLint (flat config, padrão atual a partir do ESLint 9).
-// Sem TypeScript: usamos o preset oficial do JS + plugins de React Hooks /
-// React Refresh para garantir boas práticas em hooks e HMR.
+// Configuração do ESLint (flat config, ESLint 9) para o código em TypeScript.
+// typescript-eslint cuida da análise de .ts/.tsx; os plugins de React Hooks e
+// React Refresh garantem boas práticas em hooks e no HMR do Vite.
 import js from "@eslint/js";
 import globals from "globals";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
+import tseslint from "typescript-eslint";
 
-export default [
+export default tseslint.config(
   // Não lintar a pasta de build.
   { ignores: ["dist"] },
   {
-    ...js.configs.recommended,
-    files: ["**/*.{js,jsx}"],
+    extends: [js.configs.recommended, ...tseslint.configs.recommended],
+    files: ["**/*.{ts,tsx}"],
     languageOptions: {
-      ecmaVersion: 2020,
-      sourceType: "module",
+      ecmaVersion: 2022,
       // Habilita globals do browser (window, document, etc.) sem warnings.
       globals: globals.browser,
-      parserOptions: {
-        ecmaFeatures: { jsx: true },
-      },
     },
     plugins: {
       "react-hooks": reactHooks,
@@ -29,8 +26,8 @@ export default [
       ...reactHooks.configs.recommended.rules,
       // Permite exports adicionais junto de componentes (utilitários, constantes).
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
-      // Não queremos falhar build por variável não usada — TS já não está aí.
-      "no-unused-vars": "off",
+      // Variáveis não usadas: aviso (o tsc já é estrito); prefixo "_" silencia.
+      "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
     },
   },
-];
+);

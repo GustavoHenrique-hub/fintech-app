@@ -164,7 +164,7 @@ Definidos em [`infra/docker-compose.yml`](infra/docker-compose.yml).
 - Springdoc OpenAPI (Swagger)
 
 **Frontend**
-- React 18 (JavaScript)
+- React 18 + TypeScript
 - Vite
 - Tailwind CSS
 - React Query

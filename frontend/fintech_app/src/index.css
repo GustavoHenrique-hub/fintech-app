@@ -2,52 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ──────────────────────────────────────────────────────────────────────────
+   Tokens do FinSight (HSL sem "hsl()": o Tailwind aplica a opacidade).
+   Contrastes medidos (WCAG) com texto pequeno sobre branco:
+     primary 6,8:1 · success 4,9:1 · destructive 5,3:1 · muted-fg 5,9:1
+   Regra: nada de texto com `opacity` sobre cor saturada (cai abaixo de 4,5:1).
+   ────────────────────────────────────────────────────────────────────────── */
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 240 6% 10%;
+    --background: 240 20% 98%;
+    --foreground: 240 10% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 240 6% 10%;
+    --card-foreground: 240 10% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 240 6% 10%;
+    --popover-foreground: 240 10% 10%;
 
-    --primary: 250 75% 63%;
+    --primary: 252 66% 54%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 240 5% 96%;
-    --secondary-foreground: 240 6% 10%;
+    --secondary: 240 10% 95.5%;
+    --secondary-foreground: 240 10% 10%;
 
-    --muted: 240 5% 96%;
-    --muted-foreground: 240 4% 42%;
+    --muted: 240 8% 93%;
+    --muted-foreground: 240 5% 40%;
 
     --accent: 48 86% 70%;
-    --accent-foreground: 240 6% 10%;
+    --accent-foreground: 240 10% 10%;
 
-    --destructive: 6 78% 57%;
+    --destructive: 2 72% 47%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 145 63% 49%;
+    --success: 152 68% 30%;
     --success-foreground: 0 0% 100%;
 
-    --info: 211 100% 50%;
+    --warning: 36 92% 50%;
+    --warning-foreground: 30 90% 32%;
 
-    --border: 240 6% 92%;
-    --input: 240 6% 92%;
-    --ring: 250 75% 63%;
+    --info: 211 100% 42%;
+
+    --border: 240 8% 90%;
+    --input: 240 8% 88%;
+    --ring: 252 66% 54%;
 
     --radius: 1rem;
 
-    /* Soft pastel surfaces */
-    --surface-yellow: 48 86% 88%;
-    --surface-purple: 250 75% 94%;
-    --surface-pink: 6 78% 94%;
-    --surface-green: 145 63% 92%;
+    /* Superfícies pastéis (fundo de ícones/chips por categoria) */
+    --surface-yellow: 48 86% 90%;
+    --surface-purple: 252 80% 95%;
+    --surface-pink: 2 80% 95%;
+    --surface-green: 152 55% 92%;
 
-    /* Shadows */
-    --shadow-card: 0 1px 2px hsl(240 6% 10% / 0.04), 0 4px 16px hsl(240 6% 10% / 0.04);
-    --shadow-soft: 0 1px 3px hsl(240 6% 10% / 0.06);
+    /* Sombras */
+    --shadow-card: 0 1px 2px hsl(240 10% 10% / 0.04), 0 6px 20px -6px hsl(240 10% 10% / 0.08);
+    --shadow-soft: 0 1px 3px hsl(240 10% 10% / 0.06);
   }
 }
 
@@ -59,6 +68,8 @@
   html {
     height: -webkit-fill-available;
     -webkit-text-size-adjust: 100%;
+    /* Toque sem o retângulo cinza do Android/iOS e sem o atraso de duplo toque. */
+    -webkit-tap-highlight-color: transparent;
   }
 
   body, #root {
@@ -75,19 +86,64 @@
     /* Evita pull-to-refresh acidental em Chrome Android quando rolando o topo. */
     overscroll-behavior-y: none;
   }
+
+  button, a, [role="button"], input, select, textarea, label {
+    touch-action: manipulation;
+  }
+
+  /* Foco visível consistente para teclado (o hover não é a única porta). */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* iOS dá zoom na página ao focar campo com fonte < 16 px. No celular, todo
+     campo de texto usa 16 px, sem depender de cada tela lembrar disso. */
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  /* Quem pediu menos movimento recebe transições instantâneas. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 1ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 @layer components {
   .card-soft {
     @apply bg-card rounded-2xl border border-border;
     box-shadow: var(--shadow-card);
+    /* Em grid/flex o item não pode crescer até a largura mínima do gráfico
+       (o ApexCharts fixa a largura do SVG e estourava a tela em 360px). */
+    min-width: 0;
   }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   .section-label {
-    @apply text-[11px] font-bold tracking-[0.08em] uppercase text-muted-foreground;
+    @apply text-[12px] font-bold tracking-[0.08em] uppercase text-muted-foreground;
   }
+  /* Linha de lista tocável: feedback de toque no celular, hover só com mouse. */
   .row-press {
-    @apply transition-all active:scale-[0.985] hover:bg-secondary/60;
+    @apply transition-[background-color,transform] duration-150 active:scale-[0.99] active:bg-secondary hover:bg-secondary/60;
+  }
+  /* Área rolável de cada tela (o shell tem altura fixa; só o meio rola).
+     `overscroll-contain` impede que o fim da rolagem arraste a página inteira. */
+  .screen-scroll {
+    @apply flex-1 min-h-0 overflow-y-auto overscroll-contain no-scrollbar px-4 sm:px-5 lg:px-8 pt-4 lg:pt-7 pb-8 lg:pb-10;
+  }
+  /* Números de dinheiro: dígitos de mesma largura e sem quebra no meio. */
+  .money {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
   }
 }
