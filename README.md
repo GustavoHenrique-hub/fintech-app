@@ -1,9 +1,7 @@
 # 💸 FinTech App
 
-![CI](https://github.com/SEU_USUARIO/NOME_DO_REPO/actions/workflows/ci.yml/badge.svg)
-![Deploy](https://github.com/SEU_USUARIO/NOME_DO_REPO/actions/workflows/cd.yml/badge.svg)
 ![Java](https://img.shields.io/badge/Java-17-blue?logo=openjdk)
-![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.x-brightgreen?logo=springboot)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.x-brightgreen?logo=springboot)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-336791?logo=postgresql)
 
@@ -15,11 +13,15 @@
 
 ```
 fintech-app/
-├── backend/        # API REST — Java 17 + Spring Boot
-├── frontend/       # Interface — React 18 + TypeScript
-├── infra/          # Docker Compose e configurações de infraestrutura
-├── docs/           # Documentação, ADRs e diagramas
-└── organizacao/    # Roadmap, to-do list e planejamento
+├── .claude/skills/         # Skills do Claude Code usadas neste projeto
+├── backend/fintech_app/    # API REST — Java 17 + Spring Boot 4
+├── frontend/fintech_app/   # Interface — React 18 + Vite
+├── infra/                  # Docker Compose, Dockerfiles e nginx
+├── automacao/n8n/          # Workflows de importação de extratos (JSON)
+├── docs/                   # Documentação, ADRs e diagramas
+├── scripts/                # SQL de schema/carga e auto-commit
+├── organizacao/            # Roadmap, to-do list e planejamento
+└── about/                  # Entregas FIAP e grafo de conhecimento do código (graphify)
 ```
 
 ---
@@ -38,73 +40,77 @@ Antes de rodar o projeto, instale:
 
 ---
 
-## 🚀 Setup local em 5 passos
+## 🚀 Setup local
 
-### 1. Clonar o repositório
+### Opção A — tudo em Docker (recomendado)
 
-```bash
-git clone https://github.com/SEU_USUARIO/NOME_DO_REPO.git
-cd fintech-app
-```
-
-### 2. Configurar variáveis de ambiente
+Sobe backend, frontend, PostgreSQL e n8n de uma vez. Detalhes completos em
+[`docs/docker-local.md`](docs/docker-local.md).
 
 ```bash
-cp infra/.env.example infra/.env
+git clone https://github.com/GustavoHenrique-hub/fintech-app.git
+cd fintech-app/infra
+
+cp .env.example .env      # preencha os campos marcados <<< PREENCHER >>>
+docker compose up -d --build
 ```
 
-Abra o arquivo `infra/.env` e preencha os valores:
+| O quê | Onde |
+|---|---|
+| App | [localhost:3000](http://localhost:3000) |
+| Swagger | [localhost:8082/swagger-ui.html](http://localhost:8082/swagger-ui.html) |
+| Health | [localhost:8082/actuator/health](http://localhost:8082/actuator/health) |
+| n8n | [localhost:5678](http://localhost:5678) |
 
-```env
-# Banco de dados
-POSTGRES_USER=fintech
-POSTGRES_PASSWORD=fintech123
-POSTGRES_DB=fintech_db
-
-# JWT
-JWT_SECRET=sua_chave_secreta_muito_longa_aqui
-
-# IA
-AI_API_KEY=sua_api_key_claude_ou_openai
-
-# Interno (N8N → API)
-INTERNAL_API_KEY=chave_interna_para_n8n
-```
-
-### 3. Subir a infraestrutura
+Na primeira subida, importe os workflows de automação no n8n:
 
 ```bash
-cd infra
-docker-compose up -d
+docker compose exec n8n n8n import:workflow --separate --input=/workflows
 ```
 
-Aguarde todos os serviços ficarem saudáveis:
+Depois cadastre a credencial **Google Gemini(PaLM) Api** na UI do n8n e ative o workflow
+`Extratos · Entrada App (backend)`. Credenciais não vêm no export do JSON.
+
+### Opção B — rodar na máquina
+
+Útil para desenvolver com hot-reload. O banco e o n8n continuam vindo do Docker.
 
 ```bash
-docker-compose ps
-# PostgreSQL, Redis e RabbitMQ devem estar com status "healthy"
+cd infra && docker compose up -d postgres n8n
+
+# backend  → http://localhost:8082
+cd backend/fintech_app
+./mvnw spring-boot:run
+
+# frontend → http://localhost:3000
+cd frontend/fintech_app
+npm install && npm run dev
 ```
 
-### 4. Rodar o backend
+O backend precisa de `DB_USERNAME`, `DB_PASSWORD` e `INTERNAL_API_KEY` no
+ambiente — os mesmos valores que estão em `infra/.env`.
 
-```bash
-cd backend
-mvn spring-boot:run -Dspring-boot.run.profiles=dev
-```
+> ⚠️ **As credenciais do banco que aparecem neste repositório (`infra/.env.example`
+> e `infra/docker-compose.yml`) são somente para testes locais.**
+> Não são usadas em produção. Em qualquer ambiente publicado, defina usuário e senha
+> próprios via variáveis de ambiente.
 
-Acesse a documentação da API em: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
+---
 
-Health check: [http://localhost:8080/actuator/health](http://localhost:8080/actuator/health)
+## 🔑 Onde ficam as chaves e segredos
 
-### 5. Rodar o frontend
+Tudo em **`infra/.env`** (copiado de `infra/.env.example`, ignorado pelo Git),
+com uma exceção: as credenciais de terceiros do n8n ficam na UI dele.
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
-
-Acesse o sistema em: [http://localhost:5173](http://localhost:5173)
+| Segredo | Onde | Para quê |
+|---|---|---|
+| `POSTGRES_PASSWORD` | `infra/.env` | banco + datasource do backend (valor do exemplo: só para teste local) |
+| `INTERNAL_API_KEY` | `infra/.env` | header `X-Internal-Api-Key` entre backend e n8n |
+| `N8N_CALLBACK_SECRET` | `infra/.env` | HMAC do header `X-N8N-Signature` |
+| `N8N_ENCRYPTION_KEY` | `infra/.env` | criptografa as credenciais salvas no n8n |
+| Chave do Gemini | UI do n8n → Credentials | nó *Gemini · Extrair + Classificar* |
+| Token do bot Telegram | UI do n8n → Credentials | workflow 03 |
+| Chave da Evolution API | UI do n8n → Credentials | workflow 04 |
 
 ---
 
@@ -112,11 +118,11 @@ Acesse o sistema em: [http://localhost:5173](http://localhost:5173)
 
 ```bash
 # Backend — testes unitários e de integração
-cd backend
-mvn verify
+cd backend/fintech_app
+./mvnw verify
 
 # Frontend — testes de componentes
-cd frontend
+cd frontend/fintech_app
 npm test
 ```
 
@@ -124,12 +130,14 @@ npm test
 
 ## 🐳 Serviços do Docker Compose
 
-| Serviço | Porta | Painel |
+Definidos em [`infra/docker-compose.yml`](infra/docker-compose.yml).
+
+| Serviço | Porta | Imagem / build |
 |---|---|---|
-| PostgreSQL | 5432 | — |
-| Redis | 6379 | — |
-| RabbitMQ | 5672 | [localhost:15672](http://localhost:15672) (guest/guest) |
-| pgAdmin *(dev)* | 5050 | [localhost:5050](http://localhost:5050) |
+| `frontend` | 3000 | build do Vite servido por nginx (proxy `/api` → backend) |
+| `backend` | 8082 | Spring Boot 4 / Java 17, WAR executável |
+| `postgres` | 5432 | `postgres:16-alpine` |
+| `n8n` | 5678 | `n8nio/n8n` — self-hosted, Community Edition (gratuito) |
 
 ---
 
@@ -137,36 +145,34 @@ npm test
 
 | Branch | Uso |
 |---|---|
-| `main` | Produção — deploy automático |
-| `develop` | Integração — CI automático |
+| `main` | Versão estável |
+| `dev` | Integração do desenvolvimento |
 | `feature/*` | Novas funcionalidades |
 | `hotfix/*` | Correções urgentes em produção |
 
-**Regra:** nunca commitar diretamente em `main` ou `develop`. Sempre abrir um Pull Request.
+**Regra:** nunca commitar diretamente em `main` ou `dev`. Sempre abrir um Pull Request.
 
 ---
 
 ## 📦 Tecnologias utilizadas
 
 **Backend**
-- Java 17 + Spring Boot 3
-- PostgreSQL 16
-- Redis 7
-- RabbitMQ 3
-- Flyway (migrations)
-- JWT (autenticação)
+- Java 17 + Spring Boot 4
+- PostgreSQL 16 (Spring Data JPA)
+- Autenticação por token de sessão + senhas com BCrypt
+- PDFBox, Apache POI e Commons CSV (leitura de extratos PDF, XLS e CSV)
+- Springdoc OpenAPI (Swagger)
 
 **Frontend**
-- React 18 + TypeScript
+- React 18 (JavaScript)
 - Vite
 - Tailwind CSS
 - React Query
-- Recharts
+- ApexCharts
 
 **Automação**
-- N8N (integração WhatsApp/Telegram)
-- Claude API (classificação de transações)
-- GitHub Actions (CI/CD)
+- n8n self-hosted (entrada de extratos pelo app, Telegram e WhatsApp)
+- Google Gemini API (extração e classificação de transações)
 
 ---
 
@@ -174,9 +180,8 @@ npm test
 
 | Nome | Papel |
 |---|---|
-| Gustavo | Desenvolvimento |
-| [Sócio] | [Papel] |
+| Gustavo | Desenvolvimento \| Estrutura de Dados \| Regras Negociais \| Organização \| Documentação \| Infraestrutura |
 
 ---
 
-> Dúvidas? Abra uma [issue](https://github.com/SEU_USUARIO/NOME_DO_REPO/issues) ou entre em contato com o time.
+> Dúvidas? Abra uma [issue](https://github.com/GustavoHenrique-hub/fintech-app/issues) ou entre em contato com o time.
