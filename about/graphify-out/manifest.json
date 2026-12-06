@@ -234,16 +234,16 @@
     "semantic_hash": "b53d8595009ecc946f988f3c0eab11bb"
   },
   "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/usuario/UsuarioController.java": {
-    "mtime": 1788909408.2658548,
-    "seen": 1796515838.1403036,
-    "ast_hash": "a56db467edd46a9b2b5d163fac575955",
+    "mtime": 1796518297.259329,
+    "seen": 1796518429.438946,
+    "ast_hash": "1c9bcaf532058f486993308eaa72663b",
     "semantic_hash": ""
   },
   "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/usuario/dto/UsuarioRequestDTO.java": {
-    "mtime": 1788909408.2658548,
-    "seen": 1796515838.1403131,
-    "ast_hash": "1e26e163311c7f0ce082406a3feab4f4",
-    "semantic_hash": "1e26e163311c7f0ce082406a3feab4f4"
+    "mtime": 1796518297.259329,
+    "seen": 1796518429.439599,
+    "ast_hash": "867b27fc329207626a0f65d223c04970",
+    "semantic_hash": ""
   },
   "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/usuario/dto/UsuarioResponseDTO.java": {
     "mtime": 1788909408.2658548,
@@ -810,10 +810,10 @@
     "semantic_hash": "fbd2b212357d85b722990bffc2cdae0f"
   },
   "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/usuario/model/Usuario.java": {
-    "mtime": 1788909408.3661904,
-    "seen": 1796515838.1406898,
-    "ast_hash": "3131bb578e0c9c914b04482edb679403",
-    "semantic_hash": "3131bb578e0c9c914b04482edb679403"
+    "mtime": 1796518297.261332,
+    "seen": 1796518429.473689,
+    "ast_hash": "82959e34c0a9dede8f090d581cc1328a",
+    "semantic_hash": ""
   },
   "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/usuario/ports/UsuarioRepositoryPort.java": {
     "mtime": 1796476749.3121703,
@@ -1040,7 +1040,7 @@
   "scripts/fintechapp_schema.sql": {
     "mtime": 1790633850.6369548,
     "seen": 1796515838.1410007,
-    "ast_hash": "1f13cdb87abf0e61dd0e635dcd497018",
+    "ast_hash": "",
     "semantic_hash": ""
   },
   "scripts/watch-and-commit.ps1": {
@@ -1428,15 +1428,15 @@
     "semantic_hash": ""
   },
   "automacao/n8n/03-extratos-entrada-telegram.json": {
-    "mtime": 1796476749.2956805,
-    "seen": 1796515838.140206,
-    "ast_hash": "2cda10466f15ab95ee0ab6b722f02e6e",
+    "mtime": 1796521438.589391,
+    "seen": 1796521797.250777,
+    "ast_hash": "1d42485058fa3b89f7653fa4f336d01a",
     "semantic_hash": ""
   },
   "automacao/n8n/04-extratos-entrada-whatsapp.json": {
-    "mtime": 1796476749.2956805,
-    "seen": 1796515838.1402078,
-    "ast_hash": "a98187af4ebd0778b75e3a7e69cb94ea",
+    "mtime": 1796521438.5903928,
+    "seen": 1796521797.2507806,
+    "ast_hash": "9f2ccafb394b0147995d4f8e03417bd0",
     "semantic_hash": ""
   },
   "docs/docker-monorepo.md": {
@@ -1542,9 +1542,9 @@
     "semantic_hash": ""
   },
   "infra/docker-compose.yml": {
-    "mtime": 1796515571.3975208,
-    "seen": 1796515838.1409836,
-    "ast_hash": "9cef5e1141fdf37366149917c8992a95",
+    "mtime": 1796520473.1397707,
+    "seen": 1796521797.3173184,
+    "ast_hash": "0fafab47d2be2a2536247146ccd810d8",
     "semantic_hash": ""
   },
   "docs/n8n-self-hosted-e-stack-docker.md": {
@@ -2178,9 +2178,9 @@
     "semantic_hash": ""
   },
   "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/usuario/UsuarioEntity.java": {
-    "mtime": 1788909408.2993467,
-    "seen": 1796515838.1404335,
-    "ast_hash": "cb0d93a572227fc9b7e328b18c797575",
+    "mtime": 1796518297.2603261,
+    "seen": 1796518429.4497614,
+    "ast_hash": "8b2b152ac8e495e489698a66e5b68981",
     "semantic_hash": ""
   },
   "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/usuario/UsuarioJpaRepository.java": {
@@ -2238,9 +2238,9 @@
     "semantic_hash": ""
   },
   "docs/bots-telegram-whatsapp-n8n.md": {
-    "mtime": 1796515583.4992228,
-    "seen": 1796515838.1410203,
-    "ast_hash": "4eb078cddfb2af8bca03271a9dbbeaac",
+    "mtime": 1796520473.1397707,
+    "seen": 1796521797.3199403,
+    "ast_hash": "89c6cb66361af7f5997ed205eaa417da",
     "semantic_hash": ""
   },
   "frontend/fintech_app/.claude/launch.json": {
@@ -2442,9 +2442,9 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/RevisarExtratoModal.tsx": {
-    "mtime": 1796497708.3420224,
-    "seen": 1796515838.140793,
-    "ast_hash": "53659bab5a197bc6df6c1fd3e34cd4e7",
+    "mtime": 1796518297.262327,
+    "seen": 1796518429.4825733,
+    "ast_hash": "ad2615f5a8005e36fbaa08ee815331a3",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/SeletorDestino.tsx": {
@@ -2532,9 +2532,9 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/screens/ProfileScreen.tsx": {
-    "mtime": 1796499506.5522034,
-    "seen": 1796515838.140816,
-    "ast_hash": "7c681aa3a7ac9f40bd0b8fece754acac",
+    "mtime": 1796518297.2633271,
+    "seen": 1796518429.484644,
+    "ast_hash": "d59f870f8a8b1a6f89a7956eb89e612f",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/screens/TransactionsScreen.tsx": {
@@ -2868,9 +2868,9 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/pages/auth/CadastroPage.tsx": {
-    "mtime": 1796497328.8621478,
-    "seen": 1796515838.140902,
-    "ast_hash": "c55502872c0f4b19954c95621379925a",
+    "mtime": 1796518297.2643266,
+    "seen": 1796518429.492527,
+    "ast_hash": "56c6ac478a3bf84b7ed010571d486737",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/pages/auth/EsquecerSenhaPage.tsx": {
@@ -3072,9 +3072,9 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/services/usuario/NewUsuario.ts": {
-    "mtime": 1796495957.832231,
-    "seen": 1796515838.1409612,
-    "ast_hash": "e7d30307ccf38b4e768cebb10dbcdd1a",
+    "mtime": 1796518297.2643266,
+    "seen": 1796518429.4971526,
+    "ast_hash": "9c9afe2f5cb08540d86565373f88b46d",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/services/usuario/TelegramUsuario.ts": {
@@ -3108,9 +3108,9 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/types/api.ts": {
-    "mtime": 1796517321.6788197,
-    "seen": 1796517588.8721464,
-    "ast_hash": "9a8033e31c8dc0561dc79f8c0c66dd7b",
+    "mtime": 1796518297.2653265,
+    "seen": 1796518429.497834,
+    "ast_hash": "8b0013111c2964325c3b682213c8c176",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/types/global.d.ts": {
@@ -3168,27 +3168,57 @@
     "semantic_hash": ""
   },
   "scripts/extratos-teste/gerar-extratos.cjs": {
-    "mtime": 1796517096.6892335,
-    "seen": 1796517588.8743317,
-    "ast_hash": "473f10cd773b9dc604c4ff4009507234",
+    "mtime": 1796518053.63398,
+    "seen": 1796518429.500041,
+    "ast_hash": "80fdc51ed097cff42a975b2a3ef577fc",
     "semantic_hash": ""
   },
   "scripts/extratos-teste/03-poupanca-outubro.txt": {
-    "mtime": 1796517096.7487988,
-    "seen": 1796517588.877569,
+    "mtime": 1796518053.6925473,
+    "seen": 1796518429.503092,
     "ast_hash": "6033d29b1a9dacf0fabf632853af8dad",
     "semantic_hash": ""
   },
   "scripts/extratos-teste/README.md": {
-    "mtime": 1796517095.554931,
-    "seen": 1796517588.8775723,
-    "ast_hash": "33f8145ca046999febf4c9e727de58dc",
+    "mtime": 1796518077.4155638,
+    "seen": 1796518429.5030987,
+    "ast_hash": "ebc152eaf1f3f900dc7ef4b687688d15",
     "semantic_hash": ""
   },
   "scripts/extratos-teste/05-extrato-mensal-setembro.pdf": {
-    "mtime": 1796517096.7543566,
-    "seen": 1796517588.8784416,
+    "mtime": 1796518053.696545,
+    "seen": 1796518429.5039525,
     "ast_hash": "2691072b62afd0bfd21ab8fbc39377d2",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/domain/usuario/UsuarioTest.java": {
+    "mtime": 1796518250.9097645,
+    "seen": 1796518429.4797916,
+    "ast_hash": "eed06e554a066600fe2e31cb4ecc3795",
+    "semantic_hash": ""
+  },
+  "scripts/extratos-teste/08-lote-freelance-farmacia.txt": {
+    "mtime": 1796518053.6975424,
+    "seen": 1796518429.5030959,
+    "ast_hash": "16d0efcef32044ec78502f8d347be8b2",
+    "semantic_hash": ""
+  },
+  "scripts/extratos-teste/10-lote-moradia-supermercado.pdf": {
+    "mtime": 1796518053.6995502,
+    "seen": 1796518429.5039546,
+    "ast_hash": "b521746d54f3007967dd985036734d10",
+    "semantic_hash": ""
+  },
+  "docs/rodar-local.md": {
+    "mtime": 1796521770.3586228,
+    "seen": 1796521797.3207307,
+    "ast_hash": "2d9adc8800753585563448931a58159f",
+    "semantic_hash": ""
+  },
+  "docs/sessao-2026-12-05-cpf-e-telegram.md": {
+    "mtime": 1796521770.2405622,
+    "seen": 1796521797.3207338,
+    "ast_hash": "8835fcc211fab0e8a1b1279893be65eb",
     "semantic_hash": ""
   },
   "frontend/fintech_app/package-lock.json": {
