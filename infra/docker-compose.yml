@@ -139,6 +139,7 @@ services:
       N8N_PORT: 5678
       N8N_PROTOCOL: http
       WEBHOOK_URL: ${N8N_WEBHOOK_PUBLIC_URL:-http://localhost:5678/}
+      N8N_WEBHOOK_URL: ${N8N_WEBHOOK_PUBLIC_URL:-http://localhost:5678/}   # nome novo no n8n 3.x; WEBHOOK_URL fica por compatibilidade
       N8N_SECURE_COOKIE: "false"            # permite login via http em dev
       N8N_DIAGNOSTICS_ENABLED: "false"
       N8N_RUNNERS_ENABLED: "true"           # exigido pelo n8n >= 1.7x

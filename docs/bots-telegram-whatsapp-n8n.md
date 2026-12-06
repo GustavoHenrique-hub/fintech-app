@@ -9,6 +9,16 @@ como subir a stack.
 
 ---
 
+## 0. Estado em 05/12/2026
+
+- Nenhum webhook do n8n local está ativo: `/webhook/extratos/processar`,
+  `/webhook/<webhookId do nó Telegram Trigger>/webhook` e `/webhook/extratos/whatsapp`
+  respondem 404. Isso inclui o 02 (upload pelo app), que estava ativo em 03/12.
+  Abra `http://localhost:5678`, confira se os workflows 01–04 estão importados e
+  ative-os.
+- `TELEGRAM_BOT_USERNAME` e `N8N_WEBHOOK_PUBLIC_URL` estão vazios em `infra/.env`.
+- A Evolution API (WhatsApp) não está rodando. Ela só sobe com `--profile whatsapp`.
+
 ## 1. Diagnóstico (03/12/2026)
 
 ### Onde a automação roda
@@ -23,7 +33,7 @@ Webhooks registrados no n8n local no momento do diagnóstico:
 | Workflow | Webhook | Estado |
 |---|---|---|
 | 02 · Entrada App | `POST /webhook/extratos/processar` | ✅ ativo |
-| 03 · Entrada Telegram | `/webhook/fintech-extratos-telegram/webhook` | ❌ inativo |
+| 03 · Entrada Telegram | `/webhook/<webhookId do nó Telegram Trigger>/webhook` | ❌ inativo |
 | 04 · Entrada WhatsApp | `POST /webhook/extratos/whatsapp` | ❌ inativo |
 
 > **Por que não dá para voltar ao n8n Cloud sem retrabalho:** no Cloud o acesso a
@@ -106,12 +116,9 @@ Como o número do WhatsApp é casado com o usuário:
 
 ### O que ainda falta
 
-1. **WhatsApp no frontend:** não existe tela para o usuário dar o consentimento
-   `bot_whatsapp`. Até existir, registre pelo Swagger (`http://localhost:8082/swagger-ui`)
-   logado como o usuário:
-   `POST /consentimentos` com
-   `{ "usuarioId": <id>, "tipo": "bot_whatsapp", "versaoPolitica": "1.0", "consentido": true }`.
-   O telefone do perfil precisa ser o do WhatsApp.
+1. ~~**WhatsApp no frontend**~~ (resolvido): **Perfil → Integrações → WhatsApp**
+   (`WhatsappVinculoModal.tsx`) registra o consentimento `bot_whatsapp`. O
+   telefone do perfil precisa ser o do WhatsApp.
 2. **Provedor de WhatsApp:** o workflow 04 foi escrito para a **Evolution API**,
    que está no compose como serviço opcional (`--profile whatsapp`). Escolha um
    dos dois caminhos da seção 4.
@@ -207,7 +214,7 @@ Você **não** precisa chamar `setWebhook` à mão. Para conferir:
 Invoke-RestMethod "https://api.telegram.org/bot<TOKEN>/getWebhookInfo"
 ```
 
-O `url` deve ser `https://<sua-url>/webhook/fintech-extratos-telegram/webhook`, e
+O `url` deve ser `https://<sua-url>/webhook/<webhookId>/webhook`, e
 `last_error_message` deve estar vazio.
 
 > **Armadilhas**
@@ -327,8 +334,8 @@ O workflow 04 está escrito para a **Evolution API**. Há dois caminhos:
 
 1. No perfil do app, o **telefone** precisa ser o número do WhatsApp. A máscara e
    o `+55` não importam.
-2. Registre o consentimento `bot_whatsapp` (enquanto não houver tela, use o
-   Swagger, como no item 1 de "O que ainda falta").
+2. Ative em **Perfil → Integrações → WhatsApp**: isso registra o consentimento
+   `bot_whatsapp`.
 3. Mande o PDF ou a foto do extrato para o número do bot.
 
 ---
@@ -355,8 +362,10 @@ criptografados com `N8N_ENCRYPTION_KEY`.
 
 ## 6. Checklist de teste
 
-- [ ] `curl http://localhost:5678/webhook/fintech-extratos-telegram/webhook` deixa de
-      responder "is not registered" depois de ativar o 03.
+- [ ] `POST http://localhost:5678/webhook/<webhookId>/webhook` responde **403
+      "Provided secret is not valid"** depois de ativar o 03 (404 = não registrado).
+      O `webhookId` é o do nó *Telegram Trigger*; na instância local em 05/12/2026 era
+      `2aa2bd29-0c10-4337-81b4-997f4510a831`.
 - [ ] O `getWebhookInfo` do bot mostra a URL do túnel e nenhum erro.
 - [ ] Perfil → Integrações → Telegram → o link abre o bot → "✅ Pronto".
 - [ ] Mandar um PDF ao bot → o bot responde com o resumo → o extrato aparece em

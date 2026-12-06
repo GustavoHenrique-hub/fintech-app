@@ -181,11 +181,11 @@
           "parameters": [
             {
               "name": "usuarioId",
-              "value": "={{ $json.usuarioId }}"
+              "value": "={{ $('Montar contexto').first().json.usuarioId }}"
             },
             {
               "name": "contaId",
-              "value": "={{ $json.contaId }}"
+              "value": "={{ $('Montar contexto').first().json.contaId }}"
             },
             {
               "name": "assincrono",
