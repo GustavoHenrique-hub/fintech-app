@@ -1,17 +1,26 @@
 # ==============================================================================
 #  FinTech App — stack local completa (monorepo)
 #
-#  Sobe, numa rede Docker única, as quatro peças do projeto:
+#  Sobe, numa rede Docker única, as peças do projeto:
 #
-#    postgres  :5432  banco de dados (fintech_app_dev / _hml / _prd)
+#    postgres  :5433  banco de dados (fintech_app_dev / _hml / _prd); 5432 na rede
 #    backend   :8082  API Spring Boot (mesma porta do setup local, sem surpresa)
 #    frontend  :3000  build de produção do Vite servido por nginx (+ proxy /api)
-#    n8n       :5678  automação de extratos (workflows em ../automacao/n8n)
+#    n8n       :5678  automação de extratos e bots (workflows em ../automacao/n8n)
+#    sandbox-* / searxng   apoio do n8n Assistant (só na rede interna)
+#    evolution :8085  Evolution API do bot de WhatsApp (opcional: --profile whatsapp)
+#
+#  Ordem de subida (depends_on com condição, cada serviço tem healthcheck):
+#    postgres ─▶ backend ─▶ frontend
+#    sandbox-certs ─▶ sandbox-api ─▶ sandbox-runner-1
+#    sandbox-api + searxng ─▶ n8n
+#    postgres ─▶ evolution
 #
 #  Uso:
 #    cd infra
-#    cp .env.example .env      # preencha os segredos (veja os comentários lá)
+#    cp .env.example .env      # preencha os segredos (ou rode ..\subir.cmd, que gera)
 #    docker compose up -d --build
+#    docker compose ps         # todos devem ficar (healthy)
 #
 #  Dentro da rede os serviços se enxergam pelo NOME (backend, postgres, n8n).
 #  É por isso que FINTECH_API_URL aqui é http://backend:8082 e não localhost:
@@ -104,11 +113,20 @@ services:
     container_name: fintech-frontend
     restart: unless-stopped
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy          # nginx só abre quando a API já responde
     ports:
       - "${FRONTEND_PORT:-3000}:80"
     environment:
       TZ: ${TZ:-America/Sao_Paulo}
+    healthcheck:
+      # 127.0.0.1 e não localhost: no alpine "localhost" pode resolver para ::1,
+      # e o nginx.conf só escuta IPv4.
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
 
   # ── Automação n8n (self-hosted, Community Edition — gratuito) ───────────────
   n8n:
@@ -157,6 +175,13 @@ services:
 
       # --- n8n Assistant: web search (serviço searxng abaixo) ---
       N8N_INSTANCE_AI_SEARXNG_URL: http://searxng:8080
+
+      # --- lidos pelo workflow 04 (WhatsApp via Evolution API) ---
+      # O serviço "evolution" só sobe com --profile whatsapp. Sem ele, o workflow
+      # 04 simplesmente não tem para onde mandar; o resto do n8n não é afetado.
+      EVOLUTION_API_URL: http://evolution:8080
+      EVOLUTION_INSTANCE: ${EVOLUTION_INSTANCE:-fintech}
+      EVOLUTION_API_KEY: ${EVOLUTION_API_KEY:-}
     ports:
       - "${N8N_HOST_PORT:-5678}:5678"
     volumes:
@@ -164,6 +189,19 @@ services:
       # Os 4 JSONs versionados ficam visíveis dentro do container em /workflows,
       # o que permite importar por linha de comando (veja docs/docker-local.md).
       - ../automacao/n8n:/workflows:ro
+    depends_on:
+      # O Assistant do n8n usa os dois; o n8n NÃO depende do backend (o backend
+      # é quem chama o n8n, e as chamadas n8n → backend só ocorrem em execuções).
+      sandbox-api:
+        condition: service_healthy
+      searxng:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:5678/healthz || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
 
   # ── Sandbox do n8n Assistant (n8n-sandbox) ──────────────────────────────────
   # Onde o Assistant/Agents executam código. Copiado do compose oficial do n8n
@@ -240,6 +278,15 @@ services:
       SANDBOX_RUNNER_CONTROL_GRPC_TLS_CLIENT_CA_FILE: /tls/runner/ca.crt
     volumes:
       - sandbox_tls:/tls:ro
+    healthcheck:
+      # A porta 8080 do runner é HTTPS com mTLS (não dá para sondar sem o
+      # certificado de cliente). Saudável = dockerd interno respondendo e o
+      # processo sandbox-runner vivo (o start-runner.sh só o inicia depois disso).
+      test: ["CMD-SHELL", "docker info >/dev/null 2>&1 && pidof sandbox-runner >/dev/null"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
 
   # ── Web search do n8n Assistant (SearXNG) ───────────────────────────────────
   # Buscador open-source, sem API key. O searxng-settings.yml liga a API JSON,
@@ -252,9 +299,57 @@ services:
       SEARXNG_SECRET: ${SEARXNG_SECRET}
     volumes:
       - ./searxng-settings.yml:/etc/searxng/settings.yml:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  # ── Evolution API (WhatsApp do workflow 04) — OPCIONAL ──────────────────────
+  # Só sobe com o profile "whatsapp":
+  #     docker compose --profile whatsapp up -d
+  # Fica fora do padrão de propósito: emula o WhatsApp Web (não oficial) e o
+  # número pareado pode ser banido. Use um chip de teste.
+  # Guarda as instâncias no database "evolution" do mesmo postgres (criado pelo
+  # postgres/init/01-create-databases.sql) e a sessão do WhatsApp no volume.
+  evolution:
+    image: evoapicloud/evolution-api:${EVOLUTION_VERSION:-v2.3.7}
+    container_name: fintech-evolution
+    restart: unless-stopped
+    profiles: ["whatsapp"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SERVER_TYPE: http
+      SERVER_PORT: 8080
+      SERVER_URL: http://localhost:${EVOLUTION_HOST_PORT:-8085}
+      # apikey global: o n8n manda no header "apikey" (EVOLUTION_API_KEY acima).
+      AUTHENTICATION_API_KEY: ${EVOLUTION_API_KEY:-}
+      DATABASE_ENABLED: "true"
+      DATABASE_PROVIDER: postgresql
+      DATABASE_CONNECTION_URI: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/evolution?schema=public
+      DATABASE_CONNECTION_CLIENT_NAME: fintech
+      # Sem Redis: cache em memória basta para uma instância de teste.
+      CACHE_REDIS_ENABLED: "false"
+      CACHE_LOCAL_ENABLED: "true"
+      LOG_LEVEL: ERROR,WARN,INFO
+      TZ: ${TZ:-America/Sao_Paulo}
+    ports:
+      - "${EVOLUTION_HOST_PORT:-8085}:8080"
+    volumes:
+      - evolution_instances:/evolution/instances
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:8080/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
 
 volumes:
   pgdata:
   n8n_data:
   backend_uploads:
   sandbox_tls:
+  evolution_instances:

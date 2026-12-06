@@ -70,7 +70,7 @@ if (-not (Test-Path $envFile)) {
 # ou estão vazios, também num .env antigo (de antes desses serviços existirem).
 $conteudo = [IO.File]::ReadAllText($envFile, $utf8)
 $gerados = @()
-foreach ($chave in "SANDBOX_API_KEY", "SANDBOX_RUNNER_REGISTRATION_TOKEN", "SANDBOX_RUNNER_API_KEY", "SEARXNG_SECRET") {
+foreach ($chave in "SANDBOX_API_KEY", "SANDBOX_RUNNER_REGISTRATION_TOKEN", "SANDBOX_RUNNER_API_KEY", "SEARXNG_SECRET", "EVOLUTION_API_KEY") {
     if ($conteudo -match "(?m)^$chave=[^\s#]+") { continue }
     if ($conteudo -match "(?m)^$chave=") {
         $conteudo = $conteudo -replace "(?m)^$chave=.*$", "$chave=$(Novo-Hex)"

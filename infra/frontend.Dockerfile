@@ -26,7 +26,7 @@ RUN npm ci
 
 COPY . .
 
-# VITE_API_URL fica DELIBERADAMENTE indefinido: src/services/api.js cai no
+# VITE_API_URL fica DELIBERADAMENTE indefinido: src/services/api.ts cai no
 # fallback `?? "/api"`, que é o caminho que o nginx abaixo intercepta. Assim o
 # bundle não carrega nenhuma URL absoluta cravada.
 RUN npm run build

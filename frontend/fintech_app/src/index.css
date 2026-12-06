@@ -10,6 +10,9 @@
    ────────────────────────────────────────────────────────────────────────── */
 @layer base {
   :root {
+    /* Mesmo motivo do <meta name="color-scheme"> do index.html: controles nativos
+       sempre claros, para casar com os tokens abaixo (não há tema escuro). */
+    color-scheme: light;
     --background: 240 20% 98%;
     --foreground: 240 10% 10%;
 

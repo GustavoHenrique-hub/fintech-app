@@ -44,32 +44,75 @@ Antes de rodar o projeto, instale:
 
 ### Opção A — tudo em Docker (recomendado)
 
-Sobe backend, frontend, PostgreSQL e n8n de uma vez. Detalhes completos em
-[`docs/docker-local.md`](docs/docker-local.md).
+Sobe frontend, backend, PostgreSQL, n8n e os serviços de apoio do n8n no Docker
+Desktop, de uma vez. Detalhes completos em [`docs/docker-local.md`](docs/docker-local.md).
 
-```bash
+**Jeito mais curto (Windows):** na raiz do repositório, rode
+
+```powershell
+.\subir.cmd
+```
+
+Ele abre o Docker Desktop se precisar, cria o `infra/.env` com segredos aleatórios
+na primeira vez e sobe a stack numa janela com os logs. Para parar: `.\subir.cmd down`.
+
+**Passo a passo manual (PowerShell):**
+
+```powershell
 git clone https://github.com/GustavoHenrique-hub/fintech-app.git
-cd fintech-app/infra
+cd fintech-app\infra
 
-cp .env.example .env      # preencha os campos marcados <<< PREENCHER >>>
-docker compose up -d --build
+Copy-Item .env.example .env   # preencha os campos marcados <<< PREENCHER >>> e "gerado pelo subir.cmd"
+docker compose up -d --build  # primeira vez: o build do backend leva alguns minutos
+docker compose ps             # espere todos ficarem (healthy)
+```
+
+Para gerar um valor aleatório para cada segredo do `.env`:
+
+```powershell
+[Convert]::ToBase64String((1..32|%{Get-Random -Max 256}))
 ```
 
 | O quê | Onde |
 |---|---|
-| App | [localhost:3000](http://localhost:3000) |
+| App | [localhost:3000](http://localhost:3000) (o nginx repassa `/api/*` para o backend) |
 | Swagger | [localhost:8082/swagger-ui.html](http://localhost:8082/swagger-ui.html) |
 | Health | [localhost:8082/actuator/health](http://localhost:8082/actuator/health) |
 | n8n | [localhost:5678](http://localhost:5678) |
+| PostgreSQL | `localhost:5433` (usuário e senha do `infra/.env`) |
+
+#### Comandos do dia a dia
+
+Rode dentro de `infra\`:
+
+| Para quê | Comando |
+|---|---|
+| Subir tudo (rebuild se o código mudou) | `docker compose up -d --build` |
+| Ver o estado e o healthcheck | `docker compose ps` |
+| Ver os logs de um serviço | `docker compose logs -f backend` |
+| Rebuildar só um serviço | `docker compose up -d --build frontend` |
+| Parar (mantém os dados) | `docker compose down` |
+| Parar e **apagar** banco e n8n | `docker compose down -v` |
+| Abrir o psql | `docker compose exec postgres psql -U fintech -d fintech_app_dev` |
+| Carregar a massa de teste | `Get-Content ..\scripts\fintechapp_carga.sql \| docker compose exec -T postgres psql -U fintech -d fintech_app_dev` |
+| Subir também o WhatsApp (Evolution API) | `docker compose --profile whatsapp up -d` |
+
+O banco sobe vazio: o Hibernate cria as tabelas no primeiro boot do backend. Crie
+uma conta pela tela de cadastro, ou carregue a massa de teste depois que o backend
+ficar `healthy`.
 
 Na primeira subida, importe os workflows de automação no n8n:
 
-```bash
+```powershell
 docker compose exec n8n n8n import:workflow --separate --input=/workflows
 ```
 
 Depois cadastre a credencial **Google Gemini(PaLM) Api** na UI do n8n e ative o workflow
 `Extratos · Entrada App (backend)`. Credenciais não vêm no export do JSON.
+
+Os dados ficam em volumes nomeados e sobrevivem a `down` e a rebuilds:
+`pgdata` (banco), `n8n_data` (workflows, credenciais e execuções do n8n),
+`backend_uploads` (PDFs enviados) e `evolution_instances` (sessão do WhatsApp).
 
 ### Opção B — rodar na máquina
 
@@ -88,7 +131,8 @@ npm install && npm run dev
 ```
 
 O backend precisa de `DB_USERNAME`, `DB_PASSWORD` e `INTERNAL_API_KEY` no
-ambiente — os mesmos valores que estão em `infra/.env`.
+ambiente — os mesmos valores que estão em `infra/.env` — e de `DB_PORT=5433`,
+a porta que o Postgres do Docker publica no host.
 
 > ⚠️ **As credenciais do banco que aparecem neste repositório (`infra/.env.example`
 > e `infra/docker-compose.yml`) são somente para testes locais.**
@@ -108,6 +152,8 @@ com uma exceção: as credenciais de terceiros do n8n ficam na UI dele.
 | `INTERNAL_API_KEY` | `infra/.env` | header `X-Internal-Api-Key` entre backend e n8n |
 | `N8N_CALLBACK_SECRET` | `infra/.env` | HMAC do header `X-N8N-Signature` |
 | `N8N_ENCRYPTION_KEY` | `infra/.env` | criptografa as credenciais salvas no n8n |
+| `SANDBOX_*`, `SEARXNG_SECRET` | `infra/.env` | segredos internos do n8n Assistant (só precisam ser aleatórios) |
+| `EVOLUTION_API_KEY` | `infra/.env` | apikey da Evolution API (WhatsApp), lida também pelo n8n |
 | Chave do Gemini | UI do n8n → Credentials | nó *Gemini · Extrair + Classificar* |
 | Token do bot Telegram | UI do n8n → Credentials | workflow 03 |
 | Chave da Evolution API | UI do n8n → Credentials | workflow 04 |
@@ -132,12 +178,21 @@ npm test
 
 Definidos em [`infra/docker-compose.yml`](infra/docker-compose.yml).
 
-| Serviço | Porta | Imagem / build |
-|---|---|---|
-| `frontend` | 3000 | build do Vite servido por nginx (proxy `/api` → backend) |
-| `backend` | 8082 | Spring Boot 4 / Java 17, WAR executável |
-| `postgres` | 5432 | `postgres:16-alpine` |
-| `n8n` | 5678 | `n8nio/n8n` — self-hosted, Community Edition (gratuito) |
+| Serviço | Porta no host | Imagem / build | Healthcheck | Espera por |
+|---|---|---|---|---|
+| `postgres` | 5433 | `postgres:16-alpine` | `pg_isready` | — |
+| `backend` | 8082 | Spring Boot 4 / Java 17, WAR executável | `/actuator/health` | `postgres` healthy |
+| `frontend` | 3000 | build do Vite servido por nginx (proxy `/api` → backend) | `GET /` | `backend` healthy |
+| `n8n` | 5678 | `n8nio/n8n`, self-hosted, Community Edition (gratuito) | `/healthz` | `sandbox-api` e `searxng` healthy |
+| `sandbox-certs` | — | gera os certificados mTLS do sandbox (roda uma vez e sai) | — | — |
+| `sandbox-api` | — | sandbox de código do n8n Assistant | `/healthz` | `sandbox-certs` concluído |
+| `sandbox-runner-1` | — | Docker-in-Docker que executa o código do sandbox | processo do runner | `sandbox-api` healthy |
+| `searxng` | — | web search do n8n Assistant | `/healthz` | — |
+| `evolution` | 8085 | Evolution API do bot de WhatsApp (**opcional**, `--profile whatsapp`) | `GET /` | `postgres` healthy |
+
+O bot do Telegram não precisa de serviço próprio: roda dentro do n8n. Telegram e
+WhatsApp pela Meta precisam de uma URL pública para o n8n (veja
+[`docs/bots-telegram-whatsapp-n8n.md`](docs/bots-telegram-whatsapp-n8n.md)).
 
 ---
 

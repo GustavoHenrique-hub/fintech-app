@@ -14,6 +14,11 @@
 CREATE DATABASE fintech_app_hml;
 CREATE DATABASE fintech_app_prd;
 
+-- Usado só pela Evolution API (profile "whatsapp" do compose). Fica vazio se
+-- você nunca subir esse profile. Volume antigo, de antes desta linha existir:
+--   docker compose exec postgres psql -U <POSTGRES_USER> -d postgres -c "CREATE DATABASE evolution"
+CREATE DATABASE evolution;
+
 \connect fintech_app_dev
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 

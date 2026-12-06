@@ -113,7 +113,8 @@ Como o número do WhatsApp é casado com o usuário:
    `{ "usuarioId": <id>, "tipo": "bot_whatsapp", "versaoPolitica": "1.0", "consentido": true }`.
    O telefone do perfil precisa ser o do WhatsApp.
 2. **Provedor de WhatsApp:** o workflow 04 foi escrito para a **Evolution API**,
-   que não existe no compose. Escolha um dos dois caminhos da seção 4.
+   que está no compose como serviço opcional (`--profile whatsapp`). Escolha um
+   dos dois caminhos da seção 4.
 3. **URL pública HTTPS para o n8n:** o Telegram só entrega webhooks em HTTPS
    público. A Meta também. A Evolution não precisa se rodar na mesma rede Docker.
    Hoje `N8N_WEBHOOK_PUBLIC_URL` não está no `infra/.env`. Veja a seção 2.
@@ -244,12 +245,12 @@ O workflow 04 está escrito para a **Evolution API**. Há dois caminhos:
 
 ### 4.1 Caminho A: Evolution API
 
-1. **Subir a Evolution API.** Ela não está no compose. Peça para quem cuida da
-   stack Docker adicionar um serviço, por exemplo a imagem
-   `evoapicloud/evolution-api` (v2), na mesma rede do n8n, com
-   `AUTHENTICATION_API_KEY` definido.
-2. **Variáveis no container do n8n** (adicionar ao bloco `environment` do serviço
-   `n8n` e ao `infra/.env`):
+1. **Subir a Evolution API.** Ela é o serviço `evolution` do compose, fora do
+   padrão. Em `infra/`: `docker compose --profile whatsapp up -d`. A API fica em
+   `http://localhost:8085` (no host) e `http://evolution:8080` (na rede Docker),
+   e a apikey global é `EVOLUTION_API_KEY` do `infra/.env`.
+2. **Variáveis no container do n8n** (o compose já injeta as três a partir do
+   `infra/.env`):
 
    | Variável | Exemplo | O que é |
    |---|---|---|
@@ -343,7 +344,7 @@ Todas em `infra/.env`. O compose injeta nos containers.
 | `TELEGRAM_BOT_USERNAME` | backend | Telegram | sem `@` |
 | `N8N_WEBHOOK_PUBLIC_URL` | n8n (`WEBHOOK_URL`) | Telegram / Meta | URL HTTPS do túnel, com `/` no final |
 | `FINTECH_API_URL` | n8n | já definida | o compose fixa `http://backend:8082` |
-| `EVOLUTION_API_URL`, `EVOLUTION_INSTANCE`, `EVOLUTION_API_KEY` | n8n | só no caminho A | **não estão no compose ainda** |
+| `EVOLUTION_API_URL`, `EVOLUTION_INSTANCE`, `EVOLUTION_API_KEY` | n8n | só no caminho A | já no compose; a URL é fixa e a chave vem do `infra/.env` |
 | `N8N_ENCRYPTION_KEY` | n8n | sim | se mudar, as credenciais (token do Telegram, Meta) ficam ilegíveis |
 
 Segredos de terceiros **não** vão em variável: o token do bot do Telegram, o token
