@@ -7,7 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 
 public record UsuarioRequestDTO(
-        @NotBlank String cpf,
+        String cpf, // opcional: o app ainda não usa CPF (sem open finance)
         @NotBlank String nome,
         @NotBlank @Email String email,
         @NotBlank String senha,

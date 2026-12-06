@@ -6,7 +6,7 @@
 import { useState, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
-  Bell, ChevronRight, CreditCard, Eye, EyeOff, Languages, Lock, LogOut, Mail,
+  Bell, ChevronRight, Languages, Lock, LogOut, Mail,
   MessageCircle, Phone, Send, ShieldCheck, Trash2, Wallet,
 } from "lucide-react";
 
@@ -14,7 +14,7 @@ import { useUsuario } from "@/hooks/use-usuario";
 import { useContas } from "@/hooks/use-contas";
 import { useConsentimentos, consentimentoAtivo } from "@/hooks/use-consentimentos";
 import { useAuth } from "@/context/AuthContext";
-import { formatBRL, formatCPF, getInitials, maskCPF, maskEmail } from "@/lib/format";
+import { formatBRL, getInitials, maskEmail } from "@/lib/format";
 import { formatarTelefone } from "@/lib/telefone";
 import { IDIOMAS } from "@/lib/idiomas";
 import { cn } from "@/lib/utils";
@@ -85,7 +85,6 @@ function Grupo({ titulo, nota, children }: { titulo: string; nota?: ReactNode; c
 }
 
 export const ProfileScreen = () => {
-  const [mostrarCPF, setMostrarCPF] = useState(false);
   const [idioma, setIdioma] = useState("pt-BR");
 
   // Modais de edição — um por campo, controlados via estado local.
@@ -186,29 +185,11 @@ export const ProfileScreen = () => {
           </aside>
 
           <div className="grid gap-6 xl:grid-cols-2">
-            <Grupo titulo="Dados pessoais" nota="O CPF é dado sensível e não pode ser alterado pelo app.">
+            <Grupo titulo="Dados pessoais">
               <Linha icon={Mail} tom="bg-surface-purple text-primary" label="E-mail"
                 value={maskEmail(usuario.email)} onClick={() => setCampoContatoAberto("email")} />
               <Linha icon={Phone} tom="bg-surface-green text-success" label="Telefone"
                 value={formatarTelefone(usuario.telefone) || "Adicionar"} onClick={() => setCampoContatoAberto("telefone")} />
-              <Linha
-                icon={CreditCard}
-                tom="bg-surface-yellow text-foreground"
-                label="CPF"
-                estatica
-                value={<span className="money">{mostrarCPF ? formatCPF(usuario.cpf) : maskCPF(usuario.cpf)}</span>}
-                trailing={
-                  <button
-                    type="button"
-                    onClick={() => setMostrarCPF((v) => !v)}
-                    aria-pressed={mostrarCPF}
-                    aria-label={mostrarCPF ? "Ocultar CPF" : "Mostrar CPF completo"}
-                    className="-mr-2 flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:bg-secondary hover:text-foreground"
-                  >
-                    {mostrarCPF ? <EyeOff className="h-[18px] w-[18px]" /> : <Eye className="h-[18px] w-[18px]" />}
-                  </button>
-                }
-              />
               <Linha icon={Wallet} tom="bg-surface-purple text-primary" label="Contas vinculadas"
                 value={`${contasAtivas} ${contasAtivas === 1 ? "ativa" : "ativas"}`} onClick={() => setContasModalAberto(true)} />
             </Grupo>

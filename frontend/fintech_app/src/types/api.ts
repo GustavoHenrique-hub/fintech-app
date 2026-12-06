@@ -51,7 +51,8 @@ export interface Usuario {
 }
 
 export interface UsuarioRequest {
-  cpf: string;
+  /** Opcional: o app ainda não pede CPF (sem open finance). */
+  cpf?: string | null;
   nome: string;
   email: string;
   senha: string;

@@ -26,7 +26,9 @@ public class Usuario {
     public Usuario(Long idUsuario, String usuarioCode, String cpf, String nome, String email, String senha, String telefone, Long telegramChatID, Long whatsappChatID, Boolean emailVerificado, LocalDate dtNascimento) {
         this.idUsuario = idUsuario;
         this.usuarioCode = usuarioCode;
-        this.cpf = cpf;
+        // CPF é opcional: o app ainda não usa (sem open finance). Vazio vira null
+        // para não colidir com a restrição UNIQUE da coluna.
+        this.cpf = (cpf == null || cpf.isBlank()) ? null : cpf;
         this.nome = nome;
         this.email = email;
         this.senha = senha;
@@ -48,9 +50,6 @@ public class Usuario {
     }
 
     public void validar() {
-        if (cpf == null || cpf.isBlank()) {
-            throw new UsuarioInvalidoException("CPF e obrigatorio");
-        }
         if (nome == null || nome.isBlank()) {
             throw new UsuarioInvalidoException("Nome e obrigatorio");
         }

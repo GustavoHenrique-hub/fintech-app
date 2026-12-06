@@ -26,7 +26,8 @@ public class UsuarioEntity {
     @Column(name = "usuario_code", nullable = false, unique = true, length = 6)
     private String usuarioCode;
 
-    @Column(nullable = false, unique = true)
+    /** Opcional: o app ainda não usa CPF. Único quando informado (o Postgres aceita vários NULL). */
+    @Column(unique = true)
     private String cpf;
 
     @Column(nullable = false)

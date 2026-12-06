@@ -12,7 +12,6 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { AuthLayout } from "@/components/auth/AuthLayout";
 import { AvisoErro, Campo, CampoSenha, CampoTexto, TituloAuth, classeInput } from "@/components/auth/campos";
 import { Button } from "@/components/ui/button";
-import { InputCPF } from "@/components/ui/input-cpf";
 import { InputTelefone } from "@/components/ui/input-telefone";
 import { InputMonetario } from "@/components/ui/input-monetario";
 import { PasswordStrengthMeter, type NivelSenha } from "@/components/ui/password-strength-meter";
@@ -120,8 +119,6 @@ export default function CadastroPage() {
 
   // ── Passo 1: dados pessoais
   const [nome, setNome] = useState("");
-  const [cpf, setCpf] = useState("");
-  const [cpfValido, setCpfValido] = useState(false);
   const [email, setEmail] = useState("");
   const [telefone, setTelefone] = useState("");
   const [dataNascimento, setDataNascimento] = useState("");
@@ -145,7 +142,7 @@ export default function CadastroPage() {
   const emailOk = email.trim().includes("@");
   // Telefone é opcional, mas se preenchido precisa estar completo.
   const telefoneOk = !telefone || telefoneValido(telefone);
-  const passo1Ok = nomeOk && cpfValido && emailOk && !!dataNascimento && telefoneOk;
+  const passo1Ok = nomeOk && emailOk && !!dataNascimento && telefoneOk;
 
   // Validações passo 2
   const passo2Ok = nivelSenha !== "weak" && senha === confirmar && senha.length >= 8;
@@ -201,7 +198,6 @@ export default function CadastroPage() {
     if (!passo2Ok) return;
     criarUsuario({
       nome: nome.trim(),
-      cpf: cpf.replace(/\D/g, ""),
       email: email.trim(),
       senha,
       telefone: telefone || undefined, // já em E.164: "+5511987654321"
@@ -226,7 +222,7 @@ export default function CadastroPage() {
   const mensagemCriacao = !erroCriacao
     ? null
     : statusCriacao === 409
-      ? "Já existe uma conta com este e-mail ou CPF."
+      ? "Já existe uma conta com este e-mail."
       : erroCriacao.response?.data?.message ?? erroCriacao.response?.data?.error ?? "Não foi possível criar a conta. Tente novamente.";
 
   return (
@@ -243,10 +239,6 @@ export default function CadastroPage() {
               placeholder="Como está no seu documento" value={nome} onChange={(e) => setNome(e.target.value)}
               erro={touched && !nomeOk && "Informe nome e sobrenome"}
             />
-
-            <Campo id="cad-cpf" label="CPF" erro={touched && !cpfValido && "Informe um CPF válido"}>
-              <InputCPF id="cad-cpf" value={cpf} onChange={setCpf} onValid={setCpfValido} aria-invalid={touched && !cpfValido} />
-            </Campo>
 
             <CampoTexto
               id="cad-email" label="E-mail" type="email" inputMode="email" autoComplete="email" autoCapitalize="none"

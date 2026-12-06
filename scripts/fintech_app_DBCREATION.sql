@@ -34,7 +34,7 @@
 CREATE TABLE usuarios (
     usuario_id       BIGINT        IDENTITY(1,1) NOT NULL,
     usuario_code     VARCHAR(6)    NOT NULL,
-    cpf              VARCHAR(255)  NOT NULL,
+    cpf              VARCHAR(255)  NULL,
     nome             VARCHAR(255)  NOT NULL,
     email            VARCHAR(255)  NOT NULL,
     senha            VARCHAR(255)  NOT NULL,
@@ -403,7 +403,8 @@ CREATE TABLE auditoria_eventos (
 --  último é exigido para servir de alvo de FK composta.
 -- ═══════════════════════════════════════════════════════════════
 
-ALTER TABLE usuarios              ADD CONSTRAINT UK_usuarios_cpf UNIQUE (cpf);
+-- CPF opcional: índice único filtrado, porque no SQL Server UNIQUE aceita um único NULL.
+CREATE UNIQUE INDEX UK_usuarios_cpf ON usuarios (cpf) WHERE cpf IS NOT NULL;
 ALTER TABLE usuarios              ADD CONSTRAINT UK_usuarios_email UNIQUE (email);
 ALTER TABLE usuarios              ADD CONSTRAINT UK_usuarios_code UNIQUE (usuario_code);
 ALTER TABLE usuarios              ADD CONSTRAINT UK_usuarios_id_code UNIQUE (usuario_id, usuario_code);

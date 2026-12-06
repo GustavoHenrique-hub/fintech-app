@@ -53,7 +53,7 @@ public class UsuarioController {
         this.alterarSenhaUseCase = alterarSenhaUseCase;
     }
 
-    @Operation(summary = "Criar usuário", description = "Cadastra um novo usuário no sistema com CPF, e-mail e senha.")
+    @Operation(summary = "Criar usuário", description = "Cadastra um novo usuário no sistema com nome, e-mail e senha (CPF opcional).")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Usuário criado com sucesso"),
             @ApiResponse(responseCode = "400", description = "Dados inválidos ou usuário já existente")
