@@ -210,9 +210,9 @@
     "semantic_hash": ""
   },
   "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/transacao/dto/TransacaoResponseDTO.java": {
-    "mtime": 1790633850.5294826,
-    "seen": 1796515838.1402938,
-    "ast_hash": "f7264343fa0523a004c2499d7ac57215",
+    "mtime": 1796517291.5867598,
+    "seen": 1796517588.815165,
+    "ast_hash": "52b45eafe80bf634da05ced57a21455b",
     "semantic_hash": ""
   },
   "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/transacaocancelada/TransacaoCanceladaController.java": {
@@ -774,9 +774,9 @@
     "semantic_hash": "927f6f795e6b3c28e3f900d84242f7e8"
   },
   "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/transacao/model/Transacao.java": {
-    "mtime": 1790633850.5464733,
-    "seen": 1796515838.1406739,
-    "ast_hash": "8979213dd7d697c323380e39b39a4810",
+    "mtime": 1796517279.654764,
+    "seen": 1796517588.846837,
+    "ast_hash": "81c1e968b84b36790e3793abb4045a48",
     "semantic_hash": ""
   },
   "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/transacao/port/TransacaoRepositoryPort.java": {
@@ -912,9 +912,9 @@
     "semantic_hash": ""
   },
   "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/transacao/EstornarTransacaoUseCaseTest.java": {
-    "mtime": 1788909408.382899,
-    "seen": 1796515838.140745,
-    "ast_hash": "b44139a0feee0b7747b628cd785a1093",
+    "mtime": 1796517306.4944828,
+    "seen": 1796517588.8528967,
+    "ast_hash": "8d6ddb6652d7f52ffc0f07b11571dded",
     "semantic_hash": ""
   },
   "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/transacao/ListarTransacoesUseCaseTest.java": {
@@ -1116,9 +1116,9 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/index.html": {
-    "mtime": 1796496230.1698537,
-    "seen": 1796515838.1410365,
-    "ast_hash": "165b25fb139970f3d927c4c62a55f9ce",
+    "mtime": 1796516171.728661,
+    "seen": 1796517588.8769956,
+    "ast_hash": "0252db501e9588b4d8dcfe8bb291d7a3",
     "semantic_hash": ""
   },
   "frontend/fintech_app/public/robots.txt": {
@@ -2472,15 +2472,15 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/TransacaoDetalheModal.tsx": {
-    "mtime": 1796497381.9361484,
-    "seen": 1796515838.1408007,
-    "ast_hash": "58766ce3a9419023d7c621e3015ceb98",
+    "mtime": 1796517385.0221398,
+    "seen": 1796517588.8576553,
+    "ast_hash": "69885faeeb336492afd1c5f19374228a",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/VincularBancoModal.tsx": {
-    "mtime": 1796497381.9371507,
-    "seen": 1796515838.1408024,
-    "ast_hash": "3dcba1dff2960dee93e2f394d660bd24",
+    "mtime": 1796517257.6853487,
+    "seen": 1796517588.8576584,
+    "ast_hash": "d4995ccfcf09d05e6b7ccc833484803c",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/WhatsappVinculoModal.tsx": {
@@ -2526,9 +2526,9 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/screens/OverviewScreen.tsx": {
-    "mtime": 1796499537.5072055,
-    "seen": 1796515838.1408143,
-    "ast_hash": "eb177bcdd854dde814b2c719bef481ce",
+    "mtime": 1796517414.5101025,
+    "seen": 1796517588.8586643,
+    "ast_hash": "984db2eb36f03cbcd459ff15115fdf09",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/screens/ProfileScreen.tsx": {
@@ -2538,9 +2538,9 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/screens/TransactionsScreen.tsx": {
-    "mtime": 1796499609.4486246,
-    "seen": 1796515838.1408174,
-    "ast_hash": "2a34991d388ab7ed48823e772854955a",
+    "mtime": 1796517385.1607063,
+    "seen": 1796517588.8588192,
+    "ast_hash": "bc74290d383b132a83df7d4efaa1c26d",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/tipos.ts": {
@@ -2790,9 +2790,9 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/lib/transacoes.ts": {
-    "mtime": 1796496023.1852078,
-    "seen": 1796515838.1408825,
-    "ast_hash": "d0fe1ffb15d66e2fc2d00d395a4b0373",
+    "mtime": 1796517321.8158765,
+    "seen": 1796517588.8644729,
+    "ast_hash": "017e70925a0d64db93d2d2a4d472ed98",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/lib/utils.ts": {
@@ -3108,9 +3108,9 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/types/api.ts": {
-    "mtime": 1796497170.9604971,
-    "seen": 1796515838.1409707,
-    "ast_hash": "51c9312688bee7efb22d923189341444",
+    "mtime": 1796517321.6788197,
+    "seen": 1796517588.8721464,
+    "ast_hash": "9a8033e31c8dc0561dc79f8c0c66dd7b",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/types/global.d.ts": {
@@ -3165,6 +3165,30 @@
     "mtime": 1796497893.0313442,
     "seen": 1796515838.1410165,
     "ast_hash": "5d32ddedd40ba04783ab87d1cf10decf",
+    "semantic_hash": ""
+  },
+  "scripts/extratos-teste/gerar-extratos.cjs": {
+    "mtime": 1796517096.6892335,
+    "seen": 1796517588.8743317,
+    "ast_hash": "473f10cd773b9dc604c4ff4009507234",
+    "semantic_hash": ""
+  },
+  "scripts/extratos-teste/03-poupanca-outubro.txt": {
+    "mtime": 1796517096.7487988,
+    "seen": 1796517588.877569,
+    "ast_hash": "6033d29b1a9dacf0fabf632853af8dad",
+    "semantic_hash": ""
+  },
+  "scripts/extratos-teste/README.md": {
+    "mtime": 1796517095.554931,
+    "seen": 1796517588.8775723,
+    "ast_hash": "33f8145ca046999febf4c9e727de58dc",
+    "semantic_hash": ""
+  },
+  "scripts/extratos-teste/05-extrato-mensal-setembro.pdf": {
+    "mtime": 1796517096.7543566,
+    "seen": 1796517588.8784416,
+    "ast_hash": "2691072b62afd0bfd21ab8fbc39377d2",
     "semantic_hash": ""
   },
   "frontend/fintech_app/package-lock.json": {

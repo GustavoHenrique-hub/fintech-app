@@ -1,7 +1,6 @@
 {
   "0": "Banco Controller Test & Related",
   "5": "Mvnw & Related",
-  "6": "Usuario Controller & Related",
   "9": "Transacao Cancelada Repository Port & Related",
   "11": "Motivo Cancelamento Repository Port & Related",
   "12": "Notificacao Repository Port & Related",
@@ -20,7 +19,6 @@
   "45": "Package (Fintech App) #3",
   "46": "Origem Auditoria",
   "49": "Servlet Initializer",
-  "50": "ContaFinanceiraRepositoryPort",
   "51": "Estratégia De Branches.pdf",
   "55": "Banco Utils",
   "56": "Cancelado Por",
@@ -34,7 +32,6 @@
   "100": "Auto Commit.ps1",
   "101": "HELP",
   "103": "GlobalExceptionHandler.java",
-  "104": "UsuarioController.java",
   "106": "Usuario",
   "107": "Application.yaml",
   "108": "Backend Documentacao (Docs) #2",
@@ -64,7 +61,6 @@
   "141": "React.svg",
   "142": "Vite.svg",
   "144": "Pom.xml",
-  "145": "StatusRevisaoTransacao",
   "147": "Watch And Commit.ps1",
   "148": "ListarTransacoesUseCaseTest.java",
   "149": "IA no projeto — como e onde aplicar",
@@ -103,7 +99,6 @@
   "197": "Extratos × N8N — onde cada coisa roda e como o encaminhamento acontece",
   "211": "subir-docker.ps1",
   "218": "CategoriaInvalidaException",
-  "221": "CategoriaThreshold",
   "222": "application-hml.yaml Datasource Config",
   "223": "application-prd.yaml Datasource Config"
 }
