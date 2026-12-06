@@ -36,6 +36,23 @@ export function contaNosTotais(t: TransacaoLeitura): boolean {
   return t?.statusRevisao !== "PENDENTE_REVISAO" && !t?.estornadoAt && t?.indEstorno !== "S";
 }
 
+/** `true` quando a linha é o lançamento de estorno (a reversão em si). */
+export const ehEstorno = (t: Partial<Pick<Transacao, "indEstorno">> | null | undefined): boolean =>
+  t?.indEstorno === "S";
+
+/** `true` quando a linha é uma transação original que já foi estornada. */
+export const foiEstornada = (t: Partial<Pick<Transacao, "estornadoAt" | "indEstorno">> | null | undefined): boolean =>
+  !!t?.estornadoAt && t?.indEstorno !== "S";
+
+/**
+ * Valor exibido na lista: o estorno devolve o valor da original, então aparece
+ * com o sinal invertido (estorno de um gasto = +R$, de uma receita = −R$).
+ */
+export function valorExibido(t: Partial<Pick<Transacao, "valor" | "tipo" | "indEstorno">> | null | undefined): number {
+  const v = valorComSinal(t);
+  return ehEstorno(t) ? -v : v;
+}
+
 /** Categorias compatíveis com o destino escolhido (as do tipo "ambos" servem para os dois). */
 export function categoriasCompativeis(categorias: Categoria[], destino: string | null | undefined): OpcaoCategoria[] {
   const alvo = (destino ?? "").toLowerCase();

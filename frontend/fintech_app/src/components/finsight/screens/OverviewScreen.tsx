@@ -20,7 +20,7 @@ import { useCategorias } from "@/hooks/use-categorias";
 import { useResumoPeriodo } from "@/hooks/use-resumo-periodo";
 import { descreverPeriodo, getDataReferencia, getIntervaloPeriodo, type Periodo } from "@/lib/periodo";
 import { formatBRL, formatBRLSigned, formatDataRelativa } from "@/lib/format";
-import { valorComSinal } from "@/lib/transacoes";
+import { ehEstorno, foiEstornada, valorExibido } from "@/lib/transacoes";
 import { getIconeCategoria } from "@/lib/categoria-icones";
 import { getBancoColor, getBancoLogoUrl } from "@/lib/banco-utils";
 import { corTextoSobre, misturar } from "@/lib/cor";
@@ -454,7 +454,9 @@ export const OverviewScreen = ({ onNavigate }: OverviewScreenProps) => {
                   recentes.map((t) => {
                     const categoria = t.categoriaId != null ? categoriasPorId[t.categoriaId] : undefined;
                     const Icone = getIconeCategoria(categoria?.icone);
-                    const valor = valorComSinal(t);
+                    const valor = valorExibido(t);
+                    const estorno = ehEstorno(t);
+                    const estornada = foiEstornada(t);
                     const cor = categoria?.corHex ?? "#64748B";
                     return (
                       <div key={t.id} className="flex min-h-[60px] items-center gap-3 px-4 py-2.5">
@@ -469,10 +471,16 @@ export const OverviewScreen = ({ onNavigate }: OverviewScreenProps) => {
                             {t.descricao ?? t.estabelecimento ?? "Lançamento"}
                           </p>
                           <p className="truncate text-[12px] text-muted-foreground">
-                            {categoria?.nome ?? "Sem categoria"} · {formatDataRelativa(t.dataTransacao)}
+                            {estorno ? "Estorno" : estornada ? "Estornada" : categoria?.nome ?? "Sem categoria"} · {formatDataRelativa(t.dataTransacao)}
                           </p>
                         </div>
-                        <p className={cn("money text-[14px] font-bold", valor > 0 ? "text-success" : "text-foreground")}>
+                        <p
+                          className={cn(
+                            "money text-[14px] font-bold",
+                            estorno || estornada ? "text-muted-foreground" : valor > 0 ? "text-success" : "text-foreground",
+                            estornada && "line-through decoration-1",
+                          )}
+                        >
                           {saldoOculto ? "•••" : formatBRLSigned(valor)}
                         </p>
                       </div>

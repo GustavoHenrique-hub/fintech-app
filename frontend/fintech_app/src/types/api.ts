@@ -196,6 +196,8 @@ export interface Transacao {
   extratoId: number | null;
   atualizadoEm: DataHoraISO | null;
   saldoAplicado: boolean;
+  /** Só em estornos (indEstorno = "S"): id da transação original que foi revertida. */
+  transacaoEstornadaId?: number | null;
 }
 
 export interface TransacaoRequest {

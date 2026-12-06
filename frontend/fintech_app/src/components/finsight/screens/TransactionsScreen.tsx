@@ -17,8 +17,8 @@ import type { DateRange } from "react-day-picker";
 import { useTransacoes } from "@/hooks/use-transacoes";
 import { useCategorias } from "@/hooks/use-categorias";
 import { useContaSelecionada } from "@/context/ContaSelecionadaContext";
-import { formatBRL, formatBRLSigned, formatDataRelativa, formatHora } from "@/lib/format";
-import { contaNosTotais, valorComSinal } from "@/lib/transacoes";
+import { formatBRL, formatBRLSigned, formatData, formatDataRelativa, formatHora } from "@/lib/format";
+import { contaNosTotais, ehEstorno, foiEstornada, valorComSinal, valorExibido } from "@/lib/transacoes";
 import { getIconeCategoria } from "@/lib/categoria-icones";
 import { cn } from "@/lib/utils";
 import { TransacaoDetalheModal } from "../TransacaoDetalheModal";
@@ -210,36 +210,67 @@ function IconeCategoria({ categoria, tamanho = "md" }: { categoria: Categoria | 
   );
 }
 
-function LinhaTransacao({ t, categoria, onClick }: { t: Transacao; categoria: Categoria | undefined; onClick: () => void }) {
-  const valor = valorComSinal(t);
+/** Selo cinza para estorno / estornada, no lugar do status de revisão. */
+function SeloEstorno({ children }: { children: ReactNode }) {
+  return (
+    <span className="inline-flex items-center gap-1 rounded-full bg-secondary px-2 py-0.5 text-[12px] font-semibold text-muted-foreground">
+      <RotateCcw className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
+      {children}
+    </span>
+  );
+}
+
+interface LinhaTransacaoProps {
+  t: Transacao;
+  categoria: Categoria | undefined;
+  /** Para um estorno: a transação original que ele reverte (se estiver carregada). */
+  original?: Transacao;
+  onClick: () => void;
+}
+
+function LinhaTransacao({ t, categoria, original, onClick }: LinhaTransacaoProps) {
+  const estorno = ehEstorno(t);
+  const estornada = foiEstornada(t);
+  const valor = valorExibido(t);
   const cor = categoria?.corHex ?? "#64748B";
   const titulo = t.descricao ?? t.estabelecimento ?? "Lançamento";
   const mostrarConfianca =
+    !estorno && !estornada &&
     t.confiancaIa != null &&
     (t.statusRevisao === "PENDENTE_REVISAO" || t.statusRevisao === "CLASSIFICADA" || t.statusRevisao === "EXTRAIDA");
-  const mostrarStatus = t.statusRevisao !== "CONFIRMADA";
-  const classeValor = cn("money shrink-0 text-[14px] font-extrabold", valor > 0 ? "text-success" : "text-foreground");
+  const mostrarStatus = !estorno && !estornada && t.statusRevisao !== "CONFIRMADA";
+  // Estornos e estornadas ficam em cinza: o valor não conta mais no saldo.
+  const classeValor = cn(
+    "money shrink-0 text-[14px] font-extrabold",
+    estorno || estornada ? "text-muted-foreground" : valor > 0 ? "text-success" : "text-foreground",
+    estornada && "line-through decoration-1",
+  );
+  const dataOriginal = original?.dataTransacao ?? null;
+  const subtitulo = estorno
+    ? `Estorno${dataOriginal ? ` · ref. lançamento de ${formatData(dataOriginal)}` : ""} · ${formatHora(t.criadoEm)}`
+    : `${categoria?.nome ?? "Sem categoria"} · ${formatHora(t.criadoEm)}${t.recorrente ? " · Recorrente" : ""}`;
+  const selo = estorno ? <SeloEstorno>Estorno</SeloEstorno> : estornada ? <SeloEstorno>Estornada</SeloEstorno> : null;
+  const rotuloAcessivel = estorno
+    ? `Estorno de ${titulo}${dataOriginal ? `, lançamento de ${formatData(dataOriginal)}` : ""}`
+    : estornada ? `${titulo}, estornada` : undefined;
 
   return (
     <li>
-      <button type="button" onClick={onClick} className="row-press w-full px-4 py-3 text-left lg:px-5">
+      <button type="button" onClick={onClick} aria-label={rotuloAcessivel} className="row-press w-full px-4 py-3 text-left lg:px-5">
         {/* Celular / tablet: linha em duas camadas */}
         <div className="flex flex-col gap-2 lg:hidden">
           <div className="flex w-full items-center gap-3">
             <IconeCategoria categoria={categoria} />
             <div className="min-w-0 flex-1">
               <p className="truncate text-[14px] font-semibold leading-tight text-foreground">{titulo}</p>
-              <p className="mt-0.5 truncate text-[12px] text-muted-foreground">
-                {categoria?.nome ?? "Sem categoria"} · {formatHora(t.criadoEm)}
-                {t.recorrente && " · Recorrente"}
-              </p>
+              <p className="mt-0.5 truncate text-[12px] text-muted-foreground">{subtitulo}</p>
             </div>
             <p className={classeValor}>{formatBRLSigned(valor)}</p>
           </div>
 
-          {(mostrarStatus || mostrarConfianca) && (
+          {(mostrarStatus || mostrarConfianca || selo) && (
             <div className="flex w-full items-center gap-2 pl-[52px]">
-              <StatusBadge kind="revisao" value={t.statusRevisao} />
+              {selo ?? <StatusBadge kind="revisao" value={t.statusRevisao} />}
               {mostrarConfianca && (
                 <div className="max-w-[140px] flex-1">
                   <ConfidenceBar value={t.confiancaIa ?? 0} showQualitative={false} />
@@ -257,15 +288,12 @@ function LinhaTransacao({ t, categoria, onClick }: { t: Transacao; categoria: Ca
               <p className="truncate text-[14px] font-semibold leading-tight text-foreground" title={titulo}>{titulo}</p>
               <p className="mt-0.5 flex min-w-0 items-center gap-1.5 text-[12px] text-muted-foreground">
                 <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: cor }} aria-hidden="true" />
-                <span className="truncate">
-                  {categoria?.nome ?? "Sem categoria"} · {formatHora(t.criadoEm)}
-                  {t.recorrente && " · Recorrente"}
-                </span>
+                <span className="truncate">{subtitulo}</span>
               </p>
             </div>
           </div>
           <div className="flex min-w-0 flex-col items-start gap-1">
-            {mostrarStatus ? (
+            {selo ? selo : mostrarStatus ? (
               <StatusBadge kind="revisao" value={t.statusRevisao} />
             ) : (
               <span className="text-[13px] font-medium text-muted-foreground">Confirmada</span>
@@ -397,6 +425,8 @@ export const TransactionsScreen = ({ onAbrirEstorno, onNavigate }: TransactionsS
   const isLoading = loadingTx || loadingCat || loadingContas;
 
   const categoriasPorId = useMemo(() => new Map<number, Categoria>(categorias.map((c) => [c.id, c])), [categorias]);
+  // Para mostrar, na linha do estorno, a data do lançamento que ele reverte.
+  const transacoesPorId = useMemo(() => new Map<number, Transacao>(transacoes.map((t) => [t.id, t])), [transacoes]);
 
   const transacoesFiltradas = useMemo(() => {
     const q = normalize(query);
@@ -629,6 +659,7 @@ export const TransactionsScreen = ({ onAbrirEstorno, onNavigate }: TransactionsS
                             key={t.id}
                             t={t}
                             categoria={t.categoriaId != null ? categoriasPorId.get(t.categoriaId) : undefined}
+                            original={t.transacaoEstornadaId != null ? transacoesPorId.get(t.transacaoEstornadaId) : undefined}
                             onClick={() => setDetalhe(t)}
                           />
                         ))}
@@ -699,6 +730,7 @@ export const TransactionsScreen = ({ onAbrirEstorno, onNavigate }: TransactionsS
 
       <TransacaoDetalheModal
         transacao={detalhe}
+        original={detalhe?.transacaoEstornadaId != null ? transacoesPorId.get(detalhe.transacaoEstornadaId) : undefined}
         categorias={categorias}
         onClose={() => setDetalhe(null)}
         onEstornar={(t) => { setDetalhe(null); setEmEstorno(t); }}

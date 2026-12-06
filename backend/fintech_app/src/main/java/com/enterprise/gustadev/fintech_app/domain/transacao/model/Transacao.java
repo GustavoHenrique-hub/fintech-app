@@ -13,6 +13,7 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.OffsetDateTime;
+import java.time.ZoneId;
 
 @Getter
 @Setter
@@ -94,17 +95,24 @@ public class Transacao {
         this.saldoAplicado = Boolean.TRUE;
     }
 
+    /** Fuso usado para datar o estorno: o dia em que o usuário pediu, no horário de Brasília. */
+    private static final ZoneId FUSO_ESTORNO = ZoneId.of("America/Sao_Paulo");
+
     /**
-     * Cria uma nova transação de estorno (cópia idêntica desta, com indEstorno='S').
-     * Marca esta transação como estornada (estornadoAt) e cria nova linha com indEstorno='S'.
+     * Cria uma nova transação de estorno (cópia desta, com indEstorno='S') e marca
+     * esta como estornada (estornadoAt). O estorno é um lançamento novo: leva a data
+     * de hoje — não a da original — e aponta para ela por {@code transacaoEstornadaId}.
      */
     public Transacao criarEstorno() {
         if ("S".equals(indEstorno)) {
             throw new TransacaoInvalidaException("Não é possível estornar uma transação que já é um estorno");
         }
+        if (estornadoAt != null) {
+            throw new TransacaoInvalidaException("Transação já foi estornada");
+        }
         this.estornadoAt = OffsetDateTime.now();
         Transacao estorno = new Transacao(
-                null, conta, "S", descricao, valor, dataTransacao,
+                null, conta, "S", descricao, valor, LocalDate.now(FUSO_ESTORNO),
                 categoriaId, categoriaCode, estabelecimento, origem, statusRevisao, confiancaIa,
                 recorrente, periodoRecorrencia, observacao, 1,
                 OffsetDateTime.now(), null, null);

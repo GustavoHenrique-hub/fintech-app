@@ -28,7 +28,9 @@ public record TransacaoResponseDTO(
         String observacao,
         Long extratoId,
         OffsetDateTime atualizadoEm,
-        boolean saldoAplicado
+        boolean saldoAplicado,
+        /** Preenchido só em estornos (indEstorno='S'): id da transação original revertida. */
+        Long transacaoEstornadaId
 ) {
     public static TransacaoResponseDTO fromDomain(Transacao domain) {
         return new TransacaoResponseDTO(
@@ -53,7 +55,8 @@ public record TransacaoResponseDTO(
                 domain.getObservacao(),
                 domain.getExtratoId(),
                 domain.getAtualizadoEm(),
-                domain.saldoJaAplicado()
+                domain.saldoJaAplicado(),
+                domain.getTransacaoEstornadaId()
         );
     }
 }

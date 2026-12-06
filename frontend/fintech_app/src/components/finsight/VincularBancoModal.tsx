@@ -179,12 +179,16 @@ export function VincularBancoModal({ open, onOpenChange }: ModalControlado) {
               {/* Tipo de conta */}
               <div>
                 <p className="section-label mb-2">Tipo de conta</p>
-                <div className="grid grid-cols-3 gap-1.5 sm:grid-cols-5">
+                {/* flex-wrap em vez de grade fixa: cada botão cresce até caber o rótulo
+                    ("Investimento" estourava a coluna de 1/5 da largura). */}
+                <div className="flex flex-wrap gap-1.5">
                   {TIPOS_CONTA.map((t) => (
                     <button
                       key={t.value}
+                      type="button"
+                      aria-pressed={tipo === t.value}
                       onClick={() => setTipo(t.value)}
-                      className={`h-9 px-2 rounded-xl text-[12px] font-semibold border transition-all ${
+                      className={`h-9 flex-auto whitespace-nowrap px-3 rounded-xl text-[12px] font-semibold border transition-all ${
                         tipo === t.value
                           ? "bg-primary text-primary-foreground border-primary"
                           : "bg-card border-border text-foreground hover:bg-secondary"

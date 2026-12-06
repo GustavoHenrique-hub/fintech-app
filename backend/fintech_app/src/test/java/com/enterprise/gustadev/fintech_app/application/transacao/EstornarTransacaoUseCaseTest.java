@@ -81,6 +81,24 @@ class EstornarTransacaoUseCaseTest {
     }
 
     @Test
+    void executar_estornoLevaDataDeHoje_naoADataDaOriginal() {
+        Transacao antiga = original();
+        antiga.setDataTransacao(LocalDate.of(2025, 5, 8));
+        when(repository.buscarTransacao(anyLong(), anyString(), anyLong(), anyString()))
+                .thenReturn(Optional.of(antiga));
+        when(repository.buscarEstornoDe(10L)).thenReturn(Optional.empty());
+        when(repository.salvar(any())).thenAnswer(inv -> inv.getArgument(0));
+        when(contaRepository.buscarPorId(2L)).thenReturn(Optional.of(contaComSaldo(2L)));
+        when(contaRepository.salvar(any())).thenAnswer(inv -> inv.getArgument(0));
+
+        Transacao estorno = useCase.executar(10L, "ABC123", 2L, "C1");
+
+        assertThat(estorno.getDataTransacao()).isEqualTo(LocalDate.now(java.time.ZoneId.of("America/Sao_Paulo")));
+        assertThat(antiga.getDataTransacao()).isEqualTo(LocalDate.of(2025, 5, 8));
+        assertThat(antiga.getEstornadoAt()).isNotNull();
+    }
+
+    @Test
     void executar_deveRetornarEstornoExistente_semInserirDuplicado() {
         Transacao estornoExistente = original();
         estornoExistente.setIndEstorno("S");

@@ -12,7 +12,8 @@ import { useMutation } from "@tanstack/react-query";
 import { transacaoService } from "@/services";
 import { useInvalidarFinanceiro } from "@/hooks/use-invalidar-financeiro";
 import { formatBRLSigned, formatData, formatHora } from "@/lib/format";
-import { categoriasCompativeis, destinoSugerido, valorComSinal } from "@/lib/transacoes";
+import { categoriasCompativeis, destinoSugerido, ehEstorno, foiEstornada, valorExibido } from "@/lib/transacoes";
+import { cn } from "@/lib/utils";
 import { getIconeCategoria } from "@/lib/categoria-icones";
 import { Button } from "@/components/ui/button";
 import { Combobox } from "@/components/ui/combobox";
@@ -50,9 +51,11 @@ interface TransacaoDetalheModalProps {
   onClose: () => void;
   /** Abre a confirmação do estorno financeiro. */
   onEstornar: (t: Transacao) => void;
+  /** Quando `transacao` é um estorno: a transação original que ele reverte. */
+  original?: Transacao;
 }
 
-export function TransacaoDetalheModal({ transacao: t, categorias, onClose, onEstornar }: TransacaoDetalheModalProps) {
+export function TransacaoDetalheModal({ transacao: t, categorias, onClose, onEstornar, original }: TransacaoDetalheModalProps) {
   const [destino, setDestino] = useState<DestinoRevisao>("GASTO");
   const [categoriaId, setCategoriaId] = useState<number | undefined>(undefined);
   const invalidarFinanceiro = useInvalidarFinanceiro();
@@ -102,9 +105,11 @@ export function TransacaoDetalheModal({ transacao: t, categorias, onClose, onEst
 
   const categoria = categorias.find((c) => c.id === t?.categoriaId);
   const Icone = getIconeCategoria(categoria?.icone);
-  const valor = t ? valorComSinal(t) : 0;
+  const valor = t ? valorExibido(t) : 0;
   const pendente = t?.statusRevisao === "PENDENTE_REVISAO";
-  const estornada = !!t?.estornadoAt || t?.indEstorno === "S";
+  const ehLinhaEstorno = ehEstorno(t);
+  const foiRevertida = foiEstornada(t);
+  const estornada = ehLinhaEstorno || foiRevertida;
   const confirmada = t?.statusRevisao === "CONFIRMADA" && !estornada;
   const ocupado = revisando || desfazendo;
 
@@ -135,21 +140,51 @@ export function TransacaoDetalheModal({ transacao: t, categorias, onClose, onEst
             <div className="flex items-end justify-between gap-3 px-3.5 py-3 rounded-2xl bg-secondary">
               <div>
                 <p className="text-[12px] uppercase tracking-wider text-muted-foreground font-bold">
-                  {t.tipo === "RECEITA" ? "Receita" : "Gasto"}
+                  {ehLinhaEstorno ? "Estorno" : t.tipo === "RECEITA" ? "Receita" : "Gasto"}
                 </p>
-                <p className={`text-[24px] font-extrabold tracking-tight tabular-nums ${valor > 0 ? "text-success" : "text-foreground"}`}>
+                <p
+                  className={cn(
+                    "text-[24px] font-extrabold tracking-tight tabular-nums",
+                    estornada ? "text-muted-foreground" : valor > 0 ? "text-success" : "text-foreground",
+                    foiRevertida && "line-through decoration-2",
+                  )}
+                >
                   {formatBRLSigned(valor)}
                 </p>
               </div>
               <div className="flex flex-col items-end gap-1">
-                <StatusBadge kind="revisao" value={t.statusRevisao} />
-                {estornada && <span className="text-[12px] font-semibold text-destructive">Estornada</span>}
+                {estornada ? (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-card px-2 py-0.5 text-[12px] font-semibold text-muted-foreground">
+                    <RotateCcw className="h-3 w-3" strokeWidth={2.5} aria-hidden="true" />
+                    {ehLinhaEstorno ? "Estorno" : "Estornada"}
+                  </span>
+                ) : (
+                  <StatusBadge kind="revisao" value={t.statusRevisao} />
+                )}
               </div>
             </div>
+
+            {estornada && (
+              <p className="text-[12px] leading-snug text-muted-foreground">
+                {ehLinhaEstorno
+                  ? "Lançamento que devolve o valor da transação original. Nem ele nem a original entram nos totais."
+                  : "Esta transação foi revertida por um estorno e não entra mais nos totais."}
+              </p>
+            )}
 
             <div className="divide-y divide-border">
               {t.estabelecimento && t.estabelecimento !== t.descricao && (
                 <Linha label="Estabelecimento">{t.estabelecimento}</Linha>
+              )}
+              {ehLinhaEstorno && (
+                <Linha label="Referente a">
+                  {original
+                    ? `${original.descricao ?? original.estabelecimento ?? "Lançamento"} · ${formatData(original.dataTransacao)}`
+                    : `Transação #${t.transacaoEstornadaId ?? "—"}`}
+                </Linha>
+              )}
+              {foiRevertida && t.estornadoAt && (
+                <Linha label="Estornada em">{formatData(t.estornadoAt)} · {formatHora(t.estornadoAt)}</Linha>
               )}
               <Linha label="Origem">{ORIGEM_LABEL[t.origem] ?? t.origem}</Linha>
               <Linha label="Registrada em">{formatData(t.criadoEm)} · {formatHora(t.criadoEm)}</Linha>
