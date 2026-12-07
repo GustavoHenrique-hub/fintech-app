@@ -1,5 +1,8 @@
 package com.enterprise.gustadev.fintech_app.adapters.in.web.contafinanceira;
 
+import org.springframework.web.bind.annotation.RequestAttribute;
+import com.enterprise.gustadev.fintech_app.domain.auth.model.SessaoToken;
+import com.enterprise.gustadev.fintech_app.adapters.in.web.seguranca.ControleAcesso;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.contafinanceira.dto.ContaFinanceiraRequestDTO;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.contafinanceira.dto.ContaFinanceiraResponseDTO;
 import com.enterprise.gustadev.fintech_app.application.contafinanceira.usecase.BuscarContaFinanceiraUseCase;
@@ -35,6 +38,8 @@ import java.util.List;
 @RequestMapping("/contas")
 public class ContaFinanceiraController {
 
+    private final ControleAcesso controleAcesso;
+
     private final CriarContaFinanceiraUseCase criarUseCase;
     private final ListarContasFinanceirasUseCase listarUseCase;
     private final BuscarContaFinanceiraUseCase buscarUseCase;
@@ -43,7 +48,9 @@ public class ContaFinanceiraController {
     public ContaFinanceiraController(CriarContaFinanceiraUseCase criarUseCase,
                                       ListarContasFinanceirasUseCase listarUseCase,
                                       BuscarContaFinanceiraUseCase buscarUseCase,
-                                      RemoverContaFinanceiraUseCase removerUseCase) {
+                                      RemoverContaFinanceiraUseCase removerUseCase,
+            ControleAcesso controleAcesso) {
+        this.controleAcesso = controleAcesso;
         this.criarUseCase = criarUseCase;
         this.listarUseCase = listarUseCase;
         this.buscarUseCase = buscarUseCase;
@@ -60,10 +67,13 @@ public class ContaFinanceiraController {
             @ApiResponse(responseCode = "400", description = "Dados inválidos (ex.: bancoId/bancoCode ausentes ou inconsistentes)")
     })
     @PostMapping
-    public ResponseEntity<ContaFinanceiraResponseDTO> criar(@Valid @RequestBody ContaFinanceiraRequestDTO dto) {
+    public ResponseEntity<ContaFinanceiraResponseDTO> criar(@Valid @RequestBody ContaFinanceiraRequestDTO dto,
+                                                            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        // O dono da conta é sempre o usuário da sessão; usuarioId do corpo só é aceito se for ele mesmo.
+        controleAcesso.exigirProprioUsuario(sessao, dto.usuarioId());
         ContaFinanceira conta = new ContaFinanceira(
-                dto.usuarioId(),
-                dto.usuarioCode(),
+                sessao.getIdUsuario(),
+                sessao.getUsuarioCode(),
                 TipoConta.valueOf(dto.tipo()),
                 dto.bancoId(), dto.bancoCode(),
                 dto.saldoInicial(), dto.padrao()
@@ -78,7 +88,9 @@ public class ContaFinanceiraController {
     @ApiResponse(responseCode = "200", description = "Lista de contas retornada com sucesso")
     @GetMapping("/usuario/{usuarioId}")
     public ResponseEntity<List<ContaFinanceiraResponseDTO>> listarPorUsuario(
-            @Parameter(description = "ID do usuário dono das contas") @PathVariable Long usuarioId) {
+            @Parameter(description = "ID do usuário dono das contas") @PathVariable Long usuarioId,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirProprioUsuario(sessao, usuarioId);
         List<ContaFinanceiraResponseDTO> response = listarUseCase.executar(usuarioId)
                 .stream().map(ContaFinanceiraResponseDTO::fromDomain).toList();
         return ResponseEntity.ok(response);
@@ -93,14 +105,18 @@ public class ContaFinanceiraController {
     @PatchMapping("/{id_contas}/{contas_code}/remover")
     public ResponseEntity<ContaFinanceiraResponseDTO> remover(
             @Parameter(description = "ID da conta (id_contas)") @PathVariable("id_contas") Long idContas,
-            @Parameter(description = "Código alfanumérico de 6 caracteres (contas_code)") @PathVariable("contas_code") String contasCode) {
+            @Parameter(description = "Código alfanumérico de 6 caracteres (contas_code)") @PathVariable("contas_code") String contasCode,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirConta(sessao, idContas, contasCode);
         return ResponseEntity.ok(ContaFinanceiraResponseDTO.fromDomain(removerUseCase.executar(idContas, contasCode)));
     }
 
     @GetMapping("/{id_contas}/{contas_code}")
     public ResponseEntity<ContaFinanceiraResponseDTO> buscarPorId(
             @Parameter(description = "ID da conta (id_contas)") @PathVariable("id_contas") Long idContas,
-            @Parameter(description = "Código alfanumérico de 6 caracteres (contas_code)") @PathVariable("contas_code") String contasCode) {
+            @Parameter(description = "Código alfanumérico de 6 caracteres (contas_code)") @PathVariable("contas_code") String contasCode,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirConta(sessao, idContas, contasCode);
         return ResponseEntity.ok(ContaFinanceiraResponseDTO.fromDomain(buscarUseCase.executar(idContas, contasCode)));
     }
 

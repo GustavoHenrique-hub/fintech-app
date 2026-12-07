@@ -64,9 +64,11 @@ import com.enterprise.gustadev.fintech_app.domain.snapshotfinanceiro.port.Snapsh
 import com.enterprise.gustadev.fintech_app.domain.transacao.port.TransacaoRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.usuario.ports.CodigoVinculoTelegramRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.usuario.ports.UsuarioRepositoryPort;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.time.Duration;
 import java.util.List;
 
 @Configuration
@@ -76,8 +78,10 @@ public class BeanConfig {
     @Bean
     public LoginUseCase loginUseCase(UsuarioRepositoryPort usuarioRepository,
                                      SessaoTokenRepositoryPort sessaoRepository,
-                                     SenhaEncoder senhaEncoder) {
-        return new LoginUseCase(usuarioRepository, sessaoRepository, senhaEncoder);
+                                     SenhaEncoder senhaEncoder,
+                                     @Value("${app.sessao.duracao-horas:168}") long duracaoSessaoHoras) {
+        return new LoginUseCase(usuarioRepository, sessaoRepository, senhaEncoder,
+                Duration.ofHours(duracaoSessaoHoras));
     }
 
     @Bean

@@ -1,5 +1,8 @@
 package com.enterprise.gustadev.fintech_app.adapters.in.web.snapshotfinanceiro;
 
+import org.springframework.web.bind.annotation.RequestAttribute;
+import com.enterprise.gustadev.fintech_app.domain.auth.model.SessaoToken;
+import com.enterprise.gustadev.fintech_app.adapters.in.web.seguranca.ControleAcesso;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.snapshotfinanceiro.dto.SnapshotFinanceiroResponseDTO;
 import com.enterprise.gustadev.fintech_app.application.snapshotfinanceiro.usecase.BuscarSnapshotFinanceiroUseCase;
 import com.enterprise.gustadev.fintech_app.application.snapshotfinanceiro.usecase.ListarSnapshotsFinanceirosUseCase;
@@ -22,11 +25,15 @@ import java.util.List;
 @RequestMapping("/snapshots")
 public class SnapshotFinanceiroController {
 
+    private final ControleAcesso controleAcesso;
+
     private final ListarSnapshotsFinanceirosUseCase listarUseCase;
     private final BuscarSnapshotFinanceiroUseCase buscarUseCase;
 
     public SnapshotFinanceiroController(ListarSnapshotsFinanceirosUseCase listarUseCase,
-                                         BuscarSnapshotFinanceiroUseCase buscarUseCase) {
+                                         BuscarSnapshotFinanceiroUseCase buscarUseCase,
+            ControleAcesso controleAcesso) {
+        this.controleAcesso = controleAcesso;
         this.listarUseCase = listarUseCase;
         this.buscarUseCase = buscarUseCase;
     }
@@ -35,7 +42,9 @@ public class SnapshotFinanceiroController {
     @ApiResponse(responseCode = "200", description = "Lista de snapshots retornada com sucesso")
     @GetMapping("/usuario/{usuarioId}")
     public ResponseEntity<List<SnapshotFinanceiroResponseDTO>> listarPorUsuario(
-            @Parameter(description = "ID do usuário") @PathVariable Long usuarioId) {
+            @Parameter(description = "ID do usuário") @PathVariable Long usuarioId,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirProprioUsuario(sessao, usuarioId);
         return ResponseEntity.ok(listarUseCase.executar(usuarioId).stream()
                 .map(SnapshotFinanceiroResponseDTO::fromDomain).toList());
     }
@@ -50,7 +59,10 @@ public class SnapshotFinanceiroController {
             @Parameter(description = "ID do usuário") @PathVariable Long usuarioId,
             @Parameter(description = "ID da conta (opcional, filtra por conta específica)") @RequestParam(required = false) Long contaId,
             @Parameter(description = "Ano do snapshot (ex: 2025)") @RequestParam short ano,
-            @Parameter(description = "Mês do snapshot (1-12)") @RequestParam short mes) {
+            @Parameter(description = "Mês do snapshot (1-12)") @RequestParam short mes,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirProprioUsuario(sessao, usuarioId);
+        if (contaId != null) controleAcesso.exigirConta(sessao, contaId);
         return buscarUseCase.executar(usuarioId, contaId, ano, mes)
                 .map(s -> ResponseEntity.ok(SnapshotFinanceiroResponseDTO.fromDomain(s)))
                 .orElse(ResponseEntity.notFound().build());

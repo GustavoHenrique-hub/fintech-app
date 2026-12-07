@@ -4,3 +4,7 @@ spring:
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
+
+  # Dev: mostra o SQL (sem os valores dos parâmetros).
+  jpa:
+    show-sql: true

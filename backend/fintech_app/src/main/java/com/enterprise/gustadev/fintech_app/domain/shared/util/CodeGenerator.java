@@ -1,11 +1,12 @@
 package com.enterprise.gustadev.fintech_app.domain.shared.util;
 
-import java.util.Random;
+import java.security.SecureRandom;
 
 public final class CodeGenerator {
 
     private static final String CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    private static final Random RANDOM = new Random();
+    // SecureRandom: os codes compõem a chave pública (id + code) dos recursos; não devem ser previsíveis.
+    private static final SecureRandom RANDOM = new SecureRandom();
 
     private CodeGenerator() {}
 

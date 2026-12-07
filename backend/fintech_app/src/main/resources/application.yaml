@@ -1,5 +1,14 @@
 server:
   port: ${SERVER_PORT:8082}
+  # Atrás do nginx: usa X-Forwarded-For/Proto só quando vêm de proxy interno (IP privado).
+  # Sem isso todo cliente teria o IP do nginx (rate limit e auditoria inúteis).
+  forward-headers-strategy: native
+  # Erro nunca devolve stack trace, mensagem de exceção interna ou binding errors crus.
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+    include-exception: false
 
 spring:
   application:
@@ -9,7 +18,9 @@ spring:
 
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
-    show-sql: true
+    # SQL no console só no perfil dev (application-dev.yaml). Parâmetros (BasicBinder/
+    # orm.jdbc.bind) NUNCA em TRACE: vazariam senha, token, CPF e valores para o log.
+    show-sql: false
     hibernate:
       ddl-auto: update
     properties:
@@ -27,6 +38,19 @@ spring:
 app:
   upload:
     dir: ${APP_UPLOAD_DIR:./uploads/extratos}
+  sessao:
+    # Validade absoluta do token de login (horas). Padrão: 7 dias.
+    duracao-horas: ${SESSAO_DURACAO_HORAS:168}
+
+# Actuator: só o health (usado pelo healthcheck do Docker), sem detalhes de banco/disco.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
 
 # Automação de extratos (N8N + IA). O backend empurra o PDF para o webhook e o N8N
 # devolve o resultado em PATCH /extratos/{id}/status e POST /extratos/{id}/callback.
@@ -36,13 +60,15 @@ app:
 #   INTERNAL_API_KEY   = mesmo valor de n8n.internal-api-key
 #   N8N_CALLBACK_SECRET= mesmo valor de n8n.callback-secret
 #
-# Sem INTERNAL_API_KEY/N8N_CALLBACK_SECRET configurados a verificação é pulada
-# (com aviso no log) para não travar o desenvolvimento local.
+# INTERNAL_API_KEY é OBRIGATÓRIA (mín. 16 caracteres): sem ela as rotas da automação
+# recusam tudo (fail-closed). A assinatura HMAC do callback é exigida quando
+# N8N_CALLBACK_SECRET está definido ou quando N8N_EXIGIR_ASSINATURA=true (padrão em hml/prd).
 n8n:
   enabled: ${N8N_ENABLED:true}
   webhook-url: ${N8N_WEBHOOK_URL:http://localhost:5678/webhook/extratos/processar}
   internal-api-key: ${INTERNAL_API_KEY:}
   callback-secret: ${N8N_CALLBACK_SECRET:}
+  exigir-assinatura: ${N8N_EXIGIR_ASSINATURA:false}
   timeout-ms: ${N8N_TIMEOUT_MS:10000}
 
 # Bot do Telegram (workflow 03). Só o username: o token fica na credencial do n8n.
@@ -53,8 +79,4 @@ logging:
   level:
     org:
       hibernate:
-        SQL: DEBUG
-      type:
-        descriptor:
-          sql:
-            BasicBinder: TRACE
+        SQL: INFO

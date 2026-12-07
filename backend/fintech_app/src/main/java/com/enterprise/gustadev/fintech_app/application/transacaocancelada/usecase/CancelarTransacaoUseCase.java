@@ -1,5 +1,7 @@
 package com.enterprise.gustadev.fintech_app.application.transacaocancelada.usecase;
 
+import com.enterprise.gustadev.fintech_app.domain.shared.enums.StatusRevisaoTransacao;
+import com.enterprise.gustadev.fintech_app.domain.transacaocancelada.exception.TransacaoCanceladaInvalidaException;
 import com.enterprise.gustadev.fintech_app.domain.contafinanceira.exception.ContaFinanceiraInvalidaException;
 import com.enterprise.gustadev.fintech_app.domain.contafinanceira.model.ContaFinanceira;
 import com.enterprise.gustadev.fintech_app.domain.contafinanceira.port.ContaFinanceiraRepositoryPort;
@@ -46,13 +48,28 @@ public class CancelarTransacaoUseCase {
                             .orElseThrow(() -> new MotivoCancelamentoInvalidoException(
                                     "Motivo de cancelamento não encontrado: " + transacaoCancelada.getMotivoId()));
 
-                    ContaFinanceira conta = contaRepository
-                            .buscarPorId(transacao.getConta().getId())
-                            .orElseThrow(() -> new ContaFinanceiraInvalidaException(
-                                    "Conta financeira não encontrada: " + transacao.getConta().getId()));
+                    // Integridade do saldo: estorno e cancelamento são caminhos alternativos de
+                    // reversão. Aceitar os dois (ou cancelar um estorno) reverteria o valor duas vezes.
+                    if ("S".equals(transacao.getIndEstorno())) {
+                        throw new TransacaoCanceladaInvalidaException("Não é possível cancelar um lançamento de estorno");
+                    }
+                    if (transacao.getEstornadoAt() != null) {
+                        throw new TransacaoCanceladaInvalidaException("Transação já estornada não pode ser cancelada");
+                    }
+                    if (transacao.getStatusRevisao() == StatusRevisaoTransacao.ARQUIVADA) {
+                        throw new TransacaoCanceladaInvalidaException("Transação já foi cancelada");
+                    }
 
-                    conta.reverterTransacao(transacao.tipoEfetivo(), transacao.getValor().abs());
-                    contaRepository.salvar(conta);
+                    // Lançamento ainda pendente de revisão nunca entrou no saldo: nada a reverter.
+                    if (transacao.saldoJaAplicado()) {
+                        ContaFinanceira conta = contaRepository
+                                .buscarPorId(transacao.getConta().getId())
+                                .orElseThrow(() -> new ContaFinanceiraInvalidaException(
+                                        "Conta financeira não encontrada: " + transacao.getConta().getId()));
+
+                        conta.reverterTransacao(transacao.tipoEfetivo(), transacao.getValor().abs());
+                        contaRepository.salvar(conta);
+                    }
 
                     transacao.arquivar();
                     transacaoRepository.salvar(transacao);

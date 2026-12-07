@@ -100,8 +100,9 @@ public class ImportarExtratoUseCase {
     }
 
     private Extrato registrar(ContaFinanceira conta, String nomeArquivo, byte[] conteudo) {
-        // Falha cedo para formato não suportado, antes de gravar qualquer coisa.
-        DetectorFormatoExtrato.detectar(nomeArquivo);
+        // Falha cedo para formato não suportado ou conteúdo que não bate com a extensão,
+        // antes de gravar qualquer coisa.
+        DetectorFormatoExtrato.validarConteudo(DetectorFormatoExtrato.detectar(nomeArquivo), conteudo);
         String hash = calcularHash(conteudo);
         extratoRepository.buscarPorHash(hash).ifPresent(e -> {
             throw new ExtratoInvalidoException("Extrato duplicado: este arquivo já foi importado. Abra-o na lista de extratos e use Reenviar");

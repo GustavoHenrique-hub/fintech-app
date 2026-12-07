@@ -95,6 +95,9 @@ public class Transacao {
         this.saldoAplicado = Boolean.TRUE;
     }
 
+    /** Maior valor que cabe em NUMERIC(15,2). */
+    public static final BigDecimal VALOR_MAXIMO = new BigDecimal("9999999999999.99");
+
     /** Fuso usado para datar o estorno: o dia em que o usuário pediu, no horário de Brasília. */
     private static final ZoneId FUSO_ESTORNO = ZoneId.of("America/Sao_Paulo");
 
@@ -109,6 +112,10 @@ public class Transacao {
         }
         if (estornadoAt != null) {
             throw new TransacaoInvalidaException("Transação já foi estornada");
+        }
+        if (statusRevisao == StatusRevisaoTransacao.ARQUIVADA) {
+            // Cancelamento já reverteu o saldo: estornar de novo reverteria o valor duas vezes.
+            throw new TransacaoInvalidaException("Transação cancelada não pode ser estornada");
         }
         this.estornadoAt = OffsetDateTime.now();
         Transacao estorno = new Transacao(
@@ -216,6 +223,10 @@ public class Transacao {
         }
         if (valor == null || valor.signum() == 0) {
             throw new TransacaoInvalidaException("Valor deve ser diferente de zero");
+        }
+        if (valor.abs().compareTo(VALOR_MAXIMO) > 0) {
+            // NUMERIC(15,2): acima disso o banco recusaria (erro 500) — falha cedo, com mensagem clara.
+            throw new TransacaoInvalidaException("Valor excede o máximo permitido");
         }
         if (categoriaTipo != TipoCategoria.AMBOS && valor.signum() < 0) {
             throw new TransacaoInvalidaException("Valor deve ser maior que zero");

@@ -2,7 +2,7 @@
 //
 // No celular o botão de salvar fica preso ao pé da tela (acima da barra de abas),
 // para não precisar rolar até o fim do formulário com o teclado aberto.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import { ArrowDownLeft, ArrowUpRight, PiggyBank, Save } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -22,7 +22,7 @@ import { DatePicker } from "@/components/ui/date-picker";
 import { Segmentado } from "@/components/ui/segmentado";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/hooks/use-toast";
-import type { ContaFinanceira, EconomiaRequest, TipoCategoria } from "@/types/api";
+import type { ContaFinanceira, EconomiaRequest, TipoCategoria, TransacaoRequest } from "@/types/api";
 
 type TipoLancamento = "GASTO" | "RECEITA" | "GUARDAR";
 type DirecaoEconomia = "APORTE" | "RESGATE";
@@ -97,7 +97,11 @@ export const AddTransactionScreen = () => {
   const precisaCategoria = tipo !== "GUARDAR";
   const formularioValido = valorValido && !!contaSelecionada && (!precisaCategoria || !!categoriaId) && (!precisaCategoria || !!data);
 
+  // Uma chave por lançamento: clique duplo ou reenvio do mesmo formulário não duplica o valor no saldo.
+  const chaveIdempotencia = useRef(transacaoService.novaChaveIdempotencia());
+
   const resetar = () => {
+    chaveIdempotencia.current = transacaoService.novaChaveIdempotencia();
     setTipo("GASTO");
     setDirecaoEconomia("APORTE");
     setValor(undefined);
@@ -116,7 +120,7 @@ export const AddTransactionScreen = () => {
   };
 
   const { mutate: criarTransacao, isPending: isPendingTransacao } = useMutation({
-    mutationFn: transacaoService.criar,
+    mutationFn: (dto: TransacaoRequest) => transacaoService.criar(dto, chaveIdempotencia.current),
     onSuccess: () => {
       invalidar();
       toast.success({

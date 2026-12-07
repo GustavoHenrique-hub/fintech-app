@@ -49,6 +49,9 @@ class ImportarExtratoUseCaseTest {
             "06/08/2026;Salario;5000,00\n"
     ).getBytes(StandardCharsets.UTF_8);
 
+    /** Começa com a assinatura real de PDF ("%PDF-"); o conteúdo não importa porque PDF vai para a automação. */
+    private static final byte[] PDF_VALIDO = "%PDF-1.7 conteudo-pdf".getBytes(StandardCharsets.US_ASCII);
+
     @Mock
     private ExtratoRepositoryPort extratoRepository;
     @Mock
@@ -117,7 +120,7 @@ class ImportarExtratoUseCaseTest {
         });
         when(processamento.enviarParaProcessamento(any())).thenReturn(true);
 
-        Extrato resultado = useCase.executar(1L, 1L, "extrato.pdf", "conteudo-pdf".getBytes(StandardCharsets.UTF_8));
+        Extrato resultado = useCase.executar(1L, 1L, "extrato.pdf", PDF_VALIDO);
 
         // As transações só nascem no callback da automação.
         assertThat(resultado.getStatus()).isEqualTo(StatusExtrato.na_fila);
@@ -175,7 +178,7 @@ class ImportarExtratoUseCaseTest {
         when(extratoRepository.buscarPorHash(anyString()))
                 .thenReturn(Optional.of(new Extrato(1L, "USR001", 1L, "CTA001", "old.pdf", "uuid", "hash")));
 
-        assertThatThrownBy(() -> useCase.registrarParaAutomacao(1L, 1L, "extrato.pdf", CSV_VALIDO))
+        assertThatThrownBy(() -> useCase.registrarParaAutomacao(1L, 1L, "extrato.pdf", PDF_VALIDO))
                 .isInstanceOf(ExtratoInvalidoException.class)
                 .hasMessageContaining("duplicado");
 
@@ -238,5 +241,29 @@ class ImportarExtratoUseCaseTest {
                 .isInstanceOf(CategoriaInvalidaException.class);
 
         verify(transacaoRepository, never()).salvar(any());
+    }
+
+    @Test
+    void executar_deveRecusarArquivoCujoConteudoNaoEPdf() {
+        when(contaRepository.buscarPorId(1L)).thenReturn(Optional.of(contaValida()));
+        byte[] executavelRenomeado = new byte[]{0x4D, 0x5A, 0x00, 0x01, 0x02};
+
+        assertThatThrownBy(() -> useCase.executar(1L, 1L, "extrato.pdf", executavelRenomeado))
+                .isInstanceOf(ExtratoInvalidoException.class)
+                .hasMessageContaining("não corresponde");
+
+        verify(armazenamento, never()).salvar(anyString(), anyString(), any());
+        verify(extratoRepository, never()).salvar(any());
+    }
+
+    @Test
+    void registrarParaAutomacao_deveRecusarCsvBinario() {
+        when(contaRepository.buscarPorId(1L)).thenReturn(Optional.of(contaValida()));
+        byte[] binario = new byte[]{0x01, 0x00, 0x02, 0x00};
+
+        assertThatThrownBy(() -> useCase.registrarParaAutomacao(1L, 1L, "extrato.csv", binario))
+                .isInstanceOf(ExtratoInvalidoException.class)
+                .hasMessageContaining("não corresponde");
+        verify(armazenamento, never()).salvar(anyString(), anyString(), any());
     }
 }

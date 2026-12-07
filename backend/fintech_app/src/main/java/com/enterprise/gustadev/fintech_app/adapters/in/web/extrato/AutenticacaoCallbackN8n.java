@@ -21,8 +21,11 @@ import java.util.HexFormat;
  * callback, a assinatura HMAC-SHA256 do corpo bruto ({@code X-N8N-Signature:
  * sha256=<hex>}), que garante que o payload não foi adulterado no caminho.
  *
- * <p>Quando os segredos não estão configurados (dev na máquina do desenvolvedor), a
- * verificação correspondente é pulada com um aviso no log — nunca silenciosamente.
+ * <p><b>Fail-closed:</b> sem {@code n8n.internal-api-key} configurada, TODAS as chamadas da
+ * automação são recusadas (antes elas passavam sem autenticação, o que deixava qualquer
+ * pessoa que alcançasse a API subir extrato na conta de qualquer usuário). A assinatura
+ * HMAC do callback é obrigatória quando {@code n8n.callback-secret} está configurado ou
+ * quando {@code n8n.exigir-assinatura=true} (padrão em hml/prd).
  */
 @Component
 public class AutenticacaoCallbackN8n {
@@ -30,19 +33,31 @@ public class AutenticacaoCallbackN8n {
     private static final Logger log = LoggerFactory.getLogger(AutenticacaoCallbackN8n.class);
     private static final String PREFIXO_ASSINATURA = "sha256=";
 
+    /** Chave mais curta que isso é tratada como não configurada (fácil de adivinhar). */
+    static final int TAMANHO_MINIMO_CHAVE = 16;
+
     private final String internalApiKey;
     private final String callbackSecret;
+    private final boolean exigirAssinatura;
 
     public AutenticacaoCallbackN8n(@Value("${n8n.internal-api-key:}") String internalApiKey,
-                                    @Value("${n8n.callback-secret:}") String callbackSecret) {
+                                    @Value("${n8n.callback-secret:}") String callbackSecret,
+                                    @Value("${n8n.exigir-assinatura:false}") boolean exigirAssinatura) {
         this.internalApiKey = internalApiKey;
         this.callbackSecret = callbackSecret;
+        this.exigirAssinatura = exigirAssinatura;
+        if (!chaveConfigurada()) {
+            log.warn("n8n.internal-api-key ausente ou com menos de {} caracteres — as rotas da automação (N8N) "
+                    + "vão recusar todas as chamadas até INTERNAL_API_KEY ser configurada", TAMANHO_MINIMO_CHAVE);
+        }
+        if (exigirAssinatura && (callbackSecret == null || callbackSecret.isBlank())) {
+            log.warn("n8n.exigir-assinatura=true sem n8n.callback-secret — todos os callbacks serão recusados");
+        }
     }
 
     public void exigirChaveInterna(String chaveRecebida) {
-        if (internalApiKey == null || internalApiKey.isBlank()) {
-            log.warn("n8n.internal-api-key não configurada — chamadas da automação não estão sendo autenticadas");
-            return;
+        if (!chaveConfigurada()) {
+            throw new CredenciaisInvalidasException("Integração com a automação não configurada");
         }
         if (!iguais(internalApiKey, chaveRecebida)) {
             throw new CredenciaisInvalidasException("Chave interna inválida");
@@ -51,6 +66,9 @@ public class AutenticacaoCallbackN8n {
 
     public void exigirAssinatura(String corpoBruto, String assinaturaRecebida) {
         if (callbackSecret == null || callbackSecret.isBlank()) {
+            if (exigirAssinatura) {
+                throw new CredenciaisInvalidasException("Assinatura do callback obrigatória, mas o segredo não está configurado");
+            }
             log.warn("n8n.callback-secret não configurado — assinatura do callback não está sendo verificada");
             return;
         }
@@ -61,6 +79,10 @@ public class AutenticacaoCallbackN8n {
         if (!iguais(esperada, assinaturaRecebida.substring(PREFIXO_ASSINATURA.length()))) {
             throw new CredenciaisInvalidasException("Assinatura do callback não confere");
         }
+    }
+
+    private boolean chaveConfigurada() {
+        return internalApiKey != null && internalApiKey.trim().length() >= TAMANHO_MINIMO_CHAVE;
     }
 
     private String hmacSha256(String corpo) {

@@ -42,7 +42,8 @@ export function AlterarSenhaModal({ open, onOpenChange, usuarioId }: AlterarSenh
 
   const erroConfirmar = touched && novaSenha !== confirmar;
   const erroFraca = touched && senhaInfo.level === "weak";
-  const valido = senhaAtual.length > 0 && novaSenha === confirmar && senhaInfo.level !== "weak";
+  // Mesmo mínimo do backend (PoliticaSenha): 8 caracteres.
+  const valido = senhaAtual.length > 0 && novaSenha.length >= 8 && novaSenha === confirmar && senhaInfo.level !== "weak";
 
   const { mutate: salvar, isPending } = useMutation({
     mutationFn: () => usuarioService.alterarSenha(usuarioId, { senhaAtual, novaSenha }),

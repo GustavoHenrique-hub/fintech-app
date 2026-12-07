@@ -1,5 +1,13 @@
 package com.enterprise.gustadev.fintech_app.adapters.in.web.transacao;
 
+import org.springframework.web.bind.annotation.RequestHeader;
+import jakarta.servlet.http.HttpServletRequest;
+import com.enterprise.gustadev.fintech_app.domain.shared.enums.AcaoAuditoria;
+import com.enterprise.gustadev.fintech_app.adapters.in.web.seguranca.RegistroAuditoria;
+import com.enterprise.gustadev.fintech_app.adapters.in.web.seguranca.IdempotenciaRequisicoes;
+import org.springframework.web.bind.annotation.RequestAttribute;
+import com.enterprise.gustadev.fintech_app.domain.auth.model.SessaoToken;
+import com.enterprise.gustadev.fintech_app.adapters.in.web.seguranca.ControleAcesso;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.transacao.dto.EstornarTransacaoRequestDTO;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.transacao.dto.ResumoPeriodoResponseDTO;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.transacao.dto.RevisarLoteRequestDTO;
@@ -35,6 +43,10 @@ import java.util.List;
 @RequestMapping("/transacoes")
 public class TransacaoController {
 
+    private final ControleAcesso controleAcesso;
+    private final IdempotenciaRequisicoes idempotencia;
+    private final RegistroAuditoria auditoria;
+
     private final CriarTransacaoUseCase criarUseCase;
     private final ListarTransacoesUseCase listarUseCase;
     private final BuscarTransacaoUseCase buscarUseCase;
@@ -49,7 +61,13 @@ public class TransacaoController {
                                EstornarTransacaoUseCase estornarUseCase,
                                BuscarResumoPeriodoUseCase resumoPeriodoUseCase,
                                ConfirmarRevisaoTransacaoUseCase confirmarRevisaoUseCase,
-                               DesfazerRevisaoTransacaoUseCase desfazerRevisaoUseCase) {
+                               DesfazerRevisaoTransacaoUseCase desfazerRevisaoUseCase,
+            ControleAcesso controleAcesso,
+            IdempotenciaRequisicoes idempotencia,
+            RegistroAuditoria auditoria) {
+        this.controleAcesso = controleAcesso;
+        this.idempotencia = idempotencia;
+        this.auditoria = auditoria;
         this.desfazerRevisaoUseCase = desfazerRevisaoUseCase;
         this.criarUseCase = criarUseCase;
         this.listarUseCase = listarUseCase;
@@ -65,7 +83,19 @@ public class TransacaoController {
             @ApiResponse(responseCode = "400", description = "Dados inválidos na requisição")
     })
     @PostMapping
-    public ResponseEntity<TransacaoResponseDTO> criar(@Valid @RequestBody TransacaoRequestDTO dto) {
+    public ResponseEntity<TransacaoResponseDTO> criar(
+            @Valid @RequestBody TransacaoRequestDTO dto,
+            @RequestAttribute("sessaoToken") SessaoToken sessao,
+            @Parameter(description = "Chave única por tentativa (UUID). Reenvio com a mesma chave devolve a mesma "
+                    + "transação em vez de lançar o valor de novo.")
+            @RequestHeader(value = IdempotenciaRequisicoes.HEADER, required = false) String idempotencyKey) {
+        controleAcesso.exigirConta(sessao, dto.contaId(), dto.contaCode());
+        TransacaoResponseDTO response = idempotencia.executar(sessao.getIdUsuario(), idempotencyKey,
+                () -> criarTransacao(dto));
+        return ResponseEntity.created(URI.create("/transacoes/" + response.id() + "/" + response.code())).body(response);
+    }
+
+    private TransacaoResponseDTO criarTransacao(TransacaoRequestDTO dto) {
         ContaFinanceira conta = new ContaFinanceira(dto.contaId(), dto.contaCode());
         Transacao transacao = new Transacao(
                 conta,
@@ -77,15 +107,16 @@ public class TransacaoController {
         transacao.setDescricao(dto.descricao());
         transacao.setEstabelecimento(dto.estabelecimento());
         transacao.setObservacao(dto.observacao());
-        TransacaoResponseDTO response = TransacaoResponseDTO.fromDomain(criarUseCase.executar(transacao));
-        return ResponseEntity.created(URI.create("/transacoes/" + response.id() + "/" + response.code())).body(response);
+        return TransacaoResponseDTO.fromDomain(criarUseCase.executar(transacao));
     }
 
     @Operation(summary = "Listar transações do usuário", description = "Retorna todas as transações de um usuário, independente da conta.")
     @ApiResponse(responseCode = "200", description = "Lista de transações retornada com sucesso")
     @GetMapping("/usuario/{usuarioId}")
     public ResponseEntity<List<TransacaoResponseDTO>> listarPorUsuario(
-            @Parameter(description = "ID do usuário") @PathVariable Long usuarioId) {
+            @Parameter(description = "ID do usuário") @PathVariable Long usuarioId,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirProprioUsuario(sessao, usuarioId);
         return ResponseEntity.ok(listarUseCase.executarPorUsuario(usuarioId).stream()
                 .map(TransacaoResponseDTO::fromDomain).toList());
     }
@@ -94,7 +125,9 @@ public class TransacaoController {
     @ApiResponse(responseCode = "200", description = "Lista de transações retornada com sucesso")
     @GetMapping("/conta/{contaId}")
     public ResponseEntity<List<TransacaoResponseDTO>> listarPorConta(
-            @Parameter(description = "ID da conta") @PathVariable Long contaId) {
+            @Parameter(description = "ID da conta") @PathVariable Long contaId,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirConta(sessao, contaId);
         return ResponseEntity.ok(listarUseCase.executarPorConta(contaId).stream()
                 .map(TransacaoResponseDTO::fromDomain).toList());
     }
@@ -103,7 +136,9 @@ public class TransacaoController {
     @ApiResponse(responseCode = "200", description = "Lista de transações retornada com sucesso")
     @GetMapping("/extrato/{extratoId}")
     public ResponseEntity<List<TransacaoResponseDTO>> listarPorExtrato(
-            @Parameter(description = "ID do extrato") @PathVariable Long extratoId) {
+            @Parameter(description = "ID do extrato") @PathVariable Long extratoId,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirExtrato(sessao, extratoId);
         return ResponseEntity.ok(listarUseCase.executarPorExtrato(extratoId).stream()
                 .map(TransacaoResponseDTO::fromDomain).toList());
     }
@@ -117,7 +152,9 @@ public class TransacaoController {
     @GetMapping("/{id_transacoes}/{transacoes_code}")
     public ResponseEntity<TransacaoResponseDTO> buscarPorId(
             @Parameter(description = "ID da transação (id_transacoes)") @PathVariable("id_transacoes") Long idTransacoes,
-            @Parameter(description = "Código alfanumérico de 6 caracteres (transacoes_code)") @PathVariable("transacoes_code") String transacoesCode) {
+            @Parameter(description = "Código alfanumérico de 6 caracteres (transacoes_code)") @PathVariable("transacoes_code") String transacoesCode,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirTransacao(sessao, idTransacoes, transacoesCode);
         return ResponseEntity.ok(TransacaoResponseDTO.fromDomain(buscarUseCase.executar(idTransacoes, transacoesCode)));
     }
 
@@ -132,10 +169,16 @@ public class TransacaoController {
     public ResponseEntity<TransacaoResponseDTO> estornar(
             @Parameter(description = "ID da transação (id_transacoes)") @PathVariable("id_transacoes") Long idTransacoes,
             @Parameter(description = "Código alfanumérico de 6 caracteres (transacoes_code)") @PathVariable("transacoes_code") String transacoesCode,
-            @Valid @RequestBody EstornarTransacaoRequestDTO dto) {
+            @Valid @RequestBody EstornarTransacaoRequestDTO dto,
+            @RequestAttribute("sessaoToken") SessaoToken sessao,
+            HttpServletRequest request) {
+        controleAcesso.exigirTransacao(sessao, idTransacoes, transacoesCode);
+        controleAcesso.exigirConta(sessao, dto.contaId(), dto.contaCode());
         Transacao estornada = estornarUseCase.executar(
                 idTransacoes, transacoesCode,
                 dto.contaId(), dto.contaCode());
+        auditoria.registrar(sessao.getIdUsuario(), sessao.getUsuarioCode(), "transacao", idTransacoes,
+                AcaoAuditoria.CANCEL, "estorno id=" + estornada.getId(), request);
         return ResponseEntity.ok(TransacaoResponseDTO.fromDomain(estornada));
     }
 
@@ -154,7 +197,9 @@ public class TransacaoController {
     public ResponseEntity<TransacaoResponseDTO> revisar(
             @Parameter(description = "ID da transação (id_transacoes)") @PathVariable("id_transacoes") Long idTransacoes,
             @Parameter(description = "Código alfanumérico de 6 caracteres (transacoes_code)") @PathVariable("transacoes_code") String transacoesCode,
-            @RequestBody(required = false) RevisarTransacaoRequestDTO dto) {
+            @RequestBody(required = false) RevisarTransacaoRequestDTO dto,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirTransacao(sessao, idTransacoes, transacoesCode);
         Transacao revisada = dto == null
                 ? confirmarRevisaoUseCase.executar(idTransacoes, transacoesCode)
                 : confirmarRevisaoUseCase.executar(idTransacoes, transacoesCode,
@@ -167,7 +212,10 @@ public class TransacaoController {
                     "não interrompem os demais: voltam em 'falhas' com a mensagem do erro.")
     @ApiResponse(responseCode = "200", description = "Lote processado (veja 'revisadas' e 'falhas')")
     @PostMapping("/revisar-lote")
-    public ResponseEntity<RevisarLoteResponseDTO> revisarLote(@Valid @RequestBody RevisarLoteRequestDTO dto) {
+    public ResponseEntity<RevisarLoteResponseDTO> revisarLote(@Valid @RequestBody RevisarLoteRequestDTO dto,
+                                                              @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        // Todos os itens precisam ser do usuário: um único ID alheio derruba o lote inteiro (404).
+        dto.itens().forEach(item -> controleAcesso.exigirTransacao(sessao, item.id(), item.code()));
         return ResponseEntity.ok(RevisarLoteResponseDTO.fromDomain(confirmarRevisaoUseCase.executarLote(
                 dto.itens().stream().map(RevisarLoteRequestDTO.Item::toDomain).toList())));
     }
@@ -184,7 +232,9 @@ public class TransacaoController {
     @PatchMapping("/{id_transacoes}/{transacoes_code}/desfazer-revisao")
     public ResponseEntity<TransacaoResponseDTO> desfazerRevisao(
             @Parameter(description = "ID da transação (id_transacoes)") @PathVariable("id_transacoes") Long idTransacoes,
-            @Parameter(description = "Código alfanumérico de 6 caracteres (transacoes_code)") @PathVariable("transacoes_code") String transacoesCode) {
+            @Parameter(description = "Código alfanumérico de 6 caracteres (transacoes_code)") @PathVariable("transacoes_code") String transacoesCode,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirTransacao(sessao, idTransacoes, transacoesCode);
         return ResponseEntity.ok(TransacaoResponseDTO.fromDomain(
                 desfazerRevisaoUseCase.executar(idTransacoes, transacoesCode)));
     }
@@ -200,7 +250,10 @@ public class TransacaoController {
             @Parameter(description = "ID da conta") @RequestParam Long contaId,
             @Parameter(description = "Código da conta") @RequestParam String contaCode,
             @Parameter(description = "Início do período (inclusive)") @RequestParam LocalDate inicio,
-            @Parameter(description = "Fim do período (inclusive)") @RequestParam LocalDate fim) {
+            @Parameter(description = "Fim do período (inclusive)") @RequestParam LocalDate fim,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirProprioUsuario(sessao, usuarioId);
+        controleAcesso.exigirConta(sessao, contaId, contaCode);
         return ResponseEntity.ok(ResumoPeriodoResponseDTO.fromDomain(
                 resumoPeriodoUseCase.executar(usuarioId, usuarioCode, contaId, contaCode, inicio, fim)));
     }

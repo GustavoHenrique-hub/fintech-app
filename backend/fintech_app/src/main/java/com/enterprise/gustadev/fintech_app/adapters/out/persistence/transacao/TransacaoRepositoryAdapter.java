@@ -2,6 +2,7 @@ package com.enterprise.gustadev.fintech_app.adapters.out.persistence.transacao;
 
 import com.enterprise.gustadev.fintech_app.adapters.out.persistence.categoria.CategoriaEntity;
 import com.enterprise.gustadev.fintech_app.adapters.out.persistence.contafinanceira.ContaFinanceiraEntity;
+import com.enterprise.gustadev.fintech_app.adapters.out.persistence.shared.TravaPessimista;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.StatusRevisaoTransacao;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.TipoCategoria;
 import com.enterprise.gustadev.fintech_app.domain.transacao.model.ResumoPeriodo;
@@ -63,18 +64,24 @@ public class TransacaoRepositoryAdapter implements TransacaoRepositoryPort {
 
     @Override
     public Optional<Transacao> buscarPorId(Long id) {
-        return jpaRepository.findById(id).map(TransacaoEntity::toDomain);
+        return jpaRepository.findById(id)
+                .map(e -> TravaPessimista.travar(entityManager, e))
+                .map(TransacaoEntity::toDomain);
     }
 
     @Override
     public Optional<Transacao> buscarPorIdECode(Long id, String code) {
-        return jpaRepository.findByIdAndCode(id, code).map(TransacaoEntity::toDomain);
+        return jpaRepository.findByIdAndCode(id, code)
+                .map(e -> TravaPessimista.travar(entityManager, e))
+                .map(TransacaoEntity::toDomain);
     }
 
     @Override
     public Optional<Transacao> buscarTransacao(Long id, String code, Long contaId, String contaCode) {
         return jpaRepository
                 .buscarParaEstorno(id, code, contaId, contaCode)
+                // Estorno: trava a linha para que dois pedidos simultâneos não estornem duas vezes.
+                .map(e -> TravaPessimista.travar(entityManager, e))
                 .map(TransacaoEntity::toDomain);
     }
 

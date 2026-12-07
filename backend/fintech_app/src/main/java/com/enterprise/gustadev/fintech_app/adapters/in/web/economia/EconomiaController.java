@@ -1,5 +1,8 @@
 package com.enterprise.gustadev.fintech_app.adapters.in.web.economia;
 
+import org.springframework.web.bind.annotation.RequestAttribute;
+import com.enterprise.gustadev.fintech_app.domain.auth.model.SessaoToken;
+import com.enterprise.gustadev.fintech_app.adapters.in.web.seguranca.ControleAcesso;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.economia.dto.EconomiaRequestDTO;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.economia.dto.MovimentacaoEconomiaResponseDTO;
 import com.enterprise.gustadev.fintech_app.application.economia.usecase.ListarMovimentacoesEconomiaUseCase;
@@ -33,11 +36,15 @@ import java.util.List;
 @RequestMapping("/contas/{id_contas}/{contas_code}/economias")
 public class EconomiaController {
 
+    private final ControleAcesso controleAcesso;
+
     private final RegistrarMovimentacaoEconomiaUseCase registrarUseCase;
     private final ListarMovimentacoesEconomiaUseCase listarUseCase;
 
     public EconomiaController(RegistrarMovimentacaoEconomiaUseCase registrarUseCase,
-                               ListarMovimentacoesEconomiaUseCase listarUseCase) {
+                               ListarMovimentacoesEconomiaUseCase listarUseCase,
+            ControleAcesso controleAcesso) {
+        this.controleAcesso = controleAcesso;
         this.registrarUseCase = registrarUseCase;
         this.listarUseCase = listarUseCase;
     }
@@ -54,7 +61,9 @@ public class EconomiaController {
     public ResponseEntity<MovimentacaoEconomiaResponseDTO> aportar(
             @Parameter(description = "ID da conta (id_contas)") @PathVariable("id_contas") Long idContas,
             @Parameter(description = "Código alfanumérico de 6 caracteres (contas_code)") @PathVariable("contas_code") String contasCode,
-            @Valid @RequestBody EconomiaRequestDTO dto) {
+            @Valid @RequestBody EconomiaRequestDTO dto,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirConta(sessao, idContas, contasCode);
         MovimentacaoEconomia mov = registrarUseCase.executar(
                 idContas, contasCode, TipoMovimentacaoEconomia.APORTE, dto.valor(), dto.descricao());
         MovimentacaoEconomiaResponseDTO response = MovimentacaoEconomiaResponseDTO.fromDomain(mov);
@@ -74,7 +83,9 @@ public class EconomiaController {
     public ResponseEntity<MovimentacaoEconomiaResponseDTO> resgatar(
             @Parameter(description = "ID da conta (id_contas)") @PathVariable("id_contas") Long idContas,
             @Parameter(description = "Código alfanumérico de 6 caracteres (contas_code)") @PathVariable("contas_code") String contasCode,
-            @Valid @RequestBody EconomiaRequestDTO dto) {
+            @Valid @RequestBody EconomiaRequestDTO dto,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirConta(sessao, idContas, contasCode);
         MovimentacaoEconomia mov = registrarUseCase.executar(
                 idContas, contasCode, TipoMovimentacaoEconomia.RESGATE, dto.valor(), dto.descricao());
         MovimentacaoEconomiaResponseDTO response = MovimentacaoEconomiaResponseDTO.fromDomain(mov);
@@ -88,7 +99,9 @@ public class EconomiaController {
     @GetMapping
     public ResponseEntity<List<MovimentacaoEconomiaResponseDTO>> listar(
             @Parameter(description = "ID da conta (id_contas)") @PathVariable("id_contas") Long idContas,
-            @Parameter(description = "Código alfanumérico de 6 caracteres (contas_code)") @PathVariable("contas_code") String contasCode) {
+            @Parameter(description = "Código alfanumérico de 6 caracteres (contas_code)") @PathVariable("contas_code") String contasCode,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirConta(sessao, idContas, contasCode);
         List<MovimentacaoEconomiaResponseDTO> response = listarUseCase.executar(idContas).stream()
                 .map(MovimentacaoEconomiaResponseDTO::fromDomain).toList();
         return ResponseEntity.ok(response);

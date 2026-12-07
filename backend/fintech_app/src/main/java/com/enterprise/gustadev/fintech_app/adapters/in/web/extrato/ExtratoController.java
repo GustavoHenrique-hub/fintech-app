@@ -1,5 +1,8 @@
 package com.enterprise.gustadev.fintech_app.adapters.in.web.extrato;
 
+import org.springframework.web.bind.annotation.RequestAttribute;
+import com.enterprise.gustadev.fintech_app.domain.auth.model.SessaoToken;
+import com.enterprise.gustadev.fintech_app.adapters.in.web.seguranca.ControleAcesso;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.extrato.dto.AtualizarStatusExtratoRequestDTO;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.extrato.dto.CallbackExtratoRequestDTO;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.extrato.dto.ExtratoRequestDTO;
@@ -44,6 +47,8 @@ import java.util.List;
 @RequestMapping("/extratos")
 public class ExtratoController {
 
+    private final ControleAcesso controleAcesso;
+
     private final CriarExtratoUseCase criarUseCase;
     private final ImportarExtratoUseCase importarUseCase;
     private final ListarExtratosUseCase listarUseCase;
@@ -66,7 +71,9 @@ public class ExtratoController {
                               ReenviarExtratoUseCase reenviarUseCase,
                               CancelarProcessamentoExtratoUseCase cancelarUseCase,
                               AutenticacaoCallbackN8n autenticacaoCallback,
-                              ObjectMapper objectMapper) {
+                              ObjectMapper objectMapper,
+            ControleAcesso controleAcesso) {
+        this.controleAcesso = controleAcesso;
         this.criarUseCase = criarUseCase;
         this.importarUseCase = importarUseCase;
         this.listarUseCase = listarUseCase;
@@ -100,13 +107,17 @@ public class ExtratoController {
             @RequestParam("arquivo") MultipartFile arquivo,
             @Parameter(description = "true = só registra o extrato para a automação processar (uso interno do N8N)")
             @RequestParam(defaultValue = "false") boolean assincrono,
-            @RequestHeader(value = "X-Internal-Api-Key", required = false) String chaveInterna) {
+            @RequestHeader(value = "X-Internal-Api-Key", required = false) String chaveInterna,
+            @RequestAttribute(value = "sessaoToken", required = false) SessaoToken sessao) {
         // Quem manda a chave interna é a automação, que não passa pelo SessaoTokenFilter:
         // a chave é sempre conferida e a chamada sempre segue pelo modo assíncrono —
         // nunca um upload síncrono sem sessão de usuário.
         boolean viaAutomacao = assincrono || chaveInterna != null;
         if (viaAutomacao) {
             autenticacaoCallback.exigirChaveInterna(chaveInterna);
+        } else {
+            // Upload pelo app: o extrato só pode ir para o próprio usuário logado.
+            controleAcesso.exigirProprioUsuario(sessao, usuarioId);
         }
 
         byte[] conteudo;
@@ -117,6 +128,9 @@ public class ExtratoController {
         }
         if (arquivo.getOriginalFilename() == null || arquivo.getOriginalFilename().isBlank()) {
             throw new ExtratoInvalidoException("Nome do arquivo é obrigatório");
+        }
+        if (arquivo.getOriginalFilename().length() > 255) {
+            throw new ExtratoInvalidoException("Nome do arquivo muito longo (máximo de 255 caracteres)");
         }
 
         if (viaAutomacao) {
@@ -176,7 +190,7 @@ public class ExtratoController {
         try {
             dto = objectMapper.readValue(corpoBruto, CallbackExtratoRequestDTO.class);
         } catch (JacksonException e) {
-            throw new ExtratoInvalidoException("Payload do callback inválido: " + e.getMessage());
+            throw new ExtratoInvalidoException("Payload do callback inválido");
         }
 
         return ResponseEntity.ok(ExtratoResponseDTO.fromDomain(
@@ -189,7 +203,10 @@ public class ExtratoController {
             @ApiResponse(responseCode = "400", description = "Dados inválidos na requisição")
     })
     @PostMapping
-    public ResponseEntity<ExtratoResponseDTO> criar(@Valid @RequestBody ExtratoRequestDTO dto) {
+    public ResponseEntity<ExtratoResponseDTO> criar(@Valid @RequestBody ExtratoRequestDTO dto,
+                                                    @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirProprioUsuario(sessao, dto.usuarioId());
+        controleAcesso.exigirConta(sessao, dto.contaId());
         ExtratoResponseDTO response = ExtratoResponseDTO.fromDomain(
                 criarUseCase.executar(dto.usuarioId(), dto.contaId(),
                         dto.arquivoNome(), dto.arquivoUuid(), dto.hashArquivo()));
@@ -200,7 +217,9 @@ public class ExtratoController {
     @ApiResponse(responseCode = "200", description = "Lista de extratos retornada com sucesso")
     @GetMapping("/usuario/{usuarioId}")
     public ResponseEntity<List<ExtratoResponseDTO>> listarPorUsuario(
-            @Parameter(description = "ID do usuário") @PathVariable Long usuarioId) {
+            @Parameter(description = "ID do usuário") @PathVariable Long usuarioId,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirProprioUsuario(sessao, usuarioId);
         return ResponseEntity.ok(listarUseCase.executar(usuarioId).stream()
                 .map(ExtratoResponseDTO::fromDomain).toList());
     }
@@ -214,7 +233,9 @@ public class ExtratoController {
     @PatchMapping("/{id_extratos}/{extratos_code}/remover")
     public ResponseEntity<ExtratoResponseDTO> remover(
             @Parameter(description = "ID do extrato (id_extratos)") @PathVariable("id_extratos") Long idExtratos,
-            @Parameter(description = "Código alfanumérico de 6 caracteres (extratos_code)") @PathVariable("extratos_code") String extratosCode) {
+            @Parameter(description = "Código alfanumérico de 6 caracteres (extratos_code)") @PathVariable("extratos_code") String extratosCode,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirExtrato(sessao, idExtratos, extratosCode);
         return ResponseEntity.ok(ExtratoResponseDTO.fromDomain(removerUseCase.executar(idExtratos, extratosCode)));
     }
 
@@ -230,7 +251,9 @@ public class ExtratoController {
     @PostMapping("/{id_extratos}/{extratos_code}/reenviar")
     public ResponseEntity<ExtratoResponseDTO> reenviar(
             @Parameter(description = "ID do extrato (id_extratos)") @PathVariable("id_extratos") Long idExtratos,
-            @Parameter(description = "Código alfanumérico de 6 caracteres (extratos_code)") @PathVariable("extratos_code") String extratosCode) {
+            @Parameter(description = "Código alfanumérico de 6 caracteres (extratos_code)") @PathVariable("extratos_code") String extratosCode,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirExtrato(sessao, idExtratos, extratosCode);
         return ResponseEntity.ok(ExtratoResponseDTO.fromDomain(reenviarUseCase.executar(idExtratos, extratosCode)));
     }
 
@@ -245,7 +268,9 @@ public class ExtratoController {
     @PatchMapping("/{id_extratos}/{extratos_code}/cancelar")
     public ResponseEntity<ExtratoResponseDTO> cancelar(
             @Parameter(description = "ID do extrato (id_extratos)") @PathVariable("id_extratos") Long idExtratos,
-            @Parameter(description = "Código alfanumérico de 6 caracteres (extratos_code)") @PathVariable("extratos_code") String extratosCode) {
+            @Parameter(description = "Código alfanumérico de 6 caracteres (extratos_code)") @PathVariable("extratos_code") String extratosCode,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirExtrato(sessao, idExtratos, extratosCode);
         return ResponseEntity.ok(ExtratoResponseDTO.fromDomain(cancelarUseCase.executar(idExtratos, extratosCode)));
     }
 
@@ -258,7 +283,9 @@ public class ExtratoController {
     @GetMapping("/{id_extratos}/{extratos_code}")
     public ResponseEntity<ExtratoResponseDTO> buscarPorId(
             @Parameter(description = "ID do extrato (id_extratos)") @PathVariable("id_extratos") Long idExtratos,
-            @Parameter(description = "Código alfanumérico de 6 caracteres (extratos_code)") @PathVariable("extratos_code") String extratosCode) {
+            @Parameter(description = "Código alfanumérico de 6 caracteres (extratos_code)") @PathVariable("extratos_code") String extratosCode,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirExtrato(sessao, idExtratos, extratosCode);
         return ResponseEntity.ok(ExtratoResponseDTO.fromDomain(buscarUseCase.executar(idExtratos, extratosCode)));
     }
 }
