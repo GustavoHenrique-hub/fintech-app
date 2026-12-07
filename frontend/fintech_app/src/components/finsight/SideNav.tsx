@@ -38,7 +38,7 @@ export const SideNav = ({ active, onChange, onAdd }: SideNavProps) => {
         )}
       >
         <Plus className="h-4 w-4" strokeWidth={2.75} aria-hidden="true" />
-        Nova transação
+        Lançar
       </button>
 
       {/* Itens de navegação */}

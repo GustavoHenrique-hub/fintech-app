@@ -153,7 +153,7 @@ export const ExtratosScreen = () => {
                 {contaAtual?.banco && !loadingContas && <> · conta {contaAtual.banco}</>}
               </p>
               <Button className="mt-1 w-full max-w-[260px]" leftIcon={FileText} loading={isPending} onClick={() => inputRef.current?.click()}>
-                Escolher arquivo
+                Importar extrato
               </Button>
               <input
                 ref={inputRef}
@@ -202,7 +202,12 @@ export const ExtratosScreen = () => {
                 <EmptyState
                   icon={Inbox}
                   title="Nenhum extrato importado ainda"
-                  description={<><span className="lg:hidden">Escolha um arquivo acima para começar.</span><span className="hidden lg:inline">Escolha um arquivo ao lado para começar.</span></>}
+                  description="Mande o extrato do seu banco: a IA separa os lançamentos e você só confere."
+                  action={
+                    <Button size="sm" leftIcon={FileText} loading={isPending} onClick={() => inputRef.current?.click()}>
+                      Importar meu primeiro extrato
+                    </Button>
+                  }
                 />
               </div>
             ) : (
@@ -213,7 +218,7 @@ export const ExtratosScreen = () => {
                 >
                   <span>Arquivo importado</span>
                   <span className="text-right">Lançamentos</span>
-                  <span className="text-right">Pendentes</span>
+                  <span className="text-right">Para revisar</span>
                   <span>Status</span>
                 </div>
                 <ul className="divide-y divide-border">
@@ -233,7 +238,7 @@ export const ExtratosScreen = () => {
                             <p className="mt-0.5 text-[12px] text-muted-foreground">
                               <span className="lg:hidden">
                                 {e.totalLancamentos} lançamento(s)
-                                {e.lancamentosPendentes > 0 && ` · ${e.lancamentosPendentes} pendente(s)`}
+                                {e.lancamentosPendentes > 0 && ` · ${e.lancamentosPendentes} para revisar`}
                                 {" · "}
                               </span>
                               <span className="first-letter:uppercase">{formatDataRelativa(e.criadoEm)}</span>

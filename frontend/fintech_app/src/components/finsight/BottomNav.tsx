@@ -70,7 +70,7 @@ export const BottomNav = ({ active, adicionando = false, onChange, onAdd }: Bott
             <button
               type="button"
               onClick={onAdd}
-              aria-label="Nova transação"
+              aria-label="Lançar"
               aria-current={adicionando ? "page" : undefined}
               className={cn(
                 "-mt-7 flex h-14 w-14 items-center justify-center rounded-2xl text-primary-foreground shadow-lg shadow-primary/35 ring-4 ring-card",

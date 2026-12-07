@@ -433,7 +433,7 @@
         "sendBody": true,
         "contentType": "json",
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ number: $('Montar contexto').first().json.numero, text: 'Não consegui registrar esse extrato. Se você já enviou esse mesmo arquivo antes, ele foi recusado como duplicado — confira em Extratos no app.' }) }}"
+        "jsonBody": "={{ JSON.stringify({ number: $('Montar contexto').first().json.numero, text: (() => { const e = JSON.stringify($json.error ?? $json ?? {}).toLowerCase(); if (e.includes('duplicado')) return 'Esse arquivo já foi importado antes. Ele está em Extratos no app, e por lá dá para reprocessar se precisar.'; if (e.includes('contaid')) return 'Para receber extratos, sua conta precisa de um banco vinculado. Vincule em Perfil → Contas vinculadas e mande de novo.'; if (/(^|[^0-9])413([^0-9]|$)/.test(e) || e.includes('too large') || e.includes('10mb')) return 'Esse arquivo passa de 10 MB. Mande um arquivo menor, ou só as páginas do período que você quer.'; if (/(^|[^0-9])(400|415)([^0-9]|$)/.test(e)) return 'Não consegui ler esse arquivo. Mande o extrato em PDF, foto, CSV, TXT ou planilha (XLS/XLSX).'; return 'Tive um problema do nosso lado ao registrar o extrato. Tente de novo em alguns minutos.'; })() }) }}"
       }
     },
     {

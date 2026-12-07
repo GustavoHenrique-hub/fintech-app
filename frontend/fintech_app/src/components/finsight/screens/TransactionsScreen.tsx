@@ -526,7 +526,7 @@ export const TransactionsScreen = ({ onAbrirEstorno, onNavigate }: TransactionsS
               </Button>
               {onAbrirEstorno && (
                 <Button variant="secondary" size="sm" leftIcon={RotateCcw} onClick={onAbrirEstorno}>
-                  Estornos
+                  Estornar
                 </Button>
               )}
             </div>
@@ -590,7 +590,7 @@ export const TransactionsScreen = ({ onAbrirEstorno, onNavigate }: TransactionsS
               </Button>
               {onAbrirEstorno && (
                 <Button variant="secondary" size="sm" leftIcon={RotateCcw} onClick={onAbrirEstorno} className="shrink-0 sm:hidden">
-                  Estornos
+                  Estornar
                 </Button>
               )}
             </div>

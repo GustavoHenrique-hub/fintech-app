@@ -15,6 +15,7 @@ import { BottomNav } from "@/components/finsight/BottomNav";
 import { SideNav } from "@/components/finsight/SideNav";
 import { abaAtiva, type Screen } from "@/components/finsight/navegacao";
 import { OverviewScreen } from "@/components/finsight/screens/OverviewScreen";
+import { NovoLancamentoModal, type DestinoLancamento } from "@/components/finsight/NovoLancamentoModal";
 import { ContaSelecionadaProvider } from "@/context/ContaSelecionadaContext";
 import { SkeletonCard } from "@/components/ui/skeleton";
 
@@ -38,9 +39,22 @@ const CarregandoTela = () => (
 
 const Index = () => {
   const [screen, setScreen] = useState<Screen>("home");
+  const [lancarAberto, setLancarAberto] = useState(false);
+  // true só quando o Perfil foi aberto pela opção "Enviar pelo Telegram ou WhatsApp".
+  const [focarIntegracoes, setFocarIntegracoes] = useState(false);
 
   // Trocar de tela sempre volta ao topo da nova tela (a área rolável é recriada).
-  const navegar = useCallback((destino: Screen) => setScreen(destino), []);
+  const navegar = useCallback((destino: Screen) => {
+    setFocarIntegracoes(false);
+    setScreen(destino);
+  }, []);
+
+  // O "+" abre a folha com as três formas de lançar; cada opção leva a uma tela.
+  const escolherLancamento = useCallback((destino: DestinoLancamento) => {
+    if (destino === "registrar") navegar("add");
+    else if (destino === "importar") navegar("extratos");
+    else { setScreen("profile"); setFocarIntegracoes(true); }
+  }, [navegar]);
 
   return (
     <ContaSelecionadaProvider>
@@ -51,7 +65,7 @@ const Index = () => {
         <SideNav
           active={abaAtiva(screen, "side")}
           onChange={navegar}
-          onAdd={() => navegar("add")}
+          onAdd={() => setLancarAberto(true)}
         />
 
         {/* Coluna principal */}
@@ -71,7 +85,7 @@ const Index = () => {
             {screen === "add" && <AddTransactionScreen />}
             {screen === "estorno" && <EstornoTransacaoScreen onCancelar={() => navegar("payments")} />}
             {screen === "extratos" && <ExtratosScreen />}
-            {screen === "profile" && <ProfileScreen />}
+            {screen === "profile" && <ProfileScreen focarIntegracoes={focarIntegracoes} />}
            </Suspense>
           </main>
 
@@ -80,10 +94,12 @@ const Index = () => {
             active={abaAtiva(screen, "bottom")}
             adicionando={screen === "add"}
             onChange={navegar}
-            onAdd={() => navegar("add")}
+            onAdd={() => setLancarAberto(true)}
           />
         </div>
       </div>
+
+      <NovoLancamentoModal open={lancarAberto} onOpenChange={setLancarAberto} onEscolher={escolherLancamento} />
     </ContaSelecionadaProvider>
   );
 };

@@ -3,7 +3,7 @@
 // Itens sem backend (notificações push, 2FA, exclusão de conta) aparecem como
 // "Em breve" em vez de interruptores que não faziam nada — antes a exclusão
 // mostrava um aviso de e-mail que nunca era enviado.
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
 import {
   Bell, ChevronRight, Languages, Lock, LogOut, Mail,
@@ -74,9 +74,9 @@ function Linha({ icon: Icon, tom = "bg-secondary text-foreground", label, value,
   );
 }
 
-function Grupo({ titulo, nota, children }: { titulo: string; nota?: ReactNode; children: ReactNode }) {
+function Grupo({ titulo, nota, children, id }: { titulo: string; nota?: ReactNode; children: ReactNode; id?: string }) {
   return (
-    <section aria-label={titulo}>
+    <section id={id} aria-label={titulo} className="scroll-mt-4">
       <h2 className="section-label mb-2 px-1">{titulo}</h2>
       <div className="card-soft divide-y divide-border overflow-hidden">{children}</div>
       {nota && <p className="mt-2 px-1 text-[12px] leading-snug text-muted-foreground">{nota}</p>}
@@ -84,7 +84,12 @@ function Grupo({ titulo, nota, children }: { titulo: string; nota?: ReactNode; c
   );
 }
 
-export const ProfileScreen = () => {
+interface ProfileScreenProps {
+  /** Rola até "Integrações" ao abrir (vem do "+" → Enviar pelo Telegram ou WhatsApp). */
+  focarIntegracoes?: boolean;
+}
+
+export const ProfileScreen = ({ focarIntegracoes = false }: ProfileScreenProps) => {
   const [idioma, setIdioma] = useState("pt-BR");
 
   // Modais de edição — um por campo, controlados via estado local.
@@ -97,6 +102,13 @@ export const ProfileScreen = () => {
 
   const { logout } = useAuth();
   const { data: usuario, isLoading: loadingUsuario } = useUsuario();
+
+  // Quem chega pela opção "Enviar pelo Telegram ou WhatsApp" do "+" cai direto
+  // nas integrações, em vez de ter que procurá-las no meio do Perfil.
+  useEffect(() => {
+    if (!focarIntegracoes || !usuario) return;
+    document.getElementById("perfil-integracoes")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [focarIntegracoes, usuario]);
   const { data: contas = [], isLoading: loadingContas } = useContas();
   const { data: consentimentos, isLoading: loadingConsentimentos } = useConsentimentos(usuario?.id);
   const whatsappAtivo = consentimentoAtivo(consentimentos, "bot_whatsapp");
@@ -195,7 +207,7 @@ export const ProfileScreen = () => {
             </Grupo>
 
             <div className="space-y-6">
-              <Grupo titulo="Integrações">
+              <Grupo titulo="Integrações" id="perfil-integracoes">
                 <Linha icon={Send} tom="bg-surface-purple text-primary" label="Telegram"
                   value={usuario.telegramChatId ? "Vinculado" : "Não vinculado"} onClick={() => setTelegramModalAberto(true)} />
                 <Linha icon={MessageCircle} tom="bg-surface-green text-success" label="WhatsApp"
