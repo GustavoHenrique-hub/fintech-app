@@ -612,3 +612,7 @@ ALTER TABLE caixinhas_orcamento
     FOREIGN KEY (categoria_id, categoria_code) REFERENCES categorias (categoria_id, categoria_code);
 
 CREATE INDEX idx_caixinhas_orcamento_usuario ON caixinhas_orcamento (usuario_id, ativa);
+
+-- Metas de economia, débito automático das caixinhas, natureza das categorias e
+-- vínculo das transações: rode em seguida scripts/migracao_metas_e_debito_automatico.sql
+-- (idempotente; serve para banco novo e existente).

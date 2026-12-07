@@ -4,6 +4,7 @@ import com.enterprise.gustadev.fintech_app.adapters.out.persistence.categoria.Ca
 import com.enterprise.gustadev.fintech_app.adapters.out.persistence.contafinanceira.ContaFinanceiraEntity;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.OrigemTransacao;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.StatusRevisaoTransacao;
+import com.enterprise.gustadev.fintech_app.domain.shared.enums.VinculoTransacao;
 import com.enterprise.gustadev.fintech_app.domain.transacao.model.Transacao;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -140,6 +141,16 @@ public class TransacaoEntity {
     @Column(name = "saldo_aplicado", columnDefinition = "BOOLEAN DEFAULT TRUE")
     private Boolean saldoAplicado = true;
 
+    @Enumerated(EnumType.STRING)
+    @Column(length = 25)
+    private VinculoTransacao vinculo;
+
+    @Column(name = "vinculo_id")
+    private Long vinculoId;
+
+    @Column(name = "vinculo_code", length = 6)
+    private String vinculoCode;
+
     /**
      * Mapeia apenas os campos escalares. A associação {@code conta} é gravada pelo adapter
      * com referência gerenciada (EntityManager) para evitar tentar persistir instância
@@ -175,6 +186,9 @@ public class TransacaoEntity {
         entity.extratoId = domain.getExtratoId();
         entity.extratoCode = domain.getExtratoCode();
         entity.saldoAplicado = domain.saldoJaAplicado();
+        entity.vinculo = domain.getVinculo();
+        entity.vinculoId = domain.getVinculoId();
+        entity.vinculoCode = domain.getVinculoCode();
         return entity;
     }
 
@@ -189,6 +203,9 @@ public class TransacaoEntity {
         t.setExtratoId(extratoId);
         t.setExtratoCode(extratoCode);
         t.setSaldoAplicado(saldoAplicado);
+        t.setVinculo(vinculo);
+        t.setVinculoId(vinculoId);
+        t.setVinculoCode(vinculoCode);
         if (categoria != null) {
             t.setCategoriaTipo(categoria.getTipo());
         }

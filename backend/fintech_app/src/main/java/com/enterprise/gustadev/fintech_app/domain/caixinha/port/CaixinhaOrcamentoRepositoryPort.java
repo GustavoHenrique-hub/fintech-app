@@ -10,4 +10,6 @@ public interface CaixinhaOrcamentoRepositoryPort {
     Optional<CaixinhaOrcamento> buscarPorIdECode(Long id, String code);
     /** Todas as caixinhas do usuário, ativas e inativas. */
     List<CaixinhaOrcamento> listarPorUsuario(Long usuarioId);
+    /** Caixinhas ativas com débito automático ligado, de todos os usuários (rotina da meia-noite). */
+    List<CaixinhaOrcamento> listarComDebitoAutomatico();
 }

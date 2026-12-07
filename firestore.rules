@@ -1,0 +1,63 @@
+rules_version = '2';
+
+// =============================================================================
+// FinTech App (FinSight) — Cloud Firestore Security Rules
+// =============================================================================
+//
+// Architecture & Access Model:
+//   ALL reads and writes to this Cloud Firestore database are performed
+//   exclusively by the FinSight Java Spring Boot backend via the Firebase
+//   Admin SDK (`firebase-admin`), using service account credentials.
+//   The Firebase Admin SDK bypasses client Security Rules by design.
+//
+//   No web, mobile, or third-party client accesses Firestore directly via
+//   Firebase Client SDKs. Therefore, ALL client and unauthenticated access
+//   is strictly denied across the entire database (including all root
+//   collections and any nested subcollections).
+//
+// Assumed Collection Inventory (managed exclusively by Spring Boot backend):
+//   - Core & Identity:
+//       * _counters                    (internal sequential ID counters)
+//       * usuarios                     (user profiles, PII, credentials)
+//       * sessoes_token                (authentication/refresh token sessions)
+//       * consentimentos_lgpd          (LGPD consent records)
+//       * codigos_vinculo_telegram     (Telegram bot linking codes)
+//   - Financial Domain:
+//       * bancos                       (supported banks catalog)
+//       * categorias                   (transaction categories)
+//       * categoria_thresholds         (budget alert thresholds per category)
+//       * contas_financeiras           (user financial accounts & balances)
+//       * movimentacoes_economia       (savings/caixinhas movements)
+//       * transacoes                   (financial transactions)
+//       * transacoes_canceladas        (cancelled transactions history)
+//       * motivos_cancelamento         (cancellation reasons catalog)
+//       * snapshots_financeiros        (periodic financial balance snapshots)
+//   - Statements, Classification & Async Jobs:
+//       * extratos                     (imported bank statements)
+//       * parser_versoes               (statement parser version registry)
+//       * aprendizado_classificacao    (per-user transaction classification rules)
+//       * processamento_jobs           (async processing job status/payloads)
+//   - Notifications & Audit:
+//       * notificacoes                 (user notifications & alerts)
+//       * auditoria_eventos            (security & domain audit trail)
+//
+// IMPORTANT:
+//   If direct client SDK access (Web/Mobile) is ever introduced in the future,
+//   do NOT relax the catch-all rule below. Instead, add explicit collection
+//   match blocks with Firebase Auth checks, strict ownership/RBAC enforcement,
+//   immutable field protection, and domain validator functions on both
+//   `create` and `update`.
+// =============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Strict default-deny on all documents and subcollections.
+    // All legitimate traffic originates from the authenticated Spring Boot
+    // backend via the Firebase Admin SDK, which bypasses client rules.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+  }
+}

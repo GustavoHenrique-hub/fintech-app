@@ -3,10 +3,12 @@ package com.enterprise.gustadev.fintech_app.adapters.out.persistence.vinculotele
 import com.enterprise.gustadev.fintech_app.domain.usuario.model.CodigoVinculoTelegram;
 import com.enterprise.gustadev.fintech_app.domain.usuario.ports.CodigoVinculoTelegramRepositoryPort;
 import org.springframework.stereotype.Component;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import java.util.Optional;
 
 @Component
+@ConditionalOnProperty(name = "app.persistence.provider", havingValue = "jpa", matchIfMissing = true)
 public class CodigoVinculoTelegramRepositoryAdapter implements CodigoVinculoTelegramRepositoryPort {
 
     private final CodigoVinculoTelegramJpaRepository jpaRepository;

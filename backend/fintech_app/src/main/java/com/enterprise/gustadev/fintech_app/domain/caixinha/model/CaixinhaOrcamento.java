@@ -38,6 +38,14 @@ public class CaixinhaOrcamento {
     private short mesReferencia;
     private short anoReferencia;
     private boolean ativa;
+    /**
+     * Gasto fixo: no dia {@code diaDebito}, se o gasto do mês ainda não apareceu, a rotina da
+     * meia-noite lança o valor planejado. Só vale para categoria de natureza FIXO.
+     */
+    private boolean debitoAutomatico;
+    private Short diaDebito;
+    /** Última competência ("2026-12") já tratada pela rotina, lançando ou não. Evita lançar duas vezes. */
+    private String ultimaCompetenciaDebito;
     private OffsetDateTime criadoEm;
     private OffsetDateTime atualizadoEm;
 
@@ -94,6 +102,29 @@ public class CaixinhaOrcamento {
         if (anoReferencia < 2000 || anoReferencia > 2100) {
             throw new CaixinhaInvalidaException("Ano de referência inválido");
         }
+        if (debitoAutomatico && (diaDebito == null || diaDebito < 1 || diaDebito > 28)) {
+            throw new CaixinhaInvalidaException("Dia do débito automático deve estar entre 1 e 28");
+        }
+    }
+
+    /** Liga ou desliga o débito automático. Desligado, o dia é descartado. */
+    public void configurarDebito(boolean debitoAutomatico, Short diaDebito) {
+        this.debitoAutomatico = debitoAutomatico;
+        this.diaDebito = debitoAutomatico ? diaDebito : null;
+    }
+
+    /** {@code true} quando a rotina deve olhar esta caixinha no dia informado. */
+    public boolean debitoPendenteEm(java.time.LocalDate hoje) {
+        if (!debitoAutomatico || diaDebito == null) return false;
+        YearMonth competencia = YearMonth.from(hoje);
+        if (!valeNoMes(competencia)) return false;
+        if (competencia.toString().equals(ultimaCompetenciaDebito)) return false;
+        return hoje.getDayOfMonth() >= diaDebito;
+    }
+
+    public void marcarDebitoProcessado(YearMonth competencia) {
+        this.ultimaCompetenciaDebito = competencia.toString();
+        this.atualizadoEm = OffsetDateTime.now();
     }
 
     public YearMonth inicioVigencia() {

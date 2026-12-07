@@ -43,8 +43,23 @@ public record CaixinhaRequestDTO(
         @NotNull @Min(2000) @Max(2100) Integer anoReferencia,
 
         @Schema(description = "Só na atualização: false desativa, true reativa. Padrão: true.", example = "true")
-        Boolean ativa
+        Boolean ativa,
+
+        @Schema(description = "Gasto fixo: lança o valor planejado no dia do débito se o gasto do mês ainda não " +
+                "apareceu. Só para categoria de natureza FIXO. Padrão: false.", example = "true")
+        Boolean debitoAutomatico,
+
+        @Schema(description = "Dia do débito automático (1–28). Obrigatório com debitoAutomatico=true.", example = "10")
+        @Min(1) @Max(28) Integer diaDebito
 ) {
+    public boolean debitoAutomaticoOuPadrao() {
+        return debitoAutomatico != null && debitoAutomatico;
+    }
+
+    public Short diaDebitoOuNulo() {
+        return diaDebito != null ? diaDebito.shortValue() : null;
+    }
+
     public boolean recorrenteOuPadrao() {
         return recorrente == null || recorrente;
     }

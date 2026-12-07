@@ -11,6 +11,7 @@ import com.enterprise.gustadev.fintech_app.domain.transacao.port.TransacaoReposi
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Component;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
@@ -19,6 +20,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Component
+@ConditionalOnProperty(name = "app.persistence.provider", havingValue = "jpa", matchIfMissing = true)
 public class TransacaoRepositoryAdapter implements TransacaoRepositoryPort {
 
     private final TransacaoJpaRepository jpaRepository;
@@ -102,7 +104,9 @@ public class TransacaoRepositoryAdapter implements TransacaoRepositoryPort {
         List<Object[]> resultado = jpaRepository.somarPorUsuarioContaNoPeriodo(
                 usuarioId, usuarioCode, contaId, contaCode, inicio, fim,
                 TipoCategoria.RECEITA, TipoCategoria.GASTO, TipoCategoria.AMBOS,
-                StatusRevisaoTransacao.PENDENTE_REVISAO);
+                StatusRevisaoTransacao.PENDENTE_REVISAO,
+                java.util.List.of(com.enterprise.gustadev.fintech_app.domain.shared.enums.VinculoTransacao.META_DEPOSITO,
+                        com.enterprise.gustadev.fintech_app.domain.shared.enums.VinculoTransacao.META_RETIRADA));
         Object[] linha = resultado.get(0);
         return new ResumoPeriodo(usuarioId, contaId, inicio, fim,
                 (BigDecimal) linha[0], (BigDecimal) linha[1]);

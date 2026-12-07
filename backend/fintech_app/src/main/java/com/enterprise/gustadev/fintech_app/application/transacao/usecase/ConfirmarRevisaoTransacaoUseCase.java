@@ -17,6 +17,7 @@ import com.enterprise.gustadev.fintech_app.domain.shared.enums.DestinoRevisaoLan
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.TipoCategoria;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.TipoMovimentacaoEconomia;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.TipoTransacao;
+import com.enterprise.gustadev.fintech_app.domain.shared.enums.VinculoTransacao;
 import com.enterprise.gustadev.fintech_app.domain.transacao.exception.TransacaoInvalidaException;
 import com.enterprise.gustadev.fintech_app.domain.transacao.exception.TransacaoNaoEncontradaException;
 import com.enterprise.gustadev.fintech_app.domain.transacao.model.Transacao;
@@ -128,7 +129,46 @@ public class ConfirmarRevisaoTransacaoUseCase {
         calibrador.registrarConfirmacao(transacao.getConta().getUsuarioId(), transacao);
         Transacao salva = transacaoRepository.salvar(transacao);
         atualizarExtrato(transacao, Extrato::confirmarLancamento);
+        conciliarComDebitoAutomatico(salva);
         return salva;
+    }
+
+    /** Tolerância de valor para reconhecer o gasto do extrato como o débito automático (RN-CX-05). */
+    private static final BigDecimal TOLERANCIA_CONCILIACAO = new BigDecimal("0.05");
+
+    /**
+     * Conciliação (RN-CX-05): o gasto do extrato que acabou de ser confirmado pode ser o mesmo que a
+     * rotina da meia-noite já lançou pela caixinha (mesma conta, categoria e mês, valor até 5%
+     * diferente). Fica só uma linha: o lançamento automático é cancelado e o do banco, com o valor
+     * e a data reais, permanece.
+     */
+    private void conciliarComDebitoAutomatico(Transacao confirmada) {
+        if (confirmada.getVinculo() != null && confirmada.getVinculo() != VinculoTransacao.NENHUM) return;
+        if (confirmada.getCategoriaTipo() == null || confirmada.tipoEfetivo() != TipoTransacao.GASTO) return;
+        BigDecimal valor = confirmada.getValor().abs();
+        java.time.YearMonth mes = java.time.YearMonth.from(confirmada.getDataTransacao());
+
+        Transacao automatica = transacaoRepository.listarPorConta(confirmada.getConta().getId()).stream()
+                .filter(t -> t.getVinculo() == VinculoTransacao.CAIXINHA_DEBITO_AUTO)
+                .filter(t -> java.util.Objects.equals(t.getCategoriaId(), confirmada.getCategoriaId()))
+                .filter(t -> t.getDeletedAt() == null && t.getEstornadoAt() == null && "N".equals(t.getIndEstorno()))
+                .filter(t -> java.time.YearMonth.from(t.getDataTransacao()).equals(mes))
+                .filter(t -> diferencaRelativa(t.getValor().abs(), valor).compareTo(TOLERANCIA_CONCILIACAO) <= 0)
+                .min(java.util.Comparator.comparing(t -> t.getValor().abs().subtract(valor).abs()))
+                .orElse(null);
+        if (automatica == null) return;
+
+        ContaFinanceira conta = carregarConta(automatica);
+        conta.reverterTransacao(TipoTransacao.GASTO, automatica.getValor().abs());
+        contaRepository.salvar(conta);
+        automatica.setObservacao("Conciliado com o lançamento do extrato " + confirmada.getCode());
+        automatica.arquivar();
+        transacaoRepository.salvar(automatica);
+    }
+
+    private static BigDecimal diferencaRelativa(BigDecimal a, BigDecimal b) {
+        if (b.signum() == 0) return BigDecimal.ONE;
+        return a.subtract(b).abs().divide(b, 4, java.math.RoundingMode.HALF_UP);
     }
 
     /** Uma escolha da tela de revisão, para confirmar vários lançamentos de uma vez ("Revisar tudo"). */

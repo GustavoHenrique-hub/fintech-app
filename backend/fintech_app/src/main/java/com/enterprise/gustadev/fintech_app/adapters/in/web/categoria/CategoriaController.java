@@ -6,6 +6,7 @@ import com.enterprise.gustadev.fintech_app.application.categoria.usecase.BuscarC
 import com.enterprise.gustadev.fintech_app.application.categoria.usecase.CriarCategoriaUseCase;
 import com.enterprise.gustadev.fintech_app.application.categoria.usecase.ListarCategoriasUseCase;
 import com.enterprise.gustadev.fintech_app.domain.categoria.model.Categoria;
+import com.enterprise.gustadev.fintech_app.domain.shared.enums.NaturezaCategoria;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.TipoCategoria;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -53,6 +54,9 @@ public class CategoriaController {
                 TipoCategoria.valueOf(dto.tipo()),
                 dto.icone(), dto.corHex()
         );
+        if (dto.natureza() != null) {
+            categoria.setNatureza(NaturezaCategoria.valueOf(dto.natureza()));
+        }
         CategoriaResponseDTO response = CategoriaResponseDTO.fromDomain(criarUseCase.executar(categoria));
         return ResponseEntity.created(URI.create("/categorias/" + response.id() + "/" + response.code())).body(response);
     }

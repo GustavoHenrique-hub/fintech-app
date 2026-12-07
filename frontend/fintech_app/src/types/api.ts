@@ -158,13 +158,20 @@ export interface Categoria {
   corHex: string | null;
   padrao: boolean;
   parentId?: number | null;
+  /** Só em despesa: FIXO (mesmo valor todo mês) ou VARIAVEL. Receita: null. */
+  natureza?: NaturezaCategoria | null;
+  /** Categoria interna (ex.: "Metas"): não aparece para o usuário escolher. */
+  sistema?: boolean;
 }
+
+export type NaturezaCategoria = "FIXO" | "VARIAVEL";
 
 export interface CriarCategoriaRequest {
   nome: string;
   tipo: TipoCategoria;
   icone?: string;
   corHex?: string;
+  natureza?: NaturezaCategoria;
 }
 
 // ── Transação ──────────────────────────────────────────────────────────
@@ -172,7 +179,9 @@ export type TipoTransacao = "RECEITA" | "GASTO";
 /** StatusRevisaoTransacao do backend. */
 export type StatusRevisao =
   | "EXTRAIDA" | "CLASSIFICADA" | "PENDENTE_REVISAO" | "CONFIRMADA" | "IGNORADA" | "ARQUIVADA";
-export type OrigemTransacao = "manual" | "pdf" | "api" | "importado";
+export type OrigemTransacao = "manual" | "pdf" | "api" | "importado" | "sistema";
+/** De onde, dentro do app, a transação nasceu. META_* não contam como receita nem gasto. */
+export type VinculoTransacao = "NENHUM" | "META_DEPOSITO" | "META_RETIRADA" | "CAIXINHA_DEBITO_AUTO";
 
 export interface Transacao {
   id: number;
@@ -199,6 +208,10 @@ export interface Transacao {
   saldoAplicado: boolean;
   /** Só em estornos (indEstorno = "S"): id da transação original que foi revertida. */
   transacaoEstornadaId?: number | null;
+  /** Meta ou caixinha que gerou a linha. Ausente em respostas antigas = NENHUM. */
+  vinculo?: VinculoTransacao;
+  vinculoId?: number | null;
+  vinculoCode?: string | null;
 }
 
 export interface TransacaoRequest {
@@ -273,6 +286,9 @@ export interface Caixinha {
   mesReferencia: number;
   anoReferencia: number;
   ativa: boolean;
+  /** Gasto fixo lançado sozinho no dia do débito, se o gasto do mês não aparecer. */
+  debitoAutomatico?: boolean;
+  diaDebito?: number | null;
   criadoEm: DataHoraISO;
   atualizadoEm: DataHoraISO | null;
 }
@@ -289,6 +305,10 @@ export interface CaixinhaRequest {
   anoReferencia: number;
   /** Só no PUT: false desativa, true reativa. */
   ativa?: boolean;
+  /** Só para categoria de natureza FIXO. */
+  debitoAutomatico?: boolean;
+  /** 1–28, obrigatório com debitoAutomatico. */
+  diaDebito?: number | null;
 }
 
 /** ResumoCaixinhasResponseDTO.ItemDTO. */
@@ -457,4 +477,84 @@ export interface ConsentimentoLgpdRequest {
   versaoPolitica: string;
   consentido: boolean;
   ipOrigem?: string | null;
+}
+
+// ── Metas de economia ──────────────────────────────────────────────────
+export type StatusMeta = "ATIVA" | "PAUSADA" | "CONCLUIDA" | "ENCERRADA";
+/** Estado do "check" de cada mês da meta. */
+export type EstadoCompetenciaMeta =
+  | "PENDENTE" | "DEPOSITADO" | "DEPOSITADO_AUTO" | "ATRASADO" | "REVOGADO" | "PULADO" | "PAUSADO";
+export type TipoMovimentoMeta = "DEPOSITO_MENSAL" | "APORTE" | "REVOGACAO" | "RESGATE";
+
+export interface CompetenciaMeta {
+  /** "2026-12" */
+  competencia: string;
+  estado: EstadoCompetenciaMeta;
+  valor: number | null;
+  movimentoId: number | null;
+  movimentoCode: string | null;
+}
+
+/** MetaResponseDTO. */
+export interface Meta {
+  id: number;
+  code: string;
+  nome: string;
+  icone: string | null;
+  corHex: string | null;
+  contaId: number;
+  contaCode: string;
+  valorAlvo: number;
+  valorMensal: number;
+  diaDeposito: number;
+  dataLimite: DataISO | null;
+  valorGuardado: number;
+  faltante: number;
+  percentual: number;
+  status: StatusMeta;
+  inicio: string;
+  estadoMesAtual: EstadoCompetenciaMeta;
+  podeMarcarMes: boolean;
+  valorDoProximoDeposito: number;
+  mesesRestantes: number;
+  previsaoConclusao: string | null;
+  valorMensalParaPrazo: number | null;
+  noPrazo: boolean | null;
+  revogacoesRestantesNoMes: number;
+  competencias: CompetenciaMeta[];
+}
+
+export interface MovimentoMeta {
+  id: number;
+  code: string;
+  tipo: TipoMovimentoMeta;
+  valor: number;
+  competencia: string;
+  automatico: boolean;
+  justificativa: string | null;
+  contaId: number;
+  contaCode: string;
+  movimentoRevogadoId: number | null;
+  revogadoEm: DataHoraISO | null;
+  transacaoId: number | null;
+  transacaoCode: string | null;
+  criadoEm: DataHoraISO;
+}
+
+export interface DetalheMeta {
+  meta: Meta;
+  movimentos: MovimentoMeta[];
+}
+
+/** MetaRequestDTO (POST e PUT). */
+export interface MetaRequest {
+  contaId: number;
+  contaCode: string;
+  nome: string;
+  icone?: string | null;
+  corHex?: string | null;
+  valorAlvo: number;
+  valorMensal: number;
+  diaDeposito: number;
+  dataLimite?: DataISO | null;
 }

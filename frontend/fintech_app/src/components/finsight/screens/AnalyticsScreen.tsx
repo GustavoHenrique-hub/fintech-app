@@ -28,6 +28,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Segmentado } from "@/components/ui/segmentado";
 import { Skeleton } from "@/components/ui/skeleton";
 import { CORES, opcoesBase } from "../charts/chart-theme";
+import { AnaliseIaCard } from "../AnaliseIaCard";
 import type { Categoria, DataISO, Transacao } from "@/types/api";
 
 const RANGES: Periodo[] = ["Semana", "Mês", "Ano"];
@@ -428,6 +429,12 @@ export const AnalyticsScreen = () => {
           <Kpi label="Sobra" valor={sobra} icon={PiggyBank} fundo="bg-surface-purple" cor="text-primary"
             tendencia={sobraTrend} subirEhBom className="col-span-2 lg:col-span-1" />
         </section>
+
+        <AnaliseIaCard
+          contaId={contaAtual.id}
+          inicio={intervaloAtual.inicio}
+          fim={intervaloAtual.fim}
+        />
 
         <div className="grid gap-5 lg:grid-cols-2 lg:gap-6">
           <section className="card-soft p-4 lg:p-6" aria-labelledby="titulo-rxg">

@@ -25,10 +25,18 @@ import { caixinhaService, categoriaService } from "@/services";
 import { formatBRL } from "@/lib/format";
 import { getIconeCategoria } from "@/lib/categoria-icones";
 import { descreverMes, validarFormCaixinha, type FormCaixinha, type MesAno } from "@/lib/caixinhas";
-import type { Caixinha, CaixinhaRequest, ContaFinanceira, ResumoCaixinhaItem } from "@/types/api";
+import type { Caixinha, CaixinhaRequest, ContaFinanceira, NaturezaCategoria, ResumoCaixinhaItem } from "@/types/api";
 import type { ModalControlado, SubmitEvent } from "./tipos";
 
 type Vigencia = "recorrente" | "mes";
+
+interface CategoriaOpcao {
+  id: number; code: string; nome: string; icone: string | null; corHex: string | null;
+  /** FIXO aceita débito automático; VARIAVEL é só limite de gasto. */
+  natureza: NaturezaCategoria | null;
+}
+
+const DIA_DEBITO_PADRAO = 5;
 
 interface GerenciarCaixinhasModalProps extends ModalControlado {
   contas: ContaFinanceira[];
@@ -57,6 +65,10 @@ export function GerenciarCaixinhasModal({
   const [vigencia, setVigencia] = useState<Vigencia>("recorrente");
   const [erro, setErro] = useState<string | null>(null);
   const [confirmandoExclusao, setConfirmandoExclusao] = useState<number | null>(null);
+  // Débito automático (só gasto fixo) e a natureza de uma categoria criada aqui.
+  const [debitoAutomatico, setDebitoAutomatico] = useState(true);
+  const [diaDebito, setDiaDebito] = useState(DIA_DEBITO_PADRAO);
+  const [naturezaNova, setNaturezaNova] = useState<NaturezaCategoria>("FIXO");
 
   useEffect(() => {
     if (open) { setEditando(null); setErro(null); setConfirmandoExclusao(null); }
@@ -67,15 +79,18 @@ export function GerenciarCaixinhasModal({
 
   // Categorias de despesa + as personalizadas que já estão em alguma caixinha.
   const categoriasDespesa = useMemo(() => {
-    const mapa = new Map<number, { id: number; code: string; nome: string; icone: string | null; corHex: string | null }>();
+    const mapa = new Map<number, CategoriaOpcao>();
     for (const c of categorias) {
-      if (c.tipo !== "RECEITA") mapa.set(c.id, { id: c.id, code: c.code, nome: c.nome, icone: c.icone, corHex: c.corHex });
+      // Categorias de sistema (ex.: "Metas") não viram caixinha.
+      if (c.tipo !== "RECEITA" && !c.sistema) {
+        mapa.set(c.id, { id: c.id, code: c.code, nome: c.nome, icone: c.icone, corHex: c.corHex, natureza: c.natureza ?? "VARIAVEL" });
+      }
     }
     for (const i of itensResumo) {
       if (!mapa.has(i.categoriaId)) {
         mapa.set(i.categoriaId, {
           id: i.categoriaId, code: i.categoriaCode, nome: i.categoriaNome ?? "Categoria",
-          icone: i.categoriaIcone, corHex: i.categoriaCorHex,
+          icone: i.categoriaIcone, corHex: i.categoriaCorHex, natureza: null,
         });
       }
     }
@@ -85,6 +100,9 @@ export function GerenciarCaixinhasModal({
   const abrirNova = () => {
     setForm({ ...FORM_VAZIO, contaId: contaPadrao?.id ?? contasAtivas[0]?.id ?? null });
     setVigencia("recorrente");
+    setDebitoAutomatico(true);
+    setDiaDebito(DIA_DEBITO_PADRAO);
+    setNaturezaNova("FIXO");
     setErro(null);
     setEditando("nova");
   };
@@ -92,6 +110,8 @@ export function GerenciarCaixinhasModal({
   const abrirEdicao = (c: Caixinha) => {
     setForm({ ...FORM_VAZIO, contaId: c.contaId, categoriaId: c.categoriaId, valorPlanejado: Number(c.valorPlanejado) });
     setVigencia(c.recorrente ? "recorrente" : "mes");
+    setDebitoAutomatico(!!c.debitoAutomatico);
+    setDiaDebito(c.diaDebito ?? DIA_DEBITO_PADRAO);
     setErro(null);
     setEditando(c);
   };
@@ -108,8 +128,10 @@ export function GerenciarCaixinhasModal({
       const conta = contas.find((c) => c.id === form.contaId)!;
       let categoria = form.categoriaId != null ? categoriasDespesa.get(form.categoriaId) : undefined;
       if (form.criarCategoria) {
-        const nova = await categoriaService.criar({ nome: form.novaCategoria.trim(), tipo: "GASTO", icone: "tag" });
-        categoria = { id: nova.id, code: nova.code, nome: nova.nome, icone: nova.icone, corHex: nova.corHex };
+        const nova = await categoriaService.criar({
+          nome: form.novaCategoria.trim(), tipo: "GASTO", icone: "tag", natureza: naturezaNova,
+        });
+        categoria = { id: nova.id, code: nova.code, nome: nova.nome, icone: nova.icone, corHex: nova.corHex, natureza: nova.natureza ?? naturezaNova };
         queryClient.invalidateQueries({ queryKey: ["categorias"] });
       }
       const atual = editando !== "nova" ? editando : null;
@@ -124,6 +146,9 @@ export function GerenciarCaixinhasModal({
         mesReferencia: atual ? atual.mesReferencia : periodo.mes,
         anoReferencia: atual ? atual.anoReferencia : periodo.ano,
         ativa: true,
+        // Débito automático só vale para gasto fixo (RN-CX-01); variável é só limite.
+        debitoAutomatico: debitoPermitido && debitoAutomatico,
+        diaDebito: debitoPermitido && debitoAutomatico ? diaDebito : null,
       };
       return atual ? caixinhaService.atualizar(atual.id, atual.code, dto) : caixinhaService.criar(dto);
     },
@@ -145,9 +170,18 @@ export function GerenciarCaixinhasModal({
     onError: (err) => toast.error({ title: "Não foi possível excluir", description: mensagemErro(err) }),
   });
 
+  // Natureza da categoria escolhida (ou da que vai ser criada).
+  const naturezaEscolhida: NaturezaCategoria | null = form.criarCategoria
+    ? naturezaNova
+    : form.categoriaId != null ? categoriasDespesa.get(form.categoriaId)?.natureza ?? null : null;
+  const debitoPermitido = naturezaEscolhida === "FIXO";
+
   const handleSubmit = (e: SubmitEvent) => {
     e.preventDefault();
-    const problema = validarFormCaixinha(form);
+    let problema = validarFormCaixinha(form);
+    if (!problema && debitoPermitido && debitoAutomatico && (!Number.isInteger(diaDebito) || diaDebito < 1 || diaDebito > 28)) {
+      problema = "O dia do débito vai de 1 a 28.";
+    }
     setErro(problema);
     if (!problema) salvar();
   };
@@ -201,6 +235,7 @@ export function GerenciarCaixinhasModal({
                           {c.recorrente
                             ? `todo mês desde ${descreverMes({ mes: c.mesReferencia, ano: c.anoReferencia })}`
                             : `só em ${descreverMes({ mes: c.mesReferencia, ano: c.anoReferencia })}`}
+                          {c.debitoAutomatico && c.diaDebito ? ` · débito automático dia ${c.diaDebito}` : ""}
                         </p>
                       </div>
                       {confirmando ? (
@@ -293,6 +328,62 @@ export function GerenciarCaixinhasModal({
                 placeholder="R$ 0,00"
               />
             </div>
+
+            {form.criarCategoria && (
+              <div>
+                <p className="section-label">Esse gasto é</p>
+                <Segmentado<NaturezaCategoria>
+                  className="mt-1.5"
+                  largo
+                  rotulo="Natureza da categoria"
+                  value={naturezaNova}
+                  onChange={setNaturezaNova}
+                  opcoes={[
+                    { value: "FIXO", label: "Fixo (mesmo valor todo mês)" },
+                    { value: "VARIAVEL", label: "Variável" },
+                  ]}
+                />
+              </div>
+            )}
+
+            {naturezaEscolhida && (debitoPermitido ? (
+              <div className="rounded-xl border border-border p-3">
+                <label className="flex cursor-pointer items-start gap-3">
+                  <input
+                    type="checkbox"
+                    checked={debitoAutomatico}
+                    onChange={(e) => setDebitoAutomatico(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 accent-[hsl(var(--primary))]"
+                  />
+                  <span className="text-[13px]">
+                    <span className="block font-semibold text-foreground">Debitar automaticamente</span>
+                    <span className="block text-muted-foreground">
+                      Se até o dia combinado nada for lançado nesta categoria, lançamos o valor e avisamos você.
+                    </span>
+                  </span>
+                </label>
+                {debitoAutomatico && (
+                  <div className="mt-2.5 flex items-center gap-2 pl-7">
+                    <label htmlFor="caixinha-dia-debito" className="text-[13px] text-muted-foreground">Todo dia</label>
+                    <input
+                      id="caixinha-dia-debito"
+                      type="number"
+                      inputMode="numeric"
+                      min={1}
+                      max={28}
+                      value={diaDebito}
+                      onChange={(e) => setDiaDebito(Number(e.target.value))}
+                      className="h-9 w-16 rounded-lg border border-border bg-card px-2 text-center text-[14px] outline-none
+                        focus:border-primary/40 focus:ring-2 focus:ring-primary/25"
+                    />
+                  </div>
+                )}
+              </div>
+            ) : (
+              <p className="text-[12px] text-muted-foreground">
+                Gasto variável: a caixinha funciona como limite do mês e nunca é debitada sozinha.
+              </p>
+            ))}
 
             <div>
               <p className="section-label">Vale para</p>

@@ -10,7 +10,9 @@ public record CategoriaResponseDTO(
         String tipo,
         String icone,
         String corHex,
-        boolean padrao
+        boolean padrao,
+        String natureza,
+        boolean sistema
 ) {
     public static CategoriaResponseDTO fromDomain(Categoria domain) {
         return new CategoriaResponseDTO(
@@ -20,7 +22,9 @@ public record CategoriaResponseDTO(
                 domain.getTipo().name(),
                 domain.getIcone(),
                 domain.getCorHex(),
-                domain.isPadrao()
+                domain.isPadrao(),
+                domain.naturezaEfetiva() != null ? domain.naturezaEfetiva().name() : null,
+                domain.isSistema()
         );
     }
 }

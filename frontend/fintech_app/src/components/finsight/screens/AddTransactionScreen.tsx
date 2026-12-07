@@ -89,7 +89,8 @@ export const AddTransactionScreen = () => {
   const itensCategoria = useMemo(() => {
     const alvo = tipo === "RECEITA" ? "receita" : "gasto";
     return categorias
-      .filter((c) => [alvo, "ambos"].includes(normTipo(c.tipo)))
+      // Categorias de sistema (ex.: "Metas") só recebem lançamentos gerados pelo app.
+      .filter((c) => !c.sistema && [alvo, "ambos"].includes(normTipo(c.tipo)))
       .map((c) => ({ id: c.id, label: c.nome, parentId: c.parentId }));
   }, [categorias, tipo]);
 

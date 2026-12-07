@@ -17,12 +17,15 @@ public record CaixinhaResponseDTO(
         int mesReferencia,
         int anoReferencia,
         boolean ativa,
+        boolean debitoAutomatico,
+        Integer diaDebito,
         OffsetDateTime criadoEm,
         OffsetDateTime atualizadoEm
 ) {
     public static CaixinhaResponseDTO fromDomain(CaixinhaOrcamento c) {
         return new CaixinhaResponseDTO(c.getId(), c.getCode(), c.getContaId(), c.getContaCode(),
                 c.getCategoriaId(), c.getCategoriaCode(), c.getValorPlanejado(), c.isRecorrente(),
-                c.getMesReferencia(), c.getAnoReferencia(), c.isAtiva(), c.getCriadoEm(), c.getAtualizadoEm());
+                c.getMesReferencia(), c.getAnoReferencia(), c.isAtiva(), c.isDebitoAutomatico(),
+                c.getDiaDebito() != null ? c.getDiaDebito().intValue() : null, c.getCriadoEm(), c.getAtualizadoEm());
     }
 }

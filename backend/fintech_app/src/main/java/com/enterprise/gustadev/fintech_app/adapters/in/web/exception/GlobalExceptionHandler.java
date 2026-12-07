@@ -76,7 +76,8 @@ public class GlobalExceptionHandler {
             MovimentacaoEconomiaInvalidaException.class,
             MotivoCancelamentoInvalidoException.class,
             TransacaoCanceladaInvalidaException.class,
-            CaixinhaInvalidaException.class
+            CaixinhaInvalidaException.class,
+            com.enterprise.gustadev.fintech_app.domain.meta.exception.MetaInvalidaException.class
     })
     public ResponseEntity<Map<String, String>> handleRegraDeNegocio(RuntimeException ex) {
         return erro(HttpStatus.BAD_REQUEST, ex.getMessage());
@@ -92,6 +93,11 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
                 .header("Retry-After", String.valueOf(ex.getSegundosParaLiberar()))
                 .body(Map.of("error", ex.getMessage()));
+    }
+
+    @ExceptionHandler(com.enterprise.gustadev.fintech_app.domain.meta.exception.MetaConflitoException.class)
+    public ResponseEntity<Map<String, String>> handleMetaConflito(RuntimeException ex) {
+        return erro(HttpStatus.CONFLICT, ex.getMessage());
     }
 
     @ExceptionHandler(RequisicaoDuplicadaException.class)

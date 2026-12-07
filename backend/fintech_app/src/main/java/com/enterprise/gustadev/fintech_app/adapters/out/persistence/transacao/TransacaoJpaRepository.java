@@ -88,6 +88,7 @@ public interface TransacaoJpaRepository extends JpaRepository<TransacaoEntity, L
           AND t.estornadoAt IS NULL
           AND t.indEstorno = 'N'
           AND t.statusRevisao <> :pendente
+          AND (t.vinculo IS NULL OR t.vinculo NOT IN :vinculosMeta)
     """)
     List<Object[]> somarPorUsuarioContaNoPeriodo(
             @Param("usuarioId") Long usuarioId,
@@ -99,6 +100,7 @@ public interface TransacaoJpaRepository extends JpaRepository<TransacaoEntity, L
             @Param("receita") TipoCategoria receita,
             @Param("gasto") TipoCategoria gasto,
             @Param("ambos") TipoCategoria ambos,
-            @Param("pendente") StatusRevisaoTransacao pendente);
+            @Param("pendente") StatusRevisaoTransacao pendente,
+            @Param("vinculosMeta") java.util.Collection<com.enterprise.gustadev.fintech_app.domain.shared.enums.VinculoTransacao> vinculosMeta);
 
 }

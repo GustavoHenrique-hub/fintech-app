@@ -57,7 +57,7 @@ export function valorExibido(t: Partial<Pick<Transacao, "valor" | "tipo" | "indE
 export function categoriasCompativeis(categorias: Categoria[], destino: string | null | undefined): OpcaoCategoria[] {
   const alvo = (destino ?? "").toLowerCase();
   return categorias
-    .filter((c) => [alvo, "ambos"].includes((c.tipo ?? "").toLowerCase()))
+    .filter((c) => !c.sistema && [alvo, "ambos"].includes((c.tipo ?? "").toLowerCase()))
     .map((c) => ({ id: c.id, label: c.nome, parentId: c.parentId }));
 }
 

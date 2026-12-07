@@ -3,11 +3,13 @@ package com.enterprise.gustadev.fintech_app.adapters.out.persistence.sessaotoken
 import com.enterprise.gustadev.fintech_app.domain.auth.model.SessaoToken;
 import com.enterprise.gustadev.fintech_app.domain.auth.port.SessaoTokenRepositoryPort;
 import org.springframework.stereotype.Component;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
 
 @Component
+@ConditionalOnProperty(name = "app.persistence.provider", havingValue = "jpa", matchIfMissing = true)
 public class SessaoTokenRepositoryAdapter implements SessaoTokenRepositoryPort {
 
     private final SessaoTokenJpaRepository jpaRepository;

@@ -3,11 +3,13 @@ package com.enterprise.gustadev.fintech_app.adapters.out.persistence.snapshotfin
 import com.enterprise.gustadev.fintech_app.domain.snapshotfinanceiro.model.SnapshotFinanceiro;
 import com.enterprise.gustadev.fintech_app.domain.snapshotfinanceiro.port.SnapshotFinanceiroRepositoryPort;
 import org.springframework.stereotype.Component;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import java.util.List;
 import java.util.Optional;
 
 @Component
+@ConditionalOnProperty(name = "app.persistence.provider", havingValue = "jpa", matchIfMissing = true)
 public class SnapshotFinanceiroRepositoryAdapter implements SnapshotFinanceiroRepositoryPort {
 
     private final SnapshotFinanceiroJpaRepository jpaRepository;

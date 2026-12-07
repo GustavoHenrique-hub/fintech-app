@@ -27,7 +27,15 @@ import type { AxiosError } from "axios";
 import type { ErroApi } from "@/types/global";
 import type { Categoria, DestinoRevisao, OrigemTransacao, Transacao } from "@/types/api";
 
-const ORIGEM_LABEL: Partial<Record<OrigemTransacao, string>> = { manual: "Manual", importado: "Extrato importado" };
+const ORIGEM_LABEL: Partial<Record<OrigemTransacao, string>> = {
+  manual: "Manual", importado: "Extrato importado", sistema: "Automática (FinSight)",
+};
+
+const VINCULO_LABEL: Record<string, string> = {
+  META_DEPOSITO: "Depósito em meta",
+  META_RETIRADA: "Retirada de meta",
+  CAIXINHA_DEBITO_AUTO: "Débito automático de caixinha",
+};
 
 function Linha({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -111,6 +119,7 @@ export function TransacaoDetalheModal({ transacao: t, categorias, onClose, onEst
   const foiRevertida = foiEstornada(t);
   const estornada = ehLinhaEstorno || foiRevertida;
   const confirmada = t?.statusRevisao === "CONFIRMADA" && !estornada;
+  const movimentoDeMeta = t?.vinculo === "META_DEPOSITO" || t?.vinculo === "META_RETIRADA";
   const ocupado = revisando || desfazendo;
 
   return (
@@ -187,6 +196,7 @@ export function TransacaoDetalheModal({ transacao: t, categorias, onClose, onEst
                 <Linha label="Estornada em">{formatData(t.estornadoAt)} · {formatHora(t.estornadoAt)}</Linha>
               )}
               <Linha label="Origem">{ORIGEM_LABEL[t.origem] ?? t.origem}</Linha>
+              {t.vinculo && VINCULO_LABEL[t.vinculo] && <Linha label="Vínculo">{VINCULO_LABEL[t.vinculo]}</Linha>}
               <Linha label="Registrada em">{formatData(t.criadoEm)} · {formatHora(t.criadoEm)}</Linha>
               {t.recorrente && <Linha label="Recorrência">Recorrente</Linha>}
               {t.observacao && <Linha label="Observação">{t.observacao}</Linha>}
@@ -230,7 +240,13 @@ export function TransacaoDetalheModal({ transacao: t, categorias, onClose, onEst
                   Revisar
                 </Button>
               )}
-              {confirmada && (
+              {/* Movimento de meta só se desfaz pela própria meta (revogar/resgatar). */}
+              {movimentoDeMeta && (
+                <p className="w-full text-right text-[12px] text-muted-foreground">
+                  Para desfazer, abra a meta na Visão geral e revogue ou resgate.
+                </p>
+              )}
+              {confirmada && !movimentoDeMeta && (
                 <>
                   <Button
                     variant="secondary"

@@ -59,6 +59,10 @@ public class CancelarTransacaoUseCase {
                     if (transacao.getStatusRevisao() == StatusRevisaoTransacao.ARQUIVADA) {
                         throw new TransacaoCanceladaInvalidaException("Transação já foi cancelada");
                     }
+                    if (transacao.isMovimentoDeMeta()) {
+                        throw new TransacaoCanceladaInvalidaException(
+                                "Esta transação pertence a uma meta. Para desfazer, revogue o depósito na própria meta");
+                    }
 
                     // Lançamento ainda pendente de revisão nunca entrou no saldo: nada a reverter.
                     if (transacao.saldoJaAplicado()) {

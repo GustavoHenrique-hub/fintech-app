@@ -5,6 +5,7 @@ import com.enterprise.gustadev.fintech_app.domain.shared.enums.OrigemTransacao;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.StatusRevisaoTransacao;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.TipoCategoria;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.TipoTransacao;
+import com.enterprise.gustadev.fintech_app.domain.shared.enums.VinculoTransacao;
 import com.enterprise.gustadev.fintech_app.domain.shared.util.CodeGenerator;
 import com.enterprise.gustadev.fintech_app.domain.transacao.exception.TransacaoInvalidaException;
 import lombok.Getter;
@@ -54,6 +55,10 @@ public class Transacao {
      * ainda aplicava o saldo na hora — e por isso contam como aplicadas.
      */
     private Boolean saldoAplicado;
+    /** Meta ou caixinha que gerou esta linha; {@code null}/NENHUM para as demais. */
+    private VinculoTransacao vinculo;
+    private Long vinculoId;
+    private String vinculoCode;
 
     public Transacao(Long id, ContaFinanceira conta, String indEstorno,
                      String descricao, BigDecimal valor,
@@ -107,6 +112,7 @@ public class Transacao {
      * de hoje — não a da original — e aponta para ela por {@code transacaoEstornadaId}.
      */
     public Transacao criarEstorno() {
+        exigirForaDeMeta();
         if ("S".equals(indEstorno)) {
             throw new TransacaoInvalidaException("Não é possível estornar uma transação que já é um estorno");
         }
@@ -128,6 +134,27 @@ public class Transacao {
         estorno.categoriaTipo = this.categoriaTipo;
         estorno.saldoAplicado = this.saldoAplicado;
         return estorno;
+    }
+
+    /** {@code true} quando a linha é uma transferência entre a conta e uma meta (não é receita nem gasto). */
+    public boolean isMovimentoDeMeta() {
+        return vinculo != null && vinculo.isMeta();
+    }
+
+    /** Vínculo efetivo: linhas antigas, sem o campo, valem NENHUM. */
+    public VinculoTransacao vinculoEfetivo() {
+        return vinculo != null ? vinculo : VinculoTransacao.NENHUM;
+    }
+
+    /**
+     * Transação de meta só muda pela própria meta (revogar, resgatar): estornar, cancelar ou
+     * desfazer a revisão por aqui deixaria o saldo da meta diferente do da conta.
+     */
+    public void exigirForaDeMeta() {
+        if (isMovimentoDeMeta()) {
+            throw new TransacaoInvalidaException(
+                    "Esta transação pertence a uma meta. Para desfazer, revogue o depósito na própria meta");
+        }
     }
 
     /** {@code true} quando o valor já está no saldo da conta (linhas antigas, sem a flag, contam como aplicadas). */
@@ -177,6 +204,7 @@ public class Transacao {
      * financeiros nem para transações já estornadas — essas não têm mais revisão.
      */
     public void desfazerRevisao() {
+        exigirForaDeMeta();
         if (statusRevisao != StatusRevisaoTransacao.CONFIRMADA) {
             throw new TransacaoInvalidaException(
                     "Só é possível estornar a revisão de uma transação CONFIRMADA (status atual: " + statusRevisao + ")");

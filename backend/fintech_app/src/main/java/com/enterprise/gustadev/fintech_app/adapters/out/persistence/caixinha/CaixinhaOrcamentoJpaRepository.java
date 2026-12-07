@@ -10,4 +10,6 @@ public interface CaixinhaOrcamentoJpaRepository extends JpaRepository<CaixinhaOr
     Optional<CaixinhaOrcamentoEntity> findByIdAndCode(Long id, String code);
 
     List<CaixinhaOrcamentoEntity> findByUsuarioIdOrderByIdAsc(Long usuarioId);
+
+    List<CaixinhaOrcamentoEntity> findByDebitoAutomaticoTrueAndAtivaTrueOrderByIdAsc();
 }

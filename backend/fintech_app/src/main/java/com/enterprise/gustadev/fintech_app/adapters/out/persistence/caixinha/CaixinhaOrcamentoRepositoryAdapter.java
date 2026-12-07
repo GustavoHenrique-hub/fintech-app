@@ -33,4 +33,10 @@ public class CaixinhaOrcamentoRepositoryAdapter implements CaixinhaOrcamentoRepo
         return jpaRepository.findByUsuarioIdOrderByIdAsc(usuarioId).stream()
                 .map(CaixinhaOrcamentoEntity::toDomain).toList();
     }
+
+    @Override
+    public List<CaixinhaOrcamento> listarComDebitoAutomatico() {
+        return jpaRepository.findByDebitoAutomaticoTrueAndAtivaTrueOrderByIdAsc().stream()
+                .map(CaixinhaOrcamentoEntity::toDomain).toList();
+    }
 }

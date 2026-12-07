@@ -15,6 +15,9 @@ import { BalanceChart } from "../BalanceChart";
 import { VincularBancoModal } from "../VincularBancoModal";
 import { CaixinhasDoMesCard } from "../CaixinhasDoMesCard";
 import { GerenciarCaixinhasModal } from "../GerenciarCaixinhasModal";
+import { MetasCard } from "../MetasCard";
+import { MetaModal, type AlvoMetaModal } from "../MetaModal";
+import { useMetas } from "@/hooks/use-metas";
 import type { Screen } from "../navegacao";
 import { useUsuario } from "@/hooks/use-usuario";
 import { useContaSelecionada } from "@/context/ContaSelecionadaContext";
@@ -194,6 +197,7 @@ export const OverviewScreen = ({ onNavigate }: OverviewScreenProps) => {
   const [saldoOculto, setSaldoOculto] = useState(false);
   const [modalBancoAberto, setModalBancoAberto] = useState(false);
   const [modalCaixinhasAberto, setModalCaixinhasAberto] = useState(false);
+  const [alvoMeta, setAlvoMeta] = useState<AlvoMetaModal>(null);
 
   const { data: usuario, isLoading: loadingUsuario } = useUsuario();
   const { contas, contaAtual, setContaSelecionada, loadingContas } = useContaSelecionada();
@@ -223,6 +227,13 @@ export const OverviewScreen = ({ onNavigate }: OverviewScreenProps) => {
   const { data: resumoCaixinhas, isLoading: loadingCaixinhas } = useResumoCaixinhas({
     ...periodoCaixinhas, conta: contaAtual,
   });
+
+  const { data: metas, isLoading: loadingMetas } = useMetas();
+  // "Sobra para você" por conta: o check da meta avisa quando o depósito passa dela.
+  const sobraPorConta = useMemo(
+    () => new Map((resumoCaixinhas?.contas ?? []).map((c) => [c.contaId, Number(c.saldoLivre)])),
+    [resumoCaixinhas],
+  );
 
   // O resumo só roda com conta; sem conta ele fica "pendente" para sempre.
   const isLoading =
@@ -424,6 +435,19 @@ export const OverviewScreen = ({ onNavigate }: OverviewScreenProps) => {
             />
           )}
 
+          {/* ── Metas: o "check" de cada mês ─────────────────────────── */}
+          {contas.length > 0 && (
+            <MetasCard
+              metas={metas}
+              isLoading={loadingMetas}
+              contas={contas}
+              saldoOculto={saldoOculto}
+              sobraPorConta={sobraPorConta}
+              onNova={() => setAlvoMeta("nova")}
+              onAbrir={setAlvoMeta}
+            />
+          )}
+
           <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-6">
             {/* ── Evolução do saldo ──────────────────────────────────── */}
             <section className="card-soft p-4 sm:p-5" aria-labelledby="grafico-titulo">
@@ -525,6 +549,13 @@ export const OverviewScreen = ({ onNavigate }: OverviewScreenProps) => {
         periodo={periodoCaixinhas}
         contaPadrao={contaAtual}
         itensResumo={resumoCaixinhas?.caixinhas}
+      />
+      <MetaModal
+        open={alvoMeta !== null}
+        onOpenChange={(o) => { if (!o) setAlvoMeta(null); }}
+        alvo={alvoMeta}
+        contas={contas}
+        contaPadrao={contaAtual}
       />
     </>
   );

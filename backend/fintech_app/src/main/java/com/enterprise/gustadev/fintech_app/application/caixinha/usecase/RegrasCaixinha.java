@@ -43,10 +43,22 @@ final class RegrasCaixinha {
         }
         Categoria categoria = categoriaRepository.buscarPorIdECode(categoriaId, categoriaCode)
                 .orElseThrow(() -> new CaixinhaInvalidaException("Categoria não encontrada"));
+        if (categoria.isSistema()) {
+            throw new CaixinhaInvalidaException("Essa categoria é interna e não pode ter caixinha");
+        }
         if (categoria.getTipo() == TipoCategoria.RECEITA) {
             throw new CaixinhaInvalidaException("Caixinha só pode usar categoria de despesa");
         }
         return categoria;
+    }
+
+    /** Débito automático só em categoria de gasto fixo (RN-CX-01): gasto variável lançado sozinho seria inventado. */
+    static void exigirDebitoPermitido(Categoria categoria, boolean debitoAutomatico) {
+        if (debitoAutomatico && !categoria.isFixa()) {
+            throw new CaixinhaInvalidaException(
+                    "Débito automático só vale para gasto fixo. A categoria " + categoria.getNome()
+                            + " é de gasto variável: a caixinha funciona como limite");
+        }
     }
 
     /**

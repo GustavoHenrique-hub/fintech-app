@@ -20,6 +20,7 @@ import { useContaSelecionada } from "@/context/ContaSelecionadaContext";
 import { formatBRL, formatBRLSigned, formatData, formatDataRelativa, formatHora } from "@/lib/format";
 import { contaNosTotais, ehEstorno, foiEstornada, valorComSinal, valorExibido } from "@/lib/transacoes";
 import { getIconeCategoria } from "@/lib/categoria-icones";
+import { SELO_VINCULO } from "@/lib/metas";
 import { cn } from "@/lib/utils";
 import { TransacaoDetalheModal } from "../TransacaoDetalheModal";
 import { EstornarTransacaoModal } from "../EstornarTransacaoModal";
@@ -38,6 +39,21 @@ import {
 import type { Categoria, StatusRevisao, Transacao } from "@/types/api";
 
 type FiltroTipo = "todas" | "receitas" | "gastos";
+/** De onde veio a linha (RN-TRX-06): metas, débito automático de caixinha ou o resto. */
+type FiltroOrigem = "todas" | "metas" | "caixinhas" | "demais";
+
+const ORIGENS: { value: Exclude<FiltroOrigem, "todas">; label: string }[] = [
+  { value: "metas", label: "Metas" },
+  { value: "caixinhas", label: "Caixinhas automáticas" },
+  { value: "demais", label: "Demais" },
+];
+
+function origemDa(t: Transacao): Exclude<FiltroOrigem, "todas"> {
+  const v = t.vinculo ?? "NENHUM";
+  if (v === "META_DEPOSITO" || v === "META_RETIRADA") return "metas";
+  if (v === "CAIXINHA_DEBITO_AUTO") return "caixinhas";
+  return "demais";
+}
 
 interface Filtros {
   tipo: FiltroTipo;
@@ -47,6 +63,7 @@ interface Filtros {
   periodo: DateRange | undefined;
   /** Vazio = todas as categorias. */
   categoriaIds: number[];
+  origem: FiltroOrigem;
 }
 
 const FILTROS_PADRAO: Filtros = {
@@ -55,6 +72,7 @@ const FILTROS_PADRAO: Filtros = {
   statusRevisao: [],
   periodo: undefined,
   categoriaIds: [],
+  origem: "todas",
 };
 
 const TIPOS: { value: FiltroTipo; label: string }[] = [
@@ -77,7 +95,7 @@ function normalize(s: string | null | undefined): string {
 
 /** Filtros fora do segmentado de tipo (período, recorrência, status, categoria). */
 function quantosFiltrosExtras(f: Filtros): number {
-  return (f.recorrente ? 1 : 0) + f.statusRevisao.length + (f.periodo?.from ? 1 : 0) + f.categoriaIds.length;
+  return (f.recorrente ? 1 : 0) + f.statusRevisao.length + (f.periodo?.from ? 1 : 0) + f.categoriaIds.length + (f.origem !== "todas" ? 1 : 0);
 }
 
 function alternar<T>(lista: T[], item: T): T[] {
@@ -122,6 +140,21 @@ function CamposFiltro({ valor, onChange, categorias }: CamposFiltroProps) {
         <Chip ativo={valor.recorrente} onClick={() => onChange({ ...valor, recorrente: !valor.recorrente })}>
           Somente recorrentes
         </Chip>
+      </div>
+
+      <div>
+        <p className="section-label mb-2">Origem</p>
+        <div className="flex flex-wrap gap-2">
+          {ORIGENS.map((o) => (
+            <Chip
+              key={o.value}
+              ativo={valor.origem === o.value}
+              onClick={() => onChange({ ...valor, origem: valor.origem === o.value ? "todas" : o.value })}
+            >
+              {o.label}
+            </Chip>
+          ))}
+        </div>
       </div>
 
       <div>
@@ -249,7 +282,14 @@ function LinhaTransacao({ t, categoria, original, onClick }: LinhaTransacaoProps
   const subtitulo = estorno
     ? `Estorno${dataOriginal ? ` · ref. lançamento de ${formatData(dataOriginal)}` : ""} · ${formatHora(t.criadoEm)}`
     : `${categoria?.nome ?? "Sem categoria"} · ${formatHora(t.criadoEm)}${t.recorrente ? " · Recorrente" : ""}`;
-  const selo = estorno ? <SeloEstorno>Estorno</SeloEstorno> : estornada ? <SeloEstorno>Estornada</SeloEstorno> : null;
+  const vinculo = t.vinculo ? SELO_VINCULO[t.vinculo] : undefined;
+  const selo = estorno ? <SeloEstorno>Estorno</SeloEstorno>
+    : estornada ? <SeloEstorno>Estornada</SeloEstorno>
+    : vinculo ? (
+      <span className={cn("inline-flex h-6 items-center rounded-full px-2.5 text-[11px] font-semibold", vinculo.classe)}>
+        {vinculo.rotulo}
+      </span>
+    ) : null;
   const rotuloAcessivel = estorno
     ? `Estorno de ${titulo}${dataOriginal ? `, lançamento de ${formatData(dataOriginal)}` : ""}`
     : estornada ? `${titulo}, estornada` : undefined;
@@ -439,6 +479,7 @@ export const TransactionsScreen = ({ onAbrirEstorno, onNavigate }: TransactionsS
         if (filtros.tipo === "receitas" && t.tipo !== "RECEITA") return false;
         if (filtros.tipo === "gastos" && t.tipo !== "GASTO") return false;
         if (filtros.recorrente && !t.recorrente) return false;
+        if (filtros.origem !== "todas" && origemDa(t) !== filtros.origem) return false;
         if (filtros.statusRevisao.length && !filtros.statusRevisao.includes(t.statusRevisao)) return false;
         if (filtros.categoriaIds.length && (t.categoriaId == null || !filtros.categoriaIds.includes(t.categoriaId))) return false;
         if (periodoInicio && t.dataTransacao < periodoInicio) return false;

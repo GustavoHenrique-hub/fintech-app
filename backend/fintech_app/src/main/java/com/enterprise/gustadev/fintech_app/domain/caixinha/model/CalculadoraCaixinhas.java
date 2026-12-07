@@ -56,7 +56,7 @@ public final class CalculadoraCaixinhas {
      * Valor que a transação gasta (positivo), ou zero quando não é despesa.
      * Não olha o status — quem chama decide se é efetivada ou pendente.
      */
-    static BigDecimal valorDespesa(Transacao t) {
+    public static BigDecimal valorDespesa(Transacao t) {
         if (t.getValor() == null || t.getCategoriaTipo() == null) return BigDecimal.ZERO;
         if (t.getCategoriaTipo() == TipoCategoria.GASTO) return t.getValor().abs();
         if (t.getCategoriaTipo() == TipoCategoria.AMBOS && t.getValor().signum() < 0) return t.getValor().negate();
@@ -65,17 +65,18 @@ public final class CalculadoraCaixinhas {
 
     private static boolean foraDaContabilidade(Transacao t) {
         return t.getDeletedAt() != null
+                || t.isMovimentoDeMeta()
                 || t.getEstornadoAt() != null
                 || !"N".equals(t.getIndEstorno())
                 || t.getStatusRevisao() == StatusRevisaoTransacao.IGNORADA
                 || t.getStatusRevisao() == StatusRevisaoTransacao.ARQUIVADA;
     }
 
-    static boolean isPendente(Transacao t) {
+    public static boolean isPendente(Transacao t) {
         return !foraDaContabilidade(t) && t.getStatusRevisao() == StatusRevisaoTransacao.PENDENTE_REVISAO;
     }
 
-    static boolean isEfetivada(Transacao t) {
+    public static boolean isEfetivada(Transacao t) {
         return !foraDaContabilidade(t)
                 && t.getStatusRevisao() != StatusRevisaoTransacao.PENDENTE_REVISAO
                 && t.saldoJaAplicado();

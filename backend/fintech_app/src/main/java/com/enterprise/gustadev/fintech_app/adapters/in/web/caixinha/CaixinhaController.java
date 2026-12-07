@@ -38,7 +38,7 @@ import java.util.List;
 @Tag(name = "Caixinhas de Orçamento",
         description = "Orçamento mensal por categoria de despesa. Cada caixinha fica ligada a uma conta " +
                 "escolhida pelo usuário e reserva, no Saldo Livre, o que ainda falta gastar no mês. " +
-                "Não move dinheiro (diferente de Economias).")
+                "Caixinha de gasto fixo pode ter débito automático no dia escolhido.")
 @RestController
 @RequestMapping("/caixinhas")
 public class CaixinhaController {
@@ -73,7 +73,8 @@ public class CaixinhaController {
         CaixinhaOrcamento caixinha = criarUseCase.executar(sessao.getIdUsuario(), sessao.getUsuarioCode(),
                 dto.contaId(), dto.contaCode(), dto.categoriaId(), dto.categoriaCode(),
                 dto.valorPlanejado(), dto.recorrenteOuPadrao(),
-                dto.mesReferencia().shortValue(), dto.anoReferencia().shortValue());
+                dto.mesReferencia().shortValue(), dto.anoReferencia().shortValue(),
+                dto.debitoAutomaticoOuPadrao(), dto.diaDebitoOuNulo());
         CaixinhaResponseDTO response = CaixinhaResponseDTO.fromDomain(caixinha);
         return ResponseEntity.created(URI.create("/caixinhas/" + response.id() + "/" + response.code())).body(response);
     }
@@ -101,7 +102,8 @@ public class CaixinhaController {
         CaixinhaOrcamento caixinha = atualizarUseCase.executar(sessao.getIdUsuario(), id, code,
                 dto.contaId(), dto.contaCode(), dto.categoriaId(), dto.categoriaCode(),
                 dto.valorPlanejado(), dto.recorrenteOuPadrao(),
-                dto.mesReferencia().shortValue(), dto.anoReferencia().shortValue(), dto.ativaOuPadrao());
+                dto.mesReferencia().shortValue(), dto.anoReferencia().shortValue(), dto.ativaOuPadrao(),
+                dto.debitoAutomaticoOuPadrao(), dto.diaDebitoOuNulo());
         return ResponseEntity.ok(CaixinhaResponseDTO.fromDomain(caixinha));
     }
 

@@ -22,6 +22,7 @@ export function useInvalidarFinanceiro() {
       ["transacoes-extrato"],
       ["economias"],
       ["resumo-caixinhas"],
+      ["metas"],
     ]) {
       queryClient.invalidateQueries({ queryKey: key });
     }

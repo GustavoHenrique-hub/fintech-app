@@ -75,6 +75,14 @@ n8n:
 telegram:
   bot-username: ${TELEGRAM_BOT_USERNAME:}
 
+# Análise financeira com IA real (Google Gemini API — reutiliza GEMINI_API_KEY de infra/.env).
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-3.8-flash}
+  fallback-model: ${GEMINI_FALLBACK_MODEL:gemini-3.5-flash-lite}
+  base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta}
+  timeout-ms: ${GEMINI_TIMEOUT_MS:30000}
+
 logging:
   level:
     org:

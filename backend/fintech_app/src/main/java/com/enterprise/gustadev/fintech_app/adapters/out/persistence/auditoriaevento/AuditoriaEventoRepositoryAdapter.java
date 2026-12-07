@@ -3,10 +3,12 @@ package com.enterprise.gustadev.fintech_app.adapters.out.persistence.auditoriaev
 import com.enterprise.gustadev.fintech_app.domain.auditoriaevento.model.AuditoriaEvento;
 import com.enterprise.gustadev.fintech_app.domain.auditoriaevento.port.AuditoriaEventoRepositoryPort;
 import org.springframework.stereotype.Component;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import java.util.List;
 
 @Component
+@ConditionalOnProperty(name = "app.persistence.provider", havingValue = "jpa", matchIfMissing = true)
 public class AuditoriaEventoRepositoryAdapter implements AuditoriaEventoRepositoryPort {
 
     private final AuditoriaEventoJpaRepository jpaRepository;

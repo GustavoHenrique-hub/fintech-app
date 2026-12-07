@@ -93,6 +93,15 @@ public class CaixinhaOrcamentoEntity {
     @Column(nullable = false)
     private boolean ativa = true;
 
+    @Column(name = "debito_automatico", columnDefinition = "BOOLEAN DEFAULT FALSE")
+    private Boolean debitoAutomatico = false;
+
+    @Column(name = "dia_debito")
+    private Short diaDebito;
+
+    @Column(name = "ultima_competencia_debito", length = 7)
+    private String ultimaCompetenciaDebito;
+
     @Column(name = "criado_em", nullable = false)
     private OffsetDateTime criadoEm;
 
@@ -114,14 +123,21 @@ public class CaixinhaOrcamentoEntity {
         e.mesReferencia = d.getMesReferencia();
         e.anoReferencia = d.getAnoReferencia();
         e.ativa = d.isAtiva();
+        e.debitoAutomatico = d.isDebitoAutomatico();
+        e.diaDebito = d.getDiaDebito();
+        e.ultimaCompetenciaDebito = d.getUltimaCompetenciaDebito();
         e.criadoEm = d.getCriadoEm();
         e.atualizadoEm = d.getAtualizadoEm();
         return e;
     }
 
     public CaixinhaOrcamento toDomain() {
-        return new CaixinhaOrcamento(id, code, usuarioId, usuarioCode, contaId, contaCode,
+        CaixinhaOrcamento c = new CaixinhaOrcamento(id, code, usuarioId, usuarioCode, contaId, contaCode,
                 categoriaId, categoriaCode, valorPlanejado, recorrente, mesReferencia, anoReferencia,
                 ativa, criadoEm, atualizadoEm);
+        c.setDebitoAutomatico(debitoAutomatico != null && debitoAutomatico);
+        c.setDiaDebito(diaDebito);
+        c.setUltimaCompetenciaDebito(ultimaCompetenciaDebito);
+        return c;
     }
 }

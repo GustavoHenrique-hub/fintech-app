@@ -21,6 +21,7 @@ import {
   Briefcase,
   TrendingUp,
   MoreHorizontal,
+  Target,
   Tag, // fallback
   type LucideIcon,
 } from "lucide-react";
@@ -44,6 +45,7 @@ const ICONES: Record<string, LucideIcon> = {
   briefcase:      Briefcase,
   trending_up:    TrendingUp,
   more:           MoreHorizontal,
+  target:         Target,
 };
 
 /** Devolve o componente lucide correspondente, com fallback em `Tag`. */

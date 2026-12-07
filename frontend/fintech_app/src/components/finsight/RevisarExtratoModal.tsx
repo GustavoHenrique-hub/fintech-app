@@ -9,6 +9,8 @@
 // Economias e, opcionalmente, a categoria:
 //   · "Revisado"          → PATCH /transacoes/{id}/{code}/revisar (um lançamento);
 //   · "Revisar tudo"      → POST /transacoes/revisar-lote com a escolha de cada pendente;
+//   · Revisão em lote     → o usuário marca vários pendentes, escolhe um destino e
+//     uma categoria em comum e confirma todos de uma vez (mesmo POST /revisar-lote);
 //   · "Estornar revisão"  → PATCH /transacoes/{id}/{code}/desfazer-revisao — o
 //     confirmado volta a pendente, sai do saldo e a confiança da IA cai.
 // GASTO/RECEITA confirmados entram no saldo da conta; ECONOMIA vira aporte no
@@ -23,7 +25,7 @@
 //     arquivo já armazenado — o upload recusa o mesmo arquivo pelo hash.
 import { useEffect, useMemo, useState } from "react";
 import type { AxiosError } from "axios";
-import { CheckCheck, CreditCard, Inbox, Loader2, RotateCw, Undo2, XCircle } from "lucide-react";
+import { Check, CheckCheck, CreditCard, Inbox, Layers, Loader2, Minus, RotateCw, Undo2, X, XCircle } from "lucide-react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { Modal, ModalContent, ModalHeader, ModalTitle, ModalDescription } from "@/components/ui/modal";
@@ -47,6 +49,7 @@ import { useResumoCaixinhas } from "@/hooks/use-caixinhas";
 import { mesAtual } from "@/lib/caixinhas";
 import { Segmentado } from "@/components/ui/segmentado";
 import type { ModalControlado } from "./tipos";
+import { cn } from "@/lib/utils";
 import type { ErroApi } from "@/types/global";
 import type { DestinoRevisao, Extrato, RevisarTransacaoRequest, StatusExtrato, Transacao } from "@/types/api";
 
@@ -77,6 +80,33 @@ interface Escolha {
 
 type AcaoExtrato = "reenviar" | "cancelar";
 
+/** Caixa de seleção com alvo de 44px; `misto` = parte dos itens marcada. */
+function CaixaSelecao({ marcado, misto = false, onChange, rotulo, disabled }: {
+  marcado: boolean; misto?: boolean; onChange: () => void; rotulo: string; disabled?: boolean;
+}) {
+  const Icone = misto ? Minus : Check;
+  return (
+    <button
+      type="button"
+      role="checkbox"
+      aria-checked={misto ? "mixed" : marcado}
+      aria-label={rotulo}
+      disabled={disabled}
+      onClick={onChange}
+      className="-m-2.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl disabled:opacity-50"
+    >
+      <span
+        className={cn(
+          "flex h-5 w-5 items-center justify-center rounded-md border-2 transition-colors duration-150",
+          marcado || misto ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card",
+        )}
+      >
+        {(marcado || misto) && <Icone className="h-3.5 w-3.5" strokeWidth={3} aria-hidden="true" />}
+      </span>
+    </button>
+  );
+}
+
 const ehPendente = (t: Transacao) => t.statusRevisao === "PENDENTE_REVISAO";
 const ehConfirmado = (t: Transacao) => t.statusRevisao === "CONFIRMADA" && !t.estornadoAt && t.indEstorno !== "S";
 
@@ -94,6 +124,10 @@ export function RevisarExtratoModal({ open, onOpenChange, extrato }: RevisarExtr
   // Escolha do usuário por lançamento: { [transacaoId]: { destino, categoriaId } }.
   const [escolhas, setEscolhas] = useState<Record<number, Escolha>>({});
   const [filtro, setFiltro] = useState<Filtro>("todos");
+  // Revisão em lote: pendentes marcados + destino e categoria em comum.
+  const [selecionados, setSelecionados] = useState<Set<number>>(new Set());
+  const [destinoLote, setDestinoLote] = useState<DestinoRevisao>("GASTO");
+  const [categoriaLote, setCategoriaLote] = useState<number | undefined>(undefined);
 
   const conta = contas.find((c) => c.id === extrato?.contaId);
   const processando = !!extrato && STATUS_EM_PROCESSAMENTO.includes(extrato.status);
@@ -175,6 +209,79 @@ export function RevisarExtratoModal({ open, onOpenChange, extrato }: RevisarExtr
     ...mesDoExtrato, conta, enabled: open && !!conta,
   });
 
+  // Só pendentes podem ficar marcados: o que foi confirmado (ou sumiu) sai da seleção.
+  useEffect(() => {
+    setSelecionados((atual) => {
+      const validos = new Set(pendentesLista.map((t) => t.id));
+      const filtrado = [...atual].filter((id) => validos.has(id));
+      return filtrado.length === atual.size ? atual : new Set(filtrado);
+    });
+  }, [pendentesLista]);
+
+  // Fechar o modal ou trocar de extrato começa uma seleção nova.
+  useEffect(() => {
+    setSelecionados(new Set());
+    setCategoriaLote(undefined);
+  }, [extrato?.id, open]);
+
+  const alternarSelecao = (t: Transacao) => {
+    setSelecionados((atual) => {
+      const proximo = new Set(atual);
+      if (proximo.has(t.id)) proximo.delete(t.id);
+      else {
+        // O primeiro marcado sugere o destino do lote (gasto ou receita).
+        if (proximo.size === 0) { setDestinoLote(destinoSugerido(t)); setCategoriaLote(undefined); }
+        proximo.add(t.id);
+      }
+      return proximo;
+    });
+  };
+
+  const pendentesVisiveis = (filtro === "confirmados" ? [] : pendentesLista);
+  const todosMarcados = pendentesVisiveis.length > 0 && pendentesVisiveis.every((t) => selecionados.has(t.id));
+  const algumMarcado = selecionados.size > 0;
+  const alternarTodos = () => {
+    if (todosMarcados) { setSelecionados(new Set()); return; }
+    if (!algumMarcado && pendentesVisiveis[0]) { setDestinoLote(destinoSugerido(pendentesVisiveis[0])); setCategoriaLote(undefined); }
+    setSelecionados(new Set(pendentesVisiveis.map((t) => t.id)));
+  };
+
+  const categoriaLoteObj = categorias.find((c) => c.id === categoriaLote);
+  // Em Gasto/Receita a categoria em comum é o que define o lote; Economias não usa categoria.
+  const loteValido = algumMarcado && (destinoLote === "ECONOMIA" || !!categoriaLoteObj);
+
+  const { mutate: revisarSelecionados, isPending: revisandoLote } = useMutation({
+    mutationFn: () => transacaoService.revisarLote(
+      pendentesLista
+        .filter((t) => selecionados.has(t.id))
+        .map((t) => ({
+          id: t.id,
+          code: t.code,
+          destino: destinoLote,
+          categoriaId: destinoLote === "ECONOMIA" ? null : categoriaLoteObj?.id ?? null,
+          categoriaCode: destinoLote === "ECONOMIA" ? null : categoriaLoteObj?.code ?? null,
+        })),
+    ),
+    onSuccess: ({ revisadas = [], falhas = [] }) => {
+      invalidarFinanceiro();
+      setSelecionados(new Set());
+      setCategoriaLote(undefined);
+      const destinoTexto = destinoLote === "ECONOMIA" ? "Economias" : categoriaLoteObj?.nome ?? "";
+      if (falhas.length === 0) {
+        toast.success({
+          title: `${revisadas.length} lançamento(s) revisado(s)`,
+          description: `Confirmados em ${destinoTexto}.`,
+        });
+      } else {
+        toast.warning({
+          title: `${revisadas.length} revisado(s), ${falhas.length} com erro`,
+          description: falhas[0]?.erro ?? "Revise os lançamentos restantes individualmente.",
+        });
+      }
+    },
+    onError: erroApi("Não foi possível revisar os selecionados"),
+  });
+
   const { mutate: revisarTudo, isPending: revisandoTudo } = useMutation({
     mutationFn: () => transacaoService.revisarLote(
       pendentesLista.map((t) => ({ id: t.id, code: t.code, ...payloadRevisao(t) })),
@@ -219,7 +326,7 @@ export function RevisarExtratoModal({ open, onOpenChange, extrato }: RevisarExtr
     },
   });
 
-  const ocupado = revisandoUm || revisandoTudo || desfazendo;
+  const ocupado = revisandoUm || revisandoTudo || desfazendo || revisandoLote;
   const pendentes = pendentesLista.length;
   const contagem: Record<Filtro, number> = { todos: lancamentos.length, pendentes, confirmados: confirmadosLista.length };
   const visiveis = filtro === "pendentes" ? pendentesLista
@@ -229,7 +336,7 @@ export function RevisarExtratoModal({ open, onOpenChange, extrato }: RevisarExtr
   const descricaoModal = () => {
     if (processando) return "Estamos lendo o arquivo. Os lançamentos aparecem aqui assim que ficarem prontos.";
     if (podeReenviar) return "Não foi possível ler este extrato. Clique em Reenviar para tentar de novo com o mesmo arquivo.";
-    if (pendentes > 0) return `${pendentes} lançamento(s) aguardando revisão. Escolha o tipo de cada um e clique em "Revisado" ou em "Revisar tudo".`;
+    if (pendentes > 0) return `${pendentes} lançamento(s) aguardando revisão. Revise um a um, marque vários para revisar em lote com a mesma categoria, ou use "Revisar tudo".`;
     return "Todos os lançamentos já foram revisados.";
   };
 
@@ -269,6 +376,58 @@ export function RevisarExtratoModal({ open, onOpenChange, extrato }: RevisarExtr
           </div>
         )}
 
+        {/* Revisão em lote: aparece assim que há pendentes marcados */}
+        {algumMarcado && (
+          <section
+            aria-label="Revisão em lote"
+            className="space-y-2.5 rounded-2xl border border-primary/30 bg-surface-purple p-3 animate-in fade-in slide-in-from-top-1 duration-200"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <p className="flex items-center gap-1.5 text-[13px] font-bold text-foreground" aria-live="polite">
+                <Layers className="h-4 w-4 text-primary" strokeWidth={2.25} aria-hidden="true" />
+                {selecionados.size} selecionado{selecionados.size === 1 ? "" : "s"} para revisar em lote
+              </p>
+              <Button size="sm" variant="ghost" leftIcon={X} disabled={revisandoLote} onClick={() => setSelecionados(new Set())}>
+                Limpar
+              </Button>
+            </div>
+            <SeletorDestino
+              value={destinoLote}
+              onChange={(novo) => { setDestinoLote(novo); setCategoriaLote(undefined); }}
+              disabled={revisandoLote}
+            />
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
+              {destinoLote !== "ECONOMIA" ? (
+                <div className="min-w-0 flex-1">
+                  <Combobox
+                    items={categoriasCompativeis(categorias, destinoLote)}
+                    value={categoriaLote}
+                    onChange={setCategoriaLote}
+                    placeholder="Categoria em comum"
+                    disabled={revisandoLote}
+                  />
+                </div>
+              ) : (
+                <p className="flex-1 text-[12px] text-muted-foreground">
+                  Todos vão para o cofrinho da conta, sem entrar em gastos nem receitas.
+                </p>
+              )}
+              <Button
+                leftIcon={CheckCheck}
+                loading={revisandoLote}
+                disabled={!loteValido || (ocupado && !revisandoLote)}
+                onClick={() => revisarSelecionados()}
+                className="shrink-0"
+              >
+                Revisar selecionados ({selecionados.size})
+              </Button>
+            </div>
+            {destinoLote !== "ECONOMIA" && !categoriaLoteObj && (
+              <p className="text-[12px] text-muted-foreground">Escolha a categoria que vale para todos os selecionados.</p>
+            )}
+          </section>
+        )}
+
         <div className="rounded-2xl border border-border divide-y divide-border overflow-hidden max-h-[440px] overflow-y-auto">
           {isLoading ? (
             <>
@@ -297,18 +456,46 @@ export function RevisarExtratoModal({ open, onOpenChange, extrato }: RevisarExtr
               />
             </div>
           ) : (
-            visiveis.map((t) => {
+            <>
+            {pendentesVisiveis.length > 1 && (
+              <div className="flex items-center gap-3 bg-secondary/60 px-3.5 py-2">
+                <CaixaSelecao
+                  marcado={todosMarcados}
+                  misto={algumMarcado && !todosMarcados}
+                  onChange={alternarTodos}
+                  rotulo="Selecionar todos os pendentes"
+                  disabled={ocupado}
+                />
+                <span className="text-[12px] font-semibold text-muted-foreground">
+                  {algumMarcado
+                    ? `${selecionados.size} de ${pendentesVisiveis.length} pendentes selecionados`
+                    : "Selecionar pendentes para revisar em lote"}
+                </span>
+              </div>
+            )}
+            {visiveis.map((t) => {
               const pendente = ehPendente(t);
               const confirmado = ehConfirmado(t);
               const escolha: Escolha = escolhas[t.id] ?? {};
               const destino = pendente ? (escolha.destino ?? destinoSugerido(t)) : destinoSugerido(t);
-              const positivo = destino === "RECEITA";
+              // Marcado para o lote, o valor já mostra a direção que o lote vai aplicar.
+              const positivo = (pendente && selecionados.has(t.id) ? destinoLote : destino) === "RECEITA";
               const revisandoEsteItem = revisandoUm && transacaoEmRevisao?.id === t.id;
               const desfazendoEsteItem = desfazendo && transacaoDesfazendo?.id === t.id;
+              const marcado = selecionados.has(t.id);
+              const titulo = t.descricao ?? t.estabelecimento ?? "Lançamento";
 
               return (
-                <div key={t.id} className="px-3.5 py-3 space-y-2">
+                <div key={t.id} className={cn("px-3.5 py-3 space-y-2 transition-colors duration-150", marcado && "bg-surface-purple")}>
                   <div className="flex items-center gap-3">
+                    {pendente && (
+                      <CaixaSelecao
+                        marcado={marcado}
+                        onChange={() => alternarSelecao(t)}
+                        rotulo={`Selecionar ${titulo} para revisão em lote`}
+                        disabled={ocupado}
+                      />
+                    )}
                     <div className="flex-1 min-w-0">
                       <p className="text-[13px] font-semibold text-foreground truncate">
                         {t.descricao ?? t.estabelecimento ?? "Lançamento"}
@@ -331,7 +518,13 @@ export function RevisarExtratoModal({ open, onOpenChange, extrato }: RevisarExtr
                     </div>
                   )}
 
-                  {pendente && (
+                  {pendente && marcado && (
+                    <p className="pl-8 text-[12px] font-medium text-primary">
+                      No lote: {destinoLote === "ECONOMIA" ? "Economias" : categoriaLoteObj?.nome ?? `${destinoLote === "RECEITA" ? "Receita" : "Gasto"} · categoria a escolher`}
+                    </p>
+                  )}
+
+                  {pendente && !marcado && (
                     <>
                       <SeletorDestino
                         value={destino}
@@ -385,7 +578,8 @@ export function RevisarExtratoModal({ open, onOpenChange, extrato }: RevisarExtr
                   )}
                 </div>
               );
-            })
+            })}
+            </>
           )}
         </div>
 

@@ -6,11 +6,13 @@ import com.enterprise.gustadev.fintech_app.domain.contafinanceira.port.ContaFina
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Component;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import java.util.List;
 import java.util.Optional;
 
 @Component
+@ConditionalOnProperty(name = "app.persistence.provider", havingValue = "jpa", matchIfMissing = true)
 public class ContaFinanceiraRepositoryAdapter implements ContaFinanceiraRepositoryPort {
 
     private final ContaFinanceiraJpaRepository jpaRepository;
