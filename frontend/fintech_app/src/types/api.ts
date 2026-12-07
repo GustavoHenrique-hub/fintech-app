@@ -255,6 +255,96 @@ export interface ResumoPeriodo {
   saldoPeriodo: number;
 }
 
+// ── Caixinhas de orçamento ─────────────────────────────────────────────
+/** StatusCaixinha do backend: < 80% · 80–99,99% · exatamente 100% · acima de 100%. */
+export type StatusCaixinha = "DENTRO_DO_LIMITE" | "PROXIMO_DO_LIMITE" | "LIMITE_ALCANCADO" | "ESTOURADA";
+
+/** CaixinhaResponseDTO. */
+export interface Caixinha {
+  id: number;
+  code: string;
+  contaId: number;
+  contaCode: string;
+  categoriaId: number;
+  categoriaCode: string;
+  valorPlanejado: number;
+  /** true: vale de mesReferencia/anoReferencia em diante; false: só naquele mês. */
+  recorrente: boolean;
+  mesReferencia: number;
+  anoReferencia: number;
+  ativa: boolean;
+  criadoEm: DataHoraISO;
+  atualizadoEm: DataHoraISO | null;
+}
+
+/** CaixinhaRequestDTO (POST e PUT). */
+export interface CaixinhaRequest {
+  contaId: number;
+  contaCode: string;
+  categoriaId: number;
+  categoriaCode: string;
+  valorPlanejado: number;
+  recorrente: boolean;
+  mesReferencia: number;
+  anoReferencia: number;
+  /** Só no PUT: false desativa, true reativa. */
+  ativa?: boolean;
+}
+
+/** ResumoCaixinhasResponseDTO.ItemDTO. */
+export interface ResumoCaixinhaItem {
+  id: number;
+  code: string;
+  contaId: number;
+  contaCode: string;
+  categoriaId: number;
+  categoriaCode: string;
+  categoriaNome: string | null;
+  categoriaIcone: string | null;
+  categoriaCorHex: string | null;
+  recorrente: boolean;
+  valorPlanejado: number;
+  /** Despesas já efetivadas na categoria, na conta da caixinha. */
+  valorGasto: number;
+  /** Importadas ainda não confirmadas — não abatem a reserva. */
+  gastoPendenteRevisao: number;
+  /** max(0, planejado − gasto); zero em mês encerrado. */
+  reservaRestante: number;
+  /** max(0, gasto − planejado). */
+  valorExcedente: number;
+  /** gasto / planejado × 100 (pode passar de 100). */
+  percentualConsumido: number;
+  status: StatusCaixinha;
+}
+
+export interface ResumoCaixinhasConta {
+  contaId: number;
+  contaCode: string;
+  bancoId: number;
+  bancoCode: string;
+  saldoAtual: number;
+  totalReservado: number;
+  saldoLivre: number;
+}
+
+/** GET /caixinhas/resumo?mes=&ano=[&contaId=&contaCode=] */
+export interface ResumoCaixinhas {
+  mes: number;
+  ano: number;
+  mesEncerrado: boolean;
+  caixinhas: ResumoCaixinhaItem[];
+  contas: ResumoCaixinhasConta[];
+  totalPlanejado: number;
+  totalGastoEmCaixinhas: number;
+  totalReservadoRestante: number;
+  totalExcedente: number;
+  totalPendenteRevisao: number;
+  /** Saldo disponível das contas consideradas (sem economias). */
+  saldoAtual: number;
+  /** saldoAtual − totalReservadoRestante: o que realmente sobra. */
+  saldoLivre: number;
+}
+
 // ── Cancelamento / estorno ─────────────────────────────────────────────
 export interface MotivoCancelamento {
   id: number;

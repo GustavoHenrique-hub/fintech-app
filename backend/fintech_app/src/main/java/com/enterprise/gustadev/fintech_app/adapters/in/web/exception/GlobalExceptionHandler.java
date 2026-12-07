@@ -4,6 +4,7 @@ import com.enterprise.gustadev.fintech_app.adapters.in.web.seguranca.MuitasTenta
 import com.enterprise.gustadev.fintech_app.adapters.in.web.seguranca.RequisicaoDuplicadaException;
 import com.enterprise.gustadev.fintech_app.domain.auth.exception.CredenciaisInvalidasException;
 import com.enterprise.gustadev.fintech_app.domain.banco.exception.BancoInvalidoException;
+import com.enterprise.gustadev.fintech_app.domain.caixinha.exception.CaixinhaInvalidaException;
 import com.enterprise.gustadev.fintech_app.domain.categoria.exception.CategoriaInvalidaException;
 import com.enterprise.gustadev.fintech_app.domain.consentimentolgpd.exception.ConsentimentoLgpdInvalidoException;
 import com.enterprise.gustadev.fintech_app.domain.contafinanceira.exception.ContaFinanceiraInvalidaException;
@@ -74,7 +75,8 @@ public class GlobalExceptionHandler {
             ConsentimentoLgpdInvalidoException.class,
             MovimentacaoEconomiaInvalidaException.class,
             MotivoCancelamentoInvalidoException.class,
-            TransacaoCanceladaInvalidaException.class
+            TransacaoCanceladaInvalidaException.class,
+            CaixinhaInvalidaException.class
     })
     public ResponseEntity<Map<String, String>> handleRegraDeNegocio(RuntimeException ex) {
         return erro(HttpStatus.BAD_REQUEST, ex.getMessage());

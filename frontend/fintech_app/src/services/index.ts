@@ -12,6 +12,8 @@ export const authService = { ...AuthService };
 
 import * as GetBanco                   from "./banco/GetBanco";
 import * as NewBanco                   from "./banco/NewBanco";
+import * as GetCaixinha                from "./caixinha/GetCaixinha";
+import * as NewCaixinha                from "./caixinha/NewCaixinha";
 import * as GetCategoria               from "./categoria/GetCategoria";
 import * as NewCategoria               from "./categoria/NewCategoria";
 import * as GetConsentimento           from "./consentimento/GetConsentimento";
@@ -44,6 +46,7 @@ import * as TelegramUsuario            from "./usuario/TelegramUsuario";
 
 export const bancoService               = { ...GetBanco, ...NewBanco };
 export const economiaService            = { ...GetEconomia, ...NewEconomia };
+export const caixinhaService            = { ...GetCaixinha, ...NewCaixinha };
 export const categoriaService           = { ...GetCategoria, ...NewCategoria };
 export const consentimentoService       = { ...GetConsentimento, ...NewConsentimento };
 export const contaFinanceiraService     = { ...GetContaFinanceira, ...NewContaFinanceira, ...RemoverContaFinanceira };

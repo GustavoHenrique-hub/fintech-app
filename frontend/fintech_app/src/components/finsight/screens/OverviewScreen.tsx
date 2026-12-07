@@ -1,4 +1,5 @@
-// Visão geral: saldo da conta ativa, KPIs do mês, evolução do saldo e atividade recente.
+// Visão geral: saldo da conta ativa, KPIs do mês, caixinhas do mês (Saldo Livre),
+// evolução do saldo e atividade recente.
 //
 // O card de saldo é o "palco" da tela: pintado com a cor da marca do banco, com o
 // nome do banco como marca d'água gigante ao fundo e o saldo em tipografia grande.
@@ -12,12 +13,16 @@ import {
 
 import { BalanceChart } from "../BalanceChart";
 import { VincularBancoModal } from "../VincularBancoModal";
+import { CaixinhasDoMesCard } from "../CaixinhasDoMesCard";
+import { GerenciarCaixinhasModal } from "../GerenciarCaixinhasModal";
 import type { Screen } from "../navegacao";
 import { useUsuario } from "@/hooks/use-usuario";
 import { useContaSelecionada } from "@/context/ContaSelecionadaContext";
 import { useTransacoes } from "@/hooks/use-transacoes";
 import { useCategorias } from "@/hooks/use-categorias";
 import { useResumoPeriodo } from "@/hooks/use-resumo-periodo";
+import { useResumoCaixinhas } from "@/hooks/use-caixinhas";
+import { mesAtual } from "@/lib/caixinhas";
 import { descreverPeriodo, getDataReferencia, getIntervaloPeriodo, type Periodo } from "@/lib/periodo";
 import { formatBRL, formatBRLSigned, formatDataRelativa } from "@/lib/format";
 import { ehEstorno, foiEstornada, valorExibido } from "@/lib/transacoes";
@@ -188,6 +193,7 @@ export const OverviewScreen = ({ onNavigate }: OverviewScreenProps) => {
   const [range, setRange] = useState<Periodo>("Semana");
   const [saldoOculto, setSaldoOculto] = useState(false);
   const [modalBancoAberto, setModalBancoAberto] = useState(false);
+  const [modalCaixinhasAberto, setModalCaixinhasAberto] = useState(false);
 
   const { data: usuario, isLoading: loadingUsuario } = useUsuario();
   const { contas, contaAtual, setContaSelecionada, loadingContas } = useContaSelecionada();
@@ -209,6 +215,13 @@ export const OverviewScreen = ({ onNavigate }: OverviewScreenProps) => {
   const periodoKpis = descreverPeriodo("Mês", intervaloMes);
   const { data: resumoMes, isLoading: loadingResumo } = useResumoPeriodo({
     conta: contaAtual, ...intervaloMes,
+  });
+
+  // Caixinhas do mês corrente da conta em foco: cada caixinha é ligada a uma conta,
+  // então o Saldo Livre aqui é o desta conta.
+  const periodoCaixinhas = useMemo(() => mesAtual(), []);
+  const { data: resumoCaixinhas, isLoading: loadingCaixinhas } = useResumoCaixinhas({
+    ...periodoCaixinhas, conta: contaAtual,
   });
 
   // O resumo só roda com conta; sem conta ele fica "pendente" para sempre.
@@ -400,6 +413,17 @@ export const OverviewScreen = ({ onNavigate }: OverviewScreenProps) => {
             </section>
           </div>
 
+          {/* ── Caixinhas do mês: saldo atual, reservado e o que sobra ── */}
+          {contaAtual && (
+            <CaixinhasDoMesCard
+              resumo={resumoCaixinhas}
+              isLoading={loadingCaixinhas}
+              contas={contas}
+              saldoOculto={saldoOculto}
+              onGerenciar={() => setModalCaixinhasAberto(true)}
+            />
+          )}
+
           <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-6">
             {/* ── Evolução do saldo ──────────────────────────────────── */}
             <section className="card-soft p-4 sm:p-5" aria-labelledby="grafico-titulo">
@@ -494,6 +518,14 @@ export const OverviewScreen = ({ onNavigate }: OverviewScreenProps) => {
       </div>
 
       <VincularBancoModal open={modalBancoAberto} onOpenChange={setModalBancoAberto} />
+      <GerenciarCaixinhasModal
+        open={modalCaixinhasAberto}
+        onOpenChange={setModalCaixinhasAberto}
+        contas={contas}
+        periodo={periodoCaixinhas}
+        contaPadrao={contaAtual}
+        itensResumo={resumoCaixinhas?.caixinhas}
+      />
     </>
   );
 };

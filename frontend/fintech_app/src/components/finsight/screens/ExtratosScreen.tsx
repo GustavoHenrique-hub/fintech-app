@@ -13,6 +13,9 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { SkeletonRow } from "@/components/ui/skeleton";
 import { toast } from "@/hooks/use-toast";
 import { RevisarExtratoModal } from "@/components/finsight/RevisarExtratoModal";
+import { CaixinhasDoMesCard } from "@/components/finsight/CaixinhasDoMesCard";
+import { useResumoCaixinhas } from "@/hooks/use-caixinhas";
+import { mesAtual } from "@/lib/caixinhas";
 import { cn } from "@/lib/utils";
 import type { StatusExtrato } from "@/types/api";
 
@@ -38,7 +41,12 @@ export const ExtratosScreen = () => {
 
   const queryClient = useQueryClient();
   const { user } = useAuth();
-  const { contaAtual, loadingContas } = useContaSelecionada();
+  const { contas, contaAtual, loadingContas } = useContaSelecionada();
+  // Caixinhas do mês da conta selecionada: confirmar lançamentos muda o Saldo Livre.
+  const [periodoCaixinhas] = useState(mesAtual);
+  const { data: resumoCaixinhas, isLoading: loadingCaixinhas } = useResumoCaixinhas({
+    ...periodoCaixinhas, conta: contaAtual, enabled: !!contaAtual,
+  });
   const { data: extratos = [], isLoading: loadingExtratos } = useExtratos();
 
   const extratoAberto = extratos.find((e) => e.id === extratoAbertoId) ?? null;
@@ -166,6 +174,11 @@ export const ExtratosScreen = () => {
                 }}
               />
             </div>
+
+            {/* Impacto do que já foi confirmado nas caixinhas da conta selecionada. */}
+            {contaAtual && (resumoCaixinhas?.caixinhas.length ?? 0) > 0 && (
+              <CaixinhasDoMesCard compacto resumo={resumoCaixinhas} isLoading={loadingCaixinhas} contas={contas} />
+            )}
 
             {/* Como funciona — só no desktop, onde sobra espaço ao lado da lista. */}
             <section className="card-soft hidden p-5 lg:block" aria-labelledby="como-funciona">

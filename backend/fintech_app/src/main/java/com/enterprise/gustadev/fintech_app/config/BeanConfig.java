@@ -6,6 +6,11 @@ import com.enterprise.gustadev.fintech_app.application.banco.usecase.BuscarBanco
 import com.enterprise.gustadev.fintech_app.application.banco.usecase.CriarBancoUseCase;
 import com.enterprise.gustadev.fintech_app.application.banco.usecase.ListarBancosUseCase;
 import com.enterprise.gustadev.fintech_app.application.classificacao.CalibradorConfiancaIa;
+import com.enterprise.gustadev.fintech_app.application.caixinha.usecase.AtualizarCaixinhaUseCase;
+import com.enterprise.gustadev.fintech_app.application.caixinha.usecase.BuscarResumoCaixinhasUseCase;
+import com.enterprise.gustadev.fintech_app.application.caixinha.usecase.CriarCaixinhaUseCase;
+import com.enterprise.gustadev.fintech_app.application.caixinha.usecase.DesativarCaixinhaUseCase;
+import com.enterprise.gustadev.fintech_app.application.caixinha.usecase.ListarCaixinhasUseCase;
 import com.enterprise.gustadev.fintech_app.application.categoria.usecase.BuscarCategoriaUseCase;
 import com.enterprise.gustadev.fintech_app.application.categoria.usecase.CriarCategoriaUseCase;
 import com.enterprise.gustadev.fintech_app.application.categoria.usecase.ListarCategoriasUseCase;
@@ -54,6 +59,7 @@ import com.enterprise.gustadev.fintech_app.domain.classificacao.port.Aprendizado
 import com.enterprise.gustadev.fintech_app.domain.motivocancelamento.port.MotivoCancelamentoRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.transacaocancelada.port.TransacaoCanceladaRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.consentimentolgpd.port.ConsentimentoLgpdRepositoryPort;
+import com.enterprise.gustadev.fintech_app.domain.caixinha.port.CaixinhaOrcamentoRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.contafinanceira.port.ContaFinanceiraRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.economia.port.MovimentacaoEconomiaRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.extrato.port.ArmazenamentoArquivoPort;
@@ -184,6 +190,39 @@ public class BeanConfig {
     public ListarMovimentacoesEconomiaUseCase listarMovimentacoesEconomiaUseCase(
             MovimentacaoEconomiaRepositoryPort repository) {
         return new ListarMovimentacoesEconomiaUseCase(repository);
+    }
+
+    // ── Caixinhas de orçamento ──────────────────────────────────────────
+    @Bean
+    public CriarCaixinhaUseCase criarCaixinhaUseCase(CaixinhaOrcamentoRepositoryPort repository,
+                                                     ContaFinanceiraRepositoryPort contaRepository,
+                                                     CategoriaRepositoryPort categoriaRepository) {
+        return new CriarCaixinhaUseCase(repository, contaRepository, categoriaRepository);
+    }
+
+    @Bean
+    public ListarCaixinhasUseCase listarCaixinhasUseCase(CaixinhaOrcamentoRepositoryPort repository) {
+        return new ListarCaixinhasUseCase(repository);
+    }
+
+    @Bean
+    public AtualizarCaixinhaUseCase atualizarCaixinhaUseCase(CaixinhaOrcamentoRepositoryPort repository,
+                                                             ContaFinanceiraRepositoryPort contaRepository,
+                                                             CategoriaRepositoryPort categoriaRepository) {
+        return new AtualizarCaixinhaUseCase(repository, contaRepository, categoriaRepository);
+    }
+
+    @Bean
+    public DesativarCaixinhaUseCase desativarCaixinhaUseCase(CaixinhaOrcamentoRepositoryPort repository) {
+        return new DesativarCaixinhaUseCase(repository);
+    }
+
+    @Bean
+    public BuscarResumoCaixinhasUseCase buscarResumoCaixinhasUseCase(CaixinhaOrcamentoRepositoryPort repository,
+                                                                     ContaFinanceiraRepositoryPort contaRepository,
+                                                                     TransacaoRepositoryPort transacaoRepository,
+                                                                     CategoriaRepositoryPort categoriaRepository) {
+        return new BuscarResumoCaixinhasUseCase(repository, contaRepository, transacaoRepository, categoriaRepository);
     }
 
     // ── Banco ────────────────────────────────────────────────────────────

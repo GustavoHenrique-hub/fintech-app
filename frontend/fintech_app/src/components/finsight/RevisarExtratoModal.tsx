@@ -42,6 +42,9 @@ import { categoriasCompativeis, destinoSugerido } from "@/lib/transacoes";
 import { extratoService, transacaoService } from "@/services";
 import { toast } from "@/hooks/use-toast";
 import { SeletorDestino } from "./SeletorDestino";
+import { CaixinhasDoMesCard } from "./CaixinhasDoMesCard";
+import { useResumoCaixinhas } from "@/hooks/use-caixinhas";
+import { mesAtual } from "@/lib/caixinhas";
 import { Segmentado } from "@/components/ui/segmentado";
 import type { ModalControlado } from "./tipos";
 import type { ErroApi } from "@/types/global";
@@ -158,6 +161,19 @@ export function RevisarExtratoModal({ open, onOpenChange, extrato }: RevisarExtr
 
   const pendentesLista = useMemo(() => lancamentos.filter(ehPendente), [lancamentos]);
   const confirmadosLista = useMemo(() => lancamentos.filter(ehConfirmado), [lancamentos]);
+
+  // Impacto nas caixinhas: mês do lançamento mais recente do extrato, só na conta dele.
+  // Cada revisão chama invalidarFinanceiro, que recarrega este resumo na hora.
+  const mesDoExtrato = useMemo(() => {
+    const ultima = lancamentos.reduce<string | null>(
+      (max, t) => (t.dataTransacao && (!max || t.dataTransacao > max) ? t.dataTransacao : max), null);
+    if (!ultima) return mesAtual();
+    const [ano, mes] = ultima.split("-").map(Number);
+    return { mes, ano };
+  }, [lancamentos]);
+  const { data: resumoCaixinhas, isLoading: loadingCaixinhas } = useResumoCaixinhas({
+    ...mesDoExtrato, conta, enabled: open && !!conta,
+  });
 
   const { mutate: revisarTudo, isPending: revisandoTudo } = useMutation({
     mutationFn: () => transacaoService.revisarLote(
@@ -372,6 +388,17 @@ export function RevisarExtratoModal({ open, onOpenChange, extrato }: RevisarExtr
             })
           )}
         </div>
+
+        {/* Resumo pós-importação: o que já foi confirmado aparece nas caixinhas e no Saldo Livre. */}
+        {conta && confirmadosLista.length > 0 && (resumoCaixinhas?.caixinhas.length ?? 0) > 0 && (
+          <CaixinhasDoMesCard
+            compacto
+            resumo={resumoCaixinhas}
+            isLoading={loadingCaixinhas}
+            contas={contas}
+            className="shadow-none"
+          />
+        )}
 
         {(processando || podeReenviar) && (
           <div className="flex justify-end gap-2">
