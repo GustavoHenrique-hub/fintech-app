@@ -1,12 +1,8 @@
 {
   "0": "Banco Controller Test & Related",
-  "5": "Mvnw & Related",
-  "9": "Transacao Cancelada Repository Port & Related",
   "11": "Motivo Cancelamento Repository Port & Related",
-  "12": "Notificacao Repository Port & Related",
   "14": "Snapshot Financeiro Repository Port & Related",
   "15": "Conta Financeira Repository Port & Related",
-  "16": "Extrato Controller & Related",
   "19": "Backend Documentacao & Related",
   "21": "Package (Todo List)",
   "22": "Package (Fintech App)",
