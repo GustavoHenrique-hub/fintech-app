@@ -1428,15 +1428,15 @@
     "semantic_hash": ""
   },
   "automacao/n8n/03-extratos-entrada-telegram.json": {
-    "mtime": 1796521438.589391,
-    "seen": 1796521797.250777,
-    "ast_hash": "1d42485058fa3b89f7653fa4f336d01a",
+    "mtime": 1796664989.821235,
+    "seen": 1796665284.8885515,
+    "ast_hash": "7464b21b08c95ce4c632ed7456ad08bf",
     "semantic_hash": ""
   },
   "automacao/n8n/04-extratos-entrada-whatsapp.json": {
-    "mtime": 1796521438.5903928,
-    "seen": 1796521797.2507806,
-    "ast_hash": "9f2ccafb394b0147995d4f8e03417bd0",
+    "mtime": 1796664989.822235,
+    "seen": 1796665284.8885558,
+    "ast_hash": "235be4b7b7bb97bce1d85ea0304fd9de",
     "semantic_hash": ""
   },
   "docs/docker-monorepo.md": {
@@ -2406,9 +2406,9 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/BottomNav.tsx": {
-    "mtime": 1796497381.929142,
-    "seen": 1796515838.1407845,
-    "ast_hash": "5cd0b6a2af07abf8008b2c28e2901cb8",
+    "mtime": 1796664903.9505281,
+    "seen": 1796665284.9427845,
+    "ast_hash": "37de7d6d427a2049dabca7f753948bc8",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/ContasVinculadasModal.tsx": {
@@ -2454,9 +2454,9 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/SideNav.tsx": {
-    "mtime": 1796496451.816363,
-    "seen": 1796515838.1407964,
-    "ast_hash": "f046acbd1af8890294a32b4b55dbb214",
+    "mtime": 1796664903.9505281,
+    "seen": 1796665284.9437947,
+    "ast_hash": "a7c303188badb6cb1393d2e6e0483aec",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/TelegramVinculoModal.tsx": {
@@ -2520,9 +2520,9 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/screens/ExtratosScreen.tsx": {
-    "mtime": 1796499340.33038,
-    "seen": 1796515838.1408129,
-    "ast_hash": "3526dbcca0b7374f2e2058065f424f6f",
+    "mtime": 1796664911.9235523,
+    "seen": 1796665284.945237,
+    "ast_hash": "862fc0861277fddd74f3ca3257ed3ac8",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/screens/OverviewScreen.tsx": {
@@ -2532,15 +2532,15 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/screens/ProfileScreen.tsx": {
-    "mtime": 1796518297.2633271,
-    "seen": 1796518429.484644,
-    "ast_hash": "d59f870f8a8b1a6f89a7956eb89e612f",
+    "mtime": 1796664888.0198455,
+    "seen": 1796665284.9454012,
+    "ast_hash": "bfff753f9ddaa1d5c5bdc0170b41a88c",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/screens/TransactionsScreen.tsx": {
-    "mtime": 1796517385.1607063,
-    "seen": 1796517588.8588192,
-    "ast_hash": "bc74290d383b132a83df7d4efaa1c26d",
+    "mtime": 1796664911.9235523,
+    "seen": 1796665284.9454048,
+    "ast_hash": "71c40eb786ef16ffe515afbf74b01dac",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/components/finsight/tipos.ts": {
@@ -2856,9 +2856,9 @@
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/pages/Index.tsx": {
-    "mtime": 1796497493.713755,
-    "seen": 1796515838.1408992,
-    "ast_hash": "70451efee04db05f72a196c7f1a359fe",
+    "mtime": 1796664881.4715812,
+    "seen": 1796665284.9529908,
+    "ast_hash": "7cbdf809a784a60ebb350d44835b5ffe",
     "semantic_hash": ""
   },
   "frontend/fintech_app/src/pages/NotFound.tsx": {
@@ -3219,6 +3219,18 @@
     "mtime": 1796521770.2405622,
     "seen": 1796521797.3207338,
     "ast_hash": "8835fcc211fab0e8a1b1279893be65eb",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/NovoLancamentoModal.tsx": {
+    "mtime": 1796664866.304106,
+    "seen": 1796665284.9435039,
+    "ast_hash": "34ad66bb5b47f439d7cf16e51e9ca384",
+    "semantic_hash": ""
+  },
+  "docs/analise-ux-instagram-para-finsight.md": {
+    "mtime": 1796665270.7026775,
+    "seen": 1796665284.963087,
+    "ast_hash": "b0391c939518d3c084ff3289246bc5ff",
     "semantic_hash": ""
   },
   "frontend/fintech_app/package-lock.json": {
