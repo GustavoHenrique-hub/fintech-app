@@ -8,4 +8,5 @@ public interface SessaoTokenRepositoryPort {
     SessaoToken salvar(SessaoToken sessao);
     Optional<SessaoToken> buscarPorToken(String token);
     void deletarPorToken(String token);
+    void deletarPorUsuarioId(Long usuarioId);
 }

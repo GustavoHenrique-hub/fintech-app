@@ -18,5 +18,5 @@ export function atualizar(id, dto) {
  * @param {{senhaAtual: string, novaSenha: string}} dto
  */
 export function alterarSenha(id, dto) {
-  return apiUnwrap(api.patch(`/usuarios/${id}/senha`, dto));
+  return apiUnwrap(api.patch(`/usuarios/${id}/senha`, dto, { skipAuthLogout: true }));
 }

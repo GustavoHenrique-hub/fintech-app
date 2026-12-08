@@ -40,6 +40,7 @@ import * as NewTransacaoCancelada      from "./transacaoCancelada/NewTransacaoCa
 import * as GetUsuario                 from "./usuario/GetUsuario";
 import * as NewUsuario                 from "./usuario/NewUsuario";
 import * as UpdateUsuario              from "./usuario/UpdateUsuario";
+import * as DeleteUsuario              from "./usuario/DeleteUsuario";
 import * as TelegramUsuario            from "./usuario/TelegramUsuario";
 
 export const bancoService               = { ...GetBanco, ...NewBanco };
@@ -53,4 +54,4 @@ export const notificacaoService         = { ...GetNotificacao, ...NewNotificacao
 export const snapshotFinanceiroService  = { ...GetSnapshotFinanceiro };
 export const transacaoService           = { ...GetTransacao, ...NewTransacao, ...EstornarTransacao, ...RevisarTransacao, ...GetResumoPeriodo };
 export const transacaoCanceladaService  = { ...GetTransacaoCancelada, ...NewTransacaoCancelada };
-export const usuarioService             = { ...GetUsuario, ...NewUsuario, ...UpdateUsuario, ...TelegramUsuario };
+export const usuarioService             = { ...GetUsuario, ...NewUsuario, ...UpdateUsuario, ...DeleteUsuario, ...TelegramUsuario };

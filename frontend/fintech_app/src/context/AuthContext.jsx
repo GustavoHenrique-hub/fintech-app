@@ -2,21 +2,22 @@ import { createContext, useContext, useState, useEffect, useCallback } from "rea
 import { useNavigate } from "react-router-dom";
 import * as AuthService from "@/services/auth/AuthService";
 import { TOKEN_KEY, USER_KEY } from "@/lib/constants";
+import { storage } from "@/lib/storage";
 
 function readUser() {
-  try { return JSON.parse(localStorage.getItem(USER_KEY)); } catch { return null; }
+  try { return JSON.parse(storage.getItem(USER_KEY)); } catch { return null; }
 }
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(() => localStorage.getItem(TOKEN_KEY));
+  const [token, setToken] = useState(() => storage.getItem(TOKEN_KEY));
   const [user,  setUser]  = useState(readUser);
   const navigate = useNavigate();
 
   const clearSession = useCallback(() => {
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(USER_KEY);
+    storage.removeItem(TOKEN_KEY);
+    storage.removeItem(USER_KEY);
     setToken(null);
     setUser(null);
   }, []);
@@ -27,8 +28,8 @@ export function AuthProvider({ children }) {
       usuarioCode:  data.usuarioCode,
       expiraEm:     data.expiraEm,
     };
-    localStorage.setItem(TOKEN_KEY, data.token);
-    localStorage.setItem(USER_KEY, JSON.stringify(u));
+    storage.setItem(TOKEN_KEY, data.token);
+    storage.setItem(USER_KEY, JSON.stringify(u));
     setToken(data.token);
     setUser(u);
   }, []);
@@ -53,7 +54,7 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ token, user, isAuthenticated: !!token, saveSession, logout }}
+      value={{ token, user, isAuthenticated: !!token, saveSession, clearSession, logout }}
     >
       {children}
     </AuthContext.Provider>

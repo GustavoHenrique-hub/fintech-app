@@ -15,8 +15,11 @@ export default [
     languageOptions: {
       ecmaVersion: 2020,
       sourceType: "module",
-      // Habilita globals do browser (window, document, etc.) sem warnings.
-      globals: globals.browser,
+      // Habilita globals do browser (window, document, etc.) + constantes do Vite sem warnings.
+      globals: {
+        ...globals.browser,
+        __APP_VERSION__: "readonly",
+      },
       parserOptions: {
         ecmaFeatures: { jsx: true },
       },
@@ -31,6 +34,18 @@ export default [
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
       // Não queremos falhar build por variável não usada — TS já não está aí.
       "no-unused-vars": "off",
+    },
+  },
+  {
+    files: ["public/sw.js"],
+    languageOptions: {
+      globals: globals.serviceworker,
+    },
+  },
+  {
+    files: ["vite.config.js", "postcss.config.js", "tailwind.config.js"],
+    languageOptions: {
+      globals: globals.node,
     },
   },
 ];

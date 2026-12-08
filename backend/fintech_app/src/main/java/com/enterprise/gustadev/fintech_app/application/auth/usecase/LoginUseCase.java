@@ -28,6 +28,10 @@ public class LoginUseCase {
         Usuario usuario = usuarioRepository.buscarPorEmail(email)
                 .orElseThrow(() -> new CredenciaisInvalidasException("Email ou senha invalidos"));
 
+        if (usuario.estaExcluido()) {
+            throw new CredenciaisInvalidasException("Email ou senha invalidos");
+        }
+
         if (!senhaEncoder.matches(senha, usuario.getSenha())) {
             throw new CredenciaisInvalidasException("Email ou senha invalidos");
         }

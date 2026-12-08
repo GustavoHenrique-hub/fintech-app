@@ -7,4 +7,5 @@ import java.util.Optional;
 public interface SessaoTokenJpaRepository extends JpaRepository<SessaoTokenEntity, Long> {
     Optional<SessaoTokenEntity> findByToken(String token);
     void deleteByToken(String token);
+    void deleteByIdUsuario(Long idUsuario);
 }

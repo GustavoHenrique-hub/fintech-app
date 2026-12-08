@@ -50,6 +50,7 @@ CREATE TABLE usuarios (
     whatsapp_chatid BIGINT,
     email_verificado BOOLEAN,
     dt_nascimento DATE NOT NULL,
+    excluido_em TIMESTAMP(6),
     PRIMARY KEY (usuario_id)
 );
 

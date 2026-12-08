@@ -205,6 +205,19 @@ export default function LoginPage() {
               Criar conta grátis
             </Link>
           </p>
+
+          {/* Links legais */}
+          <p className="text-center text-[11.5px] text-muted-foreground mt-6 leading-relaxed">
+            Ao continuar, você concorda com nossos{" "}
+            <Link to="/termos" className="underline hover:text-foreground transition-colors">
+              Termos de Uso
+            </Link>{" "}
+            e{" "}
+            <Link to="/privacidade" className="underline hover:text-foreground transition-colors">
+              Política de Privacidade
+            </Link>
+            .
+          </p>
         </div>
       </div>
     </div>

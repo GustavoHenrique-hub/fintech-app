@@ -27,6 +27,8 @@ spring:
 app:
   upload:
     dir: ${APP_UPLOAD_DIR:./uploads/extratos}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173,capacitor://localhost,http://localhost,https://localhost}
 
 # Automação de extratos (N8N + IA). O backend empurra o PDF para o webhook e o N8N
 # devolve o resultado em PATCH /extratos/{id}/status e POST /extratos/{id}/callback.

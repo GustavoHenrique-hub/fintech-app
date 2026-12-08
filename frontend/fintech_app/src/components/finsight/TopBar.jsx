@@ -1,9 +1,8 @@
 // TopBar: cabeçalho fixo do app, presente em todas as telas.
-// Usa o usuário "logado" (mock por enquanto) para mostrar iniciais no avatar.
 import { useEffect, useRef, useState } from "react";
-import { Search, Sparkles, Bell, Wallet } from "lucide-react";
+import { Search, Wallet } from "lucide-react";
 
-import { usuarioAtual } from "@/mocks";
+import { useUsuario } from "@/hooks/use-usuario";
 import { getInitials } from "@/lib/format";
 
 // Telas navegáveis pela busca — mesmas chaves usadas pelo state `screen` do Index.
@@ -25,9 +24,8 @@ function normalize(s) {
 }
 
 export const TopBar = ({ onNavigate }) => {
-  // Quando o backend estiver plugado, trocar para useQuery(["usuario", id]).
-  const usuario = usuarioAtual;
-  const iniciais = getInitials(usuario.nome);
+  const { data: usuario } = useUsuario();
+  const iniciais = getInitials(usuario?.nome);
 
   const [query, setQuery] = useState("");
   const [aberto, setAberto] = useState(false);
@@ -103,28 +101,15 @@ export const TopBar = ({ onNavigate }) => {
           )}
         </div>
 
-        {/* CTA de upgrade — escondido em telas muito estreitas. */}
-        <button className="hidden xs:inline-flex items-center gap-1 px-2.5 lg:px-3 py-1.5 lg:py-2 rounded-full bg-accent text-accent-foreground text-[11.5px] lg:text-[12.5px] font-bold shadow-sm hover:opacity-90 active:scale-95 transition-all">
-          <Sparkles className="w-3 h-3 lg:w-3.5 lg:h-3.5" strokeWidth={2.5} />
-          Premium
-        </button>
-
-        {/* Sino de notificações com pontinho indicando não-lidas. */}
-        <button
-          className="relative w-8 h-8 lg:w-9 lg:h-9 rounded-full bg-secondary flex items-center justify-center hover:bg-muted active:scale-95 transition-all"
-          aria-label="Notificações"
-        >
-          <Bell className="w-[15px] h-[15px] lg:w-[17px] lg:h-[17px] text-foreground" strokeWidth={2.25} />
-          <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-destructive rounded-full ring-2 ring-card" />
-        </button>
-
         {/* Avatar com iniciais — escondido em lg+ (já está na SideNav). */}
-        <div
-          className="lg:hidden w-8 h-8 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-[11px] font-bold text-primary-foreground shrink-0 shadow-sm"
-          aria-label={`Avatar de ${usuario.nome}`}
+        <button
+          type="button"
+          onClick={() => onNavigate?.("profile")}
+          className="lg:hidden w-8 h-8 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center text-[11px] font-bold text-primary-foreground shrink-0 shadow-sm active:scale-95 transition-transform focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+          aria-label={usuario?.nome ? `Perfil de ${usuario.nome}` : "Abrir perfil"}
         >
           {iniciais}
-        </div>
+        </button>
       </div>
     </header>
   );

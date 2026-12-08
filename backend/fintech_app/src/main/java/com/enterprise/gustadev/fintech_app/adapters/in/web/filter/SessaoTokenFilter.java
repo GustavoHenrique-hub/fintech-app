@@ -32,7 +32,8 @@ public class SessaoTokenFilter extends OncePerRequestFilter {
         String path = request.getRequestURI();
         String method = request.getMethod();
 
-        return path.startsWith("/auth/login")
+        return "OPTIONS".equalsIgnoreCase(method)
+                || path.startsWith("/auth/login")
                 || path.startsWith("/swagger-ui")
                 || path.startsWith("/v3/api-docs")
                 || path.startsWith("/actuator")

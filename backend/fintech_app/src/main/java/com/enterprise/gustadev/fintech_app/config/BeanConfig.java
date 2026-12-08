@@ -43,6 +43,7 @@ import com.enterprise.gustadev.fintech_app.application.usuario.usecase.BuscarUsu
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.BuscarUsuarioUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.CriarUsuarioUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.DesvincularTelegramUseCase;
+import com.enterprise.gustadev.fintech_app.application.usuario.usecase.ExcluirContaUsuarioUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.GerarCodigoVinculoTelegramUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.ListarUsuariosUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.VincularTelegramUseCase;
@@ -109,6 +110,13 @@ public class BeanConfig {
     @Bean
     public AlterarSenhaUseCase alterarSenhaUseCase(UsuarioRepositoryPort repository, SenhaEncoder senhaEncoder) {
         return new AlterarSenhaUseCase(repository, senhaEncoder);
+    }
+
+    @Bean
+    public ExcluirContaUsuarioUseCase excluirContaUsuarioUseCase(UsuarioRepositoryPort usuarioRepository,
+                                                                 SessaoTokenRepositoryPort sessaoRepository,
+                                                                 SenhaEncoder senhaEncoder) {
+        return new ExcluirContaUsuarioUseCase(usuarioRepository, sessaoRepository, senhaEncoder);
     }
 
     // ── Vínculo Telegram ─────────────────────────────────────────────────

@@ -12,6 +12,8 @@ import ComponentsShowcase from "./pages/ComponentsShowcase.jsx";
 import LoginPage         from "./pages/auth/LoginPage.jsx";
 import CadastroPage      from "./pages/auth/CadastroPage.jsx";
 import EsquecerSenhaPage from "./pages/auth/EsquecerSenhaPage.jsx";
+import PrivacidadePage   from "./pages/legal/PrivacidadePage.jsx";
+import TermosPage        from "./pages/legal/TermosPage.jsx";
 
 const App = () => (
   <TooltipProvider>
@@ -25,6 +27,8 @@ const App = () => (
           <Route path="/login"         element={<LoginPage />} />
           <Route path="/cadastro"      element={<CadastroPage />} />
           <Route path="/esqueci-senha" element={<EsquecerSenhaPage />} />
+          <Route path="/privacidade"   element={<PrivacidadePage />} />
+          <Route path="/termos"        element={<TermosPage />} />
 
           {/* Rotas protegidas */}
           <Route path="/" element={
