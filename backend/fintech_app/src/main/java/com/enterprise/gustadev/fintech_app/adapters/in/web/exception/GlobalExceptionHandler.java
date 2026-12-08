@@ -2,6 +2,7 @@ package com.enterprise.gustadev.fintech_app.adapters.in.web.exception;
 
 import com.enterprise.gustadev.fintech_app.adapters.in.web.seguranca.MuitasTentativasException;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.seguranca.RequisicaoDuplicadaException;
+import com.enterprise.gustadev.fintech_app.domain.auth.exception.AcessoNegadoException;
 import com.enterprise.gustadev.fintech_app.domain.auth.exception.CredenciaisInvalidasException;
 import com.enterprise.gustadev.fintech_app.domain.banco.exception.BancoInvalidoException;
 import com.enterprise.gustadev.fintech_app.domain.caixinha.exception.CaixinhaInvalidaException;
@@ -48,6 +49,10 @@ public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
+    @ExceptionHandler(AcessoNegadoException.class)
+    public ResponseEntity<Map<String, String>> handleAcessoNegado(AcessoNegadoException ex) {
+        return erro(HttpStatus.FORBIDDEN, ex.getMessage() != null ? ex.getMessage() : "Acesso negado");
+    }
     @ExceptionHandler(CredenciaisInvalidasException.class)
     public ResponseEntity<Map<String, String>> handleCredenciaisInvalidas(CredenciaisInvalidasException ex) {
         return erro(HttpStatus.UNAUTHORIZED, ex.getMessage());

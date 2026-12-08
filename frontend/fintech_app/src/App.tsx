@@ -16,6 +16,8 @@ const ComponentsShowcase = lazy(() => import("./pages/ComponentsShowcase"));
 const LoginPage          = lazy(() => import("./pages/auth/LoginPage"));
 const CadastroPage       = lazy(() => import("./pages/auth/CadastroPage"));
 const EsquecerSenhaPage  = lazy(() => import("./pages/auth/EsquecerSenhaPage"));
+const PrivacidadePage    = lazy(() => import("./pages/legal/PrivacidadePage"));
+const TermosPage         = lazy(() => import("./pages/legal/TermosPage"));
 
 const Carregando = () => (
   <div className="flex min-h-[100dvh] items-center justify-center bg-background" role="status" aria-label="Carregando">
@@ -36,6 +38,8 @@ const App = () => (
           <Route path="/login"         element={<LoginPage />} />
           <Route path="/cadastro"      element={<CadastroPage />} />
           <Route path="/esqueci-senha" element={<EsquecerSenhaPage />} />
+          <Route path="/privacidade"   element={<PrivacidadePage />} />
+          <Route path="/termos"        element={<TermosPage />} />
 
           {/* Rotas protegidas */}
           <Route path="/" element={

@@ -71,6 +71,15 @@ public class SessaoTokenFirestoreAdapter implements SessaoTokenRepositoryPort {
         }
     }
 
+    @Override
+    public void deletarPorUsuarioId(Long usuarioId) {
+        if (usuarioId == null) return;
+        List<QueryDocumentSnapshot> docs = fs.consultar(fs.db().collection(COLECAO).whereEqualTo("idUsuario", usuarioId));
+        for (QueryDocumentSnapshot doc : docs) {
+            fs.deletarDoc(COLECAO, doc.getId());
+        }
+    }
+
     private SessaoToken toDomain(DocumentSnapshot d) {
         return new SessaoToken(
                 asLong(d.get("id")),

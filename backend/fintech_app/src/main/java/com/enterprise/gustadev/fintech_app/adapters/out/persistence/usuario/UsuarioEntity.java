@@ -8,6 +8,7 @@ import lombok.Setter;
 
 import java.security.SecureRandom;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "usuarios")
@@ -54,6 +55,9 @@ public class UsuarioEntity {
     @Column(nullable = false)
     private LocalDate dtNascimento;
 
+    @Column(name = "excluido_em")
+    private LocalDateTime excluidoEm;
+
     public static UsuarioEntity fromDomain(Usuario usuario) {
         UsuarioEntity entity = new UsuarioEntity();
         entity.idUsuario = usuario.getIdUsuario();
@@ -67,11 +71,12 @@ public class UsuarioEntity {
         entity.whatsappChatID = usuario.getWhatsappChatID();
         entity.emailVerificado = usuario.getEmailVerificado();
         entity.dtNascimento = usuario.getDtNascimento();
+        entity.excluidoEm = usuario.getExcluidoEm();
         return entity;
     }
 
     public Usuario toDomain() {
-        return new Usuario(idUsuario, usuarioCode, cpf, nome, email, senha, telefone, telegramChatID, whatsappChatID, emailVerificado, dtNascimento);
+        return new Usuario(idUsuario, usuarioCode, cpf, nome, email, senha, telefone, telegramChatID, whatsappChatID, emailVerificado, dtNascimento, excluidoEm);
     }
 
     @PrePersist

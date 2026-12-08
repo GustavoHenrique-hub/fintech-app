@@ -8,6 +8,7 @@ import com.enterprise.gustadev.fintech_app.application.usuario.usecase.AlterarSe
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.AtualizarUsuarioUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.BuscarUsuarioUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.CriarUsuarioUseCase;
+import com.enterprise.gustadev.fintech_app.application.usuario.usecase.ExcluirContaUsuarioUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.ListarUsuariosUseCase;
 import com.enterprise.gustadev.fintech_app.domain.auth.model.SessaoToken;
 import com.enterprise.gustadev.fintech_app.domain.auth.port.SessaoTokenRepositoryPort;
@@ -31,9 +32,12 @@ import java.time.LocalDateTime;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -48,6 +52,7 @@ class UsuarioControllerTest {
     @Mock private BuscarUsuarioUseCase buscarUseCase;
     @Mock private AtualizarUsuarioUseCase atualizarUseCase;
     @Mock private AlterarSenhaUseCase alterarSenhaUseCase;
+    @Mock private ExcluirContaUsuarioUseCase excluirContaUseCase;
     @Mock private SessaoTokenRepositoryPort sessaoRepository;
     @Mock private RegistroAuditoria auditoria;
     @Mock private ContaFinanceiraRepositoryPort contaRepository;
@@ -59,10 +64,18 @@ class UsuarioControllerTest {
 
     @BeforeEach
     void setUp() {
-        UsuarioController controller = new UsuarioController(criarUseCase, listarUseCase, buscarUseCase,
-                atualizarUseCase, alterarSenhaUseCase,
+        UsuarioController controller = new UsuarioController(
+                criarUseCase,
+                listarUseCase,
+                buscarUseCase,
+                atualizarUseCase,
+                alterarSenhaUseCase,
+                excluirContaUseCase,
                 new ControleAcesso(contaRepository, transacaoRepository, extratoRepository),
-                new LimitadorTentativas(), auditoria, sessaoRepository);
+                new LimitadorTentativas(),
+                auditoria,
+                sessaoRepository
+        );
         mockMvc = MockMvcBuilders.standaloneSetup(controller)
                 .setControllerAdvice(new GlobalExceptionHandler())
                 .build();
@@ -111,6 +124,19 @@ class UsuarioControllerTest {
     }
 
     @Test
+    void buscarMe_deveRetornar200ComDadosDoUsuarioAutenticado() throws Exception {
+        when(buscarUseCase.executar(1L)).thenReturn(usuario(1L));
+
+        mockMvc.perform(get("/usuarios/me").requestAttr("sessaoToken", sessao))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(1))
+                .andExpect(jsonPath("$.nome").value("Ana"))
+                .andExpect(jsonPath("$.email").value("ana@ex.com"));
+
+        verify(buscarUseCase).executar(1L);
+    }
+
+    @Test
     void listar_devolveSoOUsuarioLogado() throws Exception {
         when(buscarUseCase.executar(1L)).thenReturn(usuario(1L));
 
@@ -118,6 +144,15 @@ class UsuarioControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.length()").value(1));
         verifyNoInteractions(listarUseCase);
+    }
+
+    @Test
+    void buscarPorId_deveRetornar200_quandoIdIgualAoToken() throws Exception {
+        when(buscarUseCase.executar(1L)).thenReturn(usuario(1L));
+
+        mockMvc.perform(get("/usuarios/{id}", 1L).requestAttr("sessaoToken", sessao))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.id").value(1));
     }
 
     @Test
@@ -154,5 +189,28 @@ class UsuarioControllerTest {
 
         verify(alterarSenhaUseCase).executar(1L, "SenhaAntiga1", "NovaSenha1");
         verify(sessaoRepository).deletarOutrasDoUsuario(1L, "hash-da-sessao-atual");
+    }
+
+    @Test
+    void excluirMe_deveRetornar204_quandoSenhaInformada() throws Exception {
+        mockMvc.perform(delete("/usuarios/me")
+                        .requestAttr("sessaoToken", sessao)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"senhaAtual\":\"Senha@123\"}"))
+                .andExpect(status().isNoContent());
+
+        verify(excluirContaUseCase).executar(1L, "Senha@123");
+    }
+
+    @Test
+    void excluirMe_deveRetornar400_quandoSenhaAtualEmBranco() throws Exception {
+        mockMvc.perform(delete("/usuarios/me")
+                        .requestAttr("sessaoToken", sessao)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"senhaAtual\":\"\"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.error").exists());
+
+        verify(excluirContaUseCase, never()).executar(anyLong(), anyString());
     }
 }

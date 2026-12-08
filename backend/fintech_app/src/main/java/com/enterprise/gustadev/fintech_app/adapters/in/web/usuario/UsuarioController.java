@@ -6,12 +6,14 @@ import com.enterprise.gustadev.fintech_app.adapters.in.web.seguranca.MuitasTenta
 import com.enterprise.gustadev.fintech_app.adapters.in.web.seguranca.RegistroAuditoria;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.usuario.dto.AlterarSenhaRequestDTO;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.usuario.dto.AtualizarUsuarioRequestDTO;
+import com.enterprise.gustadev.fintech_app.adapters.in.web.usuario.dto.ExcluirContaRequestDTO;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.usuario.dto.UsuarioRequestDTO;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.usuario.dto.UsuarioResponseDTO;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.AlterarSenhaUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.AtualizarUsuarioUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.BuscarUsuarioUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.CriarUsuarioUseCase;
+import com.enterprise.gustadev.fintech_app.application.usuario.usecase.ExcluirContaUsuarioUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.ListarUsuariosUseCase;
 import com.enterprise.gustadev.fintech_app.domain.auth.exception.CredenciaisInvalidasException;
 import com.enterprise.gustadev.fintech_app.domain.auth.model.SessaoToken;
@@ -25,7 +27,9 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -49,6 +53,7 @@ public class UsuarioController {
     private final BuscarUsuarioUseCase buscarUseCase;
     private final AtualizarUsuarioUseCase atualizarUseCase;
     private final AlterarSenhaUseCase alterarSenhaUseCase;
+    private final ExcluirContaUsuarioUseCase excluirContaUseCase;
     private final ControleAcesso controleAcesso;
     private final LimitadorTentativas limitador;
     private final RegistroAuditoria auditoria;
@@ -59,12 +64,14 @@ public class UsuarioController {
     /** Troca de senha: 5 tentativas por usuário a cada 15 min (a senha atual é verificada). */
     static final int MAX_TROCAS_SENHA = 5;
 
+    @Autowired
     public UsuarioController(
             CriarUsuarioUseCase criarUseCase,
             ListarUsuariosUseCase listarUseCase,
             BuscarUsuarioUseCase buscarUseCase,
             AtualizarUsuarioUseCase atualizarUseCase,
             AlterarSenhaUseCase alterarSenhaUseCase,
+            ExcluirContaUsuarioUseCase excluirContaUseCase,
             ControleAcesso controleAcesso,
             LimitadorTentativas limitador,
             RegistroAuditoria auditoria,
@@ -75,6 +82,7 @@ public class UsuarioController {
         this.buscarUseCase = buscarUseCase;
         this.atualizarUseCase = atualizarUseCase;
         this.alterarSenhaUseCase = alterarSenhaUseCase;
+        this.excluirContaUseCase = excluirContaUseCase;
         this.controleAcesso = controleAcesso;
         this.limitador = limitador;
         this.auditoria = auditoria;
@@ -113,16 +121,43 @@ public class UsuarioController {
         return ResponseEntity.created(URI.create("/usuarios/" + response.id())).body(response);
     }
 
+    @Operation(summary = "Buscar usuário autenticado", description = "Retorna os dados do usuário autenticado pela sessão atual.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Usuário encontrado"),
+            @ApiResponse(responseCode = "401", description = "Token inválido ou ausente")
+    })
+    @GetMapping("/me")
+    public ResponseEntity<UsuarioResponseDTO> buscarMe(
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        return ResponseEntity.ok(UsuarioResponseDTO.fromDomain(buscarUseCase.executar(sessao.getIdUsuario())));
+    }
+
+    @Operation(summary = "Excluir conta do usuário autenticado",
+            description = "Anonimiza dados pessoais (LGPD) e revoga todas as sessões ativas mediante confirmação da senha atual.")
+    @ApiResponses({
+            @ApiResponse(responseCode = "204", description = "Conta excluída e anonimizada com sucesso"),
+            @ApiResponse(responseCode = "400", description = "Dados inválidos ou usuário não encontrado"),
+            @ApiResponse(responseCode = "401", description = "Senha atual incorreta ou token inválido")
+    })
+    @DeleteMapping("/me")
+    public ResponseEntity<Void> excluirMe(
+            @RequestAttribute("sessaoToken") SessaoToken sessao,
+            @Valid @RequestBody ExcluirContaRequestDTO dto) {
+        excluirContaUseCase.executar(sessao.getIdUsuario(), dto.senhaAtual());
+        return ResponseEntity.noContent().build();
+    }
+
     @Operation(summary = "Listar usuários (somente o próprio)",
             description = "Por segurança devolve apenas o usuário autenticado. Não existe papel de administrador "
                     + "nesta API; listar a base inteira seria exposição de dados pessoais (LGPD).")
     @ApiResponse(responseCode = "200", description = "Lista com o usuário autenticado")
     @GetMapping
-    public ResponseEntity<List<UsuarioResponseDTO>> listar(@RequestAttribute("sessaoToken") SessaoToken sessao) {
+    public ResponseEntity<List<UsuarioResponseDTO>> listar(
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
         return ResponseEntity.ok(List.of(UsuarioResponseDTO.fromDomain(buscarUseCase.executar(sessao.getIdUsuario()))));
     }
 
-    @Operation(summary = "Buscar usuário por ID", description = "Retorna os dados de um usuário específico pelo ID numérico (Long).")
+    @Operation(summary = "Buscar usuário por ID", description = "Retorna os dados do próprio usuário autenticado pelo ID numérico (Long).")
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Usuário encontrado"),
             @ApiResponse(responseCode = "404", description = "Usuário não encontrado")
@@ -156,7 +191,7 @@ public class UsuarioController {
     @Operation(summary = "Alterar senha",
             description = "Altera a senha do usuário mediante confirmação da senha atual.")
     @ApiResponses({
-            @ApiResponse(responseCode = "200", description = "Senha alterada com sucesso"),
+            @ApiResponse(responseCode = "204", description = "Senha alterada com sucesso"),
             @ApiResponse(responseCode = "400", description = "Nova senha inválida"),
             @ApiResponse(responseCode = "401", description = "Senha atual incorreta"),
             @ApiResponse(responseCode = "404", description = "Usuário não encontrado")

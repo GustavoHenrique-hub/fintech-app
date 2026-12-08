@@ -19,5 +19,5 @@ export function atualizar(id: number, dto: AtualizarUsuarioRequest): Promise<Usu
  * @param {{senhaAtual: string, novaSenha: string}} dto
  */
 export function alterarSenha(id: number, dto: AlterarSenhaRequest): Promise<void> {
-  return apiUnwrap<void>(api.patch(`/usuarios/${id}/senha`, dto));
+  return apiUnwrap<void>(api.patch(`/usuarios/${id}/senha`, dto, { skipAuthLogout: true }));
 }

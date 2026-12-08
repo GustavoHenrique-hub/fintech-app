@@ -15,8 +15,11 @@ export default tseslint.config(
     files: ["**/*.{ts,tsx}"],
     languageOptions: {
       ecmaVersion: 2022,
-      // Habilita globals do browser (window, document, etc.) sem warnings.
-      globals: globals.browser,
+      // Habilita globals do browser (window, document, etc.) + constantes do Vite sem warnings.
+      globals: {
+        ...globals.browser,
+        __APP_VERSION__: "readonly",
+      },
     },
     plugins: {
       "react-hooks": reactHooks,
@@ -28,6 +31,18 @@ export default tseslint.config(
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
       // Variáveis não usadas: aviso (o tsc já é estrito); prefixo "_" silencia.
       "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_", varsIgnorePattern: "^_" }],
+    },
+  },
+  {
+    files: ["public/sw.js"],
+    languageOptions: {
+      globals: globals.serviceworker,
+    },
+  },
+  {
+    files: ["vite.config.ts", "postcss.config.js", "tailwind.config.js"],
+    languageOptions: {
+      globals: globals.node,
     },
   },
 );

@@ -10,8 +10,9 @@ import java.util.Optional;
 public interface SessaoTokenJpaRepository extends JpaRepository<SessaoTokenEntity, Long> {
     Optional<SessaoTokenEntity> findByToken(String token);
     void deleteByToken(String token);
-
     @Modifying
     @Query("DELETE FROM SessaoTokenEntity s WHERE s.idUsuario = :idUsuario AND s.token <> :tokenMantido")
     void deletarOutrasDoUsuario(@Param("idUsuario") Long idUsuario, @Param("tokenMantido") String tokenMantido);
+
+    void deleteByIdUsuario(Long idUsuario);
 }

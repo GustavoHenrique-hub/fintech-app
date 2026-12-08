@@ -3,28 +3,40 @@
 // Itens sem backend (notificações push, 2FA, exclusão de conta) aparecem como
 // "Em breve" em vez de interruptores que não faziam nada — antes a exclusão
 // mostrava um aviso de e-mail que nunca era enviado.
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import type { LucideIcon } from "lucide-react";
 import {
-  Bell, ChevronRight, Languages, Lock, LogOut, Mail,
+  AlertTriangle, Bell, ChevronRight, Eye, EyeOff, FileText, Languages, Lock, LogOut, Mail,
   MessageCircle, Phone, Send, ShieldCheck, Trash2, Wallet,
 } from "lucide-react";
+import type { AxiosError } from "axios";
 
 import { useUsuario } from "@/hooks/use-usuario";
 import { useContas } from "@/hooks/use-contas";
 import { useConsentimentos, consentimentoAtivo } from "@/hooks/use-consentimentos";
 import { useAuth } from "@/context/AuthContext";
+import { usuarioService } from "@/services";
 import { formatBRL, getInitials, maskEmail } from "@/lib/format";
 import { formatarTelefone } from "@/lib/telefone";
 import { IDIOMAS } from "@/lib/idiomas";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
+import {
+  Modal, ModalContent, ModalHeader, ModalTitle,
+  ModalDescription, ModalFooter, ModalClose,
+} from "@/components/ui/modal";
 import { SkeletonCard } from "@/components/ui/skeleton";
+import { toast } from "@/hooks/use-toast";
 import { EditarContatoModal } from "@/components/finsight/EditarContatoModal";
 import { AlterarSenhaModal } from "@/components/finsight/AlterarSenhaModal";
 import { ContasVinculadasModal } from "@/components/finsight/ContasVinculadasModal";
 import { IdiomaModal } from "@/components/finsight/IdiomaModal";
 import { TelegramVinculoModal } from "@/components/finsight/TelegramVinculoModal";
 import { WhatsappVinculoModal } from "@/components/finsight/WhatsappVinculoModal";
+
+const APP_VERSION = typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : "0.1.0";
 
 type CampoContato = "email" | "telefone";
 
@@ -100,8 +112,65 @@ export const ProfileScreen = ({ focarIntegracoes = false }: ProfileScreenProps) 
   const [telegramModalAberto, setTelegramModalAberto] = useState(false);
   const [whatsappModalAberto, setWhatsappModalAberto] = useState(false);
 
-  const { logout } = useAuth();
+  // Modal de exclusão definitiva da conta (LGPD).
+  const [excluirModalAberto, setExcluirModalAberto] = useState(false);
+  const [senhaExclusao, setSenhaExclusao] = useState("");
+  const [mostrarSenhaExclusao, setMostrarSenhaExclusao] = useState(false);
+  const [erroExclusao, setErroExclusao] = useState("");
+  const [deletando, setDeletando] = useState(false);
+
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const { logout, clearSession } = useAuth();
   const { data: usuario, isLoading: loadingUsuario } = useUsuario();
+
+  const handleExcluirModalChange = (open: boolean) => {
+    if (!open && deletando) return;
+    setExcluirModalAberto(open);
+    if (!open) {
+      setSenhaExclusao("");
+      setMostrarSenhaExclusao(false);
+      setErroExclusao("");
+    }
+  };
+
+  const handleDelete = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!senhaExclusao.trim()) {
+      setErroExclusao("Informe sua senha atual para confirmar a exclusão.");
+      return;
+    }
+
+    setErroExclusao("");
+    setDeletando(true);
+    try {
+      await usuarioService.excluirConta(senhaExclusao);
+      setExcluirModalAberto(false);
+      setSenhaExclusao("");
+      setMostrarSenhaExclusao(false);
+      clearSession();
+      queryClient.clear();
+      toast.success({
+        title: "Conta excluída",
+        description: "Sua conta foi excluída e seus dados pessoais foram anonimizados.",
+      });
+      navigate("/login", { replace: true });
+    } catch (err) {
+      const axiosErr = err as AxiosError<{ message?: string; error?: string }>;
+      const status = axiosErr?.response?.status;
+      if (status === 401) {
+        setErroExclusao("Senha atual incorreta. Verifique e tente novamente.");
+      } else {
+        setErroExclusao(
+          axiosErr?.response?.data?.message ??
+            axiosErr?.response?.data?.error ??
+            "Não foi possível excluir a conta. Tente novamente.",
+        );
+      }
+    } finally {
+      setDeletando(false);
+    }
+  };
 
   // Quem chega pela opção "Enviar pelo Telegram ou WhatsApp" do "+" cai direto
   // nas integrações, em vez de ter que procurá-las no meio do Perfil.
@@ -226,13 +295,98 @@ export const ProfileScreen = ({ focarIntegracoes = false }: ProfileScreenProps) 
               <Linha icon={ShieldCheck} tom="bg-surface-green text-success" label="Verificação em duas etapas" emBreve />
             </Grupo>
 
-            <Grupo titulo="Sessão" nota={<span className="lg:hidden">Usuário <span className="font-semibold">{usuario.usercode}</span></span>}>
+            <Grupo titulo="Legal e privacidade">
+              <Linha icon={ShieldCheck} tom="bg-surface-purple text-primary" label="Política de Privacidade" onClick={() => navigate("/privacidade")} />
+              <Linha icon={FileText} label="Termos de Uso" onClick={() => navigate("/termos")} />
+            </Grupo>
+
+            <Grupo titulo="Sessão" nota={<span>FinSight v{APP_VERSION} · Usuário <span className="font-semibold">{usuario.usercode}</span></span>}>
               <Linha icon={LogOut} label="Sair" onClick={logout} />
-              <Linha icon={Trash2} tom="bg-surface-pink text-destructive" label="Excluir conta" danger emBreve />
+              <Linha icon={Trash2} tom="bg-surface-pink text-destructive" label="Excluir conta" danger onClick={() => setExcluirModalAberto(true)} />
             </Grupo>
           </div>
         </div>
       </div>
+
+      <Modal open={excluirModalAberto} onOpenChange={handleExcluirModalChange}>
+        <ModalContent>
+          <ModalHeader>
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-pink text-destructive">
+                <AlertTriangle className="h-5 w-5" strokeWidth={2.5} />
+              </div>
+              <div>
+                <ModalTitle>Excluir conta permanentemente?</ModalTitle>
+                <ModalDescription>
+                  Esta ação é irreversível. Sua conta será desativada imediatamente, todas as
+                  sessões serão encerradas e seus dados pessoais serão anonimizados.
+                </ModalDescription>
+              </div>
+            </div>
+          </ModalHeader>
+
+          <form onSubmit={handleDelete} noValidate className="space-y-4">
+            <div>
+              <label className="section-label" htmlFor="excluir-senha-atual">
+                Confirme sua senha atual
+              </label>
+              <div className="relative mt-1.5">
+                <input
+                  id="excluir-senha-atual"
+                  type={mostrarSenhaExclusao ? "text" : "password"}
+                  value={senhaExclusao}
+                  onChange={(e) => {
+                    setSenhaExclusao(e.target.value);
+                    if (erroExclusao) setErroExclusao("");
+                  }}
+                  autoComplete="current-password"
+                  placeholder="••••••••"
+                  disabled={deletando}
+                  className={cn(
+                    "h-11 w-full rounded-xl border bg-card px-3.5 pr-11 text-[14px] outline-none transition-all placeholder:text-muted-foreground/55 focus:ring-2 focus:ring-primary/25",
+                    erroExclusao
+                      ? "border-destructive/50 focus:border-destructive/40"
+                      : "border-border focus:border-primary/40",
+                  )}
+                />
+                <button
+                  type="button"
+                  onClick={() => setMostrarSenhaExclusao((v) => !v)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
+                  aria-label={mostrarSenhaExclusao ? "Ocultar senha" : "Mostrar senha"}
+                >
+                  {mostrarSenhaExclusao ? (
+                    <EyeOff className="h-4 w-4" strokeWidth={2} />
+                  ) : (
+                    <Eye className="h-4 w-4" strokeWidth={2} />
+                  )}
+                </button>
+              </div>
+              {erroExclusao && (
+                <p className="mt-1.5 text-[11.5px] font-medium text-destructive" role="alert">
+                  {erroExclusao}
+                </p>
+              )}
+            </div>
+
+            <ModalFooter>
+              <ModalClose asChild>
+                <Button type="button" variant="secondary" disabled={deletando}>
+                  Cancelar
+                </Button>
+              </ModalClose>
+              <Button
+                type="submit"
+                variant="danger"
+                leftIcon={Trash2}
+                loading={deletando}
+              >
+                Confirmar exclusão
+              </Button>
+            </ModalFooter>
+          </form>
+        </ModalContent>
+      </Modal>
 
       <EditarContatoModal
         open={!!campoContatoAberto}

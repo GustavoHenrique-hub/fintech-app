@@ -6,6 +6,8 @@ import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.UUID;
 
 @Setter
 @Getter
@@ -22,8 +24,9 @@ public class Usuario {
     private Long whatsappChatID;
     private Boolean emailVerificado;
     private LocalDate dtNascimento;
+    private LocalDateTime excluidoEm;
 
-    public Usuario(Long idUsuario, String usuarioCode, String cpf, String nome, String email, String senha, String telefone, Long telegramChatID, Long whatsappChatID, Boolean emailVerificado, LocalDate dtNascimento) {
+    public Usuario(Long idUsuario, String usuarioCode, String cpf, String nome, String email, String senha, String telefone, Long telegramChatID, Long whatsappChatID, Boolean emailVerificado, LocalDate dtNascimento, LocalDateTime excluidoEm) {
         this.idUsuario = idUsuario;
         this.usuarioCode = usuarioCode;
         // CPF é opcional: o app ainda não usa (sem open finance). Vazio vira null
@@ -37,6 +40,11 @@ public class Usuario {
         this.whatsappChatID = whatsappChatID;
         this.emailVerificado = emailVerificado;
         this.dtNascimento = dtNascimento;
+        this.excluidoEm = excluidoEm;
+    }
+
+    public Usuario(Long idUsuario, String usuarioCode, String cpf, String nome, String email, String senha, String telefone, Long telegramChatID, Long whatsappChatID, Boolean emailVerificado, LocalDate dtNascimento) {
+        this(idUsuario, usuarioCode, cpf, nome, email, senha, telefone, telegramChatID, whatsappChatID, emailVerificado, dtNascimento, null);
     }
 
     public Usuario(String cpf, String nome, String email, String senha, String telefone, Long telegramChatID, Long whatsappChatID, Boolean emailVerificado, LocalDate dtNascimento) {
@@ -62,6 +70,22 @@ public class Usuario {
         if (dtNascimento == null) {
             throw new UsuarioInvalidoException("Data de nascimento e obrigatoria");
         }
+    }
+
+    public boolean estaExcluido() {
+        return excluidoEm != null;
+    }
+
+    public void anonimizar(String senhaInutilizavel, LocalDateTime momento) {
+        this.nome = "USUARIO EXCLUIDO";
+        this.email = "deleted_" + idUsuario + "_" + UUID.randomUUID().toString().substring(0, 8) + "@deleted.finsight.local";
+        this.cpf = "DEL" + String.format("%08d", idUsuario);
+        this.senha = senhaInutilizavel;
+        this.telefone = null;
+        this.telegramChatID = null;
+        this.whatsappChatID = null;
+        this.emailVerificado = false;
+        this.excluidoEm = momento;
     }
 
 }

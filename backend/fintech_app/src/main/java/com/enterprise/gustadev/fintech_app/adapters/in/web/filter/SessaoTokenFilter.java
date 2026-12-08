@@ -55,7 +55,8 @@ public class SessaoTokenFilter extends OncePerRequestFilter {
             return false; // nunca libera um caminho ambíguo
         }
 
-        return (path.equals("/auth/login") && "POST".equalsIgnoreCase(method))
+        return "OPTIONS".equalsIgnoreCase(method)
+                || (path.equals("/auth/login") && "POST".equalsIgnoreCase(method))
                 || (path.equals("/usuarios") && "POST".equalsIgnoreCase(method))
                 || path.equals("/actuator/health")
                 || path.startsWith("/actuator/health/")

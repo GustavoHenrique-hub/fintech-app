@@ -53,6 +53,10 @@ public class LoginUseCase {
         }
         Usuario usuario = encontrado.get();
 
+        if (usuario.estaExcluido()) {
+            throw new CredenciaisInvalidasException("Email ou senha invalidos");
+        }
+
         if (!senhaEncoder.matches(senha, usuario.getSenha())) {
             throw new CredenciaisInvalidasException(MENSAGEM_ERRO);
         }

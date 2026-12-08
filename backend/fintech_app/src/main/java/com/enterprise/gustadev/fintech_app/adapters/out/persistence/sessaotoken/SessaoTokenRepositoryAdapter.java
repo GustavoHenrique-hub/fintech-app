@@ -39,4 +39,10 @@ public class SessaoTokenRepositoryAdapter implements SessaoTokenRepositoryPort {
     public void deletarOutrasDoUsuario(Long idUsuario, String tokenHashMantido) {
         jpaRepository.deletarOutrasDoUsuario(idUsuario, tokenHashMantido == null ? "" : tokenHashMantido);
     }
+
+    @Override
+    @Transactional
+    public void deletarPorUsuarioId(Long usuarioId) {
+        jpaRepository.deleteByIdUsuario(usuarioId);
+    }
 }

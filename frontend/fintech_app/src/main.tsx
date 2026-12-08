@@ -19,3 +19,12 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </QueryClientProvider>,
 );
+
+// Registra o Service Worker do PWA somente em produção.
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {
+      // Registro opcional — ignora silenciosamente se bloqueado pelo navegador/WebView.
+    });
+  });
+}

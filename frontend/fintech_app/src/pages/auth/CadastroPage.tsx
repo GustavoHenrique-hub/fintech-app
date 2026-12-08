@@ -445,6 +445,18 @@ export default function CadastroPage() {
           <Link to="/login" className="font-bold text-primary hover:underline">Entrar</Link>
         </p>
       )}
+
+      <p className="mt-5 text-center text-[11.5px] leading-relaxed text-muted-foreground">
+        Ao criar sua conta, você concorda com os{" "}
+        <Link to="/termos" className="underline transition-colors hover:text-foreground">
+          Termos de Uso
+        </Link>{" "}
+        e a{" "}
+        <Link to="/privacidade" className="underline transition-colors hover:text-foreground">
+          Política de Privacidade
+        </Link>
+        .
+      </p>
     </AuthLayout>
   );
 }

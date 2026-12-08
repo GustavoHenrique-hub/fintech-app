@@ -2,10 +2,11 @@ import { createContext, useContext, useState, useEffect, useCallback, type React
 import { useNavigate } from "react-router-dom";
 import * as AuthService from "@/services/auth/AuthService";
 import { TOKEN_KEY, USER_KEY } from "@/lib/constants";
+import { storage } from "@/lib/storage";
 import type { LoginResponse, SessaoUsuario } from "@/types/api";
 
 function readUser(): SessaoUsuario | null {
-  try { return JSON.parse(localStorage.getItem(USER_KEY) ?? "null"); } catch { return null; }
+  try { return JSON.parse(storage.getItem(USER_KEY) ?? "null"); } catch { return null; }
 }
 
 export interface AuthContextValue {
@@ -13,19 +14,20 @@ export interface AuthContextValue {
   user: SessaoUsuario | null;
   isAuthenticated: boolean;
   saveSession: (data: LoginResponse) => void;
+  clearSession: () => void;
   logout: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [token, setToken] = useState<string | null>(() => localStorage.getItem(TOKEN_KEY));
+  const [token, setToken] = useState<string | null>(() => storage.getItem(TOKEN_KEY));
   const [user,  setUser]  = useState<SessaoUsuario | null>(readUser);
   const navigate = useNavigate();
 
   const clearSession = useCallback(() => {
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(USER_KEY);
+    storage.removeItem(TOKEN_KEY);
+    storage.removeItem(USER_KEY);
     setToken(null);
     setUser(null);
   }, []);
@@ -36,8 +38,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       usuarioCode:  data.usuarioCode,
       expiraEm:     data.expiraEm,
     };
-    localStorage.setItem(TOKEN_KEY, data.token);
-    localStorage.setItem(USER_KEY, JSON.stringify(u));
+    storage.setItem(TOKEN_KEY, data.token);
+    storage.setItem(USER_KEY, JSON.stringify(u));
     setToken(data.token);
     setUser(u);
   }, []);
@@ -62,7 +64,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   return (
     <AuthContext.Provider
-      value={{ token, user, isAuthenticated: !!token, saveSession, logout }}
+      value={{ token, user, isAuthenticated: !!token, saveSession, clearSession, logout }}
     >
       {children}
     </AuthContext.Provider>
