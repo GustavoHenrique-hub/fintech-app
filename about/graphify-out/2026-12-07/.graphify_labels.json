@@ -1,5 +1,4 @@
 {
-  "0": "Banco Controller Test & Related",
   "11": "Motivo Cancelamento Repository Port & Related",
   "14": "Snapshot Financeiro Repository Port & Related",
   "15": "Conta Financeira Repository Port & Related",
@@ -93,7 +92,6 @@
   "191": "CategoriaControllerTest",
   "197": "Extratos × N8N — onde cada coisa roda e como o encaminhamento acontece",
   "211": "subir-docker.ps1",
-  "218": "CategoriaInvalidaException",
   "222": "application-hml.yaml Datasource Config",
   "223": "application-prd.yaml Datasource Config"
 }
