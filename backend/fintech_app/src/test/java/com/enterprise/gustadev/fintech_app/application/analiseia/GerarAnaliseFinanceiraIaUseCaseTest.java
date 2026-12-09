@@ -152,4 +152,13 @@ class GerarAnaliseFinanceiraIaUseCaseTest {
                 useCase.executar(1L, 999L, LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 31), false));
         verify(geradorIa, never()).gerarAnalise(any());
     }
+
+    @Test
+    void deveRecusarPeriodoMaiorQueUmAnoSemChamarAIa() {
+        // Período gigante só serve para inflar o custo da chamada ao Gemini.
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> useCase.executar(
+                1L, null, LocalDate.of(1990, 1, 1), LocalDate.of(2026, 12, 31), false));
+        assertTrue(ex.getMessage().contains("1 ano"));
+        verifyNoInteractions(geradorIa);
+    }
 }

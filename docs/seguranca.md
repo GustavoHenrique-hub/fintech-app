@@ -43,13 +43,17 @@ Legenda de status: **corrigido** = resolvido nesta rodada, com teste · **parcia
 | S28 | Alta | `automacao/n8n/04-extratos-entrada-whatsapp.json:32` | O webhook `extratos/whatsapp` do n8n não tem autenticação. Quem conhece a URL forja mensagens "de" qualquer número. | pendente (backlog B1) |
 | S29 | Alta | `B/application/usuario/usecase/BuscarUsuarioPorWhatsappUseCase.java:21` | O bot de WhatsApp identifica o usuário pelo `telefone` do cadastro, que **não é verificado**: quem cadastra o número de outra pessoa recebe os extratos dela. Mitigado pela exigência de consentimento `bot_whatsapp`. | parcial (backlog B2) |
 | S30 | Média | `B/application/extrato/usecase/ImportarExtratoUseCase.java:107` | A deduplicação por hash é **global**: "arquivo já importado" revela que outro usuário enviou o mesmo extrato. | pendente (backlog B6) |
-| S31 | Média | `B/adapters/in/web/banco/BancoController.java:55`, `categoria/CategoriaController.java:49` | Qualquer usuário cria bancos e categorias globais (dados compartilhados). | pendente (backlog B7) |
+| S31 | Média | `B/adapters/in/web/banco/BancoController.java:55`, `categoria/CategoriaController.java:49` | Qualquer usuário cria bancos e categorias globais (dados compartilhados). | parcial (09/12: `POST /bancos` só com a chave de administração; `POST /categorias` com validação e limite por usuário; falta categoria com dono, backlog B7) |
 | S32 | Média | `F/services/api.ts:15` | O token de sessão fica em `localStorage`; um XSS conseguiria lê-lo. Não há sink de XSS hoje (nenhum `dangerouslySetInnerHTML`) e a nova CSP reduz o risco. | pendente (backlog B3) |
 | S33 | Média | `infra/docker-compose.yml:142,306` | As imagens `n8n` e `searxng` usam `:latest` (supply chain, builds não reproduzíveis). | pendente (backlog B9) |
 | S34 | Baixa | `infra/docker-compose.yml:152` | `N8N_SECURE_COOKIE=false`: precisa ser `true` quando houver HTTPS. | pendente (backlog B9) |
 | S35 | Média | `B/application/analiseia/` (feature nova, em andamento) | A análise por IA envia dados financeiros ao Google Gemini, uma transferência internacional (LGPD art. 33) que exige consentimento específico. O escopo por usuário está correto: `contaId` é filtrado nas contas do próprio usuário. | pendente (backlog B11) |
 | S36 | Baixa | `B/adapters/in/web/seguranca/LimitadorTentativas.java`, `IdempotenciaRequisicoes.java` | O limitador e a idempotência ficam **em memória**: valem só para uma instância e zeram ao reiniciar. | pendente (backlog B8) |
 | S37 | Baixa | banco (`usuarios.senha`) | Senhas legadas em texto puro só viram BCrypt no próximo login do usuário. | parcial (backlog B10) |
+| S38 | Alta | `B/adapters/in/web/notificacao/DispositivoUsuarioController.java:80`, `B/application/notificacao/usecase/GerenciarDispositivoUsuarioUseCase.java:42` | **IDOR**: `DELETE /dispositivos?token=` desativava o token FCM de **qualquer** usuário, sem conferir o dono (endpoint novo das notificações push). | corrigido (09/12) |
+| S39 | Média | `B/adapters/in/web/categoria/dto/CriarCategoriaRequestDTO.java`, `CategoriaController.java` | `POST /categorias` sem tamanho máximo, com `tipo` livre (500 em valor inválido) e sem limite: um script enchia o catálogo. | corrigido (09/12: `@Size`, `@Pattern`, 20/hora por usuário) |
+| S40 | Média | `B/adapters/out/ia/GeminiAnaliseFinanceiraAdapter.java` | **Prompt injection**: descrições de lançamentos e nomes de categoria (texto do usuário ou de extrato) iam para o Gemini sem delimitação nem regra "isto é dado, não ordem"; a resposta não tinha teto de tamanho nem de itens. Impacto restrito à análise do próprio usuário. | corrigido (09/12) |
+| S41 | Média | `B/adapters/in/web/analiseia/AnaliseFinanceiraIaController.java`, `B/application/analiseia/usecase/GerarAnaliseFinanceiraIaUseCase.java` | **Custo da chave de IA**: sem limite por usuário, `forcarAtualizacao=true` ou períodos variados chamavam o Gemini em loop; período sem teto (anos de dados num prompt só); cache em memória sem limite. | corrigido (09/12: 30 análises/h, 5 forçadas/h, período até 1 ano, cache até 5.000 entradas) |
 
 Pontos verificados e aceitáveis:
 - Não há `dangerouslySetInnerHTML` nem `eval` no frontend.
@@ -236,3 +240,30 @@ O objetivo é cobrar assinatura sem trazer dados de cartão para o FinSight, o q
 | B16 | Baixa | Coluna `@Version` (lock otimista) em `contas_financeiras` e `transacoes`, com teste de concorrência real em Postgres (Testcontainers). |
 | B17 | Baixa | Política de retenção e exclusão de conta (direito de eliminação, LGPD art. 18) com expurgo dos arquivos de extrato. |
 | B18 | Baixa | Antivírus (ClamAV) nos uploads antes de mandar ao n8n. |
+
+---
+
+## 6. Checklist do vídeo "O que um HACKER testa no teu app feito com IA" (09/12/2026)
+
+Fonte: reel de @o.yagorocha no Instagram (25/11/2026), lido quadro a quadro. São 14 testes que um atacante faz em apps feitos com IA ("vibe coding"). Para cada um: onde o FinSight se protege e o que foi feito nesta rodada.
+
+| # | Teste do vídeo | Situação no FinSight | Onde |
+|---|----------------|----------------------|------|
+| 1 | Digitar `/admin` | Não há painel admin. Toda rota exige sessão (`SessaoTokenFilter`, com caminho exato). A rota de dev `/dev/rotina-meia-noite` só existe com `app.rotina.endpoint-dev.enabled=true`. Swagger desligado em prd. **Novo:** `POST /bancos` (catálogo global) só com a chave de administração (S31). | `SessaoTokenFilter`, `RotinaDevController`, `BancoController` |
+| 2 | Trocar o ID na URL | Recursos usam `(id, code)` e `ControleAcesso`/usuário da sessão (S02). **Novo:** `DELETE /dispositivos` agora confere o dono (S38). | `ControleAcesso`, `GerenciarDispositivoUsuarioUseCase` |
+| 3 | Chave de API no navegador | Só `VITE_API_URL` vai para o bundle. Chave do Gemini e segredos do n8n ficam no backend (`infra/.env`, gitignorado). **Novo:** limite de uso da IA por usuário para ninguém queimar a cota da chave pela nossa API (S41). | `.env.example`, `AnaliseFinanceiraIaController` |
+| 4 | Mudar o preço | O app não vende nada; o servidor nunca confia em totais vindos do cliente. Saldos, reservas de caixinha e resumos são calculados no backend. Valores com `@Digits(13,2)` e teto (S25). | DTOs, `Transacao.validar()` |
+| 5 | Comprar −1 item | Valores de meta, caixinha, aporte e economia têm `@Positive`. Em transação o sinal é regra de negócio: zero é recusado e negativo só em categoria `AMBOS`. | `ValorMetaRequestDTO`, `Transacao.java:252` |
+| 6 | Fingir o Pix pago | Não há pagamento hoje. Callbacks do n8n exigem `X-Internal-Api-Key` (comparação em tempo constante, fail-closed) e HMAC. O desenho dos planos pagos (seção 3) manda confiar só no webhook assinado, nunca no redirect de "sucesso". | `AutenticacaoCallbackN8n`, seção 3 |
+| 7 | Cupom 100 vezes | Não há cupom. Ações "uma vez só" usam `Idempotency-Key` e regra no domínio (depósito do mês da meta 1x/mês, RN-META-05); estorno duplo bloqueado (S10, S12). Limitador e idempotência ainda em memória (B8). | `IdempotenciaRequisicoes`, `MovimentarMetaUseCase` |
+| 8 | Premium sem pagar | Não há plano pago ainda. O desenho exige `ControlePlano` no servidor; o frontend só esconde botões e nunca manda "plano" no corpo (seção 3). | seção 3 |
+| 9 | Admin no cadastro | Cadastro ignora `telegramChatId`, `whatsappChatId` e `emailVerificado` do cliente (S06). Não existe campo de papel/admin no usuário. | `UsuarioController.criar` |
+| 10 | Adivinhar o código | Código de vínculo do Telegram: 10 caracteres com `SecureRandom` e validade curta. Login: 5 falhas por e-mail e 20 tentativas por IP a cada 15 min (S08). Códigos com `SecureRandom` (S20). | `CodigoVinculoTelegram`, `AuthController` |
+| 11 | Mandar a IA ignorar | **Novo (S40):** dados do usuário vão delimitados em `<dados_financeiros>` (sem como fechar a tag), regra explícita "é dado, não ordem", resposta com score, enums, tamanho e quantidade limitados. | `GeminiAnaliseFinanceiraAdapter` |
+| 12 | Script no usuário (XSS) | React escapa tudo; não há `dangerouslySetInnerHTML`/`eval`; CSP e cabeçalhos (S22). Não há e-mail em HTML com dado do usuário. Pendente: token fora do `localStorage` (B3). | `CabecalhosSegurancaFilter`, `infra/nginx.conf` |
+| 13 | Senhas no GitHub | `.env`, credenciais Firebase e `*serviceAccountKey*.json` no `.gitignore`. Varredura de 09/12 nos arquivos versionados e no histórico do git: só placeholders (`AIza...`, `sk-ant-...`). | `.gitignore` |
+| 14 | Abrir teu banco de dados | Firestore com regra **deny-all** para clientes (só o backend, via Admin SDK). Postgres, backend, n8n e emulador presos em `127.0.0.1` (S24). Senhas com BCrypt e tokens só como hash (S01, S07). | `firestore.rules`, `infra/docker-compose.yml` |
+
+Testes desta rodada: `BancoControllerTest`, `CategoriaControllerTest`, `GerenciarDispositivoUsuarioUseCaseTest`, `GeminiAnaliseFinanceiraAdapterSegurancaTest`, `AnaliseFinanceiraIaControllerLimiteTest` e `GerarAnaliseFinanceiraIaUseCaseTest` (período > 1 ano).
+
+**Para o app mobile (Expo):** os contratos não mudaram, mas o cliente deve tratar `429` (com `Retry-After`) em `POST /analises-ia/gerar` e `POST /categorias`, e não chamar `POST /bancos` (agora exclusivo da administração).

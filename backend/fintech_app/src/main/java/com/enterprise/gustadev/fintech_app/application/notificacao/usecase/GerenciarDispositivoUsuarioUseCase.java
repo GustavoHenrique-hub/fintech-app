@@ -34,9 +34,19 @@ public class GerenciarDispositivoUsuarioUseCase {
         return repository.salvar(new DispositivoUsuario(usuarioId, fcmToken.trim(), plat));
     }
 
-    public void remover(String fcmToken) {
+    /**
+     * Desativa o token FCM somente se ele pertencer ao usuário da sessão (anti-IDOR).
+     * Token de outro usuário ou inexistente é ignorado em silêncio: a resposta é a mesma,
+     * para não revelar se o token existe.
+     */
+    public void remover(Long usuarioId, String fcmToken) {
+        if (usuarioId == null) {
+            throw new IllegalArgumentException("Usuário autenticado é obrigatório");
+        }
         if (fcmToken == null || fcmToken.isBlank()) return;
-        repository.desativarPorToken(fcmToken.trim());
+        repository.buscarPorToken(fcmToken.trim())
+                .filter(d -> usuarioId.equals(d.getUsuarioId()))
+                .ifPresent(d -> repository.desativarPorToken(d.getFcmToken()));
     }
 
     public List<DispositivoUsuario> listarAtivos(Long usuarioId) {

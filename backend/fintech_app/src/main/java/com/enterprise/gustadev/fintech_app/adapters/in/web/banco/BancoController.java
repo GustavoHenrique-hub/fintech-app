@@ -2,6 +2,7 @@ package com.enterprise.gustadev.fintech_app.adapters.in.web.banco;
 
 import com.enterprise.gustadev.fintech_app.adapters.in.web.banco.dto.BancoRequestDTO;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.banco.dto.BancoResponseDTO;
+import com.enterprise.gustadev.fintech_app.adapters.in.web.extrato.AutenticacaoCallbackN8n;
 import com.enterprise.gustadev.fintech_app.application.banco.usecase.BuscarBancoUseCase;
 import com.enterprise.gustadev.fintech_app.application.banco.usecase.CriarBancoUseCase;
 import com.enterprise.gustadev.fintech_app.application.banco.usecase.ListarBancosUseCase;
@@ -17,6 +18,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -35,25 +37,34 @@ public class BancoController {
     private final CriarBancoUseCase criarUseCase;
     private final ListarBancosUseCase listarUseCase;
     private final BuscarBancoUseCase buscarUseCase;
+    private final AutenticacaoCallbackN8n autenticacaoInterna;
 
     public BancoController(CriarBancoUseCase criarUseCase,
                            ListarBancosUseCase listarUseCase,
-                           BuscarBancoUseCase buscarUseCase) {
+                           BuscarBancoUseCase buscarUseCase,
+                           AutenticacaoCallbackN8n autenticacaoInterna) {
         this.criarUseCase = criarUseCase;
         this.listarUseCase = listarUseCase;
         this.buscarUseCase = buscarUseCase;
+        this.autenticacaoInterna = autenticacaoInterna;
     }
 
     @Operation(summary = "Criar banco",
-            description = "Cadastra um novo banco no catálogo. O `banco_code` (6 caracteres alfanuméricos) " +
+            description = "Somente administração (header `X-Internal-Api-Key`). Cadastra um novo banco no catálogo. O `banco_code` (6 caracteres alfanuméricos) " +
                     "é gerado automaticamente e, junto com `banco_id`, forma a chave composta usada para " +
                     "vincular contas em `POST /contas` (campos `bancoId` e `bancoCode`).")
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Banco criado com sucesso"),
-            @ApiResponse(responseCode = "400", description = "Dados inválidos na requisição (ex.: nome em branco)")
+            @ApiResponse(responseCode = "400", description = "Dados inválidos na requisição (ex.: nome em branco)"),
+            @ApiResponse(responseCode = "401", description = "Sem a chave de administração (X-Internal-Api-Key)")
     })
     @PostMapping
-    public ResponseEntity<BancoResponseDTO> criar(@Valid @RequestBody BancoRequestDTO dto) {
+    public ResponseEntity<BancoResponseDTO> criar(
+            @Valid @RequestBody BancoRequestDTO dto,
+            @RequestHeader(value = "X-Internal-Api-Key", required = false) String chaveInterna) {
+        // O catálogo de bancos é compartilhado por todos os usuários: só a administração
+        // (quem tem a chave interna) cadastra. Usuário comum não cria banco "global".
+        autenticacaoInterna.exigirChaveInterna(chaveInterna);
         Banco banco = new Banco(dto.nome(), dto.descricao(), dto.corHex(), dto.icone());
         BancoResponseDTO response = BancoResponseDTO.fromDomain(criarUseCase.executar(banco));
         return ResponseEntity.created(URI.create("/bancos/" + response.id() + "/" + response.code())).body(response);

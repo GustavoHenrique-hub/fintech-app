@@ -73,10 +73,16 @@ public class DispositivoUsuarioController {
         return ResponseEntity.ok(lista);
     }
 
-    @Operation(summary = "Desvincular token FCM (ex.: no logout do app mobile)")
+    @Operation(summary = "Desvincular token FCM (ex.: no logout do app mobile)",
+            description = "Só desativa o token se ele for do usuário autenticado. Responde 204 em qualquer caso, " +
+                    "para não revelar se o token existe.")
     @DeleteMapping
-    public ResponseEntity<Void> remover(@RequestParam("token") String fcmToken) {
-        gerenciarUseCase.remover(fcmToken);
+    public ResponseEntity<Void> remover(@RequestParam("token") String fcmToken, HttpServletRequest request) {
+        SessaoToken sessao = (SessaoToken) request.getAttribute(SessaoTokenFilter.ATRIBUTO_SESSAO);
+        if (sessao == null || sessao.getIdUsuario() == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+        gerenciarUseCase.remover(sessao.getIdUsuario(), fcmToken);
         return ResponseEntity.noContent().build();
     }
 }

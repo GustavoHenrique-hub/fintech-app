@@ -44,6 +44,10 @@ import java.util.stream.Collectors;
 public class GerarAnaliseFinanceiraIaUseCase {
 
     private static final Duration CACHE_TTL = Duration.ofMinutes(15);
+    /** Maior período aceito: o app pede no máximo "Ano". Períodos enormes só servem para inflar o custo da IA. */
+    static final long MAX_DIAS_PERIODO = 366;
+    /** Teto de entradas no cache em memória (cada combinação usuário/conta/período gera uma). */
+    static final int MAX_ENTRADAS_CACHE = 5_000;
     private static final int MAX_MAIORES_GASTOS = 8;
     private static final int MAX_CATEGORIAS = 10;
 
@@ -82,6 +86,9 @@ public class GerarAnaliseFinanceiraIaUseCase {
         if (inicio.isAfter(fim)) {
             throw new IllegalArgumentException("A data inicial não pode ser posterior à data final");
         }
+        if (ChronoUnit.DAYS.between(inicio, fim) > MAX_DIAS_PERIODO) {
+            throw new IllegalArgumentException("O período da análise pode ter no máximo 1 ano");
+        }
 
         String chaveCache = usuarioId + ":" + (contaId != null ? contaId : "ALL") + ":" + inicio + ":" + fim;
         if (!forcarAtualizacao) {
@@ -97,6 +104,10 @@ public class GerarAnaliseFinanceiraIaUseCase {
         }
 
         AnaliseFinanceiraIA gerada = geradorIa.gerarAnalise(contexto);
+        if (cache.size() >= MAX_ENTRADAS_CACHE) {
+            cache.values().removeIf(CacheEntry::expirado);
+            if (cache.size() >= MAX_ENTRADAS_CACHE) cache.clear();
+        }
         cache.put(chaveCache, new CacheEntry(gerada, Instant.now().plus(CACHE_TTL)));
         return gerada;
     }
