@@ -19,13 +19,15 @@ import com.enterprise.gustadev.fintech_app.domain.notificacao.port.DisparadorNot
 import com.enterprise.gustadev.fintech_app.domain.transacao.port.TransacaoRepositoryPort;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.scheduling.annotation.EnableScheduling;
 
 import java.time.Clock;
 
-/** Metas, débito automático das caixinhas e a rotina da meia-noite. */
+/**
+ * Metas, débito automático das caixinhas e a rotina da meia-noite.
+ * O agendamento ({@code @EnableScheduling}) vem do NotificacaoFirebaseConfig, e as
+ * notificações saem pelo DisparadorNotificacaoPort (docs/contrato-notificacoes-firebase.md).
+ */
 @Configuration
-@EnableScheduling
 public class MetaConfig {
 
     private static final Clock RELOGIO = Clock.system(Meta.FUSO);
