@@ -3,6 +3,7 @@
 #
 #  Uso (da raiz do repo):   .\subir.cmd        (ou duplo clique no subir.cmd)
 #  Parar:                   .\subir.cmd down
+#  QR do Expo Go (mobile):  .\subir.cmd qr     (também abre sozinho ao subir)
 #
 #  Chamar o .ps1 direto (.\scripts\subir-docker.ps1) falha se a ExecutionPolicy
 #  for Restricted (padrão do Windows); o subir.cmd já passa -ExecutionPolicy Bypass.
@@ -97,13 +98,53 @@ if ($conteudo -notmatch "(?m)^MOBILE_HOST_IP=[^\s#]+") {
     if ($ipMobile) { $env:MOBILE_HOST_IP = $ipMobile }
 }
 
+# Endereço que o Expo anuncia (o mesmo do QR do log): IP detectado ou o do .env.
+$hostMobile = $ipMobile
+if (-not $hostMobile -and $conteudo -match "(?m)^MOBILE_HOST_IP=([^\s#]+)") { $hostMobile = $Matches[1] }
+$portaMobile = if ($conteudo -match "(?m)^MOBILE_PORT=(\d+)") { $Matches[1] } else { "8081" }
+$urlExpo = if ($hostMobile) { "exp://${hostMobile}:${portaMobile}" } else { $null }
+
+# O QR do log do Expo é feito de caracteres e sai deformado no Docker Desktop.
+# Gera uma página com o QR em imagem (scripts/qr-expo-go.js, rodando na mesma
+# imagem base do mobile) e abre no navegador padrão.
+function Abrir-QrExpo {
+    if ($conteudo -match "(?m)^MOBILE_EXPO_HOST=tunnel") {
+        Write-Host "  QR Code: modo tunnel ligado, o endereço só aparece no log (docker compose logs -f mobile)." -ForegroundColor Yellow
+        return
+    }
+    if (-not $urlExpo -or $hostMobile -eq "localhost") {
+        Write-Host "  QR Code: não achei o IP da máquina na rede; preencha MOBILE_HOST_IP em infra/.env." -ForegroundColor Yellow
+        return
+    }
+    $pasta = Join-Path $env:TEMP "fintech-app"
+    New-Item -ItemType Directory -Force -Path $pasta | Out-Null
+    $arquivo = Join-Path $pasta "qr-expo-go.html"
+    Remove-Item $arquivo -ErrorAction SilentlyContinue      # nunca abrir um QR antigo
+
+    $ErrorActionPreference = "Continue"
+    docker run --rm -v "${PSScriptRoot}:/scripts:ro" -v "${pasta}:/out" node:22-bookworm-slim `
+        node /scripts/qr-expo-go.js $urlExpo /out/qr-expo-go.html *> $null
+    if ($LASTEXITCODE -eq 0 -and (Test-Path $arquivo)) {
+        Start-Process $arquivo
+        Write-Host "  QR Code do Expo Go aberto no navegador ($urlExpo)." -ForegroundColor Green
+    } else {
+        Write-Host "  Não consegui gerar o QR. No Expo Go, use 'Enter URL manually': $urlExpo" -ForegroundColor Yellow
+    }
+}
+
+# ".\subir.cmd qr": só reabre o QR, sem mexer nos containers.
+if ($Acao -eq "qr") { Abrir-QrExpo; exit }
+
 # Janela nova de cmd com os logs ao vivo; fechar a janela NÃO derruba os containers.
 Start-Process cmd -WorkingDirectory $infra -ArgumentList "/k", "title FinTech App - docker && docker compose up -d --build && docker compose logs -f"
 
 Write-Host ""
 Write-Host "Subindo em outra janela. Quando terminar:" -ForegroundColor Cyan
 Write-Host "  App      http://localhost:3000"
-Write-Host "  Mobile   http://localhost:8081  (QR Code: docker compose logs -f mobile)"
-if ($ipMobile) { Write-Host "           Expo Go no celular (mesmo Wi-Fi): exp://${ipMobile}:8081" }
+Write-Host "  Mobile   http://localhost:${portaMobile}"
+if ($urlExpo) { Write-Host "           Expo Go no celular (mesmo Wi-Fi): $urlExpo" }
 Write-Host "  Swagger  http://localhost:8082/swagger-ui.html"
 Write-Host "  n8n      http://localhost:5678"
+Write-Host ""
+Abrir-QrExpo
+Write-Host "  Reabrir o QR depois: .\subir.cmd qr"
