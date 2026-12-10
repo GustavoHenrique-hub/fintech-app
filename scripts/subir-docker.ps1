@@ -85,6 +85,14 @@ if ($gerados) {
     Write-Host "infra/.env: gerados $($gerados -join ', ')." -ForegroundColor Green
 }
 
+# Conta Expo do mobile: o token é pessoal, então não dá para gerar. Só garante que
+# a linha exista num .env antigo, para a pessoa colar o valor.
+if ($conteudo -notmatch "(?m)^EXPO_TOKEN=") {
+    $conteudo = $conteudo.TrimEnd() + "`n`n# Token da conta Expo: https://expo.dev/settings/access-tokens`nEXPO_TOKEN=`n"
+    [IO.File]::WriteAllText($envFile, $conteudo, $utf8)
+}
+$semContaExpo = $conteudo -notmatch "(?m)^EXPO_TOKEN=[^\s#]+"
+
 # Mobile: o QR Code do Expo Go precisa do IP da máquina na rede (com "localhost"
 # o celular não acha o Metro). Se MOBILE_HOST_IP estiver vazio ou ausente no .env,
 # usa o IPv4 da placa com gateway padrão. Vai só para o ambiente da janela do
@@ -143,6 +151,7 @@ Write-Host "Subindo em outra janela. Quando terminar:" -ForegroundColor Cyan
 Write-Host "  App      http://localhost:3000"
 Write-Host "  Mobile   http://localhost:${portaMobile}"
 if ($urlExpo) { Write-Host "           Expo Go no celular (mesmo Wi-Fi): $urlExpo" }
+if ($semContaExpo) { Write-Host "           Sem conta Expo: cole seu token em EXPO_TOKEN no infra/.env (https://expo.dev/settings/access-tokens)" -ForegroundColor DarkYellow }
 Write-Host "  Swagger  http://localhost:8082/swagger-ui.html"
 Write-Host "  n8n      http://localhost:5678"
 Write-Host ""
