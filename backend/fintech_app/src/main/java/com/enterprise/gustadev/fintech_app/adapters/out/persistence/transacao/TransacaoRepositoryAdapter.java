@@ -2,6 +2,8 @@ package com.enterprise.gustadev.fintech_app.adapters.out.persistence.transacao;
 
 import com.enterprise.gustadev.fintech_app.adapters.out.persistence.categoria.CategoriaEntity;
 import com.enterprise.gustadev.fintech_app.adapters.out.persistence.contafinanceira.ContaFinanceiraEntity;
+import com.enterprise.gustadev.fintech_app.adapters.out.persistence.shared.TravaPessimista;
+import com.enterprise.gustadev.fintech_app.domain.shared.enums.StatusRevisaoTransacao;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.TipoCategoria;
 import com.enterprise.gustadev.fintech_app.domain.transacao.model.ResumoPeriodo;
 import com.enterprise.gustadev.fintech_app.domain.transacao.model.Transacao;
@@ -9,6 +11,7 @@ import com.enterprise.gustadev.fintech_app.domain.transacao.port.TransacaoReposi
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import org.springframework.stereotype.Component;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
@@ -17,6 +20,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Component
+@ConditionalOnProperty(name = "app.persistence.provider", havingValue = "jpa", matchIfMissing = true)
 public class TransacaoRepositoryAdapter implements TransacaoRepositoryPort {
 
     private final TransacaoJpaRepository jpaRepository;
@@ -62,18 +66,24 @@ public class TransacaoRepositoryAdapter implements TransacaoRepositoryPort {
 
     @Override
     public Optional<Transacao> buscarPorId(Long id) {
-        return jpaRepository.findById(id).map(TransacaoEntity::toDomain);
+        return jpaRepository.findById(id)
+                .map(e -> TravaPessimista.travar(entityManager, e))
+                .map(TransacaoEntity::toDomain);
     }
 
     @Override
     public Optional<Transacao> buscarPorIdECode(Long id, String code) {
-        return jpaRepository.findByIdAndCode(id, code).map(TransacaoEntity::toDomain);
+        return jpaRepository.findByIdAndCode(id, code)
+                .map(e -> TravaPessimista.travar(entityManager, e))
+                .map(TransacaoEntity::toDomain);
     }
 
     @Override
     public Optional<Transacao> buscarTransacao(Long id, String code, Long contaId, String contaCode) {
         return jpaRepository
                 .buscarParaEstorno(id, code, contaId, contaCode)
+                // Estorno: trava a linha para que dois pedidos simultâneos não estornem duas vezes.
+                .map(e -> TravaPessimista.travar(entityManager, e))
                 .map(TransacaoEntity::toDomain);
     }
 
@@ -93,7 +103,10 @@ public class TransacaoRepositoryAdapter implements TransacaoRepositoryPort {
         // array da linha aninhado, e o cast para BigDecimal falha em runtime).
         List<Object[]> resultado = jpaRepository.somarPorUsuarioContaNoPeriodo(
                 usuarioId, usuarioCode, contaId, contaCode, inicio, fim,
-                TipoCategoria.RECEITA, TipoCategoria.GASTO, TipoCategoria.AMBOS);
+                TipoCategoria.RECEITA, TipoCategoria.GASTO, TipoCategoria.AMBOS,
+                StatusRevisaoTransacao.PENDENTE_REVISAO,
+                java.util.List.of(com.enterprise.gustadev.fintech_app.domain.shared.enums.VinculoTransacao.META_DEPOSITO,
+                        com.enterprise.gustadev.fintech_app.domain.shared.enums.VinculoTransacao.META_RETIRADA));
         Object[] linha = resultado.get(0);
         return new ResumoPeriodo(usuarioId, contaId, inicio, fim,
                 (BigDecimal) linha[0], (BigDecimal) linha[1]);

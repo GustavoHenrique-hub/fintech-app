@@ -4,3 +4,13 @@ spring:
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
+
+  # Dev: mostra o SQL (sem os valores dos parâmetros).
+  jpa:
+    show-sql: true
+
+# Rotina da meia-noite: POST /dev/rotina-meia-noite roda na hora (só local).
+app:
+  rotina:
+    endpoint-dev:
+      enabled: true

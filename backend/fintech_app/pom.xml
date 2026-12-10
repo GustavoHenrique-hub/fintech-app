@@ -109,6 +109,13 @@
             <artifactId>commons-csv</artifactId>
             <version>1.11.0</version>
         </dependency>
+
+        <!-- Firebase Admin SDK: Cloud Firestore (persistência NoSQL) e FCM (push mobile) -->
+        <dependency>
+            <groupId>com.google.firebase</groupId>
+            <artifactId>firebase-admin</artifactId>
+            <version>9.4.3</version>
+        </dependency>
     </dependencies>
 
 	<build>

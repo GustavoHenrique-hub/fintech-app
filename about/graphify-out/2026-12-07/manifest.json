@@ -1,0 +1,4268 @@
+{
+  "backend/fintech_app/.claude/settings.local.json": {
+    "mtime": 1788909408.235567,
+    "seen": 1796515838.1402106,
+    "ast_hash": "f4b786a8ab071223e845c6d90770d965",
+    "semantic_hash": "f4b786a8ab071223e845c6d90770d965"
+  },
+  "backend/fintech_app/mvnw": {
+    "mtime": 1788909408.235567,
+    "seen": 1796515838.1402128,
+    "ast_hash": "a2a96102e44344e62ceb287667ebf497",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/pom.xml": {
+    "mtime": 1796674506.4853628,
+    "seen": 1796676611.555517,
+    "ast_hash": "ce99e36135967c84bf849c41f62bdb6e",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/FintechAppApplication.java": {
+    "mtime": 1788909408.235567,
+    "seen": 1796515838.1402166,
+    "ast_hash": "8faac45c88d8d784df14dacffa713a01",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/ServletInitializer.java": {
+    "mtime": 1788909408.235567,
+    "seen": 1796515838.1402183,
+    "ast_hash": "6543a4c564696135cb031526cd44769c",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/auth/AuthController.java": {
+    "mtime": 1796668937.011261,
+    "seen": 1796670440.7821918,
+    "ast_hash": "8153f15e6da5423e4788e120feb7d405",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/auth/dto/LoginRequestDTO.java": {
+    "mtime": 1796668977.338664,
+    "seen": 1796670440.7821941,
+    "ast_hash": "a3fb56c44566762b1031b591db857189",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/auth/dto/LoginResponseDTO.java": {
+    "mtime": 1788909408.24848,
+    "seen": 1796515838.1402235,
+    "ast_hash": "8f98ad5f6ec29cefb9054e434b8a2001",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/banco/BancoController.java": {
+    "mtime": 1788909408.2492123,
+    "seen": 1796515838.1402252,
+    "ast_hash": "99d947bb28ac1c0adf0e725649c59099",
+    "semantic_hash": "99d947bb28ac1c0adf0e725649c59099"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/banco/dto/BancoRequestDTO.java": {
+    "mtime": 1788909408.2492123,
+    "seen": 1796515838.1402273,
+    "ast_hash": "0ca6d1d35028ccee5fb2e10c49578ffc",
+    "semantic_hash": "0ca6d1d35028ccee5fb2e10c49578ffc"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/banco/dto/BancoResponseDTO.java": {
+    "mtime": 1788909408.2492123,
+    "seen": 1796515838.1402292,
+    "ast_hash": "0ae375d9dae9b7505718f940275137b9",
+    "semantic_hash": "0ae375d9dae9b7505718f940275137b9"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/categoria/CategoriaController.java": {
+    "mtime": 1796683129.1346765,
+    "seen": 1796685492.4496093,
+    "ast_hash": "5997d1eb9e1dc55ac38c06d2ac814701",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/categoria/dto/CategoriaResponseDTO.java": {
+    "mtime": 1796683129.133677,
+    "seen": 1796685492.4496114,
+    "ast_hash": "433234758712ebdc1ccdadc7d43b694b",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/categoria/dto/CriarCategoriaRequestDTO.java": {
+    "mtime": 1796683129.0315764,
+    "seen": 1796685492.4496138,
+    "ast_hash": "206b5736eeee0987289da5176cd81493",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/consentimentolgpd/ConsentimentoLgpdController.java": {
+    "mtime": 1796669105.5131836,
+    "seen": 1796670440.7833748,
+    "ast_hash": "952f910888c71e02ed71f49f22b5add5",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/consentimentolgpd/dto/ConsentimentoLgpdRequestDTO.java": {
+    "mtime": 1788909408.2492123,
+    "seen": 1796515838.1402385,
+    "ast_hash": "227cc330b8dd5ae87d5e070acc25d458",
+    "semantic_hash": "227cc330b8dd5ae87d5e070acc25d458"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/consentimentolgpd/dto/ConsentimentoLgpdResponseDTO.java": {
+    "mtime": 1788909408.2492123,
+    "seen": 1796515838.1402404,
+    "ast_hash": "c5e29c282e61632b61d54a07ac799175",
+    "semantic_hash": "c5e29c282e61632b61d54a07ac799175"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/contafinanceira/ContaFinanceiraController.java": {
+    "mtime": 1796669003.4761968,
+    "seen": 1796670440.7837157,
+    "ast_hash": "6120226c714c8ad3e218056ab062e95e",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/contafinanceira/dto/ContaFinanceiraRequestDTO.java": {
+    "mtime": 1796669050.0099237,
+    "seen": 1796670440.7837183,
+    "ast_hash": "dd2b7bfc9027786a514bc4d67aa73dc7",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/contafinanceira/dto/ContaFinanceiraResponseDTO.java": {
+    "mtime": 1788909408.2492123,
+    "seen": 1796515838.1402462,
+    "ast_hash": "20f99b2aa8aba4618d5692b7721801df",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/exception/GlobalExceptionHandler.java": {
+    "mtime": 1796684036.5744014,
+    "seen": 1796685492.4510539,
+    "ast_hash": "05d6a09a92262550b8d98dc75b29565a",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/extrato/ExtratoController.java": {
+    "mtime": 1796669087.9509354,
+    "seen": 1796670440.7840517,
+    "ast_hash": "89666cbff05857e2ce173cd8b85f03d6",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/extrato/dto/ExtratoRequestDTO.java": {
+    "mtime": 1796669268.334062,
+    "seen": 1796670440.7843747,
+    "ast_hash": "09c4f1d994477fec0b2b5033450d112f",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/extrato/dto/ExtratoResponseDTO.java": {
+    "mtime": 1788909408.2492123,
+    "seen": 1796515838.140265,
+    "ast_hash": "a29802ec0a8fdf8d281bf9eae5f6a996",
+    "semantic_hash": "a29802ec0a8fdf8d281bf9eae5f6a996"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/filter/SessaoTokenFilter.java": {
+    "mtime": 1796668778.7725272,
+    "seen": 1796670440.7845461,
+    "ast_hash": "dab0513d1b9dd309f48684f16ff41088",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/motivocancelamento/MotivoCancelamentoController.java": {
+    "mtime": 1788909408.2492123,
+    "seen": 1796515838.1402688,
+    "ast_hash": "a9eee1143c8ad11e8a27c98798b2c05c",
+    "semantic_hash": "a9eee1143c8ad11e8a27c98798b2c05c"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/motivocancelamento/dto/MotivoCancelamentoResponseDTO.java": {
+    "mtime": 1788909408.2492123,
+    "seen": 1796515838.1402707,
+    "ast_hash": "d76b2538229129cc270a93707a42b8eb",
+    "semantic_hash": "d76b2538229129cc270a93707a42b8eb"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/notificacao/NotificacaoController.java": {
+    "mtime": 1796669105.5121863,
+    "seen": 1796670440.7848642,
+    "ast_hash": "ded1d1a105a8f56c83a4082b627544dc",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/notificacao/dto/CriarNotificacaoRequestDTO.java": {
+    "mtime": 1788909408.2492123,
+    "seen": 1796515838.1402745,
+    "ast_hash": "ee9c384740918475f7260e28be4fc19d",
+    "semantic_hash": "ee9c384740918475f7260e28be4fc19d"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/notificacao/dto/NotificacaoResponseDTO.java": {
+    "mtime": 1788909408.2492123,
+    "seen": 1796515838.1402762,
+    "ast_hash": "b3f937db2c043e2d4530d9913474a4c3",
+    "semantic_hash": "b3f937db2c043e2d4530d9913474a4c3"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/snapshotfinanceiro/SnapshotFinanceiroController.java": {
+    "mtime": 1796669105.511187,
+    "seen": 1796670440.785198,
+    "ast_hash": "54f3101a17483e29d17e08aa4fc3df74",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/snapshotfinanceiro/dto/SnapshotFinanceiroResponseDTO.java": {
+    "mtime": 1788909408.2492123,
+    "seen": 1796515838.1402795,
+    "ast_hash": "b915e687d74db9360277825db0609f11",
+    "semantic_hash": "b915e687d74db9360277825db0609f11"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/transacao/TransacaoController.java": {
+    "mtime": 1796669039.563008,
+    "seen": 1796670440.7853608,
+    "ast_hash": "20d2b28b3f49f86498767050954c6a8f",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/transacao/dto/EstornarTransacaoRequestDTO.java": {
+    "mtime": 1788909408.2658548,
+    "seen": 1796515838.1402829,
+    "ast_hash": "907cc959d5c981e78b2bc8ea6a1af80f",
+    "semantic_hash": "907cc959d5c981e78b2bc8ea6a1af80f"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/transacao/dto/TransacaoRequestDTO.java": {
+    "mtime": 1796669059.8379047,
+    "seen": 1796670440.786017,
+    "ast_hash": "0a5e026ae310578c9de07bd8973176a9",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/transacao/dto/TransacaoResponseDTO.java": {
+    "mtime": 1796683359.4669602,
+    "seen": 1796685492.4555895,
+    "ast_hash": "723fea34953148e40c6f2038e2e33416",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/transacaocancelada/TransacaoCanceladaController.java": {
+    "mtime": 1796669072.9927049,
+    "seen": 1796670440.7861755,
+    "ast_hash": "248c40a026efb8cb6c4926f58ff19fc9",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/transacaocancelada/dto/CancelarTransacaoRequestDTO.java": {
+    "mtime": 1796669050.0109234,
+    "seen": 1796670440.7861776,
+    "ast_hash": "d5b2762e97e2396cbcd2ee2746803112",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/transacaocancelada/dto/TransacaoCanceladaResponseDTO.java": {
+    "mtime": 1788909408.2658548,
+    "seen": 1796515838.1402996,
+    "ast_hash": "b53d8595009ecc946f988f3c0eab11bb",
+    "semantic_hash": "b53d8595009ecc946f988f3c0eab11bb"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/usuario/UsuarioController.java": {
+    "mtime": 1796668966.4598525,
+    "seen": 1796670440.7865047,
+    "ast_hash": "061c0fab9ba8f955142d7e02c8ccce13",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/usuario/dto/UsuarioRequestDTO.java": {
+    "mtime": 1796668977.2164125,
+    "seen": 1796670440.7869925,
+    "ast_hash": "4a66981f3f9ccb295b843f19e7e20356",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/usuario/dto/UsuarioResponseDTO.java": {
+    "mtime": 1788909408.2658548,
+    "seen": 1796515838.1403148,
+    "ast_hash": "5812c953bbf6800a4bff3aba40626740",
+    "semantic_hash": "5812c953bbf6800a4bff3aba40626740"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/auth/usecase/LoginUseCase.java": {
+    "mtime": 1796668730.5468554,
+    "seen": 1796670440.796403,
+    "ast_hash": "96a15d3ba6b29b0013b977f5ea64f5f7",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/auth/usecase/LogoutUseCase.java": {
+    "mtime": 1796668730.727046,
+    "seen": 1796670440.7964053,
+    "ast_hash": "f68849e418af7b217c1f0acbf5ac5524",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/banco/usecase/BuscarBancoUseCase.java": {
+    "mtime": 1788909408.2993467,
+    "seen": 1796515838.1404505,
+    "ast_hash": "ca0f1b83de314dba9c788d1e39de1fd4",
+    "semantic_hash": "ca0f1b83de314dba9c788d1e39de1fd4"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/banco/usecase/CriarBancoUseCase.java": {
+    "mtime": 1788909408.2993467,
+    "seen": 1796515838.1404521,
+    "ast_hash": "acf4f3227e905c1b21ce26a402fe6653",
+    "semantic_hash": "acf4f3227e905c1b21ce26a402fe6653"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/banco/usecase/ListarBancosUseCase.java": {
+    "mtime": 1788909408.2993467,
+    "seen": 1796515838.1404538,
+    "ast_hash": "ff0a8b24a8e883bb3ac7ed88280cc0e2",
+    "semantic_hash": "ff0a8b24a8e883bb3ac7ed88280cc0e2"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/categoria/usecase/BuscarCategoriaUseCase.java": {
+    "mtime": 1788909408.2993467,
+    "seen": 1796515838.1404557,
+    "ast_hash": "b2f010183d52a002d997f0b999aea3b4",
+    "semantic_hash": "b2f010183d52a002d997f0b999aea3b4"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/categoria/usecase/CriarCategoriaUseCase.java": {
+    "mtime": 1788909408.2993467,
+    "seen": 1796515838.1404574,
+    "ast_hash": "6b621ae3df3b6487fe7d64255b8d880e",
+    "semantic_hash": "6b621ae3df3b6487fe7d64255b8d880e"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/categoria/usecase/ListarCategoriasUseCase.java": {
+    "mtime": 1788909408.2993467,
+    "seen": 1796515838.140459,
+    "ast_hash": "5d81108cb0b4b92a99b82a76f9c4bda7",
+    "semantic_hash": "5d81108cb0b4b92a99b82a76f9c4bda7"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/consentimentolgpd/usecase/ListarConsentimentosLgpdUseCase.java": {
+    "mtime": 1788909408.2993467,
+    "seen": 1796515838.1404629,
+    "ast_hash": "4c2efd3f5522fa87cbea34395ce98dd5",
+    "semantic_hash": "4c2efd3f5522fa87cbea34395ce98dd5"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/consentimentolgpd/usecase/RegistrarConsentimentoLgpdUseCase.java": {
+    "mtime": 1788909408.2993467,
+    "seen": 1796515838.1404643,
+    "ast_hash": "d0a92bba04ca54c29e608a550fc24c9b",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/contafinanceira/usecase/BuscarContaFinanceiraUseCase.java": {
+    "mtime": 1788909408.2993467,
+    "seen": 1796515838.1404665,
+    "ast_hash": "22fc88940a1536efea92b00d4e5121e1",
+    "semantic_hash": "22fc88940a1536efea92b00d4e5121e1"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/contafinanceira/usecase/CriarContaFinanceiraUseCase.java": {
+    "mtime": 1788909408.2993467,
+    "seen": 1796515838.1404681,
+    "ast_hash": "ccdb25a677d9ebb38729da82fe8a487b",
+    "semantic_hash": "ccdb25a677d9ebb38729da82fe8a487b"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/contafinanceira/usecase/ListarContasFinanceirasUseCase.java": {
+    "mtime": 1788909408.2993467,
+    "seen": 1796515838.14047,
+    "ast_hash": "f4635a4a598d7e9b031416283dbb3640",
+    "semantic_hash": "f4635a4a598d7e9b031416283dbb3640"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/contafinanceira/usecase/RemoverContaFinanceiraUseCase.java": {
+    "mtime": 1788909408.2993467,
+    "seen": 1796515838.1404715,
+    "ast_hash": "21b6c16077f94a0d3bf262e87345a6c4",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/usecase/BuscarExtratoUseCase.java": {
+    "mtime": 1788909408.3160226,
+    "seen": 1796515838.1404917,
+    "ast_hash": "610d627b6bed0b6c24d4a03926770d8c",
+    "semantic_hash": "610d627b6bed0b6c24d4a03926770d8c"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/usecase/CriarExtratoUseCase.java": {
+    "mtime": 1788909408.3160226,
+    "seen": 1796515838.140497,
+    "ast_hash": "7688435902bd11177beb2116e55d0f4f",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/usecase/ListarExtratosUseCase.java": {
+    "mtime": 1788909408.3160226,
+    "seen": 1796515838.1405025,
+    "ast_hash": "9948ee0077da1c08e013755f33508e6b",
+    "semantic_hash": "9948ee0077da1c08e013755f33508e6b"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/usecase/RemoverExtratoUseCase.java": {
+    "mtime": 1788909408.3160226,
+    "seen": 1796515838.140508,
+    "ast_hash": "1de1bba0f8ebedddf9a0900d9e14203b",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/motivocancelamento/usecase/BuscarMotivoCancelamentoUseCase.java": {
+    "mtime": 1788909408.3160226,
+    "seen": 1796515838.1405094,
+    "ast_hash": "8b1b4d8ee9f8a98ef039daebefb06735",
+    "semantic_hash": "8b1b4d8ee9f8a98ef039daebefb06735"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/motivocancelamento/usecase/ListarMotivosCancelamentoUseCase.java": {
+    "mtime": 1788909408.3160226,
+    "seen": 1796515838.1405113,
+    "ast_hash": "157ae9f8f1dbe1052a0acff1f2d7e416",
+    "semantic_hash": "157ae9f8f1dbe1052a0acff1f2d7e416"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/notificacao/usecase/CriarNotificacaoUseCase.java": {
+    "mtime": 1788909408.3160226,
+    "seen": 1796515838.140513,
+    "ast_hash": "714bc5796fc373d958e8699e582aba45",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/notificacao/usecase/ListarNotificacoesUseCase.java": {
+    "mtime": 1788909408.3160226,
+    "seen": 1796515838.1405146,
+    "ast_hash": "aed98cea9f4ed2bf6b1efa954ff7a877",
+    "semantic_hash": "aed98cea9f4ed2bf6b1efa954ff7a877"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/snapshotfinanceiro/usecase/BuscarSnapshotFinanceiroUseCase.java": {
+    "mtime": 1788909408.322064,
+    "seen": 1796515838.1405163,
+    "ast_hash": "edd5bd16ca1cbf9924d3880d4eb28897",
+    "semantic_hash": "edd5bd16ca1cbf9924d3880d4eb28897"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/snapshotfinanceiro/usecase/ListarSnapshotsFinanceirosUseCase.java": {
+    "mtime": 1788909408.322064,
+    "seen": 1796515838.1405182,
+    "ast_hash": "f47919d39f5ab727030013bdcdf6c5a1",
+    "semantic_hash": "f47919d39f5ab727030013bdcdf6c5a1"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/transacao/usecase/BuscarTransacaoUseCase.java": {
+    "mtime": 1788909408.3230731,
+    "seen": 1796515838.1405215,
+    "ast_hash": "8072911be1fabae1035abfdffe5ce260",
+    "semantic_hash": "8072911be1fabae1035abfdffe5ce260"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/transacao/usecase/CriarTransacaoUseCase.java": {
+    "mtime": 1788909408.3230731,
+    "seen": 1796515838.1405253,
+    "ast_hash": "2438da546bfb71911bb9a9c92ff41daf",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/transacao/usecase/EstornarTransacaoUseCase.java": {
+    "mtime": 1790633850.535487,
+    "seen": 1796515838.1405287,
+    "ast_hash": "14f1afac2900e0a7c929134133690164",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/transacao/usecase/ListarTransacoesUseCase.java": {
+    "mtime": 1788909408.3230731,
+    "seen": 1796515838.14053,
+    "ast_hash": "7a1c736454841310695f62c4e6dc4527",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/transacaocancelada/usecase/CancelarTransacaoUseCase.java": {
+    "mtime": 1796683359.4659634,
+    "seen": 1796685492.4783695,
+    "ast_hash": "17e5e01ef64ec3bd3afe30b601cd82ad",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/transacaocancelada/usecase/ListarTransacoesCanceladasUseCase.java": {
+    "mtime": 1788909408.3230731,
+    "seen": 1796515838.1405334,
+    "ast_hash": "99bc41a60e6b2470e994bfe258a18df4",
+    "semantic_hash": "99bc41a60e6b2470e994bfe258a18df4"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/usuario/usecase/BuscarUsuarioUseCase.java": {
+    "mtime": 1788909408.3230731,
+    "seen": 1796515838.140543,
+    "ast_hash": "204dc9b8aae75d1547f70cf342a6c496",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/usuario/usecase/CriarUsuarioUseCase.java": {
+    "mtime": 1796668740.1470327,
+    "seen": 1796670440.8040402,
+    "ast_hash": "57821cd65c7c11bae8b97f609e3956e7",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/usuario/usecase/ListarUsuariosUseCase.java": {
+    "mtime": 1788909408.3230731,
+    "seen": 1796515838.1405513,
+    "ast_hash": "1ba4df031a0b441b32f5531374418c01",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/config/BeanConfig.java": {
+    "mtime": 1796676079.0269835,
+    "seen": 1796676611.5832112,
+    "ast_hash": "1a7abc901f548f9450e0366b0e0c76c9",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/config/OpenApiConfig.java": {
+    "mtime": 1788909408.3230731,
+    "seen": 1796515838.1405566,
+    "ast_hash": "6a32dc6ff33732423fef6843e64dbed0",
+    "semantic_hash": "6a32dc6ff33732423fef6843e64dbed0"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/auditoriaevento/model/AuditoriaEvento.java": {
+    "mtime": 1788909408.3230731,
+    "seen": 1796515838.1405582,
+    "ast_hash": "52272044fe6d8a702a86552a1b1bc686",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/auditoriaevento/port/AuditoriaEventoRepositoryPort.java": {
+    "mtime": 1788909408.3230731,
+    "seen": 1796515838.14056,
+    "ast_hash": "fd9f4050ec6b003de47a443be3cac78d",
+    "semantic_hash": "fd9f4050ec6b003de47a443be3cac78d"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/auth/exception/CredenciaisInvalidasException.java": {
+    "mtime": 1788909408.3320973,
+    "seen": 1796515838.1405613,
+    "ast_hash": "e66bc5da876ddf4f8f8b6f584acc8e3a",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/auth/model/SessaoToken.java": {
+    "mtime": 1796668702.0386744,
+    "seen": 1796670440.805295,
+    "ast_hash": "58664aa90bcfeb847521b62c9e4607e9",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/auth/port/SenhaEncoder.java": {
+    "mtime": 1796668690.9604762,
+    "seen": 1796670440.8052974,
+    "ast_hash": "d9882a3a437eeb1f0071d9b53a1723cd",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/auth/port/SessaoTokenRepositoryPort.java": {
+    "mtime": 1796668702.0386744,
+    "seen": 1796670440.8052995,
+    "ast_hash": "ae4979463fd5bede986ce906f1c79f32",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/banco/exception/BancoInvalidoException.java": {
+    "mtime": 1788909408.3327706,
+    "seen": 1796515838.1405685,
+    "ast_hash": "809c59b7c65c609286b98c20a1cbfb06",
+    "semantic_hash": "809c59b7c65c609286b98c20a1cbfb06"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/banco/model/Banco.java": {
+    "mtime": 1788909408.3357828,
+    "seen": 1796515838.1405706,
+    "ast_hash": "c8e96f587fd8c97886d9f90db6dd6d71",
+    "semantic_hash": "c8e96f587fd8c97886d9f90db6dd6d71"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/banco/port/BancoRepositoryPort.java": {
+    "mtime": 1788909408.3357828,
+    "seen": 1796515838.1405723,
+    "ast_hash": "ee02d9a0ebb79c8d20eda85a262ebdc4",
+    "semantic_hash": "ee02d9a0ebb79c8d20eda85a262ebdc4"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/categoria/exception/CategoriaInvalidaException.java": {
+    "mtime": 1788909408.3357828,
+    "seen": 1796515838.1405742,
+    "ast_hash": "433e2f548ffc05226a490700d3140f6f",
+    "semantic_hash": "433e2f548ffc05226a490700d3140f6f"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/categoria/model/Categoria.java": {
+    "mtime": 1796683117.8369062,
+    "seen": 1796685492.4840424,
+    "ast_hash": "a1b657a53d8560d4424059cc1de1932b",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/categoria/model/CategoriaThreshold.java": {
+    "mtime": 1788909408.3357828,
+    "seen": 1796515838.1405776,
+    "ast_hash": "ac5483e70ea19ba254806371c34e00ff",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/categoria/port/CategoriaRepositoryPort.java": {
+    "mtime": 1788909408.3357828,
+    "seen": 1796515838.1405792,
+    "ast_hash": "1a6ac3e750afeba3f8b13f2fcff24523",
+    "semantic_hash": "1a6ac3e750afeba3f8b13f2fcff24523"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/categoria/port/CategoriaThresholdRepositoryPort.java": {
+    "mtime": 1788909408.3357828,
+    "seen": 1796515838.1405811,
+    "ast_hash": "67a03e462fe05e91fb1fe60e7e1d63ce",
+    "semantic_hash": "67a03e462fe05e91fb1fe60e7e1d63ce"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/consentimentolgpd/exception/ConsentimentoLgpdInvalidoException.java": {
+    "mtime": 1788909408.3357828,
+    "seen": 1796515838.1405866,
+    "ast_hash": "8d1f2314c28e097307053bf1582df8f9",
+    "semantic_hash": "8d1f2314c28e097307053bf1582df8f9"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/consentimentolgpd/model/ConsentimentoLgpd.java": {
+    "mtime": 1788909408.3357828,
+    "seen": 1796515838.140588,
+    "ast_hash": "980ce4ac5cf1fe765b428d77036160a5",
+    "semantic_hash": "980ce4ac5cf1fe765b428d77036160a5"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/consentimentolgpd/port/ConsentimentoLgpdRepositoryPort.java": {
+    "mtime": 1788909408.3357828,
+    "seen": 1796515838.1405911,
+    "ast_hash": "c48730bd1a112ea23d54e4a1786754d0",
+    "semantic_hash": "c48730bd1a112ea23d54e4a1786754d0"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/contafinanceira/exception/ContaFinanceiraInvalidaException.java": {
+    "mtime": 1788909408.3424623,
+    "seen": 1796515838.1405928,
+    "ast_hash": "0878579454c0ba826bebcc597513fd73",
+    "semantic_hash": "0878579454c0ba826bebcc597513fd73"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/contafinanceira/model/ContaFinanceira.java": {
+    "mtime": 1788909408.3424623,
+    "seen": 1796515838.1405945,
+    "ast_hash": "78c246868d9b4f55821f14a726875da2",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/contafinanceira/port/ContaFinanceiraRepositoryPort.java": {
+    "mtime": 1788909408.3434715,
+    "seen": 1796515838.1405962,
+    "ast_hash": "a26e3e14a9d55e4f4c2c6936c5260735",
+    "semantic_hash": "a26e3e14a9d55e4f4c2c6936c5260735"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/extrato/exception/ExtratoInvalidoException.java": {
+    "mtime": 1788909408.3434715,
+    "seen": 1796515838.140603,
+    "ast_hash": "ab35feea00778c02bd00afe5ab667e52",
+    "semantic_hash": "ab35feea00778c02bd00afe5ab667e52"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/extrato/model/Extrato.java": {
+    "mtime": 1790633850.535487,
+    "seen": 1796515838.140605,
+    "ast_hash": "efec9c5f89155809c00d0e6491a4ca4d",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/extrato/port/ExtratoRepositoryPort.java": {
+    "mtime": 1788909408.3469756,
+    "seen": 1796515838.140612,
+    "ast_hash": "d781731e26fe9d8ddbf2e50b7b61477e",
+    "semantic_hash": "d781731e26fe9d8ddbf2e50b7b61477e"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/motivocancelamento/exception/MotivoCancelamentoInvalidoException.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406155,
+    "ast_hash": "3a11ae256b3837ac8a562e889ee01339",
+    "semantic_hash": "3a11ae256b3837ac8a562e889ee01339"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/motivocancelamento/model/MotivoCancelamento.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406171,
+    "ast_hash": "ef1a3fa012dccfde97c9008d67239560",
+    "semantic_hash": "ef1a3fa012dccfde97c9008d67239560"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/motivocancelamento/port/MotivoCancelamentoRepositoryPort.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.140619,
+    "ast_hash": "aa04af893469a5034b354d962f539b8d",
+    "semantic_hash": "aa04af893469a5034b354d962f539b8d"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/notificacao/model/Notificacao.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406205,
+    "ast_hash": "84d6922b94289f1fdb633dc86b63b1b2",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/notificacao/port/NotificacaoRepositoryPort.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406224,
+    "ast_hash": "b94d5ca1c7a9282fbea690f7c42df528",
+    "semantic_hash": "b94d5ca1c7a9282fbea690f7c42df528"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/parserversao/exception/ParserVersaoNaoEncontradaException.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406238,
+    "ast_hash": "e5ec14fac5b5efa3bb0133786c664d84",
+    "semantic_hash": "e5ec14fac5b5efa3bb0133786c664d84"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/parserversao/model/ParserVersao.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406257,
+    "ast_hash": "5d1ec0bd22a46709d92e35bd93664b68",
+    "semantic_hash": "5d1ec0bd22a46709d92e35bd93664b68"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/parserversao/port/ParserVersaoRepositoryPort.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406274,
+    "ast_hash": "6862f6af3e93dcc60a3414fdb118e3c5",
+    "semantic_hash": "6862f6af3e93dcc60a3414fdb118e3c5"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/processamentojob/model/ProcessamentoJob.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.140629,
+    "ast_hash": "cc2fd6c1a9d74cb95483e24fca156c0a",
+    "semantic_hash": "cc2fd6c1a9d74cb95483e24fca156c0a"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/processamentojob/port/ProcessamentoJobRepositoryPort.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406307,
+    "ast_hash": "e189a5bf7891df75ef2e8fdd10825f90",
+    "semantic_hash": "e189a5bf7891df75ef2e8fdd10825f90"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/AcaoAuditoria.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406326,
+    "ast_hash": "b14d2af1f8d1379ab9b3c2ac082cc8a0",
+    "semantic_hash": "b14d2af1f8d1379ab9b3c2ac082cc8a0"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/CanalNotificacao.java": {
+    "mtime": 1796682492.3841555,
+    "seen": 1796685492.4892929,
+    "ast_hash": "5b37a113910eb45d06e79554fb8d3c0d",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/CanceladoPor.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.140636,
+    "ast_hash": "e6f91d4e1cceb6edc821c25be465c273",
+    "semantic_hash": "e6f91d4e1cceb6edc821c25be465c273"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/OrigemAuditoria.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406412,
+    "ast_hash": "3413413207bab2de7413f9ab8640188f",
+    "semantic_hash": "3413413207bab2de7413f9ab8640188f"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/OrigemPermitidaCancelamento.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.140643,
+    "ast_hash": "8df5a6d99b3ad65bc45951811a44a7eb",
+    "semantic_hash": "8df5a6d99b3ad65bc45951811a44a7eb"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/OrigemTransacao.java": {
+    "mtime": 1796683325.9447224,
+    "seen": 1796685492.4900863,
+    "ast_hash": "55150518c3b031657777628e46bb4508",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/StatusExtrato.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406474,
+    "ast_hash": "764544f318245ea1729295cbd005a752",
+    "semantic_hash": "764544f318245ea1729295cbd005a752"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/StatusJob.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406493,
+    "ast_hash": "6652c9ed36be1869062d40c79956aeec",
+    "semantic_hash": "6652c9ed36be1869062d40c79956aeec"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/StatusRevisaoTransacao.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.140651,
+    "ast_hash": "4bfdc451818e413473b6d639d360762e",
+    "semantic_hash": "4bfdc451818e413473b6d639d360762e"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/TipoCategoria.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406527,
+    "ast_hash": "1f256c56e0e61a26886d496c6e283fc2",
+    "semantic_hash": "1f256c56e0e61a26886d496c6e283fc2"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/TipoConsentimentoLgpd.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.140654,
+    "ast_hash": "57833afe300ac3ae20dc4d7170324b41",
+    "semantic_hash": "57833afe300ac3ae20dc4d7170324b41"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/TipoConta.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406562,
+    "ast_hash": "a51ba26bb158fc68f0c5ff175f25cfd7",
+    "semantic_hash": "a51ba26bb158fc68f0c5ff175f25cfd7"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/TipoJob.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.140658,
+    "ast_hash": "bcb5664aba97e79f2fea9a387ceec7b6",
+    "semantic_hash": "bcb5664aba97e79f2fea9a387ceec7b6"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/TipoTransacao.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406615,
+    "ast_hash": "98eca5f02cbc0fcc4b3dbbe0b5a5bd15",
+    "semantic_hash": "98eca5f02cbc0fcc4b3dbbe0b5a5bd15"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/util/CodeGenerator.java": {
+    "mtime": 1796668690.6793425,
+    "seen": 1796670440.8136194,
+    "ast_hash": "1cd3fd1a5c5e926e22ea32cfb0c5b4bb",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/snapshotfinanceiro/model/SnapshotFinanceiro.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406653,
+    "ast_hash": "83fc216310995f066b8adbfb97746274",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/snapshotfinanceiro/port/SnapshotFinanceiroRepositoryPort.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406672,
+    "ast_hash": "5aabe5504cc10fb9cebe27827eb44aea",
+    "semantic_hash": "5aabe5504cc10fb9cebe27827eb44aea"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/transacao/exception/TransacaoInvalidaException.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406686,
+    "ast_hash": "fc326d201aacf4e455d458e270de6ebb",
+    "semantic_hash": "fc326d201aacf4e455d458e270de6ebb"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/transacao/exception/TransacaoNaoEncontradaException.java": {
+    "mtime": 1788909408.3650906,
+    "seen": 1796515838.1406705,
+    "ast_hash": "927f6f795e6b3c28e3f900d84242f7e8",
+    "semantic_hash": "927f6f795e6b3c28e3f900d84242f7e8"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/transacao/model/Transacao.java": {
+    "mtime": 1796683326.2814841,
+    "seen": 1796685492.4925835,
+    "ast_hash": "cf724e7798a4b2d33ff993ca5163efc8",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/transacao/port/TransacaoRepositoryPort.java": {
+    "mtime": 1788909408.3661904,
+    "seen": 1796515838.1406755,
+    "ast_hash": "9f7bd4834c484c0aec7d613819ecdc67",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/transacaocancelada/exception/TransacaoCanceladaInvalidaException.java": {
+    "mtime": 1788909408.3661904,
+    "seen": 1796515838.1406772,
+    "ast_hash": "da0aeda077aca6569d3950d1ee398ebd",
+    "semantic_hash": "da0aeda077aca6569d3950d1ee398ebd"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/transacaocancelada/model/TransacaoCancelada.java": {
+    "mtime": 1788909408.3661904,
+    "seen": 1796515838.140679,
+    "ast_hash": "ee5269f328d21bc4aa2ba7161d2cefaf",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/transacaocancelada/port/TransacaoCanceladaRepositoryPort.java": {
+    "mtime": 1788909408.3661904,
+    "seen": 1796515838.1406808,
+    "ast_hash": "ccba801377557c47f6fa98cad794fd2e",
+    "semantic_hash": "ccba801377557c47f6fa98cad794fd2e"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/usuario/exception/UsuarioInvalidoException.java": {
+    "mtime": 1788909408.3661904,
+    "seen": 1796515838.1406822,
+    "ast_hash": "fbd2b212357d85b722990bffc2cdae0f",
+    "semantic_hash": "fbd2b212357d85b722990bffc2cdae0f"
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/usuario/model/Usuario.java": {
+    "mtime": 1796518297.261332,
+    "seen": 1796518429.473689,
+    "ast_hash": "82959e34c0a9dede8f090d581cc1328a",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/usuario/ports/UsuarioRepositoryPort.java": {
+    "mtime": 1796476749.3121703,
+    "seen": 1796515838.140693,
+    "ast_hash": "2ce906c2234d75ff69cc5aa7a1fd4a3a",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/FintechAppApplicationTests.java": {
+    "mtime": 1788909408.3661904,
+    "seen": 1796515838.1407027,
+    "ast_hash": "56124477810bf349637f16ce4c6dcce5",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/adapters/in/web/banco/BancoControllerTest.java": {
+    "mtime": 1788909408.3661904,
+    "seen": 1796515838.1407049,
+    "ast_hash": "3d5489c527cab0ac53f9115c50ee45cb",
+    "semantic_hash": "3d5489c527cab0ac53f9115c50ee45cb"
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/adapters/in/web/categoria/CategoriaControllerTest.java": {
+    "mtime": 1788909408.3661904,
+    "seen": 1796515838.1407063,
+    "ast_hash": "53935c0c6ac30f868289daabcc17d455",
+    "semantic_hash": "53935c0c6ac30f868289daabcc17d455"
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/adapters/in/web/contafinanceira/ContaFinanceiraControllerTest.java": {
+    "mtime": 1796669403.8706453,
+    "seen": 1796670440.8167071,
+    "ast_hash": "29d1eb299714995e908e7a00c322b6c9",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/adapters/in/web/transacao/TransacaoControllerTest.java": {
+    "mtime": 1796669450.8512292,
+    "seen": 1796670440.816722,
+    "ast_hash": "1865437cd2ce959c1298e825ef49f131",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/banco/BuscarBancoUseCaseTest.java": {
+    "mtime": 1788909408.3661904,
+    "seen": 1796515838.1407113,
+    "ast_hash": "3649b69d70f07a2c8c5a638a4dcfbe36",
+    "semantic_hash": "3649b69d70f07a2c8c5a638a4dcfbe36"
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/banco/CriarBancoUseCaseTest.java": {
+    "mtime": 1788909408.3661904,
+    "seen": 1796515838.1407135,
+    "ast_hash": "6d8c91a13b7fbd343e980b175c77f656",
+    "semantic_hash": "6d8c91a13b7fbd343e980b175c77f656"
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/banco/ListarBancosUseCaseTest.java": {
+    "mtime": 1788909408.3661904,
+    "seen": 1796515838.1407151,
+    "ast_hash": "cccd43dea44021099e398a395a27649f",
+    "semantic_hash": "cccd43dea44021099e398a395a27649f"
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/categoria/CriarCategoriaUseCaseTest.java": {
+    "mtime": 1788909408.3661904,
+    "seen": 1796515838.1407168,
+    "ast_hash": "88c0bc3ace10c55d2dabc540056cbde3",
+    "semantic_hash": "88c0bc3ace10c55d2dabc540056cbde3"
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/contafinanceira/BuscarContaFinanceiraUseCaseTest.java": {
+    "mtime": 1788909408.3661904,
+    "seen": 1796515838.140719,
+    "ast_hash": "b6f3eb0c57e572a723d60089d5b88740",
+    "semantic_hash": "b6f3eb0c57e572a723d60089d5b88740"
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/contafinanceira/CriarContaFinanceiraUseCaseTest.java": {
+    "mtime": 1788909408.3661904,
+    "seen": 1796515838.1407204,
+    "ast_hash": "8f23cc3328c9786a1618ece6c3547a6a",
+    "semantic_hash": "8f23cc3328c9786a1618ece6c3547a6a"
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/contafinanceira/DeletarContaFinanceiraUseCaseTest.java": {
+    "mtime": 1788909408.3661904,
+    "seen": 1796515838.1407223,
+    "ast_hash": "b7c2dd2fd2189378590c423a187d6f1b",
+    "semantic_hash": "b7c2dd2fd2189378590c423a187d6f1b"
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/contafinanceira/ListarContasFinanceirasUseCaseTest.java": {
+    "mtime": 1788909408.3661904,
+    "seen": 1796515838.1407242,
+    "ast_hash": "ef8626e12c5b9bad79a7dc0fa99e816c",
+    "semantic_hash": "ef8626e12c5b9bad79a7dc0fa99e816c"
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/extrato/CriarExtratoUseCaseTest.java": {
+    "mtime": 1788909408.3822632,
+    "seen": 1796515838.1407297,
+    "ast_hash": "10f7baa1752d2c1fb93e663c29f16e70",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/transacao/CriarTransacaoUseCaseTest.java": {
+    "mtime": 1788909408.382899,
+    "seen": 1796515838.1407416,
+    "ast_hash": "8adc59144bdfbfd4eeb8e3da2aa8aeac",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/transacao/EstornarTransacaoUseCaseTest.java": {
+    "mtime": 1796517306.4944828,
+    "seen": 1796517588.8528967,
+    "ast_hash": "8d6ddb6652d7f52ffc0f07b11571dded",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/transacao/ListarTransacoesUseCaseTest.java": {
+    "mtime": 1788909408.382899,
+    "seen": 1796515838.1407468,
+    "ast_hash": "c9861f5c8597f49e010cfde642a48945",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/domain/banco/BancoTest.java": {
+    "mtime": 1788909408.382899,
+    "seen": 1796515838.1407523,
+    "ast_hash": "fa42de274c8a66b089ab782bce8ddce3",
+    "semantic_hash": "fa42de274c8a66b089ab782bce8ddce3"
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/domain/categoria/CategoriaTest.java": {
+    "mtime": 1788909408.382899,
+    "seen": 1796515838.1407542,
+    "ast_hash": "5372529e8937579cc192f9563e00e3e9",
+    "semantic_hash": "5372529e8937579cc192f9563e00e3e9"
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/domain/contafinanceira/ContaFinanceiraTest.java": {
+    "mtime": 1796669364.1472151,
+    "seen": 1796670440.820447,
+    "ast_hash": "9ddad2e7b9ea9e480d0988a732bc61a4",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/domain/extrato/ExtratoTest.java": {
+    "mtime": 1790366972.6985946,
+    "seen": 1796515838.1407576,
+    "ast_hash": "3b460cf78552f1cfdd665c3a5b029d03",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/domain/transacao/TransacaoTest.java": {
+    "mtime": 1788909408.382899,
+    "seen": 1796515838.1407592,
+    "ast_hash": "f4ef931c7601dce252db47e7699ca04a",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/.claude/settings.json": {
+    "mtime": 1788909408.399701,
+    "seen": 1796515838.1407647,
+    "ast_hash": "5b648e2949acf30600b1e98bb6b7ed8d",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/components.json": {
+    "mtime": 1788909408.4164586,
+    "seen": 1796515838.1407664,
+    "ast_hash": "237367fea9ecc053a2edc802502d67ae",
+    "semantic_hash": "237367fea9ecc053a2edc802502d67ae"
+  },
+  "frontend/fintech_app/eslint.config.js": {
+    "mtime": 1796497421.7786777,
+    "seen": 1796515838.140768,
+    "ast_hash": "cca939e58a78d1d5e1c8f2d17c3fc7a9",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/package.json": {
+    "mtime": 1796495774.6747267,
+    "seen": 1796515838.1407697,
+    "ast_hash": "200d190a4aa5a268a5d0cbd8082bced1",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/postcss.config.js": {
+    "mtime": 1788909408.4164586,
+    "seen": 1796515838.1407719,
+    "ast_hash": "33fad9c02cb0ec6d6030369ef6347d57",
+    "semantic_hash": "33fad9c02cb0ec6d6030369ef6347d57"
+  },
+  "organizacao/todo-list/eslint.config.js": {
+    "mtime": 1788909408.703064,
+    "seen": 1796515838.1409874,
+    "ast_hash": "fa91453358b56681481f75f81d1bfccd",
+    "semantic_hash": ""
+  },
+  "organizacao/todo-list/package.json": {
+    "mtime": 1788909408.703064,
+    "seen": 1796515838.1409895,
+    "ast_hash": "25bc720676a2f0d1263d981bbd7a52b9",
+    "semantic_hash": ""
+  },
+  "organizacao/todo-list/src/App.jsx": {
+    "mtime": 1788909408.7342985,
+    "seen": 1796515838.1409912,
+    "ast_hash": "b4b83c99bcbb21749b80a7d6abcf5d5d",
+    "semantic_hash": ""
+  },
+  "organizacao/todo-list/src/main.jsx": {
+    "mtime": 1788909408.7342985,
+    "seen": 1796515838.140993,
+    "ast_hash": "ef338546e05b46c6170d3a7e601a5f89",
+    "semantic_hash": ""
+  },
+  "organizacao/todo-list/src/todo_fintech_cloud.jsx": {
+    "mtime": 1788909408.7342985,
+    "seen": 1796515838.1409948,
+    "ast_hash": "bbd051bd8f7a9ced3eaec0282fd4cb6c",
+    "semantic_hash": "bbd051bd8f7a9ced3eaec0282fd4cb6c"
+  },
+  "organizacao/todo-list/vite.config.js": {
+    "mtime": 1788909408.7342985,
+    "seen": 1796515838.140997,
+    "ast_hash": "199e1221ae03d6974fdc8b5e23787b98",
+    "semantic_hash": ""
+  },
+  "scripts/auto-commit.ps1": {
+    "mtime": 1788909419.4054537,
+    "seen": 1796515838.1409986,
+    "ast_hash": "338192aa42a7dc3d34f69e03479840f0",
+    "semantic_hash": ""
+  },
+  "scripts/fintech_app_DBCREATION.sql": {
+    "mtime": 1786475733.9213169,
+    "seen": 1796305047.5400972,
+    "ast_hash": "",
+    "semantic_hash": ""
+  },
+  "scripts/fintechapp_carga.sql": {
+    "mtime": 1786470709.1599717,
+    "seen": 1796305047.540099,
+    "ast_hash": "",
+    "semantic_hash": ""
+  },
+  "scripts/fintechapp_schema.sql": {
+    "mtime": 1790633850.6369548,
+    "seen": 1796515838.1410007,
+    "ast_hash": "",
+    "semantic_hash": ""
+  },
+  "scripts/watch-and-commit.ps1": {
+    "mtime": 1788909408.740314,
+    "seen": 1796515838.1410043,
+    "ast_hash": "c8b794f528433be31b4ae77cef9df927",
+    "semantic_hash": "c8b794f528433be31b4ae77cef9df927"
+  },
+  "README.md": {
+    "mtime": 1796515545.4280136,
+    "seen": 1796515838.1410112,
+    "ast_hash": "048f0de24f101abe56363032cababc38",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/HELP.md": {
+    "mtime": 1788909408.235567,
+    "seen": 1796515838.1410148,
+    "ast_hash": "354cd04707d0535d6d8f0a92e517a8ce",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/resources/application-dev.yaml": {
+    "mtime": 1796685101.8180215,
+    "seen": 1796685492.4943373,
+    "ast_hash": "4865e680ef2a1da39c2623ef38155471",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/resources/application-hml.yaml": {
+    "mtime": 1796669311.3016753,
+    "seen": 1796670440.816188,
+    "ast_hash": "93383a500b7867c2c7d55eccd8c92e08",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/resources/application-prd.yaml": {
+    "mtime": 1796669311.3016753,
+    "seen": 1796670440.8161902,
+    "ast_hash": "30824459aa0eaaade0f42d4c070cd72e",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/resources/application.yaml": {
+    "mtime": 1796669311.3006773,
+    "seen": 1796670440.8161929,
+    "ast_hash": "e0da8de8752d767cccd53711c3507c31",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/resources/application.yaml": {
+    "mtime": 1788909408.382899,
+    "seen": 1796515838.1407611,
+    "ast_hash": "f69e3bb944d77f292d6b8588b48c8c25",
+    "semantic_hash": "f69e3bb944d77f292d6b8588b48c8c25"
+  },
+  "docs/backend_documentacao.md": {
+    "mtime": 1788909408.399701,
+    "seen": 1796515838.1410186,
+    "ast_hash": "d6b002c1d5135df91882a42f18a49596",
+    "semantic_hash": ""
+  },
+  "docs/finapp_guia_dump.md": {
+    "mtime": 1788909408.399701,
+    "seen": 1796515838.1410258,
+    "ast_hash": "172e11b0031d20bb1c79250556b47ab9",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/README.md": {
+    "mtime": 1796497893.1734731,
+    "seen": 1796515838.1410327,
+    "ast_hash": "59de14f83025abbcf7f8d250721ead1d",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/docs/SECURITY.md": {
+    "mtime": 1788909408.4164586,
+    "seen": 1796515838.1410348,
+    "ast_hash": "8444cd5f25adc9f3ce510a5d11395813",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/index.html": {
+    "mtime": 1796516171.728661,
+    "seen": 1796517588.8769956,
+    "ast_hash": "0252db501e9588b4d8dcfe8bb291d7a3",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/public/robots.txt": {
+    "mtime": 1788909408.4164586,
+    "seen": 1796515838.1410384,
+    "ast_hash": "a9b03494151fe90e5decd2405400e106",
+    "semantic_hash": "a9b03494151fe90e5decd2405400e106"
+  },
+  "organizacao/ideias-regras-de-negocio.md": {
+    "mtime": 1788909408.703064,
+    "seen": 1796515838.14104,
+    "ast_hash": "ecd01cb80fb99021f148a07fe5560464",
+    "semantic_hash": ""
+  },
+  "organizacao/todo-list/README.md": {
+    "mtime": 1788909408.703064,
+    "seen": 1796515838.1410418,
+    "ast_hash": "abfa161e3e5434e3e85394bf03d387a4",
+    "semantic_hash": ""
+  },
+  "organizacao/todo-list/index.html": {
+    "mtime": 1788909408.703064,
+    "seen": 1796515838.1410432,
+    "ast_hash": "9d67c019efbdcfd89eb0c30b97895c77",
+    "semantic_hash": ""
+  },
+  "docs/Documenta__o_do_Backend.pdf": {
+    "mtime": 1788909408.382899,
+    "seen": 1796515838.1410468,
+    "ast_hash": "70036fc841d8b3d7cf1f981912dc9c2a",
+    "semantic_hash": "70036fc841d8b3d7cf1f981912dc9c2a"
+  },
+  "docs/estrat\u00e9gia_de_branches.pdf": {
+    "mtime": 1788909408.399701,
+    "seen": 1796515838.141052,
+    "ast_hash": "3d38d93ff55bf9725abe0a599824c79d",
+    "semantic_hash": "3d38d93ff55bf9725abe0a599824c79d"
+  },
+  "docs/resposta_final_cloud.pdf": {
+    "mtime": 1788909408.399701,
+    "seen": 1796515838.141054,
+    "ast_hash": "c956653a373c0af9a9b467811367e44e",
+    "semantic_hash": "c956653a373c0af9a9b467811367e44e"
+  },
+  "docs/resposta_gpt_pos_claude.pdf": {
+    "mtime": 1788909408.399701,
+    "seen": 1796515838.1410558,
+    "ast_hash": "2083737f0332c8fc21a741c23d581c43",
+    "semantic_hash": "2083737f0332c8fc21a741c23d581c43"
+  },
+  "frontend/fintech_app/public/placeholder.svg": {
+    "mtime": 1788909408.4164586,
+    "seen": 1796515838.1410646,
+    "ast_hash": "4a57334f2b44f8eed3356ede2944d8a4",
+    "semantic_hash": "4a57334f2b44f8eed3356ede2944d8a4"
+  },
+  "organizacao/todo-list/public/favicon.svg": {
+    "mtime": 1788909408.730124,
+    "seen": 1796515838.1410663,
+    "ast_hash": "7e840862161341271697daa99a40d76b",
+    "semantic_hash": "7e840862161341271697daa99a40d76b"
+  },
+  "organizacao/todo-list/public/icons.svg": {
+    "mtime": 1788909408.730124,
+    "seen": 1796515838.141068,
+    "ast_hash": "21c7473c592c67dc87223d49892c8f0a",
+    "semantic_hash": ""
+  },
+  "organizacao/todo-list/src/assets/hero.png": {
+    "mtime": 1788909408.7342985,
+    "seen": 1796515838.14107,
+    "ast_hash": "aead493361b27e7510691c5d7072dfc1",
+    "semantic_hash": "aead493361b27e7510691c5d7072dfc1"
+  },
+  "organizacao/todo-list/src/assets/react.svg": {
+    "mtime": 1788909408.7342985,
+    "seen": 1796515838.1410716,
+    "ast_hash": "f0402b67b6ce880f65666bb49e841696",
+    "semantic_hash": "f0402b67b6ce880f65666bb49e841696"
+  },
+  "organizacao/todo-list/src/assets/vite.svg": {
+    "mtime": 1788909408.7342985,
+    "seen": 1796515838.1410732,
+    "ast_hash": "6d5180a782d64c8cf51ba01c2a2184d8",
+    "semantic_hash": ""
+  },
+  ".claude/settings.json": {
+    "mtime": 1796476748.8005464,
+    "seen": 1796515838.1401296,
+    "ast_hash": "1cfe068865df8f43a39f0cb65bbc9170",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1796476748.860573,
+    "seen": 1796515838.1410077,
+    "ast_hash": "9423f0d373406a43149cb41eb3051228",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/transacao/dto/ResumoPeriodoResponseDTO.java": {
+    "mtime": 1788909408.2658548,
+    "seen": 1796515838.140285,
+    "ast_hash": "186e74fa5b5f4f145be7f49913f71af4",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/transacao/usecase/BuscarResumoPeriodoUseCase.java": {
+    "mtime": 1788909408.3230731,
+    "seen": 1796515838.1405199,
+    "ast_hash": "1b85625c68ec7a835bbf8f9c7bb46ea0",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/transacao/model/ResumoPeriodo.java": {
+    "mtime": 1788909408.3655374,
+    "seen": 1796515838.1406722,
+    "ast_hash": "ffa1c3bc3936f4f3d4b82f7a7cea8240",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/economia/EconomiaController.java": {
+    "mtime": 1796669003.4771967,
+    "seen": 1796670440.7838838,
+    "ast_hash": "2add8e6e1ce382737678047cca5d0c81",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/economia/dto/EconomiaRequestDTO.java": {
+    "mtime": 1796669050.0099237,
+    "seen": 1796670440.7838862,
+    "ast_hash": "b3abdb79ca0e22a0f26b85ef73d77834",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/economia/dto/MovimentacaoEconomiaResponseDTO.java": {
+    "mtime": 1788909408.2492123,
+    "seen": 1796515838.1402524,
+    "ast_hash": "5d4e366339489bbf79f4835858bb6d57",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/economia/usecase/ListarMovimentacoesEconomiaUseCase.java": {
+    "mtime": 1788909408.2993467,
+    "seen": 1796515838.1404731,
+    "ast_hash": "fa929878519d1b4b789592cad0a2153f",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/economia/usecase/RegistrarMovimentacaoEconomiaUseCase.java": {
+    "mtime": 1788909408.2993467,
+    "seen": 1796515838.140475,
+    "ast_hash": "0470f7d35345b3194f00d934f75fa84f",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/economia/exception/MovimentacaoEconomiaInvalidaException.java": {
+    "mtime": 1788909408.3434715,
+    "seen": 1796515838.140598,
+    "ast_hash": "2749820cadb57d6d0b54039cf12697ea",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/economia/model/MovimentacaoEconomia.java": {
+    "mtime": 1788909408.3434715,
+    "seen": 1796515838.1405995,
+    "ast_hash": "a432c95f20a6fc2f745addd14959ce96",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/economia/port/MovimentacaoEconomiaRepositoryPort.java": {
+    "mtime": 1788909408.3434715,
+    "seen": 1796515838.1406014,
+    "ast_hash": "534800a3803e636162b971ca614e49c0",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/TipoMovimentacaoEconomia.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406598,
+    "ast_hash": "3e37a525b6de8c0d794e008698dce540",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/economia/RegistrarMovimentacaoEconomiaUseCaseTest.java": {
+    "mtime": 1788909408.381816,
+    "seen": 1796515838.1407263,
+    "ast_hash": "97eff36d22835c6fe91981d9055ca8b8",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/parser/CsvExtratoParser.java": {
+    "mtime": 1788909408.2993467,
+    "seen": 1796515838.1404774,
+    "ast_hash": "22f3149280c2f90ce4283229b9d4316a",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/parser/DetectorFormatoExtrato.java": {
+    "mtime": 1796669244.0301356,
+    "seen": 1796670440.7989175,
+    "ast_hash": "efcd792aefa58a2f7f45dace2c22e339",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/parser/ExtratoParser.java": {
+    "mtime": 1788909408.2993467,
+    "seen": 1796515838.140481,
+    "ast_hash": "5c6b6e20b8f689a363c8c07c85e59ee7",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/parser/ExtratoParsingUtils.java": {
+    "mtime": 1788909408.3149729,
+    "seen": 1796515838.140483,
+    "ast_hash": "f5e2a68a144d62c1b813a2f43a48a9e7",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/parser/LancamentoExtraido.java": {
+    "mtime": 1788909408.3153725,
+    "seen": 1796515838.1404848,
+    "ast_hash": "85354e43ad8e0548e0bf1968a7da71f4",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/parser/PdfExtratoParser.java": {
+    "mtime": 1796669289.8337986,
+    "seen": 1796670440.799393,
+    "ast_hash": "37faf4a471852c74aff956d13a3f0ee0",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/parser/XlsExtratoParser.java": {
+    "mtime": 1796669289.8337986,
+    "seen": 1796670440.7993958,
+    "ast_hash": "2c25df720347c10e8f06fba9932f874b",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/usecase/ImportarExtratoUseCase.java": {
+    "mtime": 1796669244.0316777,
+    "seen": 1796670440.8004193,
+    "ast_hash": "1ea0fdf5f7c04c84d740abf9cf38a5f3",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/extrato/port/ArmazenamentoArquivoPort.java": {
+    "mtime": 1790366972.6955943,
+    "seen": 1796515838.14061,
+    "ast_hash": "0fc125f26cb6966b819440593e90814a",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/FormatoExtrato.java": {
+    "mtime": 1788909408.349465,
+    "seen": 1796515838.1406395,
+    "ast_hash": "34e1866ccca80cac20cb2fdbbbb21363",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/extrato/ImportarExtratoUseCaseTest.java": {
+    "mtime": 1796669688.7433906,
+    "seen": 1796670440.818441,
+    "ast_hash": "46f19dcdcb336f5a861a0e46e7e1ace9",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/extrato/parser/CsvExtratoParserTest.java": {
+    "mtime": 1788909408.382899,
+    "seen": 1796515838.1407366,
+    "ast_hash": "8d5f300039cd756bad03e89b651b492d",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/extrato/parser/XlsExtratoParserTest.java": {
+    "mtime": 1788909408.382899,
+    "seen": 1796515838.1407382,
+    "ast_hash": "49b01df33a49b2d92056208db0e7b740",
+    "semantic_hash": ""
+  },
+  "docs/ia-no-projeto.md": {
+    "mtime": 1788909419.322672,
+    "seen": 1796515838.1410272,
+    "ast_hash": "dbbf1791d8b34c0ee1eb80c31c91a6a1",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/usuario/dto/AlterarSenhaRequestDTO.java": {
+    "mtime": 1796668977.2774212,
+    "seen": 1796670440.7866688,
+    "ast_hash": "07b4d6bc623d8788bedc41b839fc015c",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/usuario/dto/AtualizarUsuarioRequestDTO.java": {
+    "mtime": 1788909408.2658548,
+    "seen": 1796515838.1403096,
+    "ast_hash": "a1ff16eddda8e16df60c4e99540ee6b1",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/transacao/usecase/ConfirmarRevisaoTransacaoUseCase.java": {
+    "mtime": 1796683910.1479764,
+    "seen": 1796685492.4777462,
+    "ast_hash": "6e3782d0816aaf908e97a135521de36c",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/usuario/usecase/AlterarSenhaUseCase.java": {
+    "mtime": 1796668740.1470327,
+    "seen": 1796670440.8032691,
+    "ast_hash": "ea3fa7c15fab575bcd7f2b872a2422f6",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/usuario/usecase/AtualizarUsuarioUseCase.java": {
+    "mtime": 1788909408.3230731,
+    "seen": 1796515838.140537,
+    "ast_hash": "d61eca758e66470520b5dd518eca8fb2",
+    "semantic_hash": ""
+  },
+  "docs/IA_No_Projeto.pdf": {
+    "mtime": 1788909408.399701,
+    "seen": 1796515838.141049,
+    "ast_hash": "49281e6d066a079fe2a21cd658c0e9f8",
+    "semantic_hash": ""
+  },
+  "automacao/n8n/01-extratos-core-ia.json": {
+    "mtime": 1790366972.6879454,
+    "seen": 1796515838.1402025,
+    "ast_hash": "7cc495de8c8f90d576e1be25a50083d9",
+    "semantic_hash": ""
+  },
+  "automacao/n8n/02-extratos-entrada-app.json": {
+    "mtime": 1788909419.2894776,
+    "seen": 1796515838.1402042,
+    "ast_hash": "50fea035089fa38f60c7fd844db5b8d5",
+    "semantic_hash": ""
+  },
+  "automacao/n8n/03-extratos-entrada-telegram.json": {
+    "mtime": 1796664989.821235,
+    "seen": 1796665284.8885515,
+    "ast_hash": "7464b21b08c95ce4c632ed7456ad08bf",
+    "semantic_hash": ""
+  },
+  "automacao/n8n/04-extratos-entrada-whatsapp.json": {
+    "mtime": 1796664989.822235,
+    "seen": 1796665284.8885558,
+    "ast_hash": "235be4b7b7bb97bce1d85ea0304fd9de",
+    "semantic_hash": ""
+  },
+  "docs/docker-monorepo.md": {
+    "mtime": 1788909419.3059516,
+    "seen": 1796515838.141024,
+    "ast_hash": "9759669a4a6aba830f6e5731629e82f8",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/extrato/AutenticacaoCallbackN8n.java": {
+    "mtime": 1796668879.3312554,
+    "seen": 1796670440.784049,
+    "ast_hash": "ccfefd8569408099004a730f52e2e27e",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/extrato/dto/AtualizarStatusExtratoRequestDTO.java": {
+    "mtime": 1788909419.2894776,
+    "seen": 1796515838.1402597,
+    "ast_hash": "75618ac5b72c769ebd989f3e6beeb3a6",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/extrato/dto/CallbackExtratoRequestDTO.java": {
+    "mtime": 1788909419.2894776,
+    "seen": 1796515838.1402617,
+    "ast_hash": "f71d5c254dac892dd992f82c1b012cdc",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/transacao/dto/RevisarTransacaoRequestDTO.java": {
+    "mtime": 1788909419.3059516,
+    "seen": 1796515838.1402905,
+    "ast_hash": "131b4d78923c39d80853114b5658f553",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/usecase/AtualizarStatusExtratoUseCase.java": {
+    "mtime": 1788909419.3059516,
+    "seen": 1796515838.14049,
+    "ast_hash": "08b98843cf6fe1a02cc9cbd4d33fd150",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/usecase/CatalogoCategoriasImportacao.java": {
+    "mtime": 1788909419.3059516,
+    "seen": 1796515838.1404953,
+    "ast_hash": "edb07f4f31098c2b34a4b691a6090040",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/usecase/RegistrarResultadoExtratoUseCase.java": {
+    "mtime": 1790633850.535487,
+    "seen": 1796515838.140506,
+    "ast_hash": "b1fd96636f075c2d0ed540f8a8e1f9c6",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/extrato/model/ResultadoProcessamentoExtrato.java": {
+    "mtime": 1788909419.3059516,
+    "seen": 1796515838.1406066,
+    "ast_hash": "78fbd191ce0822fe42997db838081fa1",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/extrato/model/SolicitacaoProcessamentoExtrato.java": {
+    "mtime": 1788909419.3059516,
+    "seen": 1796515838.1406085,
+    "ast_hash": "04030cb8d1516e0d6bebb46d89eedf03",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/extrato/port/ProcessamentoExtratoPort.java": {
+    "mtime": 1790366972.6955943,
+    "seen": 1796515838.1406133,
+    "ast_hash": "c2de95a34d4f4c9ddde7c2531c3c2686",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/DestinoRevisaoLancamento.java": {
+    "mtime": 1788909419.3059516,
+    "seen": 1796515838.1406376,
+    "ast_hash": "4978030326cf71eee94775cb844afd73",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/extrato/RegistrarResultadoExtratoUseCaseTest.java": {
+    "mtime": 1790633850.5464733,
+    "seen": 1796515838.140735,
+    "ast_hash": "f3389f06636e26eadbcbabd868f9ec56",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/transacao/ConfirmarRevisaoTransacaoUseCaseTest.java": {
+    "mtime": 1790633850.5464733,
+    "seen": 1796515838.1407402,
+    "ast_hash": "9b605467165a124d68d6557502cd1688",
+    "semantic_hash": ""
+  },
+  "docs/n8n-extratos.md": {
+    "mtime": 1790366972.704595,
+    "seen": 1796515838.1410291,
+    "ast_hash": "e42eaa2c9efa2356dca54ca9dc4a2083",
+    "semantic_hash": ""
+  },
+  "infra/postgres/init/01-create-databases.sql": {
+    "mtime": 1788202156.4836485,
+    "seen": 1796305047.5400834,
+    "ast_hash": "",
+    "semantic_hash": ""
+  },
+  "docs/docker-local.md": {
+    "mtime": 1790366972.7015946,
+    "seen": 1796515838.1410224,
+    "ast_hash": "b2156afb806371a22a55d0ebeea76f28",
+    "semantic_hash": ""
+  },
+  "infra/docker-compose.yml": {
+    "mtime": 1796685094.7116594,
+    "seen": 1796685492.5279157,
+    "ast_hash": "c1570f0a3d2d53d017a33db938b6c547",
+    "semantic_hash": ""
+  },
+  "docs/n8n-self-hosted-e-stack-docker.md": {
+    "mtime": 1788909419.322672,
+    "seen": 1796515838.141031,
+    "ast_hash": "df312eb3c4cd87ae481246427c04bea6",
+    "semantic_hash": ""
+  },
+  "scripts/subir-docker.ps1": {
+    "mtime": 1796515489.3491275,
+    "seen": 1796515838.1410024,
+    "ast_hash": "47c6b0f9b2d84360c55afa1fff0e58a2",
+    "semantic_hash": ""
+  },
+  "infra/searxng-settings.yml": {
+    "mtime": 1790366972.7975307,
+    "seen": 1796515838.1409855,
+    "ast_hash": "a63bc56383897943ea25d215ef546f3f",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/usecase/CancelarProcessamentoExtratoUseCase.java": {
+    "mtime": 1790366972.6920052,
+    "seen": 1796515838.1404936,
+    "ast_hash": "c1bcff455865ffddbdba2a778afd61b3",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/usecase/EncaminhamentoExtrato.java": {
+    "mtime": 1790633850.535487,
+    "seen": 1796515838.1404989,
+    "ast_hash": "fd6ac99291118f8f3352b5fefbc52e2f",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/extrato/usecase/ReenviarExtratoUseCase.java": {
+    "mtime": 1790633850.535487,
+    "seen": 1796515838.1405044,
+    "ast_hash": "8169e690c51e08455add5dd321e187f1",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/extrato/CancelarProcessamentoExtratoUseCaseTest.java": {
+    "mtime": 1790366972.6985946,
+    "seen": 1796515838.140728,
+    "ast_hash": "3c5bdf201b3a891a9bea3be060be5bb3",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/extrato/ReenviarExtratoUseCaseTest.java": {
+    "mtime": 1790366972.6985946,
+    "seen": 1796515838.1407332,
+    "ast_hash": "e9858b6643be944f510fb7eaf4ee57ab",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/transacao/dto/RevisarLoteRequestDTO.java": {
+    "mtime": 1796669039.7102213,
+    "seen": 1796670440.7857053,
+    "ast_hash": "b1f3be6517ed1b1e9712e6836a1ee133",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/transacao/dto/RevisarLoteResponseDTO.java": {
+    "mtime": 1790633850.5294826,
+    "seen": 1796515838.140289,
+    "ast_hash": "713fb848fe4dd2543aebe1620e8b2487",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/classificacao/CalibradorConfiancaIa.java": {
+    "mtime": 1790633850.535487,
+    "seen": 1796515838.1404612,
+    "ast_hash": "5740701519077eb8c1067c34ef03c524",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/transacao/usecase/DesfazerRevisaoTransacaoUseCase.java": {
+    "mtime": 1790633850.535487,
+    "seen": 1796515838.1405268,
+    "ast_hash": "439edd4dee57ef65de682b17845dfc77",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/classificacao/model/AprendizadoClassificacao.java": {
+    "mtime": 1790633850.535487,
+    "seen": 1796515838.1405828,
+    "ast_hash": "1a2690f106afb85f9b146d808695a7ca",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/classificacao/port/AprendizadoClassificacaoRepositoryPort.java": {
+    "mtime": 1790633850.535487,
+    "seen": 1796515838.1405847,
+    "ast_hash": "9bcf0137e630b3d628916b13f4b7d4de",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/transacao/DesfazerRevisaoTransacaoUseCaseTest.java": {
+    "mtime": 1790633850.5464733,
+    "seen": 1796515838.1407433,
+    "ast_hash": "46cdbea630ff5f9716f4dfaff07bbb0a",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/usuario/TelegramVinculoController.java": {
+    "mtime": 1796476749.3006845,
+    "seen": 1796515838.140302,
+    "ast_hash": "a35a86de872406b243387a144b30add8",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/usuario/dto/CodigoVinculoTelegramResponseDTO.java": {
+    "mtime": 1796476749.3006845,
+    "seen": 1796515838.1403112,
+    "ast_hash": "164c0f4ecc8385c73a1816a6746d456c",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/usuario/dto/UsuarioTelegramResponseDTO.java": {
+    "mtime": 1796476749.3006845,
+    "seen": 1796515838.140317,
+    "ast_hash": "2acc34c13d20d99dfb3ead859a11a99a",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/usuario/dto/VincularTelegramRequestDTO.java": {
+    "mtime": 1796476749.3006845,
+    "seen": 1796515838.1403205,
+    "ast_hash": "55dfdb648ec60b15e108921c618fc6e2",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/usuario/usecase/BuscarUsuarioPorTelegramUseCase.java": {
+    "mtime": 1796476749.3006845,
+    "seen": 1796515838.1405392,
+    "ast_hash": "cf20560f038feb907850a37ab1d7d08f",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/usuario/usecase/ConsentimentoBotTelegram.java": {
+    "mtime": 1796476749.3006845,
+    "seen": 1796515838.1405444,
+    "ast_hash": "b2746ba709d57b55a5981c92d7c1a691",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/usuario/usecase/DesvincularTelegramUseCase.java": {
+    "mtime": 1796476749.3006845,
+    "seen": 1796515838.1405478,
+    "ast_hash": "ce677f5690d7d924561af099e428b7bf",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/usuario/usecase/GerarCodigoVinculoTelegramUseCase.java": {
+    "mtime": 1796476749.3006845,
+    "seen": 1796515838.1405497,
+    "ast_hash": "d0f4a2a29eb5ff50e5c44cfacb6bdb19",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/usuario/usecase/VincularTelegramUseCase.java": {
+    "mtime": 1796476749.3006845,
+    "seen": 1796515838.140553,
+    "ast_hash": "6db29131b852cceb361a69b2b34bd016",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/usuario/exception/UsuarioNaoVinculadoException.java": {
+    "mtime": 1796476749.3121703,
+    "seen": 1796515838.1406844,
+    "ast_hash": "717481d1fe852b4eea3899d411cc3cae",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/usuario/exception/VinculoTelegramInvalidoException.java": {
+    "mtime": 1796476749.3121703,
+    "seen": 1796515838.1406858,
+    "ast_hash": "046b90f8fb7e0be5e5ef015114c92c2e",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/usuario/model/CodigoVinculoTelegram.java": {
+    "mtime": 1796476749.3121703,
+    "seen": 1796515838.1406882,
+    "ast_hash": "248f41902a13186d7973b369aa20cf7c",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/usuario/ports/CodigoVinculoTelegramRepositoryPort.java": {
+    "mtime": 1796476749.3121703,
+    "seen": 1796515838.1406915,
+    "ast_hash": "935cd050db5034956a61e5a5e602db7f",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/usuario/VinculoTelegramUseCaseTest.java": {
+    "mtime": 1796476749.3121703,
+    "seen": 1796515838.1407506,
+    "ast_hash": "f5cba866524b38da7042d41478884e37",
+    "semantic_hash": ""
+  },
+  "docs/erro_N8N.png": {
+    "mtime": 1796476749.3121703,
+    "seen": 1796515838.1410594,
+    "ast_hash": "0508bed967f9a363df77acf352925b99",
+    "semantic_hash": ""
+  },
+  "docs/nodo_meu_chat_ID.png": {
+    "mtime": 1796476749.3121703,
+    "seen": 1796515838.1410613,
+    "ast_hash": "6eee58d0989fac69800b879d4c4bf1d2",
+    "semantic_hash": ""
+  },
+  "docs/telegram_api_key_error.png": {
+    "mtime": 1796476749.3121703,
+    "seen": 1796515838.141063,
+    "ast_hash": "a481cf32cf29d37622181f7b6e168a42",
+    "semantic_hash": ""
+  },
+  "about/Entregas FIAP/Atividade Comandos SQL - RM570791 - 2026-09-28/01_ddl_oracle.sql": {
+    "mtime": 1796476748.860573,
+    "seen": 1796515838.140174,
+    "ast_hash": "dcaa85e45d8079bbcf801b54153d3e08",
+    "semantic_hash": ""
+  },
+  "about/Entregas FIAP/Atividade Comandos SQL - RM570791 - 2026-09-28/02_comandos.sql": {
+    "mtime": 1796476748.860573,
+    "seen": 1796515838.1401763,
+    "ast_hash": "b37b202ce504e0fb71ad670d835379f4",
+    "semantic_hash": ""
+  },
+  "about/Entregas FIAP/Atividade Fase 4 - RM570791/script.js": {
+    "mtime": 1796476748.9111931,
+    "seen": 1796515838.1401782,
+    "ast_hash": "7412087e5ddb5a9f2707d1a71f6004ff",
+    "semantic_hash": ""
+  },
+  "about/Entregas FIAP/Atividade Heranca e Polimorfismo - RM570791 - 2026-09-08/FintechApp/src/com/fintech/Categoria.java": {
+    "mtime": 1796476748.9111931,
+    "seen": 1796515838.14018,
+    "ast_hash": "023ddfb06690ef071f1479c2a73ac916",
+    "semantic_hash": ""
+  },
+  "about/Entregas FIAP/Atividade Heranca e Polimorfismo - RM570791 - 2026-09-08/FintechApp/src/com/fintech/ContaBancaria.java": {
+    "mtime": 1796476748.9111931,
+    "seen": 1796515838.140182,
+    "ast_hash": "e56bf7945509e0474b8b9823a97ccaff",
+    "semantic_hash": ""
+  },
+  "about/Entregas FIAP/Atividade Heranca e Polimorfismo - RM570791 - 2026-09-08/FintechApp/src/com/fintech/ContaCorrente.java": {
+    "mtime": 1796476748.9111931,
+    "seen": 1796515838.140184,
+    "ast_hash": "257db0eb1ada6d8c997100815c031b6c",
+    "semantic_hash": ""
+  },
+  "about/Entregas FIAP/Atividade Heranca e Polimorfismo - RM570791 - 2026-09-08/FintechApp/src/com/fintech/ContaInvestimento.java": {
+    "mtime": 1796476748.9111931,
+    "seen": 1796515838.140186,
+    "ast_hash": "132b17a12b26c60964ef0b8bf14cbef7",
+    "semantic_hash": ""
+  },
+  "about/Entregas FIAP/Atividade Heranca e Polimorfismo - RM570791 - 2026-09-08/FintechApp/src/com/fintech/ContaPoupanca.java": {
+    "mtime": 1796476748.9111931,
+    "seen": 1796515838.1401882,
+    "ast_hash": "7bcef2af467751239e9c22e4f4102131",
+    "semantic_hash": ""
+  },
+  "about/Entregas FIAP/Atividade Heranca e Polimorfismo - RM570791 - 2026-09-08/FintechApp/src/com/fintech/Main.java": {
+    "mtime": 1796476748.9111931,
+    "seen": 1796515838.1401901,
+    "ast_hash": "075ae431f51fb28f77fd9373131b16ec",
+    "semantic_hash": ""
+  },
+  "about/Entregas FIAP/Atividade Heranca e Polimorfismo - RM570791 - 2026-09-08/FintechApp/src/com/fintech/SaldoInsuficienteException.java": {
+    "mtime": 1796476748.9111931,
+    "seen": 1796515838.140192,
+    "ast_hash": "44b34b902519b742b3dbbbf3e034ff13",
+    "semantic_hash": ""
+  },
+  "about/Entregas FIAP/Atividade Heranca e Polimorfismo - RM570791 - 2026-09-08/FintechApp/src/com/fintech/TipoCategoria.java": {
+    "mtime": 1796476748.9111931,
+    "seen": 1796515838.140194,
+    "ast_hash": "6a9956a234352c313fa857ad0f3c8252",
+    "semantic_hash": ""
+  },
+  "about/Entregas FIAP/Atividade Heranca e Polimorfismo - RM570791 - 2026-09-08/FintechApp/src/com/fintech/TipoTransacao.java": {
+    "mtime": 1796476748.9111931,
+    "seen": 1796515838.1401958,
+    "ast_hash": "405038201aef2e0db78c8adb64fa6b19",
+    "semantic_hash": ""
+  },
+  "about/Entregas FIAP/Atividade Heranca e Polimorfismo - RM570791 - 2026-09-08/FintechApp/src/com/fintech/Transacao.java": {
+    "mtime": 1796476748.9111931,
+    "seen": 1796515838.1401973,
+    "ast_hash": "ad38ca2a2bf5596d30febf3cc063aac2",
+    "semantic_hash": ""
+  },
+  "about/Entregas FIAP/Atividade Heranca e Polimorfismo - RM570791 - 2026-09-08/FintechApp/src/com/fintech/Usuario.java": {
+    "mtime": 1796476748.9111931,
+    "seen": 1796515838.1401997,
+    "ast_hash": "8a030013de16ebcb049688afff18e11b",
+    "semantic_hash": ""
+  },
+  "about/Entregas FIAP/Atividade Fase 4 - RM570791/index.html": {
+    "mtime": 1796476748.9111931,
+    "seen": 1796515838.141013,
+    "ast_hash": "3ba42795370353038ed2952300fe53d5",
+    "semantic_hash": ""
+  },
+  "about/Entregas FIAP/Atividade Comandos SQL - RM570791 - 2026-09-28/Atividade Comandos SQL - RM570791.pdf": {
+    "mtime": 1796476748.8774664,
+    "seen": 1796515838.1410453,
+    "ast_hash": "57e3414719b35de4f49699709406625f",
+    "semantic_hash": ""
+  },
+  "about/Entregas FIAP/Atividade Comandos SQL - RM570791 - 2026-09-28/modelo_relacional_eraser.png": {
+    "mtime": 1796476748.9111931,
+    "seen": 1796515838.1410575,
+    "ast_hash": "01b1e4cca32ffa94ac6cad6509c6e207",
+    "semantic_hash": ""
+  },
+  ".claude/agents/subir-projeto.md": {
+    "mtime": 1796476748.8005464,
+    "seen": 1796515838.141006,
+    "ast_hash": "26a91b6affc43b19c6ce0f2c64e7ddba",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/usuario/WhatsappUsuarioController.java": {
+    "mtime": 1796476749.3006845,
+    "seen": 1796515838.1403058,
+    "ast_hash": "e5919e8c51cd72048dd9503bca62f06f",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/usuario/dto/UsuarioWhatsappResponseDTO.java": {
+    "mtime": 1796476749.3006845,
+    "seen": 1796515838.1403184,
+    "ast_hash": "48761bc306d2fb68adbd49cf41ce0f52",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/automacao/N8nProcessamentoExtratoAdapter.java": {
+    "mtime": 1788909419.3059516,
+    "seen": 1796515838.1403224,
+    "ast_hash": "6d1854c1bbe215b14890145b589a241b",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/auditoriaevento/AuditoriaEventoEntity.java": {
+    "mtime": 1788909408.2658548,
+    "seen": 1796515838.1403246,
+    "ast_hash": "0fe90145af4897e3ad8fdfc9e014cdc7",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/auditoriaevento/AuditoriaEventoJpaRepository.java": {
+    "mtime": 1788909408.2658548,
+    "seen": 1796515838.1403325,
+    "ast_hash": "e2e368ee5cd47419710b4429bcce18cf",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/auditoriaevento/AuditoriaEventoRepositoryAdapter.java": {
+    "mtime": 1796674680.852343,
+    "seen": 1796676611.5668426,
+    "ast_hash": "468c1a5e1ca03d456e17503fd5d04a15",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/banco/BancoEntity.java": {
+    "mtime": 1788909408.2658548,
+    "seen": 1796515838.1403363,
+    "ast_hash": "6282815488f4ac33555957de9ff12f73",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/banco/BancoJpaRepository.java": {
+    "mtime": 1788909408.2658548,
+    "seen": 1796515838.1403384,
+    "ast_hash": "c017b3cd39fdc53595b205853267c345",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/banco/BancoRepositoryAdapter.java": {
+    "mtime": 1796674680.8553421,
+    "seen": 1796676611.5671644,
+    "ast_hash": "bd2ffb19734c81f10952a954e04065a3",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/categoria/CategoriaEntity.java": {
+    "mtime": 1796683117.8369062,
+    "seen": 1796685492.462082,
+    "ast_hash": "2cef667ef5d620601a4e07dd85560021",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/categoria/CategoriaJpaRepository.java": {
+    "mtime": 1788909408.2658548,
+    "seen": 1796515838.140344,
+    "ast_hash": "dac6db4b5048c8796c6bc28f73ee747b",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/categoria/CategoriaRepositoryAdapter.java": {
+    "mtime": 1796674680.8573427,
+    "seen": 1796676611.5674844,
+    "ast_hash": "e42ebb80ddc39a2c2f36334a26af31d9",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/categoria/CategoriaThresholdEntity.java": {
+    "mtime": 1788909408.2658548,
+    "seen": 1796515838.140348,
+    "ast_hash": "75841b17a399a687e3acfed8fd86f9a4",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/categoria/CategoriaThresholdJpaRepository.java": {
+    "mtime": 1788909408.2658548,
+    "seen": 1796515838.1403496,
+    "ast_hash": "0a1d53f7aa1edea50a2076f180df8511",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/categoria/CategoriaThresholdRepositoryAdapter.java": {
+    "mtime": 1796674680.8603418,
+    "seen": 1796676611.5678055,
+    "ast_hash": "1d3684d0c4e8d236ad9b56ea05c3c94b",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/classificacao/AprendizadoClassificacaoEntity.java": {
+    "mtime": 1790633850.5294826,
+    "seen": 1796515838.1403537,
+    "ast_hash": "9609a44072601fe713d35173fe1138d2",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/classificacao/AprendizadoClassificacaoJpaRepository.java": {
+    "mtime": 1790633850.535487,
+    "seen": 1796515838.1403558,
+    "ast_hash": "6537e666485e5202ff195d2ba68bb73e",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/classificacao/AprendizadoClassificacaoRepositoryAdapter.java": {
+    "mtime": 1796674680.8623435,
+    "seen": 1796676611.568151,
+    "ast_hash": "8e7e16f2813f669e97af7a92c8905f82",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/consentimentolgpd/ConsentimentoLgpdEntity.java": {
+    "mtime": 1788909408.2658548,
+    "seen": 1796515838.14036,
+    "ast_hash": "9954115bfc9824e620a7f21e66e4b007",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/consentimentolgpd/ConsentimentoLgpdJpaRepository.java": {
+    "mtime": 1788909408.2658548,
+    "seen": 1796515838.140362,
+    "ast_hash": "150524eec544a9a86ed4cb30e96b39f6",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/consentimentolgpd/ConsentimentoLgpdRepositoryAdapter.java": {
+    "mtime": 1796674680.8653424,
+    "seen": 1796676611.5684745,
+    "ast_hash": "ba104b574a75822de31565dac08daa54",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/contafinanceira/ContaFinanceiraEntity.java": {
+    "mtime": 1788909408.2658548,
+    "seen": 1796515838.1403656,
+    "ast_hash": "c9b2402cd736e08a277b8a792e4be4ef",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/contafinanceira/ContaFinanceiraJpaRepository.java": {
+    "mtime": 1788909408.2814806,
+    "seen": 1796515838.1403718,
+    "ast_hash": "67b755ff0ac5e8c945c2256c755e94f7",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/contafinanceira/ContaFinanceiraRepositoryAdapter.java": {
+    "mtime": 1796674680.8673425,
+    "seen": 1796676611.5687938,
+    "ast_hash": "861ceb23d74788a8173b95a36e46fed9",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/economia/MovimentacaoEconomiaEntity.java": {
+    "mtime": 1788909408.2826393,
+    "seen": 1796515838.1403756,
+    "ast_hash": "09356f52a1cfe6f02effb0e68a054d30",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/economia/MovimentacaoEconomiaJpaRepository.java": {
+    "mtime": 1788909408.2826393,
+    "seen": 1796515838.1403773,
+    "ast_hash": "2c91091de9b9b058b470a0f45f946d8b",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/economia/MovimentacaoEconomiaRepositoryAdapter.java": {
+    "mtime": 1796674680.8703418,
+    "seen": 1796676611.5691164,
+    "ast_hash": "b56cdb9b3dcc5d6a4cd83a79663be98f",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/extrato/ExtratoEntity.java": {
+    "mtime": 1788909408.2826393,
+    "seen": 1796515838.1403832,
+    "ast_hash": "1753cd58378bc8dd58d5e94f4a1c64e9",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/extrato/ExtratoJpaRepository.java": {
+    "mtime": 1788909408.2826393,
+    "seen": 1796515838.1403847,
+    "ast_hash": "1fd085833bda2deb77758057afc2bfb2",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/extrato/ExtratoRepositoryAdapter.java": {
+    "mtime": 1796674680.8823442,
+    "seen": 1796676611.569429,
+    "ast_hash": "9d53320ecc4309c3050cb5bc83740f34",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/motivocancelamento/MotivoCancelamentoEntity.java": {
+    "mtime": 1788909408.2826393,
+    "seen": 1796515838.1403887,
+    "ast_hash": "f27aa2cf198efe56b5c02eea65bc8ec0",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/motivocancelamento/MotivoCancelamentoJpaRepository.java": {
+    "mtime": 1788909408.2826393,
+    "seen": 1796515838.1403904,
+    "ast_hash": "4f8a3e73ccb9c58d931cc9e567d59464",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/motivocancelamento/MotivoCancelamentoRepositoryAdapter.java": {
+    "mtime": 1796674680.8843439,
+    "seen": 1796676611.5697567,
+    "ast_hash": "41168788e0cd92851d4bd9985de48d9d",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/notificacao/NotificacaoEntity.java": {
+    "mtime": 1788909408.2826393,
+    "seen": 1796515838.140394,
+    "ast_hash": "c9624f86ada8b51d62d83288920cca74",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/notificacao/NotificacaoJpaRepository.java": {
+    "mtime": 1788909408.2826393,
+    "seen": 1796515838.1403959,
+    "ast_hash": "bb94872d2d3fafd861ef6f77ce796fa8",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/notificacao/NotificacaoRepositoryAdapter.java": {
+    "mtime": 1796674680.8873465,
+    "seen": 1796676611.5700762,
+    "ast_hash": "881eb5980239f7500ef2dab4f25dbbe5",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/parserversao/ParserVersaoEntity.java": {
+    "mtime": 1788909408.2826393,
+    "seen": 1796515838.1403997,
+    "ast_hash": "ca9450df0dc5e23c51281fb4bf12390a",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/parserversao/ParserVersaoJpaRepository.java": {
+    "mtime": 1788909408.2826393,
+    "seen": 1796515838.1404014,
+    "ast_hash": "2ed23eef49acdbd71a468144eb74be52",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/parserversao/ParserVersaoRepositoryAdapter.java": {
+    "mtime": 1796674680.8893437,
+    "seen": 1796676611.5703924,
+    "ast_hash": "af2a28452d3c348ef5b9992359bdb76b",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/processamentojob/ProcessamentoJobEntity.java": {
+    "mtime": 1788909408.2826393,
+    "seen": 1796515838.140405,
+    "ast_hash": "c0d7c688e20605c586694804f87b24b7",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/processamentojob/ProcessamentoJobJpaRepository.java": {
+    "mtime": 1788909408.2826393,
+    "seen": 1796515838.1404066,
+    "ast_hash": "b0cde9be46ec966b267fe337bc59486b",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/processamentojob/ProcessamentoJobRepositoryAdapter.java": {
+    "mtime": 1796674680.891346,
+    "seen": 1796676611.5707214,
+    "ast_hash": "c7f43e83b9b3d83e8250e4d8afbfc1d8",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/sessaotoken/SessaoTokenEntity.java": {
+    "mtime": 1788909408.2826393,
+    "seen": 1796515838.14041,
+    "ast_hash": "ecf17e6b40d4d2ca46b5e6dac27b8115",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/sessaotoken/SessaoTokenJpaRepository.java": {
+    "mtime": 1796668730.1102061,
+    "seen": 1796670440.793952,
+    "ast_hash": "c7f4a6fe184740bfee82e76ec39d6061",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/sessaotoken/SessaoTokenRepositoryAdapter.java": {
+    "mtime": 1796674680.894346,
+    "seen": 1796676611.5710423,
+    "ast_hash": "a198d8852621d6e1601f7cc95a0ab512",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/snapshotfinanceiro/SnapshotFinanceiroEntity.java": {
+    "mtime": 1788909408.2826393,
+    "seen": 1796515838.1404152,
+    "ast_hash": "fd8379d26f0db05409039958cb023f82",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/snapshotfinanceiro/SnapshotFinanceiroJpaRepository.java": {
+    "mtime": 1788909408.2826393,
+    "seen": 1796515838.1404173,
+    "ast_hash": "c9e768cd6852bd97ea2e8033d80170ac",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/snapshotfinanceiro/SnapshotFinanceiroRepositoryAdapter.java": {
+    "mtime": 1796674680.8963456,
+    "seen": 1796676611.5715275,
+    "ast_hash": "c5aeec8701e6772cd2a8bf8603f1e648",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/transacao/TransacaoEntity.java": {
+    "mtime": 1796683346.7029996,
+    "seen": 1796685492.4682589,
+    "ast_hash": "3317abcb16030fd48a9e2a0506cb706c",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/transacao/TransacaoJpaRepository.java": {
+    "mtime": 1796683346.7039988,
+    "seen": 1796685492.468261,
+    "ast_hash": "f09f3044b7a14ff62013be6737fd022f",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/transacao/TransacaoRepositoryAdapter.java": {
+    "mtime": 1796683346.7049985,
+    "seen": 1796685492.4682631,
+    "ast_hash": "1624177049dcf8f2b406003327511895",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/transacaocancelada/TransacaoCanceladaEntity.java": {
+    "mtime": 1788909408.2951436,
+    "seen": 1796515838.140426,
+    "ast_hash": "3ff5b8aaee0973dc964affe1404879bb",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/transacaocancelada/TransacaoCanceladaJpaRepository.java": {
+    "mtime": 1788909408.2951436,
+    "seen": 1796515838.140428,
+    "ast_hash": "95293cb97ad33390388ae242be96acd8",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/transacaocancelada/TransacaoCanceladaRepositoryAdapter.java": {
+    "mtime": 1796674680.9013436,
+    "seen": 1796676611.572169,
+    "ast_hash": "b0077599dc5fa1f4f90dd82027fa2645",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/usuario/SpringDataUsuarioRepository.java": {
+    "mtime": 1788909408.2986298,
+    "seen": 1796515838.140432,
+    "ast_hash": "ee00e561e06b7ac29070153af2b6edda",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/usuario/UsuarioEntity.java": {
+    "mtime": 1796518297.2603261,
+    "seen": 1796518429.4497614,
+    "ast_hash": "8b2b152ac8e495e489698a66e5b68981",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/usuario/UsuarioJpaRepository.java": {
+    "mtime": 1796476749.3006845,
+    "seen": 1796515838.1404352,
+    "ast_hash": "b262c64a870a0313354b8983c453e89c",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/usuario/UsuarioRepositoryAdapter.java": {
+    "mtime": 1796674680.904345,
+    "seen": 1796676611.5726395,
+    "ast_hash": "77a8bfb22040785d69bca4aef3118cf8",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/vinculotelegram/CodigoVinculoTelegramEntity.java": {
+    "mtime": 1796476749.3006845,
+    "seen": 1796515838.1404386,
+    "ast_hash": "54bd109310e8be981202c8343063e68b",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/vinculotelegram/CodigoVinculoTelegramJpaRepository.java": {
+    "mtime": 1796476749.3006845,
+    "seen": 1796515838.1404402,
+    "ast_hash": "d0546739a1d346c3515a0e51231ff075",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/vinculotelegram/CodigoVinculoTelegramRepositoryAdapter.java": {
+    "mtime": 1796674680.9063458,
+    "seen": 1796676611.5729628,
+    "ast_hash": "dc543c26f4b4c179da40d637aba0ca71",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/security/BCryptSenhaEncoderAdapter.java": {
+    "mtime": 1796668730.4038808,
+    "seen": 1796670440.7963955,
+    "ast_hash": "f4e26d5f87c4d514c5c0d749882917c6",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/storage/arquivo/ArmazenamentoArquivoLocalAdapter.java": {
+    "mtime": 1796669258.46074,
+    "seen": 1796670440.7963982,
+    "ast_hash": "344de834d4fa571283e60b211ab551ec",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/usuario/usecase/BuscarUsuarioPorWhatsappUseCase.java": {
+    "mtime": 1796476749.3006845,
+    "seen": 1796515838.140541,
+    "ast_hash": "343590b1f029b003c1330a7f553529df",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/usuario/BuscarUsuarioPorWhatsappUseCaseTest.java": {
+    "mtime": 1796476749.3121703,
+    "seen": 1796515838.1407485,
+    "ast_hash": "8772af786a5116564536d86e66d9901f",
+    "semantic_hash": ""
+  },
+  "docs/bots-telegram-whatsapp-n8n.md": {
+    "mtime": 1796520473.1397707,
+    "seen": 1796521797.3199403,
+    "ast_hash": "89c6cb66361af7f5997ed205eaa417da",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/.claude/launch.json": {
+    "mtime": 1796476749.3121703,
+    "seen": 1796515838.1407628,
+    "ast_hash": "05cb06a7ad1f37f92a8ec6fd96c60124",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/Teste.java": {
+    "mtime": 1791926787.25069,
+    "seen": 1796515838.1401381,
+    "ast_hash": "387372f63775525cfa0f68b88eab92d6",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/dao/BancoDAO.java": {
+    "mtime": 1791926749.2008061,
+    "seen": 1796515838.1401415,
+    "ast_hash": "45ff8c6d87fc23ef04dd77f0f902f75a",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/dao/CategoriaDAO.java": {
+    "mtime": 1791926749.3869038,
+    "seen": 1796515838.1401436,
+    "ast_hash": "9c522eae2844df965b14824063d5dc8d",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/dao/ConnectionManager.java": {
+    "mtime": 1791926555.6279392,
+    "seen": 1796515838.1401453,
+    "ast_hash": "87c5f7afd6c76c3ea86841e282090bae",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/dao/ContaFinanceiraDAO.java": {
+    "mtime": 1791926749.4429257,
+    "seen": 1796515838.1401472,
+    "ast_hash": "845b01107c2821cd45e0b789536a0d2b",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/dao/InvestimentoDAO.java": {
+    "mtime": 1791926749.660339,
+    "seen": 1796515838.1401489,
+    "ast_hash": "993ca662fc7f11682f6e66538abaaccf",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/dao/TransacaoDAO.java": {
+    "mtime": 1791926749.6118565,
+    "seen": 1796515838.140151,
+    "ast_hash": "b6e50951d4ac50de3a9712a671d12c33",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/dao/UsuarioDAO.java": {
+    "mtime": 1791926749.1423228,
+    "seen": 1796515838.1401527,
+    "ast_hash": "01f49e3f4b38d3c111a9d73bf748e00d",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/exception/DBException.java": {
+    "mtime": 1791926815.5299084,
+    "seen": 1796515838.1401541,
+    "ast_hash": "5ed4cead1ed899528b6eb14966301aaa",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/model/Banco.java": {
+    "mtime": 1791926657.727068,
+    "seen": 1796515838.1401558,
+    "ast_hash": "e0f2c05f20d27223901a8bf2a355e3de",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/model/Categoria.java": {
+    "mtime": 1791926658.0084097,
+    "seen": 1796515838.1401575,
+    "ast_hash": "709b73302bcec830bd51a29565f86302",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/model/ContaFinanceira.java": {
+    "mtime": 1791926658.4209318,
+    "seen": 1796515838.1401591,
+    "ast_hash": "9e7407cca4c9c20d83a41a6ab14da3f9",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/model/Investimento.java": {
+    "mtime": 1791926658.6449134,
+    "seen": 1796515838.140161,
+    "ast_hash": "e420cbb68cc5a5ac0cba3ee51584eaf6",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/model/TipoCategoria.java": {
+    "mtime": 1791926657.781639,
+    "seen": 1796515838.1401632,
+    "ast_hash": "ee08da5bea8c614aa3f77a417bd108e9",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/model/TipoConta.java": {
+    "mtime": 1791926658.0589786,
+    "seen": 1796515838.1401646,
+    "ast_hash": "8185997f063302518fb0dfb58e01adcc",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/model/TipoInvestimento.java": {
+    "mtime": 1791926658.2422347,
+    "seen": 1796515838.140166,
+    "ast_hash": "ca6a9d448f93d9a405d1d6ff40bfbc96",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/model/Transacao.java": {
+    "mtime": 1791926658.6015677,
+    "seen": 1796515838.1401677,
+    "ast_hash": "ba6ed9637c864f4686d2076f69fd93c4",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/model/Usuario.java": {
+    "mtime": 1791926657.6439745,
+    "seen": 1796515838.1401691,
+    "ast_hash": "a3f99468d9445cabb18528a63cfed990",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/src/com/fintech/util/CodigoGenerator.java": {
+    "mtime": 1791926555.6469567,
+    "seen": 1796515838.1401708,
+    "ast_hash": "98f0a9b0dea8f55e34d64203fa0f4cfb",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/App.tsx": {
+    "mtime": 1796497493.713755,
+    "seen": 1796515838.1407733,
+    "ast_hash": "85bc07f5422b4f53a88c910a17ecbbf6",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/NavLink.tsx": {
+    "mtime": 1796496313.4263067,
+    "seen": 1796515838.1407752,
+    "ast_hash": "c1fbc60758cb00109817a7840e9f1f35",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/auth/AuthLayout.tsx": {
+    "mtime": 1796497597.8316998,
+    "seen": 1796515838.1407766,
+    "ast_hash": "ee8aaa7e0e5770f9af58b3255dccc716",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/auth/ProtectedRoute.tsx": {
+    "mtime": 1796496081.8251066,
+    "seen": 1796515838.1407783,
+    "ast_hash": "358d927b0717edc4fc6a758a659018bf",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/auth/campos.tsx": {
+    "mtime": 1796497235.1499703,
+    "seen": 1796515838.1407797,
+    "ast_hash": "5c71f26d816da874ac108d0fa5114ec2",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/AlterarSenhaModal.tsx": {
+    "mtime": 1796670153.3623903,
+    "seen": 1796670440.8226254,
+    "ast_hash": "4f25074b489231ee4662b7f129c58679",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/BalanceChart.tsx": {
+    "mtime": 1796496607.6223485,
+    "seen": 1796515838.1407828,
+    "ast_hash": "2379a99519424c11358e3f1e65add9a3",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/BottomNav.tsx": {
+    "mtime": 1796664903.9505281,
+    "seen": 1796665284.9427845,
+    "ast_hash": "37de7d6d427a2049dabca7f753948bc8",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/ContasVinculadasModal.tsx": {
+    "mtime": 1796497381.929142,
+    "seen": 1796515838.140786,
+    "ast_hash": "7e4d60cf92e7c4dc2cfa9c41fc633fcd",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/EditarContatoModal.tsx": {
+    "mtime": 1796497381.930143,
+    "seen": 1796515838.1407871,
+    "ast_hash": "cc74e30d90970651585dd8bbf9424bb3",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/EstornarTransacaoModal.tsx": {
+    "mtime": 1796497381.9311447,
+    "seen": 1796515838.1407888,
+    "ast_hash": "fc48aec96a3e8d2043934d9ea4a5a987",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/IdiomaModal.tsx": {
+    "mtime": 1796496672.6681893,
+    "seen": 1796515838.1407902,
+    "ast_hash": "ebc794888aa3dd7a94a20b3d00cd9a0f",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/Marca.tsx": {
+    "mtime": 1796496452.5236263,
+    "seen": 1796515838.140792,
+    "ast_hash": "f7aaa27e0bb0fa888854eaf9485c70f7",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/RevisarExtratoModal.tsx": {
+    "mtime": 1796676525.8091643,
+    "seen": 1796676611.608017,
+    "ast_hash": "1824bcec6e1929735daf9bc3962789cb",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/SeletorDestino.tsx": {
+    "mtime": 1796497708.3420224,
+    "seen": 1796515838.140795,
+    "ast_hash": "4ff7070f712539f8ed925701f0fd1afc",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/SideNav.tsx": {
+    "mtime": 1796664903.9505281,
+    "seen": 1796665284.9437947,
+    "ast_hash": "a7c303188badb6cb1393d2e6e0483aec",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/TelegramVinculoModal.tsx": {
+    "mtime": 1796496685.565846,
+    "seen": 1796515838.1407976,
+    "ast_hash": "0f4552ba522d91acdfe1387f2aa206f3",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/TopBar.tsx": {
+    "mtime": 1796497446.8539414,
+    "seen": 1796515838.1407993,
+    "ast_hash": "c18762e89c39a11f9a2b3219d73023c7",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/TransacaoDetalheModal.tsx": {
+    "mtime": 1796684735.8073804,
+    "seen": 1796685492.5112786,
+    "ast_hash": "a2f96c2655bfb454d452aa4d8c73d55d",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/VincularBancoModal.tsx": {
+    "mtime": 1796517257.6853487,
+    "seen": 1796517588.8576584,
+    "ast_hash": "d4995ccfcf09d05e6b7ccc833484803c",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/WhatsappVinculoModal.tsx": {
+    "mtime": 1796496672.6711934,
+    "seen": 1796515838.1408038,
+    "ast_hash": "a1b1bdf4aa8341321d756979c2240ca8",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/charts/chart-theme.ts": {
+    "mtime": 1796496313.4263067,
+    "seen": 1796515838.1408055,
+    "ast_hash": "6ae9a7f2fbbb8ade5fc65fd2b120ed89",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/navegacao.ts": {
+    "mtime": 1796496434.5144017,
+    "seen": 1796515838.140807,
+    "ast_hash": "a9e9e1fa9e879b7cff7f8be93063a3c9",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/screens/AddTransactionScreen.tsx": {
+    "mtime": 1796684816.9688997,
+    "seen": 1796685492.5118659,
+    "ast_hash": "74ca159dcc9ef6a6c48953ea13c6c7f0",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/screens/AnalyticsScreen.tsx": {
+    "mtime": 1796669078.7854042,
+    "seen": 1796670440.825245,
+    "ast_hash": "2272f29c1010d88843f360aec0788374",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/screens/EstornoTransacaoScreen.tsx": {
+    "mtime": 1796499397.2572336,
+    "seen": 1796515838.1408112,
+    "ast_hash": "22d599fee9c04385f20a0e22636f2a2a",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/screens/ExtratosScreen.tsx": {
+    "mtime": 1796676540.919293,
+    "seen": 1796676611.6098158,
+    "ast_hash": "5039d1c387d89bfdb8396e775078a9d2",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/screens/OverviewScreen.tsx": {
+    "mtime": 1796684662.290239,
+    "seen": 1796685492.512328,
+    "ast_hash": "34bfcd2aea177b139cc379eb4f51bac6",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/screens/ProfileScreen.tsx": {
+    "mtime": 1796664888.0198455,
+    "seen": 1796665284.9454012,
+    "ast_hash": "bfff753f9ddaa1d5c5bdc0170b41a88c",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/screens/TransactionsScreen.tsx": {
+    "mtime": 1796684716.1051443,
+    "seen": 1796685492.5124793,
+    "ast_hash": "176ee192efd2422fa7f1bcc6dae6c9f7",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/tipos.ts": {
+    "mtime": 1796496658.9366229,
+    "seen": 1796515838.1408188,
+    "ast_hash": "102f401dab8dcd6b769f040d11b874d1",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/button.tsx": {
+    "mtime": 1796496153.3678508,
+    "seen": 1796515838.1408205,
+    "ast_hash": "b108c5d713adcbb26940c55aa5db6d08",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/combobox.tsx": {
+    "mtime": 1796497381.938151,
+    "seen": 1796515838.140822,
+    "ast_hash": "385545819eac9d8017e8cab157ee004a",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/confidence-bar.tsx": {
+    "mtime": 1796496313.4243028,
+    "seen": 1796515838.1408238,
+    "ast_hash": "b3c5c6575260958aab12ee0c157423a8",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/date-picker.tsx": {
+    "mtime": 1796496313.482371,
+    "seen": 1796515838.1408253,
+    "ast_hash": "f3aa2658971815950b6ef372ed511ef5",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/date-range-picker.tsx": {
+    "mtime": 1796497381.9391503,
+    "seen": 1796515838.1408267,
+    "ast_hash": "2ab2602d3c76a45c8062d8971357583d",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/empty-state.tsx": {
+    "mtime": 1796496313.4233022,
+    "seen": 1796515838.1408281,
+    "ast_hash": "1bed1d59cecc0bfee334553cf636edf2",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/input-cpf.tsx": {
+    "mtime": 1796496313.4813695,
+    "seen": 1796515838.1408298,
+    "ast_hash": "46ab4345406e8b8046f47c864e5509df",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/input-monetario.tsx": {
+    "mtime": 1796496359.465875,
+    "seen": 1796515838.1408312,
+    "ast_hash": "91f52beffe1c9552d16e829cb7072298",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/input-telefone.tsx": {
+    "mtime": 1796496313.482371,
+    "seen": 1796515838.1408327,
+    "ast_hash": "9f3608f265a89c5c8aaf5dedddfcf70b",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/modal.tsx": {
+    "mtime": 1796496153.5888197,
+    "seen": 1796515838.1408343,
+    "ast_hash": "e678b3ff6b0eeed3eccd8198cf787767",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/password-strength-meter.tsx": {
+    "mtime": 1796496313.482371,
+    "seen": 1796515838.1408358,
+    "ast_hash": "c8c375d7ae7841fc45c30f7d18a95db2",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/segmentado.tsx": {
+    "mtime": 1796496900.9815223,
+    "seen": 1796515838.1408374,
+    "ast_hash": "f1af53df4602b5812b91af13cc4be34d",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/skeleton.tsx": {
+    "mtime": 1796496313.4233022,
+    "seen": 1796515838.140839,
+    "ast_hash": "e34c8e2cde7573af3a45e49b8cd55ec9",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/sonner.tsx": {
+    "mtime": 1796496313.425305,
+    "seen": 1796515838.1408408,
+    "ast_hash": "328a30072d9b37708e7f7a526772a632",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/status-badge.tsx": {
+    "mtime": 1796496313.4243028,
+    "seen": 1796515838.1408422,
+    "ast_hash": "ebb4d00809940068a3a944808c3d480b",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/toast.tsx": {
+    "mtime": 1796496153.1356137,
+    "seen": 1796515838.140844,
+    "ast_hash": "908c1664f349a7b4ff0aff1e7dbb7a5b",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/toaster.tsx": {
+    "mtime": 1788909408.4377,
+    "seen": 1796515838.1408455,
+    "ast_hash": "a2db73c152237bd0a756c081cdbf5efd",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/tooltip.tsx": {
+    "mtime": 1796496313.425305,
+    "seen": 1796515838.1408472,
+    "ast_hash": "2d764d8ffee82e1b9371dcd8b4b834b9",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/ui/use-toast.ts": {
+    "mtime": 1788909408.4377,
+    "seen": 1796515838.1408484,
+    "ast_hash": "d58298b2ed7792121fcf64a4fe3e05c2",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/context/AuthContext.tsx": {
+    "mtime": 1796496057.3065262,
+    "seen": 1796515838.1408498,
+    "ast_hash": "014d70e6dda6ae5060318a30c072bd2c",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/context/ContaSelecionadaContext.tsx": {
+    "mtime": 1796496057.4932642,
+    "seen": 1796515838.1408515,
+    "ast_hash": "5f62f090548bddfc623eb84e29bb01bc",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/hooks/use-categorias.ts": {
+    "mtime": 1788909408.4377,
+    "seen": 1796515838.140853,
+    "ast_hash": "341198e55b7338b373f25b8cd4748c56",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/hooks/use-consentimentos.ts": {
+    "mtime": 1796496081.822103,
+    "seen": 1796515838.1408544,
+    "ast_hash": "f3b29de7602d8fa106fd244e68d0a7ff",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/hooks/use-contas.ts": {
+    "mtime": 1796496081.8231037,
+    "seen": 1796515838.1408558,
+    "ast_hash": "d63951c4bb1d636d7b53a809a707a49e",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/hooks/use-extratos.ts": {
+    "mtime": 1796496081.8231037,
+    "seen": 1796515838.1408577,
+    "ast_hash": "cf5031c4cb50ca8278c117110af11a93",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/hooks/use-invalidar-financeiro.ts": {
+    "mtime": 1796684364.2140925,
+    "seen": 1796685492.5165095,
+    "ast_hash": "8f5faa881b4b8bc7d998fc27ef23de82",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/hooks/use-mobile.tsx": {
+    "mtime": 1796496081.8251066,
+    "seen": 1796515838.1408606,
+    "ast_hash": "9235abe59637261c823f8c0af46c7c09",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/hooks/use-resumo-periodo.ts": {
+    "mtime": 1796496081.8231037,
+    "seen": 1796515838.1408622,
+    "ast_hash": "844d63b431bfbc8a133806e7d7938ded",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/hooks/use-snapshots.ts": {
+    "mtime": 1796496081.8241053,
+    "seen": 1796515838.140864,
+    "ast_hash": "591df5cd89bc47a55709b2e0dbdc562a",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/hooks/use-toast.ts": {
+    "mtime": 1796496152.903711,
+    "seen": 1796515838.1408656,
+    "ast_hash": "6ffb455f95e2c1604deff82258372f2b",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/hooks/use-transacoes.ts": {
+    "mtime": 1796496081.8241053,
+    "seen": 1796515838.140867,
+    "ast_hash": "2d5d658886c12208d98d8a376dd4a73a",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/hooks/use-usuario.ts": {
+    "mtime": 1796496081.8241053,
+    "seen": 1796515838.1408687,
+    "ast_hash": "857b97114fe74dffd2f21aab28681051",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/lib/banco-utils.ts": {
+    "mtime": 1796495995.4921508,
+    "seen": 1796515838.14087,
+    "ast_hash": "1da24386dd0afa7b1235c7088390f9d2",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/lib/categoria-icones.ts": {
+    "mtime": 1796684543.0281882,
+    "seen": 1796685492.5176406,
+    "ast_hash": "7f77068c2fb7def722d0631f7a8e56d5",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/lib/constants.ts": {
+    "mtime": 1788909408.4477346,
+    "seen": 1796515838.1408732,
+    "ast_hash": "88a0a0d0e553b887dd101c266a05ae1d",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/lib/cor.ts": {
+    "mtime": 1796496514.3856091,
+    "seen": 1796515838.1408749,
+    "ast_hash": "163015bee6bae4f747ecef84ebfc6ca6",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/lib/format.ts": {
+    "mtime": 1796496023.1842072,
+    "seen": 1796515838.1408763,
+    "ast_hash": "f37655967c140c0b30249aca3619484c",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/lib/idiomas.ts": {
+    "mtime": 1788909408.4477346,
+    "seen": 1796515838.140878,
+    "ast_hash": "d02d6ed64f923d44b9f5a1e4c8639bd2",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/lib/periodo.ts": {
+    "mtime": 1796496023.1842072,
+    "seen": 1796515838.1408794,
+    "ast_hash": "82c1705041ad8b3acbfcaf0cc5fcafe0",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/lib/telefone.ts": {
+    "mtime": 1796496023.1852078,
+    "seen": 1796515838.1408808,
+    "ast_hash": "a3dffda4d1b29c23e54862cfab76dee6",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/lib/transacoes.ts": {
+    "mtime": 1796684816.9688997,
+    "seen": 1796685492.5185337,
+    "ast_hash": "5181cffd68a39640098b86545bd0148b",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/lib/utils.ts": {
+    "mtime": 1796495995.05321,
+    "seen": 1796515838.1408837,
+    "ast_hash": "a641e7a5a06b80dbeb1414bdb1b5ca42",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/main.tsx": {
+    "mtime": 1796496081.8251066,
+    "seen": 1796515838.1408856,
+    "ast_hash": "8962a6c1d2502c8bffcd2b1e7434686f",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/mocks/categorias.ts": {
+    "mtime": 1788909408.4498346,
+    "seen": 1796515838.140887,
+    "ast_hash": "5618b6cb3f1b18fa9d28afd3bca89200",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/mocks/contas.ts": {
+    "mtime": 1788909408.4498346,
+    "seen": 1796515838.1408887,
+    "ast_hash": "fe06cf80f93b069a9e063f83b16424cf",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/mocks/extratos.ts": {
+    "mtime": 1788909408.4498346,
+    "seen": 1796515838.1408901,
+    "ast_hash": "207c3fe04cb81f9837b639974517fb2c",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/mocks/index.ts": {
+    "mtime": 1788909408.4498346,
+    "seen": 1796515838.1408913,
+    "ast_hash": "1f6873dbcae0efa594701ea9fa28ba48",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/mocks/snapshots.ts": {
+    "mtime": 1788909408.4498346,
+    "seen": 1796515838.140893,
+    "ast_hash": "96ed4e291ae9d49dc68d0f2e922a00b0",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/mocks/transacoes.ts": {
+    "mtime": 1788909408.4498346,
+    "seen": 1796515838.1408944,
+    "ast_hash": "7b715d2f8c781a9a95c94c77af100100",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/mocks/usuario.ts": {
+    "mtime": 1788909408.4498346,
+    "seen": 1796515838.140896,
+    "ast_hash": "7b5141db2921bc2366101da26529ec9f",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/pages/ComponentsShowcase.tsx": {
+    "mtime": 1796497353.5391717,
+    "seen": 1796515838.1408973,
+    "ast_hash": "dc874aa83139a3eafc45e43480b5df6f",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/pages/Index.tsx": {
+    "mtime": 1796664881.4715812,
+    "seen": 1796665284.9529908,
+    "ast_hash": "7cbdf809a784a60ebb350d44835b5ffe",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/pages/NotFound.tsx": {
+    "mtime": 1788909408.4498346,
+    "seen": 1796515838.1409006,
+    "ast_hash": "ca6cee1614d363a9f1ff9d4a123bf1e2",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/pages/auth/CadastroPage.tsx": {
+    "mtime": 1796518297.2643266,
+    "seen": 1796518429.492527,
+    "ast_hash": "56c6ac478a3bf84b7ed010571d486737",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/pages/auth/EsquecerSenhaPage.tsx": {
+    "mtime": 1796497342.4662075,
+    "seen": 1796515838.1409037,
+    "ast_hash": "26e8b4eee9bf11cdd7ad414161a47d3a",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/pages/auth/LoginPage.tsx": {
+    "mtime": 1796497328.7150016,
+    "seen": 1796515838.1409051,
+    "ast_hash": "eddac4bec646911e98bda03c5971f36b",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/api.ts": {
+    "mtime": 1796495965.4490511,
+    "seen": 1796515838.1409068,
+    "ast_hash": "f79e009a5c37623e25f647ac06fe885b",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/auth/AuthService.ts": {
+    "mtime": 1796495965.6789558,
+    "seen": 1796515838.1409085,
+    "ast_hash": "47a1ace0a6ae908cbade42a1eb3c31ec",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/banco/GetBanco.ts": {
+    "mtime": 1796495957.8162158,
+    "seen": 1796515838.1409101,
+    "ast_hash": "a2aa8a0cf59e2b25c2db0bc1eaeea7a6",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/banco/NewBanco.ts": {
+    "mtime": 1796495957.8162158,
+    "seen": 1796515838.1409116,
+    "ast_hash": "0504f9ba4fa97a22816a96dad5d98871",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/categoria/GetCategoria.ts": {
+    "mtime": 1796495957.8172169,
+    "seen": 1796515838.1409132,
+    "ast_hash": "ac9e5e5951d5a97ce385dd5ec190b4f1",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/categoria/NewCategoria.ts": {
+    "mtime": 1796495957.8182182,
+    "seen": 1796515838.1409147,
+    "ast_hash": "c20e7fb88674046cd47858c956504e97",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/consentimento/GetConsentimento.ts": {
+    "mtime": 1796495957.8182182,
+    "seen": 1796515838.140916,
+    "ast_hash": "b0dbf2a6b403907b6410cd57f0a04ad8",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/consentimento/NewConsentimento.ts": {
+    "mtime": 1796495957.819219,
+    "seen": 1796515838.1409178,
+    "ast_hash": "35c3efeb04dfcf4e37ea67a81e712e56",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/contaFinanceira/GetContaFinanceira.ts": {
+    "mtime": 1796495957.82022,
+    "seen": 1796515838.1409192,
+    "ast_hash": "cebaa03d32cf8d2fb1e1fb8715165c38",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/contaFinanceira/NewContaFinanceira.ts": {
+    "mtime": 1796495957.82022,
+    "seen": 1796515838.1409206,
+    "ast_hash": "50d851d8d2f970d0669bcd63aac2a61d",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/contaFinanceira/RemoverContaFinanceira.ts": {
+    "mtime": 1796495957.821221,
+    "seen": 1796515838.140922,
+    "ast_hash": "7d0cee67dd5e48e9d750d0efdab54af1",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/economia/GetMovimentacaoEconomia.ts": {
+    "mtime": 1796495957.821221,
+    "seen": 1796515838.1409237,
+    "ast_hash": "21a9b7dc4aafe3c6cbe1ae05079e2390",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/economia/NewMovimentacaoEconomia.ts": {
+    "mtime": 1796495957.8222218,
+    "seen": 1796515838.1409252,
+    "ast_hash": "c21b4881eabeb1dd5b897a481bf330f6",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/extrato/GetExtrato.ts": {
+    "mtime": 1796495957.8222218,
+    "seen": 1796515838.1409268,
+    "ast_hash": "604663dcf62a8745d95b29f602ff17e4",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/extrato/NewExtrato.ts": {
+    "mtime": 1796495957.8232229,
+    "seen": 1796515838.140929,
+    "ast_hash": "280bed5b4a8642edc4edac973a2644da",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/extrato/ProcessamentoExtrato.ts": {
+    "mtime": 1796495957.8232229,
+    "seen": 1796515838.140931,
+    "ast_hash": "2d4934e517fbf789499b0a7f9029d838",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/extrato/RemoverExtrato.ts": {
+    "mtime": 1796495957.8242233,
+    "seen": 1796515838.140933,
+    "ast_hash": "00ca4eccafb4885ff3dfe8dc26daffcf",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/extrato/UploadExtrato.ts": {
+    "mtime": 1796495983.9044857,
+    "seen": 1796515838.1409354,
+    "ast_hash": "26c432a4648512b11c7d5bbf5afa11b3",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/index.ts": {
+    "mtime": 1796684364.2140925,
+    "seen": 1796685492.5239835,
+    "ast_hash": "6badc031daeebdff262aaba5923a2c1e",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/motivoCancelamento/GetMotivoCancelamento.ts": {
+    "mtime": 1796495957.8252244,
+    "seen": 1796515838.1409395,
+    "ast_hash": "d31714b13767505226913f52ac2cca1b",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/notificacao/GetNotificacao.ts": {
+    "mtime": 1796495957.8262255,
+    "seen": 1796515838.1409419,
+    "ast_hash": "601a8771f5db383c182d14f77c710b17",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/notificacao/NewNotificacao.ts": {
+    "mtime": 1796495957.8272262,
+    "seen": 1796515838.1409438,
+    "ast_hash": "9555cf1f20dec07928ab7c34e1230d3d",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/snapshotFinanceiro/GetSnapshotFinanceiro.ts": {
+    "mtime": 1796495983.790856,
+    "seen": 1796515838.1409461,
+    "ast_hash": "be89079f22ad2defafcf184c226c3656",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/transacaoCancelada/GetTransacaoCancelada.ts": {
+    "mtime": 1796495957.83123,
+    "seen": 1796515838.1409485,
+    "ast_hash": "685441f12dafc8b2e6a7a2d3ef1207f6",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/transacaoCancelada/NewTransacaoCancelada.ts": {
+    "mtime": 1796495957.83123,
+    "seen": 1796515838.1409502,
+    "ast_hash": "9241467d68d11923ba00c5f63c4b6f53",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/transacao/EstornarTransacao.ts": {
+    "mtime": 1796495957.8282266,
+    "seen": 1796515838.1409519,
+    "ast_hash": "a4d1beb3b5c300960b1173c43000aa9e",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/transacao/GetResumoPeriodo.ts": {
+    "mtime": 1796495957.829228,
+    "seen": 1796515838.1409533,
+    "ast_hash": "9d8e00a287a90516dafbf1279980122a",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/transacao/GetTransacao.ts": {
+    "mtime": 1796495957.8302286,
+    "seen": 1796515838.140955,
+    "ast_hash": "53363d5b67a8b5c72d536df9ee3117c4",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/transacao/NewTransacao.ts": {
+    "mtime": 1796670176.3419094,
+    "seen": 1796670440.8382373,
+    "ast_hash": "a39f2e2c9066bfdd185874e67e245dfb",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/transacao/RevisarTransacao.ts": {
+    "mtime": 1796495957.83123,
+    "seen": 1796515838.1409583,
+    "ast_hash": "990a562c5cff6c7e46c2b98b5e63340c",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/usuario/GetUsuario.ts": {
+    "mtime": 1796495957.832231,
+    "seen": 1796515838.1409597,
+    "ast_hash": "e0261d502d13850bd20900b8210e54b2",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/usuario/NewUsuario.ts": {
+    "mtime": 1796518297.2643266,
+    "seen": 1796518429.4971526,
+    "ast_hash": "9c9afe2f5cb08540d86565373f88b46d",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/usuario/TelegramUsuario.ts": {
+    "mtime": 1796495957.8332324,
+    "seen": 1796515838.1409628,
+    "ast_hash": "021beb0ff7bb2ffa8ef378869610e537",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/usuario/UpdateUsuario.ts": {
+    "mtime": 1796495957.8332324,
+    "seen": 1796515838.1409645,
+    "ast_hash": "c564078bf5445a57bcf06a2c8dbd2c02",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/test/example.test.ts": {
+    "mtime": 1788909408.4696531,
+    "seen": 1796515838.1409662,
+    "ast_hash": "350e8eb6d8add6dc63322c92235eaacb",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/test/periodo.test.ts": {
+    "mtime": 1796496313.4273086,
+    "seen": 1796515838.1409676,
+    "ast_hash": "7ec52df3c2103270c7fe4b1a848ef69e",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/test/setup.ts": {
+    "mtime": 1796496313.4273086,
+    "seen": 1796515838.1409693,
+    "ast_hash": "88b5d9e276d5f8d6d8ab4b78ec354717",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/types/api.ts": {
+    "mtime": 1796684363.9246938,
+    "seen": 1796685492.5269263,
+    "ast_hash": "00e2d37820c53cbc87430f9706cdfea9",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/types/global.d.ts": {
+    "mtime": 1796496639.2056887,
+    "seen": 1796515838.1409724,
+    "ast_hash": "96d38fb2316068fa8671a4ed1a89c2eb",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/tailwind.config.ts": {
+    "mtime": 1796496230.1137288,
+    "seen": 1796515838.1409738,
+    "ast_hash": "8865377b6aa544a661480daca997a635",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/tsconfig.app.json": {
+    "mtime": 1796495833.1082609,
+    "seen": 1796515838.140975,
+    "ast_hash": "7b9a3108d7ecdddab41911ce31c48541",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/tsconfig.json": {
+    "mtime": 1796495832.9565532,
+    "seen": 1796515838.140977,
+    "ast_hash": "a3d39fa780ebff65444de257f291ce6c",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/tsconfig.node.json": {
+    "mtime": 1796495833.2649508,
+    "seen": 1796515838.1409783,
+    "ast_hash": "662cdf410268b77320e1af754e418bfa",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/vite.config.ts": {
+    "mtime": 1788909408.4696531,
+    "seen": 1796515838.1409802,
+    "ast_hash": "912af72e1ce168e3abb4d0fab2caa142",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/vitest.config.ts": {
+    "mtime": 1796496230.1137288,
+    "seen": 1796515838.1409814,
+    "ast_hash": "2679e436abc36fb290bc2a3909c544d6",
+    "semantic_hash": ""
+  },
+  "Entregas FIAP/Atividade DAO Banco de Dados - RM570791 - 2026-10-13/FintechApp/README.md": {
+    "mtime": 1791926815.6059937,
+    "seen": 1796515838.1410093,
+    "ast_hash": "d7a9f0950c0c7be3496a37df51925357",
+    "semantic_hash": ""
+  },
+  "docs/FIREBASE.md": {
+    "mtime": 1796497893.0313442,
+    "seen": 1796515838.1410165,
+    "ast_hash": "5d32ddedd40ba04783ab87d1cf10decf",
+    "semantic_hash": ""
+  },
+  "scripts/extratos-teste/gerar-extratos.cjs": {
+    "mtime": 1796518053.63398,
+    "seen": 1796518429.500041,
+    "ast_hash": "80fdc51ed097cff42a975b2a3ef577fc",
+    "semantic_hash": ""
+  },
+  "scripts/extratos-teste/03-poupanca-outubro.txt": {
+    "mtime": 1796518053.6925473,
+    "seen": 1796518429.503092,
+    "ast_hash": "6033d29b1a9dacf0fabf632853af8dad",
+    "semantic_hash": ""
+  },
+  "scripts/extratos-teste/README.md": {
+    "mtime": 1796518077.4155638,
+    "seen": 1796518429.5030987,
+    "ast_hash": "ebc152eaf1f3f900dc7ef4b687688d15",
+    "semantic_hash": ""
+  },
+  "scripts/extratos-teste/05-extrato-mensal-setembro.pdf": {
+    "mtime": 1796518053.696545,
+    "seen": 1796518429.5039525,
+    "ast_hash": "2691072b62afd0bfd21ab8fbc39377d2",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/domain/usuario/UsuarioTest.java": {
+    "mtime": 1796518250.9097645,
+    "seen": 1796518429.4797916,
+    "ast_hash": "eed06e554a066600fe2e31cb4ecc3795",
+    "semantic_hash": ""
+  },
+  "scripts/extratos-teste/08-lote-freelance-farmacia.txt": {
+    "mtime": 1796518053.6975424,
+    "seen": 1796518429.5030959,
+    "ast_hash": "16d0efcef32044ec78502f8d347be8b2",
+    "semantic_hash": ""
+  },
+  "scripts/extratos-teste/10-lote-moradia-supermercado.pdf": {
+    "mtime": 1796518053.6995502,
+    "seen": 1796518429.5039546,
+    "ast_hash": "b521746d54f3007967dd985036734d10",
+    "semantic_hash": ""
+  },
+  "docs/rodar-local.md": {
+    "mtime": 1796521770.3586228,
+    "seen": 1796521797.3207307,
+    "ast_hash": "2d9adc8800753585563448931a58159f",
+    "semantic_hash": ""
+  },
+  "docs/sessao-2026-12-05-cpf-e-telegram.md": {
+    "mtime": 1796521770.2405622,
+    "seen": 1796521797.3207338,
+    "ast_hash": "8835fcc211fab0e8a1b1279893be65eb",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/NovoLancamentoModal.tsx": {
+    "mtime": 1796664866.304106,
+    "seen": 1796665284.9435039,
+    "ast_hash": "34ad66bb5b47f439d7cf16e51e9ca384",
+    "semantic_hash": ""
+  },
+  "docs/analise-ux-instagram-para-finsight.md": {
+    "mtime": 1796665270.7026775,
+    "seen": 1796665284.963087,
+    "ast_hash": "b0391c939518d3c084ff3289246bc5ff",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/analiseia/AnaliseFinanceiraIaController.java": {
+    "mtime": 1796668986.5148466,
+    "seen": 1796670440.7821832,
+    "ast_hash": "752fb562f301570879cd186db59141a0",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/analiseia/dto/AnaliseFinanceiraIaResponseDTO.java": {
+    "mtime": 1796668986.5042448,
+    "seen": 1796670440.782187,
+    "ast_hash": "13d6a634f99a2f6db2efad8f8865047d",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/analiseia/dto/GerarAnaliseIaRequestDTO.java": {
+    "mtime": 1796668986.4937954,
+    "seen": 1796670440.7821894,
+    "ast_hash": "5730ba3029e36918b778bd6936c39fa0",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/seguranca/CabecalhosSegurancaFilter.java": {
+    "mtime": 1796668830.5524516,
+    "seen": 1796670440.785184,
+    "ast_hash": "679637379439a3ca76e4b8e940eaeecc",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/seguranca/ControleAcesso.java": {
+    "mtime": 1796668830.0385923,
+    "seen": 1796670440.7851863,
+    "ast_hash": "22641a61334c6e54440abf605fa9a4a0",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/seguranca/IdempotenciaRequisicoes.java": {
+    "mtime": 1796668857.8820987,
+    "seen": 1796670440.7851882,
+    "ast_hash": "5a8ae81e696c52edee595c2574297116",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/seguranca/LimitadorTentativas.java": {
+    "mtime": 1796668830.2090635,
+    "seen": 1796670440.7851899,
+    "ast_hash": "fec85a1b8fa5075d20e02bf4e62085a1",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/seguranca/MuitasTentativasException.java": {
+    "mtime": 1796668830.3786569,
+    "seen": 1796670440.7851923,
+    "ast_hash": "d543e5c3516d552051433fa4683001c3",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/seguranca/RegistroAuditoria.java": {
+    "mtime": 1796668841.7563074,
+    "seen": 1796670440.7851942,
+    "ast_hash": "9077a10d887dab6f6f50b3232ec1f99e",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/seguranca/RequisicaoDuplicadaException.java": {
+    "mtime": 1796668857.9901013,
+    "seen": 1796670440.7851958,
+    "ast_hash": "728d9897553106bf6ddc4c34a0c8a960",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/ia/GeminiAnaliseFinanceiraAdapter.java": {
+    "mtime": 1796668986.4573052,
+    "seen": 1796670440.787792,
+    "ast_hash": "0fa3d65335d0af6129fa281d2acfec20",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/shared/TravaPessimista.java": {
+    "mtime": 1796669224.8015952,
+    "seen": 1796670440.793958,
+    "ast_hash": "d46cc0a50da9b2b1d791a9bbad62d88e",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/analiseia/usecase/GerarAnaliseFinanceiraIaUseCase.java": {
+    "mtime": 1796683346.7059987,
+    "seen": 1796685492.4701583,
+    "ast_hash": "5b126c1536752f4b2d6e92b54cbada5b",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/config/AnaliseIaConfig.java": {
+    "mtime": 1796668986.481612,
+    "seen": 1796670440.8046584,
+    "ast_hash": "f8d594e585e89f91e0382113f2c1aa52",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/analiseia/exception/AnaliseIaIndisponivelException.java": {
+    "mtime": 1796668897.866772,
+    "seen": 1796670440.8048189,
+    "ast_hash": "1a2a967c1caaacd297cc77c2d4be4464",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/analiseia/model/AnaliseFinanceiraIA.java": {
+    "mtime": 1796668897.886773,
+    "seen": 1796670440.8048217,
+    "ast_hash": "82d2b2e3aae19ebeef8aff10c9b8076c",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/analiseia/model/ContextoFinanceiroUsuario.java": {
+    "mtime": 1796668897.876771,
+    "seen": 1796670440.8048239,
+    "ast_hash": "82faf35d899c423b1f421ad48092168a",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/analiseia/port/GeradorAnaliseIaPort.java": {
+    "mtime": 1796668897.8997447,
+    "seen": 1796670440.8048255,
+    "ast_hash": "d83b69a5aa6b1c6ee37bc939125aa749",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/auth/model/PoliticaSenha.java": {
+    "mtime": 1796668691.050532,
+    "seen": 1796670440.8052926,
+    "ast_hash": "e8ca21b7dacf9e47d4d89a75e297fe03",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/exception/RecursoNaoEncontradoException.java": {
+    "mtime": 1796668690.8709505,
+    "seen": 1796670440.8136163,
+    "ast_hash": "3091559ee32e6aea416a07374af9aaf3",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/adapters/in/web/auth/AuthControllerTest.java": {
+    "mtime": 1796669942.9642754,
+    "seen": 1796670440.8163617,
+    "ast_hash": "53afa0c2382d2f76fda93435238268e7",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/adapters/in/web/exception/GlobalExceptionHandlerTest.java": {
+    "mtime": 1796670032.729869,
+    "seen": 1796670440.8167095,
+    "ast_hash": "6561f03cf1adba0b1e972fbafe018ac7",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/adapters/in/web/extrato/AutenticacaoCallbackN8nTest.java": {
+    "mtime": 1796669561.632206,
+    "seen": 1796670440.816712,
+    "ast_hash": "bd8236f2882d6c0ba6d019dd3e540b3b",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/adapters/in/web/extrato/ExtratoControllerUploadTest.java": {
+    "mtime": 1796670032.6000648,
+    "seen": 1796670440.8167138,
+    "ast_hash": "944a79f6a354f0d4f0b0601a76252c61",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/adapters/in/web/filter/SessaoTokenFilterTest.java": {
+    "mtime": 1796669561.460116,
+    "seen": 1796670440.8167155,
+    "ast_hash": "74c9da308201cbd06221b75b1cf73879",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/adapters/in/web/seguranca/CabecalhosSegurancaFilterTest.java": {
+    "mtime": 1796669888.7308831,
+    "seen": 1796670440.816718,
+    "ast_hash": "604f45b6daa08b31ab6a840d02f9f2b2",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/adapters/in/web/seguranca/LimitadorEIdempotenciaTest.java": {
+    "mtime": 1796669561.9213448,
+    "seen": 1796670440.8167198,
+    "ast_hash": "7a74d7971302125b596392f1806bef35",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/adapters/in/web/usuario/UsuarioControllerTest.java": {
+    "mtime": 1796669942.7776556,
+    "seen": 1796670440.8167233,
+    "ast_hash": "60d4819483636831875a0f2d72da80eb",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/adapters/out/security/BCryptSenhaEncoderAdapterTest.java": {
+    "mtime": 1796669514.3068929,
+    "seen": 1796670440.816726,
+    "ast_hash": "59026d97d400bf77c3bb670ed582d877",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/adapters/out/storage/arquivo/ArmazenamentoArquivoLocalAdapterTest.java": {
+    "mtime": 1796669959.0490975,
+    "seen": 1796670440.816728,
+    "ast_hash": "0a9f917f3d70d060f2b7cced4e276e21",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/analiseia/GerarAnaliseFinanceiraIaUseCaseTest.java": {
+    "mtime": 1796669026.7745683,
+    "seen": 1796670440.81673,
+    "ast_hash": "fc5d1fe03f85f9f5f45d72a0ba29188c",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/auth/LoginUseCaseTest.java": {
+    "mtime": 1796669808.833115,
+    "seen": 1796670440.816732,
+    "ast_hash": "66af58df58e13c65bfadd5f4de244f4c",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/extrato/parser/DetectorFormatoExtratoTest.java": {
+    "mtime": 1796669888.4101405,
+    "seen": 1796670440.8189094,
+    "ast_hash": "bfa35855b148ad42924b7c98e1cc92e3",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/transacaocancelada/CancelarTransacaoUseCaseTest.java": {
+    "mtime": 1796669853.2013104,
+    "seen": 1796670440.819831,
+    "ast_hash": "400337cbabd0f44c5ee444f2c6afce5b",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/domain/auth/PoliticaSenhaTest.java": {
+    "mtime": 1796669514.6759026,
+    "seen": 1796670440.820138,
+    "ast_hash": "18512be1f15952a9d2c503ca02aae84b",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/domain/transacao/TransacaoIntegridadeTest.java": {
+    "mtime": 1796670083.5922017,
+    "seen": 1796670440.8206165,
+    "ast_hash": "9cde381123fbb242b2abd5d5af2eb88e",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/AnaliseIaCard.tsx": {
+    "mtime": 1796669078.7711544,
+    "seen": 1796670440.8226275,
+    "ast_hash": "d9cce39ee63475bcac18b87ea923d292",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/hooks/use-analise-ia.ts": {
+    "mtime": 1796669078.7547965,
+    "seen": 1796670440.829317,
+    "ast_hash": "d8ae199de17e1c07aa6c68a80b9f99e1",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/analiseIa/GerarAnaliseIa.ts": {
+    "mtime": 1796669078.7419338,
+    "seen": 1796670440.8342454,
+    "ast_hash": "b0d760c356344d4d6115ec544429f2a8",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/test/idempotencia-transacao.test.ts": {
+    "mtime": 1796670183.3914528,
+    "seen": 1796670440.8390896,
+    "ast_hash": "695fcf63d7cba47a7a2aa3dbf5ed48f1",
+    "semantic_hash": ""
+  },
+  "docs/seguranca.md": {
+    "mtime": 1796670423.8262308,
+    "seen": 1796670440.8444068,
+    "ast_hash": "25bca2af4c2f1ac903fef9e24033540b",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/caixinha/CaixinhaController.java": {
+    "mtime": 1796683186.4831362,
+    "seen": 1796685492.449432,
+    "ast_hash": "5de41b9ae02aa95f3ca0167dc8366aef",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/caixinha/dto/CaixinhaRequestDTO.java": {
+    "mtime": 1796683186.4821377,
+    "seen": 1796685492.4494345,
+    "ast_hash": "113c87b3b047f2b58798d72018d6659d",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/caixinha/dto/CaixinhaResponseDTO.java": {
+    "mtime": 1796683186.4831362,
+    "seen": 1796685492.449437,
+    "ast_hash": "973f795c49614ab882bfe398766e6134",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/caixinha/dto/ResumoCaixinhasResponseDTO.java": {
+    "mtime": 1796676053.4782293,
+    "seen": 1796676611.5572677,
+    "ast_hash": "be17f1e8ba11b8e0cdad0d741faddcca",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/AprendizadoClassificacaoFirestoreAdapter.java": {
+    "mtime": 1796674622.177989,
+    "seen": 1796676611.5663095,
+    "ast_hash": "383cd1bfe08e8068931dd63616c4eeaa",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/AuditoriaEventoFirestoreAdapter.java": {
+    "mtime": 1796674670.2553742,
+    "seen": 1796676611.5663118,
+    "ast_hash": "e978c43c37f55f2b81268a99f1f77eec",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/BancoFirestoreAdapter.java": {
+    "mtime": 1796674577.071666,
+    "seen": 1796676611.566314,
+    "ast_hash": "35d88c361abcff48e5ae79d5249ed233",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/CaixinhaOrcamentoFirestoreAdapter.java": {
+    "mtime": 1796683808.1545167,
+    "seen": 1796685492.4585397,
+    "ast_hash": "51eca784d904e74650c33a918ca35506",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/CategoriaFirestoreAdapter.java": {
+    "mtime": 1796683117.837906,
+    "seen": 1796685492.458542,
+    "ast_hash": "64d403e15f17f5f6229e3d4f8cc08540",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/CategoriaThresholdFirestoreAdapter.java": {
+    "mtime": 1796674622.2019901,
+    "seen": 1796676611.5663204,
+    "ast_hash": "2ded586f4c724cdb7e38354a5347cc33",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/CodigoVinculoTelegramFirestoreAdapter.java": {
+    "mtime": 1796674622.2564576,
+    "seen": 1796676611.566322,
+    "ast_hash": "4c8b42b0decc4bc3595a4308fc7fb2e8",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/ConsentimentoLgpdFirestoreAdapter.java": {
+    "mtime": 1796674670.271924,
+    "seen": 1796676611.5663245,
+    "ast_hash": "c70c5e43eb1284c2728a52a08981a6dc",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/ContaFinanceiraFirestoreAdapter.java": {
+    "mtime": 1796674577.10149,
+    "seen": 1796676611.566326,
+    "ast_hash": "3dbd85e699538c00562b521fcf6ac011",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/ExtratoFirestoreAdapter.java": {
+    "mtime": 1796674622.1586878,
+    "seen": 1796676611.566328,
+    "ast_hash": "3fb0f20aade4e713ab0b3cf4f27b9a19",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/FirestoreSeedInitializer.java": {
+    "mtime": 1796685291.5593195,
+    "seen": 1796685492.4593208,
+    "ast_hash": "56fb64e7671fc25feafb7f2948bf7f5c",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/FirestoreSupport.java": {
+    "mtime": 1796674506.538372,
+    "seen": 1796676611.5663319,
+    "ast_hash": "895fae8f9fa57e36dc971714c6ed2b01",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/MotivoCancelamentoFirestoreAdapter.java": {
+    "mtime": 1796674670.2869241,
+    "seen": 1796676611.5663338,
+    "ast_hash": "18205136e6de604084df2f510ff61054",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/MovimentacaoEconomiaFirestoreAdapter.java": {
+    "mtime": 1796674577.1174874,
+    "seen": 1796676611.5663354,
+    "ast_hash": "77bdd12b5dd87d4d087ea650ce4be624",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/NotificacaoFirestoreAdapter.java": {
+    "mtime": 1796674622.2199883,
+    "seen": 1796676611.5663373,
+    "ast_hash": "90873489acfc511898f2b9ae889cb3b5",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/ParserVersaoFirestoreAdapter.java": {
+    "mtime": 1796674670.3029246,
+    "seen": 1796676611.5663388,
+    "ast_hash": "dbb86bf4e104ec4b914dcb748a8b780f",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/ProcessamentoJobFirestoreAdapter.java": {
+    "mtime": 1796674670.319499,
+    "seen": 1796676611.5663407,
+    "ast_hash": "47e2f2651d82810c1e37baf73dd721ff",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/SessaoTokenFirestoreAdapter.java": {
+    "mtime": 1796674577.0571518,
+    "seen": 1796676611.5663424,
+    "ast_hash": "8b3b0863318bbeb8123ad136dbb47d12",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/SnapshotFinanceiroFirestoreAdapter.java": {
+    "mtime": 1796674622.2379174,
+    "seen": 1796676611.5663443,
+    "ast_hash": "c18f818ee326c3cab029e92b39e737e1",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/TransacaoCanceladaFirestoreAdapter.java": {
+    "mtime": 1796674670.3354986,
+    "seen": 1796676611.566346,
+    "ast_hash": "1265c708ef8ce58301e21d9d32037579",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/TransacaoFirestoreAdapter.java": {
+    "mtime": 1796683346.7009988,
+    "seen": 1796685492.4607637,
+    "ast_hash": "3b6229454dbd8ef012a8228c7b52dcc4",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/UsuarioFirestoreAdapter.java": {
+    "mtime": 1796674577.0427217,
+    "seen": 1796676611.5663495,
+    "ast_hash": "d3ffe46b1969cae47de02c8e4cebe3f5",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/caixinha/CaixinhaOrcamentoEntity.java": {
+    "mtime": 1796683158.3805127,
+    "seen": 1796685492.4620757,
+    "ast_hash": "87da8108a8b18f0c417f68c396e064c8",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/caixinha/CaixinhaOrcamentoJpaRepository.java": {
+    "mtime": 1796683808.153518,
+    "seen": 1796685492.4620779,
+    "ast_hash": "1546204e724909616d50b80ce2c54df6",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/caixinha/CaixinhaOrcamentoRepositoryAdapter.java": {
+    "mtime": 1796683808.1545167,
+    "seen": 1796685492.46208,
+    "ast_hash": "f9bc2242af881169729f524d0aefb404",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/caixinha/usecase/AtualizarCaixinhaUseCase.java": {
+    "mtime": 1796683274.1018498,
+    "seen": 1796685492.4709618,
+    "ast_hash": "abd9fca9973938c6aa0bbe1c752d9e49",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/caixinha/usecase/BuscarCaixinhaDoUsuario.java": {
+    "mtime": 1796675966.458765,
+    "seen": 1796676611.5742698,
+    "ast_hash": "c5f7732ba444549d8dffd9d3e2d92fdc",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/caixinha/usecase/BuscarResumoCaixinhasUseCase.java": {
+    "mtime": 1796675967.0124345,
+    "seen": 1796676611.574272,
+    "ast_hash": "e6460c6e879c25d13394e2a13c69ddfc",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/caixinha/usecase/CriarCaixinhaUseCase.java": {
+    "mtime": 1796683274.0152273,
+    "seen": 1796685492.4713032,
+    "ast_hash": "b5bf7623ca1f55131c6b03262eb4b105",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/caixinha/usecase/DesativarCaixinhaUseCase.java": {
+    "mtime": 1796675966.64873,
+    "seen": 1796676611.5742762,
+    "ast_hash": "7ca24c4fda7b69f3fd604eec15ad0657",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/caixinha/usecase/ListarCaixinhasUseCase.java": {
+    "mtime": 1796675966.8405542,
+    "seen": 1796676611.5742776,
+    "ast_hash": "c0f935ffd97d3b818665c7869fd7d893",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/caixinha/usecase/RegrasCaixinha.java": {
+    "mtime": 1796683193.076585,
+    "seen": 1796685492.4716477,
+    "ast_hash": "84ac1cb4c0bd1c0ef42a814aafac3af0",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/config/FirebaseConfig.java": {
+    "mtime": 1796675767.8323264,
+    "seen": 1796676611.5832138,
+    "ast_hash": "2a9d7bf8be1aff3c47502abc3b18126f",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/caixinha/exception/CaixinhaInvalidaException.java": {
+    "mtime": 1796675866.022234,
+    "seen": 1796676611.585545,
+    "ast_hash": "9a896ba3e6c84bad1a5d359eb0e4f3a0",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/caixinha/model/CaixinhaOrcamento.java": {
+    "mtime": 1796683158.3805127,
+    "seen": 1796685492.4832528,
+    "ast_hash": "f9346b0701b5e6c36648b191a4a32958",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/caixinha/model/CalculadoraCaixinhas.java": {
+    "mtime": 1796683807.979076,
+    "seen": 1796685492.4832551,
+    "ast_hash": "1c59f4adda48697c6ca52921f9267f9d",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/caixinha/model/ResumoCaixinha.java": {
+    "mtime": 1796675910.9119139,
+    "seen": 1796676611.5855508,
+    "ast_hash": "952ab60186ac8383d32f050e8cac6621",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/caixinha/model/ResumoCaixinhas.java": {
+    "mtime": 1796675911.2448635,
+    "seen": 1796676611.5855527,
+    "ast_hash": "e9fdc9508d27c15a01c30c1830ef1874",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/caixinha/model/ResumoContaCaixinhas.java": {
+    "mtime": 1796675911.085252,
+    "seen": 1796676611.5855541,
+    "ast_hash": "b691fb51643e43b21a7b5bf4ec6c945a",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/caixinha/model/StatusCaixinha.java": {
+    "mtime": 1796675866.1978226,
+    "seen": 1796676611.5855563,
+    "ast_hash": "66a8150a14a1eac068b1c81e1053befc",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/caixinha/port/CaixinhaOrcamentoRepositoryPort.java": {
+    "mtime": 1796683808.152519,
+    "seen": 1796685492.4838793,
+    "ast_hash": "3a48b7bf8f073140f8e5fe466ad05b0d",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/resources/application-firebase.yaml": {
+    "mtime": 1796681515.0532897,
+    "seen": 1796685492.4943411,
+    "ast_hash": "736813a187634ffd6f7b134c2c6e1214",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/caixinha/CaixinhaUseCasesTest.java": {
+    "mtime": 1796676159.123993,
+    "seen": 1796676611.600107,
+    "ast_hash": "2418a9a82a546a64b854330929f8a7ce",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/domain/caixinha/CalculadoraCaixinhasTest.java": {
+    "mtime": 1796676158.92788,
+    "seen": 1796676611.6038313,
+    "ast_hash": "385b096f780afa321e31e22580681042",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/CaixinhasDoMesCard.tsx": {
+    "mtime": 1796677534.8622458,
+    "seen": 1796677681.366471,
+    "ast_hash": "1a6e818eac9d9f69795b98d2dc90ede7",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/GerenciarCaixinhasModal.tsx": {
+    "mtime": 1796684690.4213274,
+    "seen": 1796685492.5100672,
+    "ast_hash": "0e0233e87695a07cf41226e50cbe6d09",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/hooks/use-caixinhas.ts": {
+    "mtime": 1796676525.8081565,
+    "seen": 1796676611.6134117,
+    "ast_hash": "477927daa98e23375f480daddbd39fd6",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/lib/caixinhas.ts": {
+    "mtime": 1796676387.3139946,
+    "seen": 1796676611.6149585,
+    "ast_hash": "48dc707fad32116253ecba8961be3f1c",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/caixinha/GetCaixinha.ts": {
+    "mtime": 1796676371.6663647,
+    "seen": 1796676611.6189022,
+    "ast_hash": "617fa14e4e9b21a061004d0d7a9625a9",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/caixinha/NewCaixinha.ts": {
+    "mtime": 1796676371.8130703,
+    "seen": 1796676611.6189046,
+    "ast_hash": "3dfd5fb9c48c87af0523c7ce355395e2",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/test/caixinhas.test.ts": {
+    "mtime": 1796676559.2882895,
+    "seen": 1796676611.6231256,
+    "ast_hash": "89b8fce6c88171364b72bcf304db4e3f",
+    "semantic_hash": ""
+  },
+  "docs/estudo-firebase-notificacoes-fcm.md": {
+    "mtime": 1796674754.7563355,
+    "seen": 1796676611.6279113,
+    "ast_hash": "14aa3113a0e8f9b1ef0c114691bf1f5b",
+    "semantic_hash": ""
+  },
+  "firebase.json": {
+    "mtime": 1796677228.5486205,
+    "seen": 1796677681.364275,
+    "ast_hash": "f2c5ee2692b1b0715843cbdeeeebe756",
+    "semantic_hash": ""
+  },
+  "firestore.indexes.json": {
+    "mtime": 1796677228.5940864,
+    "seen": 1796677681.3642788,
+    "ast_hash": "e3e3f02f79d64899f3a805b73d41958a",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/scheduler/RotinaMeiaNoiteScheduler.java": {
+    "mtime": 1796684036.2213748,
+    "seen": 1796685492.4479742,
+    "ast_hash": "12801bade4671dbb8390d19e0b136bc6",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/meta/MetaController.java": {
+    "mtime": 1796684002.3888016,
+    "seen": 1796685492.4521737,
+    "ast_hash": "a6864ec1293b3a4972372bdd53918bc9",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/meta/dto/DetalheMetaResponseDTO.java": {
+    "mtime": 1796684002.210632,
+    "seen": 1796685492.4521763,
+    "ast_hash": "58db07e47ebb43f8cc0778c00dc31da8",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/meta/dto/EncerrarMetaRequestDTO.java": {
+    "mtime": 1796683962.4432974,
+    "seen": 1796685492.4521787,
+    "ast_hash": "c92972f7966ecceb8fc37ea11544244a",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/meta/dto/MetaRequestDTO.java": {
+    "mtime": 1796683962.0513074,
+    "seen": 1796685492.4521804,
+    "ast_hash": "0c869faab0b8c31566fb1db0dff1d48c",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/meta/dto/MetaResponseDTO.java": {
+    "mtime": 1796683962.7018735,
+    "seen": 1796685492.4521828,
+    "ast_hash": "08b9afc38647774f12886fa7e87a8377",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/meta/dto/MovimentoMetaResponseDTO.java": {
+    "mtime": 1796683962.5754583,
+    "seen": 1796685492.452185,
+    "ast_hash": "5f932734d52b6d94f991fcc4f78e27d8",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/meta/dto/RevogarMetaRequestDTO.java": {
+    "mtime": 1796685094.709658,
+    "seen": 1796685492.452187,
+    "ast_hash": "5a54feca22d085e10bfe65b426af58da",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/meta/dto/ValorMetaRequestDTO.java": {
+    "mtime": 1796685094.7106607,
+    "seen": 1796685492.4521894,
+    "ast_hash": "a37a5e19c1f2235712130e05008f3b6a",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/notificacao/DispositivoUsuarioController.java": {
+    "mtime": 1796682583.8278093,
+    "seen": 1796685492.452512,
+    "ast_hash": "d48929b4bfa7f34bbcdffeaa9f5824e8",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/in/web/rotina/RotinaDevController.java": {
+    "mtime": 1796685094.708657,
+    "seen": 1796685492.4529884,
+    "ast_hash": "f64d3d1973cd6a2f1c752bd615f7ee9a",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firebase/DispositivoUsuarioInMemoryAdapter.java": {
+    "mtime": 1796682544.737748,
+    "seen": 1796685492.4580543,
+    "ast_hash": "1bf6b677e49fe45470ca38f4cd87778c",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firebase/FirebaseEmailAdapter.java": {
+    "mtime": 1796682544.797722,
+    "seen": 1796685492.4580567,
+    "ast_hash": "d6d555d1e9edb8293a3faace01b40cc9",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firebase/FirebaseFcmPushAdapter.java": {
+    "mtime": 1796682655.7064643,
+    "seen": 1796685492.4580588,
+    "ast_hash": "d33b8fc64f9f9793468c4f6e18a2e8af",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/DispositivoUsuarioFirestoreAdapter.java": {
+    "mtime": 1796682544.7029696,
+    "seen": 1796685492.4591606,
+    "ast_hash": "a5fd893e4e8e8bcd1d7e6a9aa4656823",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/MetaFirestoreAdapter.java": {
+    "mtime": 1796683589.7601545,
+    "seen": 1796685492.4594793,
+    "ast_hash": "14a1593198af803f96e71efd5c873b09",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/firestore/MovimentoMetaFirestoreAdapter.java": {
+    "mtime": 1796683590.043521,
+    "seen": 1796685492.4597938,
+    "ast_hash": "9afa9053ebc88daa9be069fe92d21e7f",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/meta/MetaEntity.java": {
+    "mtime": 1796683551.7191086,
+    "seen": 1796685492.4652414,
+    "ast_hash": "3f52b57558b39644a660534e5044b340",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/meta/MetaJpaRepository.java": {
+    "mtime": 1796683552.042927,
+    "seen": 1796685492.4652445,
+    "ast_hash": "0eb0f816c4c17ee7e8e4400028841f56",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/meta/MetaRepositoryAdapter.java": {
+    "mtime": 1796683561.2713735,
+    "seen": 1796685492.4652467,
+    "ast_hash": "9af06e3ca8bf5538d3c21653f2ecce8f",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/meta/MovimentoMetaEntity.java": {
+    "mtime": 1796683551.8807495,
+    "seen": 1796685492.4652486,
+    "ast_hash": "303440d14d4cae1ca4b6c8d4a867a09a",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/meta/MovimentoMetaJpaRepository.java": {
+    "mtime": 1796683552.230012,
+    "seen": 1796685492.4652503,
+    "ast_hash": "aa9f2f973881a1d3465328dddd8f9b15",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/adapters/out/persistence/meta/MovimentoMetaRepositoryAdapter.java": {
+    "mtime": 1796683552.809049,
+    "seen": 1796685492.4652524,
+    "ast_hash": "c8335ed0424cbfe3c2563e170eed362d",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/caixinha/usecase/DebitarCaixinhaAutomaticoUseCase.java": {
+    "mtime": 1796683868.2238889,
+    "seen": 1796685492.4713066,
+    "ast_hash": "e34f47760acf90d90ab39c12a85318e4",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/meta/AposCommit.java": {
+    "mtime": 1796683651.3664722,
+    "seen": 1796685492.476458,
+    "ast_hash": "8bf555d2cea008ec9691d1d9ee288ea4",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/meta/CategoriaDeMetas.java": {
+    "mtime": 1796683651.5906346,
+    "seen": 1796685492.4764607,
+    "ast_hash": "a51d8f22c1785f715a5353f60ebef9cc",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/meta/MovimentadorMeta.java": {
+    "mtime": 1796683692.4172134,
+    "seen": 1796685492.4764628,
+    "ast_hash": "ee20a2853d3d35b161d973bac0ea2213",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/meta/NotificacoesMeta.java": {
+    "mtime": 1796683692.6096306,
+    "seen": 1796685492.4764647,
+    "ast_hash": "e7041e11be9452793e953c32ba0ecb01",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/meta/RegrasMeta.java": {
+    "mtime": 1796683651.7514198,
+    "seen": 1796685492.4764674,
+    "ast_hash": "b23d1286d3fdfaa51b0cf8a878293a7e",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/meta/usecase/ConsultarMetasUseCase.java": {
+    "mtime": 1796683746.6298015,
+    "seen": 1796685492.4764695,
+    "ast_hash": "3b66b1644eadd5512662d9fdf46debbc",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/meta/usecase/GerenciarMetaUseCase.java": {
+    "mtime": 1796684196.1526518,
+    "seen": 1796685492.476471,
+    "ast_hash": "7c48460e4fbd3cef6d159f4fa3e580fd",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/meta/usecase/MovimentarMetaUseCase.java": {
+    "mtime": 1796683746.4480953,
+    "seen": 1796685492.4764729,
+    "ast_hash": "eeffd4c0c91fc197c89ede6a52af1343",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/meta/usecase/RotinaMetasUseCase.java": {
+    "mtime": 1796683868.466691,
+    "seen": 1796685492.4764748,
+    "ast_hash": "cb95a3435a149932b51952c2eff5310c",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/notificacao/usecase/DispararNotificacaoFirebaseUseCase.java": {
+    "mtime": 1796682544.8397822,
+    "seen": 1796685492.4769526,
+    "ast_hash": "dae17e4375b79d65fac60325dc99574e",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/notificacao/usecase/GerenciarDispositivoUsuarioUseCase.java": {
+    "mtime": 1796682544.893313,
+    "seen": 1796685492.4769547,
+    "ast_hash": "3a369d90cd226e0d97be5eab8ea7137d",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/application/rotina/RotinaMeiaNoite.java": {
+    "mtime": 1796683868.71094,
+    "seen": 1796685492.4771178,
+    "ast_hash": "f8dfea860a2c99b276d1a54e88b347e4",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/config/MetaConfig.java": {
+    "mtime": 1796684036.025321,
+    "seen": 1796685492.480737,
+    "ast_hash": "a058fd236b5bc9f02002118b95a4a1bd",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/config/NotificacaoFirebaseConfig.java": {
+    "mtime": 1796682583.8573878,
+    "seen": 1796685492.4807394,
+    "ast_hash": "4db1dc496e935eb7dbb3d002375b6cef",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/meta/exception/MetaConflitoException.java": {
+    "mtime": 1796683420.378644,
+    "seen": 1796685492.4873357,
+    "ast_hash": "eb6bab98236e0edf0d209b62490c8f31",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/meta/exception/MetaInvalidaException.java": {
+    "mtime": 1796683420.2797735,
+    "seen": 1796685492.4873385,
+    "ast_hash": "f78dcd36b34da79e6cd97d81c1a8af33",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/meta/model/CalculadoraMeta.java": {
+    "mtime": 1796683510.5044348,
+    "seen": 1796685492.4873405,
+    "ast_hash": "33da40083dcee91b917a391a69bb0049",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/meta/model/CompetenciaMeta.java": {
+    "mtime": 1796683510.229364,
+    "seen": 1796685492.4873426,
+    "ast_hash": "cbe7ddce99da8da8d9862157d2a44967",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/meta/model/EstadoCompetenciaMeta.java": {
+    "mtime": 1796683420.6933968,
+    "seen": 1796685492.4873443,
+    "ast_hash": "062f3f1b78a2b9e08ab6c367636e33b4",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/meta/model/Meta.java": {
+    "mtime": 1796684196.151654,
+    "seen": 1796685492.4873466,
+    "ast_hash": "56841c15b88e9818dcf5ccb78042b552",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/meta/model/MovimentoMeta.java": {
+    "mtime": 1796683478.2896824,
+    "seen": 1796685492.4873486,
+    "ast_hash": "29b45946760a5b9a931c7b1574df0cf8",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/meta/model/ResumoMeta.java": {
+    "mtime": 1796683510.3615682,
+    "seen": 1796685492.4873812,
+    "ast_hash": "6bb814eba7b5fc1acb50a3abe2c68172",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/meta/model/StatusMeta.java": {
+    "mtime": 1796683420.4729455,
+    "seen": 1796685492.4873831,
+    "ast_hash": "58870c601bd8a1dc5d2164db5faec810",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/meta/model/TipoMovimentoMeta.java": {
+    "mtime": 1796683420.5937173,
+    "seen": 1796685492.4873877,
+    "ast_hash": "c493e0b966ea8c782c930b9e9e57850f",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/meta/port/MetaRepositoryPort.java": {
+    "mtime": 1796683510.6355858,
+    "seen": 1796685492.4873893,
+    "ast_hash": "8edb066c384705f2f76c0dee6b7154d7",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/meta/port/MovimentoMetaRepositoryPort.java": {
+    "mtime": 1796683510.7697825,
+    "seen": 1796685492.4873915,
+    "ast_hash": "830506c75231239a210d0daf0e07416c",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/notificacao/model/DispositivoUsuario.java": {
+    "mtime": 1796682492.8212478,
+    "seen": 1796685492.48789,
+    "ast_hash": "ced8d713466efbc5e4d985801cf64c77",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/notificacao/port/DisparadorNotificacaoPort.java": {
+    "mtime": 1796682493.0041587,
+    "seen": 1796685492.4880702,
+    "ast_hash": "a74998b1ba180a662bea9bdbc1e6d2cf",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/notificacao/port/DispositivoUsuarioRepositoryPort.java": {
+    "mtime": 1796682492.872273,
+    "seen": 1796685492.4880743,
+    "ast_hash": "025216b12cc40860f4fbf7bf0faf4e07",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/notificacao/port/EnviadorEmailPort.java": {
+    "mtime": 1796682492.9500082,
+    "seen": 1796685492.4880784,
+    "ast_hash": "41523a9a30076fcef75f46597eea5aff",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/notificacao/port/EnviadorPushPort.java": {
+    "mtime": 1796682492.9133406,
+    "seen": 1796685492.488082,
+    "ast_hash": "627a97e7ee982203d2c76868a0aa68fa",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/NaturezaCategoria.java": {
+    "mtime": 1796683117.660895,
+    "seen": 1796685492.489768,
+    "ast_hash": "e80ca3ac4b7ea12c97a5ce1066a917d5",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/main/java/com/enterprise/gustadev/fintech_app/domain/shared/enums/VinculoTransacao.java": {
+    "mtime": 1796683325.8265336,
+    "seen": 1796685492.491482,
+    "ast_hash": "02ddc62b2b0b170013e20b7e5a49605d",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/meta/DebitoAutomaticoCaixinhaTest.java": {
+    "mtime": 1796684291.07873,
+    "seen": 1796685492.5023837,
+    "ast_hash": "9a08e727d9072672b09f747d09e843eb",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/meta/Fakes.java": {
+    "mtime": 1796684185.506984,
+    "seen": 1796685492.5023878,
+    "ast_hash": "099048afa2b14c4cd92b1e0725d1d11e",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/meta/MetasFluxoTest.java": {
+    "mtime": 1796684290.6988127,
+    "seen": 1796685492.50239,
+    "ast_hash": "67be5dc42db987eece7738a40008261e",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/application/notificacao/DispararNotificacaoFirebaseUseCaseTest.java": {
+    "mtime": 1796682583.8933892,
+    "seen": 1796685492.5023918,
+    "ast_hash": "8fe55368261d6528d82df12e9bc70f2e",
+    "semantic_hash": ""
+  },
+  "backend/fintech_app/src/test/java/com/enterprise/gustadev/fintech_app/domain/meta/CalculadoraMetaTest.java": {
+    "mtime": 1796684291.454769,
+    "seen": 1796685492.5054827,
+    "ast_hash": "41c9314dbe0c9a475bffd32369821bb0",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/MetaModal.tsx": {
+    "mtime": 1796684784.4239376,
+    "seen": 1796685492.510377,
+    "ast_hash": "1fa2cdb24707d2b75557f66e35b27cc4",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/components/finsight/MetasCard.tsx": {
+    "mtime": 1796684784.422937,
+    "seen": 1796685492.5103796,
+    "ast_hash": "e02359a512722ae54da68f937124aaa3",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/hooks/use-metas.ts": {
+    "mtime": 1796684364.3072734,
+    "seen": 1796685492.5165122,
+    "ast_hash": "5ce53842ecdf32e761201f5fe25039b7",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/lib/metas.ts": {
+    "mtime": 1796684784.4249349,
+    "seen": 1796685492.5182347,
+    "ast_hash": "121d97e26ccba83071f2ef29778dcf56",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/services/meta/MetaService.ts": {
+    "mtime": 1796684364.107518,
+    "seen": 1796685492.5239866,
+    "ast_hash": "75fea8f6fa31c9a5b109b1894c4321a3",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/src/test/metas.test.ts": {
+    "mtime": 1796684784.544183,
+    "seen": 1796685492.5266447,
+    "ast_hash": "e1712d291db44b1cd6bd121d21009d9f",
+    "semantic_hash": ""
+  },
+  "docs/contrato-notificacoes-firebase.md": {
+    "mtime": 1796682583.928386,
+    "seen": 1796685492.530865,
+    "ast_hash": "311c63d0190c743a6d87e51897c9958c",
+    "semantic_hash": ""
+  },
+  "docs/regras-negocio-metas-e-rotina-caixinhas.md": {
+    "mtime": 1796685399.9957213,
+    "seen": 1796685492.5318205,
+    "ast_hash": "ce9f1ab9fc576a1090bc05e53e5d4ccb",
+    "semantic_hash": ""
+  },
+  "frontend/fintech_app/package-lock.json": {
+    "mtime": 1796495774.8038785,
+    "seen": 1796515838.141075,
+    "ast_hash": "2954184bafa11a82acdef95477cef73b",
+    "semantic_hash": ""
+  },
+  "organizacao/package-lock.json": {
+    "mtime": 1788909408.703064,
+    "seen": 1796515838.141077,
+    "ast_hash": "c59924df40e06c2a0c12b1445bf936a4",
+    "semantic_hash": ""
+  },
+  "organizacao/todo-list/package-lock.json": {
+    "mtime": 1788909408.703064,
+    "seen": 1796515838.1410787,
+    "ast_hash": "8268888f536d9e7eb21452b07be3a1f1",
+    "semantic_hash": ""
+  }
+}

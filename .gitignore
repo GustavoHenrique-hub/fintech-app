@@ -65,3 +65,7 @@ yarn-error.log*
 
 # ─── DOCKER ───────────────────────────────────────────────────────────────────
 docker-compose.override.yml
+
+# ─── FIREBASE CREDENTIALS ─────────────────────────────────────────────────────
+infra/firebase/*.json
+*serviceAccountKey*.json

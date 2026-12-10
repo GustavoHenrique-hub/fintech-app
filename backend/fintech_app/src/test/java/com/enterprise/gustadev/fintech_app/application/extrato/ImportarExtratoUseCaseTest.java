@@ -10,8 +10,10 @@ import com.enterprise.gustadev.fintech_app.domain.contafinanceira.model.ContaFin
 import com.enterprise.gustadev.fintech_app.domain.contafinanceira.port.ContaFinanceiraRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.extrato.exception.ExtratoInvalidoException;
 import com.enterprise.gustadev.fintech_app.domain.extrato.model.Extrato;
+import com.enterprise.gustadev.fintech_app.domain.extrato.model.SolicitacaoProcessamentoExtrato;
 import com.enterprise.gustadev.fintech_app.domain.extrato.port.ArmazenamentoArquivoPort;
 import com.enterprise.gustadev.fintech_app.domain.extrato.port.ExtratoRepositoryPort;
+import com.enterprise.gustadev.fintech_app.domain.extrato.port.ProcessamentoExtratoPort;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.StatusExtrato;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.TipoCategoria;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.TipoConta;
@@ -19,6 +21,7 @@ import com.enterprise.gustadev.fintech_app.domain.transacao.port.TransacaoReposi
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
@@ -46,6 +49,9 @@ class ImportarExtratoUseCaseTest {
             "06/08/2026;Salario;5000,00\n"
     ).getBytes(StandardCharsets.UTF_8);
 
+    /** Começa com a assinatura real de PDF ("%PDF-"); o conteúdo não importa porque PDF vai para a automação. */
+    private static final byte[] PDF_VALIDO = "%PDF-1.7 conteudo-pdf".getBytes(StandardCharsets.US_ASCII);
+
     @Mock
     private ExtratoRepositoryPort extratoRepository;
     @Mock
@@ -56,6 +62,8 @@ class ImportarExtratoUseCaseTest {
     private TransacaoRepositoryPort transacaoRepository;
     @Mock
     private ArmazenamentoArquivoPort armazenamento;
+    @Mock
+    private ProcessamentoExtratoPort processamento;
 
     private ImportarExtratoUseCase useCase;
 
@@ -63,7 +71,7 @@ class ImportarExtratoUseCaseTest {
     void setUp() {
         List<ExtratoParser> parsers = List.of(new CsvExtratoParser());
         useCase = new ImportarExtratoUseCase(extratoRepository, contaRepository, categoriaRepository,
-                transacaoRepository, armazenamento, parsers);
+                transacaoRepository, armazenamento, processamento, parsers);
     }
 
     private ContaFinanceira contaValida() {
@@ -89,7 +97,6 @@ class ImportarExtratoUseCaseTest {
         });
         when(categoriaRepository.listarPorTipo(TipoCategoria.AMBOS)).thenReturn(List.of(categoriaOutros()));
         when(transacaoRepository.salvar(any())).thenAnswer(inv -> inv.getArgument(0));
-        when(contaRepository.salvar(any())).thenAnswer(inv -> inv.getArgument(0));
 
         Extrato resultado = useCase.executar(1L, 1L, "extrato.csv", CSV_VALIDO);
 
@@ -98,7 +105,96 @@ class ImportarExtratoUseCaseTest {
         assertThat(resultado.getLancamentosPendentes()).isEqualTo(2);
         verify(transacaoRepository, times(2)).salvar(any());
         verify(armazenamento).salvar(anyString(), eq("extrato.csv"), any());
-        verify(contaRepository).salvar(any());
+        // Pendente de revisão não entra no saldo: ele só muda quando o usuário confirmar.
+        verify(contaRepository, never()).salvar(any());
+    }
+
+    @Test
+    void executar_deveEncaminharPdfParaAutomacao_semLerOArquivoLocalmente() {
+        when(contaRepository.buscarPorId(1L)).thenReturn(Optional.of(contaValida()));
+        when(extratoRepository.buscarPorHash(anyString())).thenReturn(Optional.empty());
+        when(extratoRepository.salvar(any())).thenAnswer(inv -> {
+            Extrato e = inv.getArgument(0);
+            if (e.getId() == null) e.setId(10L);
+            return e;
+        });
+        when(processamento.enviarParaProcessamento(any())).thenReturn(true);
+
+        Extrato resultado = useCase.executar(1L, 1L, "extrato.pdf", PDF_VALIDO);
+
+        // As transações só nascem no callback da automação.
+        assertThat(resultado.getStatus()).isEqualTo(StatusExtrato.na_fila);
+        assertThat(resultado.getTotalLancamentos()).isZero();
+        verify(transacaoRepository, never()).salvar(any());
+        verify(armazenamento).salvar(anyString(), eq("extrato.pdf"), any());
+
+        ArgumentCaptor<SolicitacaoProcessamentoExtrato> solicitacao =
+                ArgumentCaptor.forClass(SolicitacaoProcessamentoExtrato.class);
+        verify(processamento).enviarParaProcessamento(solicitacao.capture());
+        assertThat(solicitacao.getValue().extratoId()).isEqualTo(10L);
+        assertThat(solicitacao.getValue().mimeType()).isEqualTo("application/pdf");
+        assertThat(solicitacao.getValue().origem()).isEqualTo("app");
+    }
+
+    @Test
+    void executar_naoDeveChamarAutomacao_paraFormatosQueOParserLocalJaResolve() {
+        when(contaRepository.buscarPorId(1L)).thenReturn(Optional.of(contaValida()));
+        when(extratoRepository.buscarPorHash(anyString())).thenReturn(Optional.empty());
+        when(extratoRepository.salvar(any())).thenAnswer(inv -> inv.getArgument(0));
+        when(categoriaRepository.listarPorTipo(TipoCategoria.AMBOS)).thenReturn(List.of(categoriaOutros()));
+        when(transacaoRepository.salvar(any())).thenAnswer(inv -> inv.getArgument(0));
+
+        useCase.executar(1L, 1L, "extrato.csv", CSV_VALIDO);
+
+        verify(processamento, never()).enviarParaProcessamento(any());
+    }
+
+    @Test
+    void registrarParaAutomacao_deveDeixarNaFila_semLerArquivoNemChamarAutomacao() {
+        when(contaRepository.buscarPorId(1L)).thenReturn(Optional.of(contaValida()));
+        when(extratoRepository.buscarPorHash(anyString())).thenReturn(Optional.empty());
+        when(extratoRepository.salvar(any())).thenAnswer(inv -> {
+            Extrato e = inv.getArgument(0);
+            if (e.getId() == null) e.setId(10L);
+            return e;
+        });
+
+        // CSV de propósito: no modo síncrono ele iria direto para o parser local.
+        Extrato resultado = useCase.registrarParaAutomacao(1L, 1L, "extrato.csv", CSV_VALIDO);
+
+        assertThat(resultado.getId()).isEqualTo(10L);
+        assertThat(resultado.getStatus()).isEqualTo(StatusExtrato.na_fila);
+        assertThat(resultado.getTotalLancamentos()).isZero();
+        assertThat(resultado.getHashArquivo()).hasSize(64);
+        verify(armazenamento).salvar(anyString(), eq("extrato.csv"), any());
+        // O canal (bot) entrega o arquivo ao core de IA: aqui não pode haver parser nem envio ao N8N.
+        verify(transacaoRepository, never()).salvar(any());
+        verify(processamento, never()).enviarParaProcessamento(any());
+    }
+
+    @Test
+    void registrarParaAutomacao_deveRecusarDuplicado() {
+        when(contaRepository.buscarPorId(1L)).thenReturn(Optional.of(contaValida()));
+        when(extratoRepository.buscarPorHash(anyString()))
+                .thenReturn(Optional.of(new Extrato(1L, "USR001", 1L, "CTA001", "old.pdf", "uuid", "hash")));
+
+        assertThatThrownBy(() -> useCase.registrarParaAutomacao(1L, 1L, "extrato.pdf", PDF_VALIDO))
+                .isInstanceOf(ExtratoInvalidoException.class)
+                .hasMessageContaining("duplicado");
+
+        verify(armazenamento, never()).salvar(anyString(), anyString(), any());
+        verify(extratoRepository, never()).salvar(any());
+    }
+
+    @Test
+    void registrarParaAutomacao_deveRecusarContaDeOutroUsuario() {
+        when(contaRepository.buscarPorId(1L)).thenReturn(Optional.of(contaValida()));
+
+        assertThatThrownBy(() -> useCase.registrarParaAutomacao(99L, 1L, "extrato.pdf", CSV_VALIDO))
+                .isInstanceOf(ExtratoInvalidoException.class)
+                .hasMessageContaining("não pertence");
+
+        verify(extratoRepository, never()).salvar(any());
     }
 
     @Test
@@ -145,5 +241,29 @@ class ImportarExtratoUseCaseTest {
                 .isInstanceOf(CategoriaInvalidaException.class);
 
         verify(transacaoRepository, never()).salvar(any());
+    }
+
+    @Test
+    void executar_deveRecusarArquivoCujoConteudoNaoEPdf() {
+        when(contaRepository.buscarPorId(1L)).thenReturn(Optional.of(contaValida()));
+        byte[] executavelRenomeado = new byte[]{0x4D, 0x5A, 0x00, 0x01, 0x02};
+
+        assertThatThrownBy(() -> useCase.executar(1L, 1L, "extrato.pdf", executavelRenomeado))
+                .isInstanceOf(ExtratoInvalidoException.class)
+                .hasMessageContaining("não corresponde");
+
+        verify(armazenamento, never()).salvar(anyString(), anyString(), any());
+        verify(extratoRepository, never()).salvar(any());
+    }
+
+    @Test
+    void registrarParaAutomacao_deveRecusarCsvBinario() {
+        when(contaRepository.buscarPorId(1L)).thenReturn(Optional.of(contaValida()));
+        byte[] binario = new byte[]{0x01, 0x00, 0x02, 0x00};
+
+        assertThatThrownBy(() -> useCase.registrarParaAutomacao(1L, 1L, "extrato.csv", binario))
+                .isInstanceOf(ExtratoInvalidoException.class)
+                .hasMessageContaining("não corresponde");
+        verify(armazenamento, never()).salvar(anyString(), anyString(), any());
     }
 }

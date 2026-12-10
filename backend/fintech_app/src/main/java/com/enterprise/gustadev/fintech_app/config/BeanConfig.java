@@ -5,6 +5,12 @@ import com.enterprise.gustadev.fintech_app.application.auth.usecase.LogoutUseCas
 import com.enterprise.gustadev.fintech_app.application.banco.usecase.BuscarBancoUseCase;
 import com.enterprise.gustadev.fintech_app.application.banco.usecase.CriarBancoUseCase;
 import com.enterprise.gustadev.fintech_app.application.banco.usecase.ListarBancosUseCase;
+import com.enterprise.gustadev.fintech_app.application.classificacao.CalibradorConfiancaIa;
+import com.enterprise.gustadev.fintech_app.application.caixinha.usecase.AtualizarCaixinhaUseCase;
+import com.enterprise.gustadev.fintech_app.application.caixinha.usecase.BuscarResumoCaixinhasUseCase;
+import com.enterprise.gustadev.fintech_app.application.caixinha.usecase.CriarCaixinhaUseCase;
+import com.enterprise.gustadev.fintech_app.application.caixinha.usecase.DesativarCaixinhaUseCase;
+import com.enterprise.gustadev.fintech_app.application.caixinha.usecase.ListarCaixinhasUseCase;
 import com.enterprise.gustadev.fintech_app.application.categoria.usecase.BuscarCategoriaUseCase;
 import com.enterprise.gustadev.fintech_app.application.categoria.usecase.CriarCategoriaUseCase;
 import com.enterprise.gustadev.fintech_app.application.categoria.usecase.ListarCategoriasUseCase;
@@ -22,10 +28,14 @@ import com.enterprise.gustadev.fintech_app.application.contafinanceira.usecase.R
 import com.enterprise.gustadev.fintech_app.application.economia.usecase.ListarMovimentacoesEconomiaUseCase;
 import com.enterprise.gustadev.fintech_app.application.economia.usecase.RegistrarMovimentacaoEconomiaUseCase;
 import com.enterprise.gustadev.fintech_app.application.extrato.parser.ExtratoParser;
+import com.enterprise.gustadev.fintech_app.application.extrato.usecase.AtualizarStatusExtratoUseCase;
 import com.enterprise.gustadev.fintech_app.application.extrato.usecase.BuscarExtratoUseCase;
+import com.enterprise.gustadev.fintech_app.application.extrato.usecase.CancelarProcessamentoExtratoUseCase;
 import com.enterprise.gustadev.fintech_app.application.extrato.usecase.CriarExtratoUseCase;
 import com.enterprise.gustadev.fintech_app.application.extrato.usecase.ImportarExtratoUseCase;
 import com.enterprise.gustadev.fintech_app.application.extrato.usecase.ListarExtratosUseCase;
+import com.enterprise.gustadev.fintech_app.application.extrato.usecase.ReenviarExtratoUseCase;
+import com.enterprise.gustadev.fintech_app.application.extrato.usecase.RegistrarResultadoExtratoUseCase;
 import com.enterprise.gustadev.fintech_app.application.extrato.usecase.RemoverExtratoUseCase;
 import com.enterprise.gustadev.fintech_app.application.notificacao.usecase.CriarNotificacaoUseCase;
 import com.enterprise.gustadev.fintech_app.application.notificacao.usecase.ListarNotificacoesUseCase;
@@ -33,27 +43,39 @@ import com.enterprise.gustadev.fintech_app.application.snapshotfinanceiro.usecas
 import com.enterprise.gustadev.fintech_app.application.snapshotfinanceiro.usecase.ListarSnapshotsFinanceirosUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.AlterarSenhaUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.AtualizarUsuarioUseCase;
+import com.enterprise.gustadev.fintech_app.application.usuario.usecase.BuscarUsuarioPorTelegramUseCase;
+import com.enterprise.gustadev.fintech_app.application.usuario.usecase.BuscarUsuarioPorWhatsappUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.BuscarUsuarioUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.CriarUsuarioUseCase;
+import com.enterprise.gustadev.fintech_app.application.usuario.usecase.DesvincularTelegramUseCase;
+import com.enterprise.gustadev.fintech_app.application.usuario.usecase.ExcluirContaUsuarioUseCase;
+import com.enterprise.gustadev.fintech_app.application.usuario.usecase.GerarCodigoVinculoTelegramUseCase;
 import com.enterprise.gustadev.fintech_app.application.usuario.usecase.ListarUsuariosUseCase;
+import com.enterprise.gustadev.fintech_app.application.usuario.usecase.VincularTelegramUseCase;
 import com.enterprise.gustadev.fintech_app.domain.auth.port.SenhaEncoder;
 import com.enterprise.gustadev.fintech_app.domain.auth.port.SessaoTokenRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.banco.port.BancoRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.categoria.port.CategoriaRepositoryPort;
+import com.enterprise.gustadev.fintech_app.domain.classificacao.port.AprendizadoClassificacaoRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.motivocancelamento.port.MotivoCancelamentoRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.transacaocancelada.port.TransacaoCanceladaRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.consentimentolgpd.port.ConsentimentoLgpdRepositoryPort;
+import com.enterprise.gustadev.fintech_app.domain.caixinha.port.CaixinhaOrcamentoRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.contafinanceira.port.ContaFinanceiraRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.economia.port.MovimentacaoEconomiaRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.extrato.port.ArmazenamentoArquivoPort;
 import com.enterprise.gustadev.fintech_app.domain.extrato.port.ExtratoRepositoryPort;
+import com.enterprise.gustadev.fintech_app.domain.extrato.port.ProcessamentoExtratoPort;
 import com.enterprise.gustadev.fintech_app.domain.notificacao.port.NotificacaoRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.snapshotfinanceiro.port.SnapshotFinanceiroRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.transacao.port.TransacaoRepositoryPort;
+import com.enterprise.gustadev.fintech_app.domain.usuario.ports.CodigoVinculoTelegramRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.usuario.ports.UsuarioRepositoryPort;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.time.Duration;
 import java.util.List;
 
 @Configuration
@@ -63,8 +85,10 @@ public class BeanConfig {
     @Bean
     public LoginUseCase loginUseCase(UsuarioRepositoryPort usuarioRepository,
                                      SessaoTokenRepositoryPort sessaoRepository,
-                                     SenhaEncoder senhaEncoder) {
-        return new LoginUseCase(usuarioRepository, sessaoRepository, senhaEncoder);
+                                     SenhaEncoder senhaEncoder,
+                                     @Value("${app.sessao.duracao-horas:168}") long duracaoSessaoHoras) {
+        return new LoginUseCase(usuarioRepository, sessaoRepository, senhaEncoder,
+                Duration.ofHours(duracaoSessaoHoras));
     }
 
     @Bean
@@ -96,6 +120,49 @@ public class BeanConfig {
     @Bean
     public AlterarSenhaUseCase alterarSenhaUseCase(UsuarioRepositoryPort repository, SenhaEncoder senhaEncoder) {
         return new AlterarSenhaUseCase(repository, senhaEncoder);
+    }
+
+    @Bean
+    public ExcluirContaUsuarioUseCase excluirContaUsuarioUseCase(UsuarioRepositoryPort usuarioRepository,
+                                                                 SessaoTokenRepositoryPort sessaoRepository,
+                                                                 SenhaEncoder senhaEncoder) {
+        return new ExcluirContaUsuarioUseCase(usuarioRepository, sessaoRepository, senhaEncoder);
+    }
+
+    // ── Vínculo Telegram ─────────────────────────────────────────────────
+    @Bean
+    public GerarCodigoVinculoTelegramUseCase gerarCodigoVinculoTelegramUseCase(
+            UsuarioRepositoryPort usuarioRepository,
+            CodigoVinculoTelegramRepositoryPort codigoRepository,
+            ConsentimentoLgpdRepositoryPort consentimentoRepository) {
+        return new GerarCodigoVinculoTelegramUseCase(usuarioRepository, codigoRepository, consentimentoRepository);
+    }
+
+    @Bean
+    public VincularTelegramUseCase vincularTelegramUseCase(UsuarioRepositoryPort usuarioRepository,
+                                                           CodigoVinculoTelegramRepositoryPort codigoRepository) {
+        return new VincularTelegramUseCase(usuarioRepository, codigoRepository);
+    }
+
+    @Bean
+    public DesvincularTelegramUseCase desvincularTelegramUseCase(UsuarioRepositoryPort usuarioRepository) {
+        return new DesvincularTelegramUseCase(usuarioRepository);
+    }
+
+    @Bean
+    public BuscarUsuarioPorTelegramUseCase buscarUsuarioPorTelegramUseCase(
+            UsuarioRepositoryPort usuarioRepository,
+            ConsentimentoLgpdRepositoryPort consentimentoRepository,
+            ContaFinanceiraRepositoryPort contaRepository) {
+        return new BuscarUsuarioPorTelegramUseCase(usuarioRepository, consentimentoRepository, contaRepository);
+    }
+
+    @Bean
+    public BuscarUsuarioPorWhatsappUseCase buscarUsuarioPorWhatsappUseCase(
+            UsuarioRepositoryPort usuarioRepository,
+            ConsentimentoLgpdRepositoryPort consentimentoRepository,
+            ContaFinanceiraRepositoryPort contaRepository) {
+        return new BuscarUsuarioPorWhatsappUseCase(usuarioRepository, consentimentoRepository, contaRepository);
     }
 
     // ── ContaFinanceira ──────────────────────────────────────────────────
@@ -131,6 +198,39 @@ public class BeanConfig {
     public ListarMovimentacoesEconomiaUseCase listarMovimentacoesEconomiaUseCase(
             MovimentacaoEconomiaRepositoryPort repository) {
         return new ListarMovimentacoesEconomiaUseCase(repository);
+    }
+
+    // ── Caixinhas de orçamento ──────────────────────────────────────────
+    @Bean
+    public CriarCaixinhaUseCase criarCaixinhaUseCase(CaixinhaOrcamentoRepositoryPort repository,
+                                                     ContaFinanceiraRepositoryPort contaRepository,
+                                                     CategoriaRepositoryPort categoriaRepository) {
+        return new CriarCaixinhaUseCase(repository, contaRepository, categoriaRepository);
+    }
+
+    @Bean
+    public ListarCaixinhasUseCase listarCaixinhasUseCase(CaixinhaOrcamentoRepositoryPort repository) {
+        return new ListarCaixinhasUseCase(repository);
+    }
+
+    @Bean
+    public AtualizarCaixinhaUseCase atualizarCaixinhaUseCase(CaixinhaOrcamentoRepositoryPort repository,
+                                                             ContaFinanceiraRepositoryPort contaRepository,
+                                                             CategoriaRepositoryPort categoriaRepository) {
+        return new AtualizarCaixinhaUseCase(repository, contaRepository, categoriaRepository);
+    }
+
+    @Bean
+    public DesativarCaixinhaUseCase desativarCaixinhaUseCase(CaixinhaOrcamentoRepositoryPort repository) {
+        return new DesativarCaixinhaUseCase(repository);
+    }
+
+    @Bean
+    public BuscarResumoCaixinhasUseCase buscarResumoCaixinhasUseCase(CaixinhaOrcamentoRepositoryPort repository,
+                                                                     ContaFinanceiraRepositoryPort contaRepository,
+                                                                     TransacaoRepositoryPort transacaoRepository,
+                                                                     CategoriaRepositoryPort categoriaRepository) {
+        return new BuscarResumoCaixinhasUseCase(repository, contaRepository, transacaoRepository, categoriaRepository);
     }
 
     // ── Banco ────────────────────────────────────────────────────────────
@@ -193,9 +293,49 @@ public class BeanConfig {
                                                            CategoriaRepositoryPort categoriaRepository,
                                                            TransacaoRepositoryPort transacaoRepository,
                                                            ArmazenamentoArquivoPort armazenamento,
+                                                           ProcessamentoExtratoPort processamento,
                                                            List<ExtratoParser> parsers) {
         return new ImportarExtratoUseCase(extratoRepository, contaRepository, categoriaRepository,
-                transacaoRepository, armazenamento, parsers);
+                transacaoRepository, armazenamento, processamento, parsers);
+    }
+
+    @Bean
+    public ReenviarExtratoUseCase reenviarExtratoUseCase(ExtratoRepositoryPort extratoRepository,
+                                                          ContaFinanceiraRepositoryPort contaRepository,
+                                                          CategoriaRepositoryPort categoriaRepository,
+                                                          TransacaoRepositoryPort transacaoRepository,
+                                                          ArmazenamentoArquivoPort armazenamento,
+                                                          ProcessamentoExtratoPort processamento,
+                                                          List<ExtratoParser> parsers) {
+        return new ReenviarExtratoUseCase(extratoRepository, contaRepository, categoriaRepository,
+                transacaoRepository, armazenamento, processamento, parsers);
+    }
+
+    @Bean
+    public CancelarProcessamentoExtratoUseCase cancelarProcessamentoExtratoUseCase(ExtratoRepositoryPort repository) {
+        return new CancelarProcessamentoExtratoUseCase(repository);
+    }
+
+    @Bean
+    public AtualizarStatusExtratoUseCase atualizarStatusExtratoUseCase(ExtratoRepositoryPort repository) {
+        return new AtualizarStatusExtratoUseCase(repository);
+    }
+
+    @Bean
+    public RegistrarResultadoExtratoUseCase registrarResultadoExtratoUseCase(
+            ExtratoRepositoryPort extratoRepository,
+            ContaFinanceiraRepositoryPort contaRepository,
+            CategoriaRepositoryPort categoriaRepository,
+            TransacaoRepositoryPort transacaoRepository,
+            CalibradorConfiancaIa calibradorConfiancaIa) {
+        return new RegistrarResultadoExtratoUseCase(extratoRepository, contaRepository,
+                categoriaRepository, transacaoRepository, calibradorConfiancaIa);
+    }
+
+    // ── Confiança da IA (aprendizado com as revisões do usuário) ─────────
+    @Bean
+    public CalibradorConfiancaIa calibradorConfiancaIa(AprendizadoClassificacaoRepositoryPort repository) {
+        return new CalibradorConfiancaIa(repository);
     }
 
     // ── Transacao ────────────────────────────────────────────────────────
@@ -229,8 +369,20 @@ public class BeanConfig {
 
     @Bean
     public ConfirmarRevisaoTransacaoUseCase confirmarRevisaoTransacaoUseCase(
-            TransacaoRepositoryPort transacaoRepository, ExtratoRepositoryPort extratoRepository) {
-        return new ConfirmarRevisaoTransacaoUseCase(transacaoRepository, extratoRepository);
+            TransacaoRepositoryPort transacaoRepository, ExtratoRepositoryPort extratoRepository,
+            ContaFinanceiraRepositoryPort contaRepository, CategoriaRepositoryPort categoriaRepository,
+            MovimentacaoEconomiaRepositoryPort movimentacaoEconomiaRepository,
+            CalibradorConfiancaIa calibradorConfiancaIa) {
+        return new ConfirmarRevisaoTransacaoUseCase(transacaoRepository, extratoRepository,
+                contaRepository, categoriaRepository, movimentacaoEconomiaRepository, calibradorConfiancaIa);
+    }
+
+    @Bean
+    public DesfazerRevisaoTransacaoUseCase desfazerRevisaoTransacaoUseCase(
+            TransacaoRepositoryPort transacaoRepository, ExtratoRepositoryPort extratoRepository,
+            ContaFinanceiraRepositoryPort contaRepository, CalibradorConfiancaIa calibradorConfiancaIa) {
+        return new DesfazerRevisaoTransacaoUseCase(transacaoRepository, extratoRepository,
+                contaRepository, calibradorConfiancaIa);
     }
 
     // ── MotivoCancelamento ───────────────────────────────────────────────

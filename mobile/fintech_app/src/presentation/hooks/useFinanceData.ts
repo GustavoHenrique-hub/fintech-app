@@ -1,0 +1,414 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { API_LIMITS } from "../../core/constants/apiLimits";
+import { generateIdempotencyKey } from "../../core/utils/idempotency";
+import { getRepositories } from "../../data/repositories/repositoryFactory";
+import {
+  EXTRATO_PROCESSING_STATUSES,
+  type AporteMetaInput,
+  type CriarCaixinhaInput,
+  type CriarContaInput,
+  type CriarMetaInput,
+  type CriarTransacaoInput,
+  type GerarAnaliseIaInput,
+  type MovimentarEconomiaInput,
+  type ResgateMetaInput,
+  type RevisarLoteItemInput,
+  type RevisarTransacaoInput,
+  type RevogarMetaInput,
+  type UploadExtratoInput,
+} from "../../domain/entities";
+import { useAuth } from "../providers/AuthProvider";
+import { useAppModeStore } from "../stores/appModeStore";
+import { useTutorialStore } from "../stores/tutorialStore";
+
+export const QUERY_KEYS = {
+  usuario: ["usuario"] as const,
+  bancos: ["bancos"] as const,
+  contas: ["contas"] as const,
+  categorias: ["categorias"] as const,
+  transacoes: ["transacoes"] as const,
+  transacoesExtrato: (extratoId: number) => ["transacoes-extrato", extratoId] as const,
+  resumoPeriodo: ["resumo-periodo"] as const,
+  extratos: ["extratos"] as const,
+  caixinhasResumo: (mes: number, ano: number, contaId?: number) =>
+    ["resumo-caixinhas", mes, ano, contaId ?? "all"] as const,
+  metas: ["metas"] as const,
+  metaDetalhe: (id: number) => ["meta-detalhe", id] as const,
+  analiseIa: ["analise-ia"] as const,
+  notificacoes: ["notificacoes"] as const,
+};
+
+export function useRepositories() {
+  const mode = useAppModeStore((s) => s.mode);
+  return getRepositories(mode);
+}
+
+export function useInvalidarFinanceiro() {
+  const queryClient = useQueryClient();
+  return () => {
+    queryClient.invalidateQueries({ queryKey: QUERY_KEYS.contas });
+    queryClient.invalidateQueries({ queryKey: QUERY_KEYS.transacoes });
+    queryClient.invalidateQueries({ queryKey: QUERY_KEYS.resumoPeriodo });
+    queryClient.invalidateQueries({ queryKey: QUERY_KEYS.extratos });
+    queryClient.invalidateQueries({ queryKey: ["resumo-caixinhas"] });
+    queryClient.invalidateQueries({ queryKey: QUERY_KEYS.metas });
+    queryClient.invalidateQueries({ queryKey: ["transacoes-extrato"] });
+    queryClient.invalidateQueries({ queryKey: ["meta-detalhe"] });
+  };
+}
+
+export function useUsuario() {
+  const repos = useRepositories();
+  const { session } = useAuth();
+  return useQuery({
+    queryKey: [...QUERY_KEYS.usuario, session?.idUsuario],
+    queryFn: () => repos.usuario.buscarPorId(session!.idUsuario),
+    enabled: Boolean(session),
+  });
+}
+
+export function useBancos() {
+  const repos = useRepositories();
+  const { session } = useAuth();
+  return useQuery({
+    queryKey: QUERY_KEYS.bancos,
+    queryFn: () => repos.conta.listarBancos(),
+    enabled: Boolean(session),
+    staleTime: 10 * 60_000,
+  });
+}
+
+export function useContas() {
+  const repos = useRepositories();
+  const { session } = useAuth();
+  return useQuery({
+    queryKey: [...QUERY_KEYS.contas, session?.idUsuario],
+    queryFn: () => repos.conta.listarPorUsuario(session!.idUsuario),
+    enabled: Boolean(session),
+  });
+}
+
+export function useCategorias() {
+  const repos = useRepositories();
+  const { session } = useAuth();
+  return useQuery({
+    queryKey: QUERY_KEYS.categorias,
+    queryFn: () => repos.categoria.listarPadrao(),
+    enabled: Boolean(session),
+    staleTime: 10 * 60_000,
+  });
+}
+
+export function useTransacoes() {
+  const repos = useRepositories();
+  const { session } = useAuth();
+  return useQuery({
+    queryKey: [...QUERY_KEYS.transacoes, session?.idUsuario],
+    queryFn: () => repos.transacao.listarPorUsuario(session!.idUsuario),
+    enabled: Boolean(session),
+  });
+}
+
+export function useTransacoesExtrato(extratoId: number | null) {
+  const repos = useRepositories();
+  return useQuery({
+    queryKey: QUERY_KEYS.transacoesExtrato(extratoId ?? 0),
+    queryFn: () => repos.transacao.listarPorExtrato(extratoId!),
+    enabled: Boolean(extratoId),
+  });
+}
+
+export function useExtratos() {
+  const repos = useRepositories();
+  const { session } = useAuth();
+  return useQuery({
+    queryKey: [...QUERY_KEYS.extratos, session?.idUsuario],
+    queryFn: () => repos.extrato.listarPorUsuario(session!.idUsuario),
+    enabled: Boolean(session),
+    refetchInterval: (query) => {
+      const list = query.state.data;
+      const hasProcessing = list?.some((e) => EXTRATO_PROCESSING_STATUSES.has(e.status));
+      return hasProcessing ? API_LIMITS.EXTRATO_POLLING_INTERVAL_MS : false;
+    },
+  });
+}
+
+export function useResumoCaixinhas(mes: number, ano: number, contaId?: number, contaCode?: string) {
+  const repos = useRepositories();
+  const { session } = useAuth();
+  return useQuery({
+    queryKey: QUERY_KEYS.caixinhasResumo(mes, ano, contaId),
+    queryFn: () => repos.caixinha.buscarResumo({ mes, ano, contaId, contaCode }),
+    enabled: Boolean(session),
+  });
+}
+
+export function useMetas(incluirEncerradas = false) {
+  const repos = useRepositories();
+  const { session } = useAuth();
+  return useQuery({
+    queryKey: [...QUERY_KEYS.metas, incluirEncerradas],
+    queryFn: () => repos.meta.listar(incluirEncerradas),
+    enabled: Boolean(session),
+  });
+}
+
+export function useNotificacoes() {
+  const repos = useRepositories();
+  const { session } = useAuth();
+  return useQuery({
+    queryKey: [...QUERY_KEYS.notificacoes, session?.idUsuario],
+    queryFn: () => repos.notificacao.listarPorUsuario(session!.idUsuario),
+    enabled: Boolean(session),
+  });
+}
+
+export function useCriarContaMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  const completeFirstStep = useTutorialStore((s) => s.completeFirstStep);
+  return useMutation({
+    mutationFn: (input: CriarContaInput) => repos.conta.criar(input),
+    onSuccess: () => {
+      invalidar();
+      completeFirstStep("bank");
+    },
+  });
+}
+
+export function useCriarTransacaoMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  const completeFirstStep = useTutorialStore((s) => s.completeFirstStep);
+  return useMutation({
+    mutationFn: ({ input, idempotencyKey }: { input: CriarTransacaoInput; idempotencyKey?: string }) =>
+      repos.transacao.criar(input, idempotencyKey ?? generateIdempotencyKey()),
+    onSuccess: () => {
+      invalidar();
+      completeFirstStep("transaction");
+    },
+  });
+}
+
+export function useMovimentarEconomiaMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  return useMutation({
+    mutationFn: ({
+      contaId,
+      contaCode,
+      tipo,
+      input,
+    }: {
+      contaId: number;
+      contaCode: string;
+      tipo: "APORTE" | "RESGATE";
+      input: MovimentarEconomiaInput;
+    }) =>
+      tipo === "APORTE"
+        ? repos.conta.aportarEconomia(contaId, contaCode, input)
+        : repos.conta.resgatarEconomia(contaId, contaCode, input),
+    onSuccess: invalidar,
+  });
+}
+
+export function useEstornarTransacaoMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  return useMutation({
+    mutationFn: ({
+      id,
+      code,
+      contaId,
+      contaCode,
+    }: {
+      id: number;
+      code: string;
+      contaId: number;
+      contaCode: string;
+    }) => repos.transacao.estornar(id, code, contaId, contaCode),
+    onSuccess: invalidar,
+  });
+}
+
+export function useRevisarTransacaoMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  return useMutation({
+    mutationFn: ({
+      id,
+      code,
+      input,
+    }: {
+      id: number;
+      code: string;
+      input?: RevisarTransacaoInput;
+    }) => repos.transacao.revisar(id, code, input),
+    onSuccess: invalidar,
+  });
+}
+
+export function useRevisarLoteMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  return useMutation({
+    mutationFn: (itens: RevisarLoteItemInput[]) => repos.transacao.revisarLote(itens),
+    onSuccess: invalidar,
+  });
+}
+
+export function useUploadExtratoMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  const completeFirstStep = useTutorialStore((s) => s.completeFirstStep);
+  return useMutation({
+    mutationFn: (input: UploadExtratoInput) => repos.extrato.upload(input),
+    onSuccess: () => {
+      invalidar();
+      completeFirstStep("transaction");
+    },
+  });
+}
+
+export function useCriarCaixinhaMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  const completeFirstStep = useTutorialStore((s) => s.completeFirstStep);
+  return useMutation({
+    mutationFn: (input: CriarCaixinhaInput) => repos.caixinha.criar(input),
+    onSuccess: () => {
+      invalidar();
+      completeFirstStep("budget_or_goal");
+    },
+  });
+}
+
+export function useRemoverCaixinhaMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  return useMutation({
+    mutationFn: ({ id, code }: { id: number; code: string }) => repos.caixinha.remover(id, code),
+    onSuccess: invalidar,
+  });
+}
+
+export function useCriarMetaMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  const completeFirstStep = useTutorialStore((s) => s.completeFirstStep);
+  return useMutation({
+    mutationFn: (input: CriarMetaInput) => repos.meta.criar(input),
+    onSuccess: () => {
+      invalidar();
+      completeFirstStep("budget_or_goal");
+    },
+  });
+}
+
+export function useDepositarMesMetaMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  return useMutation({
+    mutationFn: ({
+      id,
+      code,
+      idempotencyKey,
+    }: {
+      id: number;
+      code: string;
+      idempotencyKey?: string;
+    }) => repos.meta.depositarMes(id, code, idempotencyKey ?? generateIdempotencyKey()),
+    onSuccess: invalidar,
+  });
+}
+
+export function useAportarMetaMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  return useMutation({
+    mutationFn: ({
+      id,
+      code,
+      input,
+    }: {
+      id: number;
+      code: string;
+      input: AporteMetaInput;
+    }) => repos.meta.aportar(id, code, input, generateIdempotencyKey()),
+    onSuccess: invalidar,
+  });
+}
+
+export function useResgatarMetaMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  return useMutation({
+    mutationFn: ({
+      id,
+      code,
+      input,
+    }: {
+      id: number;
+      code: string;
+      input: ResgateMetaInput;
+    }) => repos.meta.resgatar(id, code, input, generateIdempotencyKey()),
+    onSuccess: invalidar,
+  });
+}
+
+export function useRevogarMovimentoMetaMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  return useMutation({
+    mutationFn: ({
+      id,
+      code,
+      movimentoId,
+      movimentoCode,
+      input,
+    }: {
+      id: number;
+      code: string;
+      movimentoId: number;
+      movimentoCode: string;
+      input: RevogarMetaInput;
+    }) =>
+      repos.meta.revogarMovimento(
+        id,
+        code,
+        movimentoId,
+        movimentoCode,
+        input,
+        generateIdempotencyKey(),
+      ),
+    onSuccess: invalidar,
+  });
+}
+
+export function useAlterarStatusMetaMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  return useMutation({
+    mutationFn: ({
+      id,
+      code,
+      acao,
+    }: {
+      id: number;
+      code: string;
+      acao: "pausar" | "retomar" | "encerrar";
+    }) => {
+      if (acao === "pausar") return repos.meta.pausar(id, code);
+      if (acao === "retomar") return repos.meta.retomar(id, code);
+      return repos.meta.encerrar(id, code);
+    },
+    onSuccess: invalidar,
+  });
+}
+
+export function useGerarAnaliseIaMutation() {
+  const repos = useRepositories();
+  return useMutation({
+    mutationFn: (input: GerarAnaliseIaInput) => repos.analiseIa.gerar(input),
+  });
+}

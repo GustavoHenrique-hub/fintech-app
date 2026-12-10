@@ -1,0 +1,431 @@
+# ==============================================================================
+#  FinTech App — stack local completa (monorepo)
+#
+#  Sobe, numa rede Docker única, as peças do projeto:
+#
+#    postgres  :5433  banco de dados (fintech_app_dev / _hml / _prd); 5432 na rede
+#    backend   :8082  API Spring Boot (mesma porta do setup local, sem surpresa)
+#    frontend  :3000  build de produção do Vite servido por nginx (+ proxy /api)
+#    mobile    :8081  Expo / Metro Dev Server (Android + iOS via Expo Go / Emulador)
+#    n8n       :5678  automação de extratos e bots (workflows em ../automacao/n8n)
+#    sandbox-* / searxng   apoio do n8n Assistant (só na rede interna)
+#    evolution :8085  Evolution API do bot de WhatsApp (opcional: --profile whatsapp)
+#
+#  Ordem de subida (depends_on com condição, cada serviço tem healthcheck):
+#    postgres ─▶ backend ─▶ frontend
+#    sandbox-certs ─▶ sandbox-api ─▶ sandbox-runner-1
+#    sandbox-api + searxng ─▶ n8n
+#    postgres ─▶ evolution
+#
+#  Uso:
+#    cd infra
+#    cp .env.example .env      # preencha os segredos (ou rode ..\subir.cmd, que gera)
+#    docker compose up -d --build
+#    docker compose ps         # todos devem ficar (healthy)
+#
+#  Dentro da rede os serviços se enxergam pelo NOME (backend, postgres, n8n).
+#  É por isso que FINTECH_API_URL aqui é http://backend:8082 e não localhost:
+#  "localhost" dentro do container do n8n é o próprio container do n8n.
+# ==============================================================================
+
+name: fintech-app
+
+services:
+
+  # ── Banco ───────────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: fintech-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: fintech_app_dev          # casa com application-dev.yaml
+      TZ: ${TZ:-America/Sao_Paulo}
+    ports:
+      # 127.0.0.1: só a própria máquina (DBeaver) alcança o banco — nunca a rede local.
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      # O backend só sobe depois que este teste passa (depends_on: service_healthy).
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d fintech_app_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  # ── API Spring Boot ─────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ../backend/fintech_app
+      dockerfile: ../../infra/backend.Dockerfile
+    image: fintech-app/backend:local
+    container_name: fintech-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8082
+      SPRING_PROFILE: ${SPRING_PROFILE:-dev}
+
+      # Datasource — application-{dev,hml,prd}.yaml montam a URL com estes valores.
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+
+      # Onde os PDFs enviados ficam gravados (volume nomeado, sobrevive ao rebuild).
+      APP_UPLOAD_DIR: /app/uploads/extratos
+
+      # Automação. O backend empurra o PDF para o n8n e recebe o resultado de volta
+      # em PATCH /extratos/{id}/status e POST /extratos/{id}/callback.
+      N8N_ENABLED: ${N8N_ENABLED:-true}
+      N8N_WEBHOOK_URL: http://n8n:5678/webhook/extratos/processar
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY}
+      N8N_CALLBACK_SECRET: ${N8N_CALLBACK_SECRET}
+      N8N_TIMEOUT_MS: ${N8N_TIMEOUT_MS:-10000}
+      N8N_EXIGIR_ASSINATURA: ${N8N_EXIGIR_ASSINATURA:-false}
+      SESSAO_DURACAO_HORAS: ${SESSAO_DURACAO_HORAS:-168}
+
+      # Username do bot (sem @). Monta o deep link t.me/<bot>?start=<codigo> do
+      # vínculo em Perfil → Integrações. Vazio: o app mostra "/vincular <codigo>".
+      TELEGRAM_BOT_USERNAME: ${TELEGRAM_BOT_USERNAME:-}
+
+      # Análise financeira por IA (Google Gemini API — reutiliza a mesma chave do n8n).
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
+      GEMINI_FALLBACK_MODEL: ${GEMINI_FALLBACK_MODEL:-gemini-3.5-flash-lite}
+
+      # Firebase / Cloud Firestore (usado quando SPRING_PROFILE=firebase).
+      FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-fintech-app-local}
+      FIREBASE_DATABASE_ID: ${FIREBASE_DATABASE_ID:-(default)}
+      FIREBASE_CREDENTIALS_PATH: ${FIREBASE_CREDENTIALS_PATH:-}
+      APP_FIRESTORE_EMULATOR_HOST: ${FIRESTORE_EMULATOR_HOST:-}
+
+      # POST /dev/rotina-meia-noite: roda a rotina das metas/caixinhas na hora (só local).
+      APP_ROTINA_ENDPOINT_DEV_ENABLED: ${APP_ROTINA_ENDPOINT_DEV_ENABLED:-true}
+
+      TZ: ${TZ:-America/Sao_Paulo}
+    ports:
+      # 127.0.0.1: o caminho público da API é o nginx do frontend (/api).
+      - "127.0.0.1:${BACKEND_PORT:-8082}:8082"
+    volumes:
+      - backend_uploads:/app/uploads
+      - ./firebase:/app/firebase:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8082/actuator/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+  # ── Frontend (build estático + nginx com proxy /api) ────────────────────────
+  frontend:
+    build:
+      context: ../frontend/fintech_app
+      dockerfile: ../../infra/frontend.Dockerfile
+      additional_contexts:
+        infra: .                            # nginx.conf (COPY --from=infra)
+    image: fintech-app/frontend:local
+    container_name: fintech-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy          # nginx só abre quando a API já responde
+    ports:
+      - "${FRONTEND_PORT:-3000}:80"
+    environment:
+      TZ: ${TZ:-America/Sao_Paulo}
+    healthcheck:
+      # 127.0.0.1 e não localhost: no alpine "localhost" pode resolver para ::1,
+      # e o nginx.conf só escuta IPv4.
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 5s
+
+  # ── Mobile (Expo / React Native — Android e iOS via Expo Go ou Emulador) ────
+  # Sobe o Metro Bundler na porta 8081 com hot-reload sobre ../mobile/fintech_app.
+  # Para ver o QR Code do Expo Go:
+  #     docker compose logs -f mobile
+  # Para celular físico na mesma rede Wi-Fi, preencha MOBILE_HOST_IP em infra/.env
+  # com o IP local da sua máquina (ex.: 192.168.1.50).
+  mobile:
+    build:
+      context: ../mobile/fintech_app
+      dockerfile: ../../infra/mobile.Dockerfile
+    image: fintech-app/mobile:local
+    container_name: fintech-mobile
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    environment:
+      REACT_NATIVE_PACKAGER_HOSTNAME: ${MOBILE_HOST_IP:-localhost}
+      EXPO_PUBLIC_API_URL: ${MOBILE_API_URL:-}
+      EXPO_HOST_MODE: ${MOBILE_EXPO_HOST:-lan}
+      EXPO_START_ARGS: ${MOBILE_EXPO_ARGS:-}
+      TZ: ${TZ:-America/Sao_Paulo}
+    ports:
+      - "${MOBILE_PORT:-8081}:8081"
+    volumes:
+      - ../mobile/fintech_app:/app
+      # Volumes anônimos evitam conflito entre node_modules Windows/Linux e
+      # impedem o OneDrive de sincronizar caches do Metro/.expo do container.
+      - /app/node_modules
+      - /app/.expo
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8081/status').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # ── Automação n8n (self-hosted, Community Edition — gratuito) ───────────────
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: fintech-n8n
+    restart: unless-stopped
+    environment:
+      # --- servidor ---
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      WEBHOOK_URL: ${N8N_WEBHOOK_PUBLIC_URL:-http://localhost:5678/}
+      N8N_WEBHOOK_URL: ${N8N_WEBHOOK_PUBLIC_URL:-http://localhost:5678/}   # nome novo no n8n 3.x; WEBHOOK_URL fica por compatibilidade
+      N8N_SECURE_COOKIE: "false"            # permite login via http em dev
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_RUNNERS_ENABLED: "true"           # exigido pelo n8n >= 1.7x
+      GENERIC_TIMEZONE: ${TZ:-America/Sao_Paulo}
+      TZ: ${TZ:-America/Sao_Paulo}
+
+      # Criptografa as credenciais salvas (a chave do Gemini, o token do
+      # Telegram...). Se este valor mudar, TODAS as credenciais salvas viram lixo.
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+
+      # O nó "Config" dos workflows lê $env.*. No n8n Cloud isso é bloqueado;
+      # no self-hosted precisa estar explicitamente liberado.
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+
+      # --- lidos pelo nó ⚙️ Config de 01-extratos-core-ia ---
+      FINTECH_API_URL: http://backend:8082
+      INTERNAL_API_KEY: ${INTERNAL_API_KEY}
+      N8N_CALLBACK_SECRET: ${N8N_CALLBACK_SECRET}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
+      # Usado quando o modelo principal falha (503 de alta demanda, 429 de cota).
+      GEMINI_FALLBACK_MODEL: ${GEMINI_FALLBACK_MODEL:-gemini-3.5-flash-lite}
+
+      # Opcional: permite referenciar a chave como {{ $env.GEMINI_API_KEY }}
+      # dentro da credencial, em vez de colar o valor na UI.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+
+      # --- n8n Assistant: sandbox de código (serviços sandbox-* abaixo) ---
+      # Equivale a preencher "Add a code sandbox" na UI com a URL e a chave.
+      N8N_INSTANCE_AI_SANDBOX_ENABLED: "true"
+      N8N_INSTANCE_AI_SANDBOX_PROVIDER: n8n-sandbox
+      N8N_INSTANCE_AI_SANDBOX_API_URL: http://sandbox-api:8080
+      N8N_SANDBOX_SERVICE_URL: http://sandbox-api:8080
+      N8N_SANDBOX_SERVICE_API_KEY: ${SANDBOX_API_KEY}
+
+      # --- n8n Assistant: web search (serviço searxng abaixo) ---
+      N8N_INSTANCE_AI_SEARXNG_URL: http://searxng:8080
+
+      # --- lidos pelo workflow 04 (WhatsApp via Evolution API) ---
+      # O serviço "evolution" só sobe com --profile whatsapp. Sem ele, o workflow
+      # 04 simplesmente não tem para onde mandar; o resto do n8n não é afetado.
+      EVOLUTION_API_URL: http://evolution:8080
+      EVOLUTION_INSTANCE: ${EVOLUTION_INSTANCE:-fintech}
+      EVOLUTION_API_KEY: ${EVOLUTION_API_KEY:-}
+    ports:
+      # 127.0.0.1: editor do n8n só na máquina; o cloudflared roda no host e alcança.
+      - "127.0.0.1:${N8N_HOST_PORT:-5678}:5678"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      # Os 4 JSONs versionados ficam visíveis dentro do container em /workflows,
+      # o que permite importar por linha de comando (veja docs/docker-local.md).
+      - ../automacao/n8n:/workflows:ro
+    depends_on:
+      # O Assistant do n8n usa os dois; o n8n NÃO depende do backend (o backend
+      # é quem chama o n8n, e as chamadas n8n → backend só ocorrem em execuções).
+      sandbox-api:
+        condition: service_healthy
+      searxng:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:5678/healthz || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # ── Sandbox do n8n Assistant (n8n-sandbox) ──────────────────────────────────
+  # Onde o Assistant/Agents executam código. Copiado do compose oficial do n8n
+  # (github.com/n8n-io/n8n/blob/master/docker/get-n8n-compose.yml). São três peças:
+  #   sandbox-certs     roda uma vez e gera os certificados mTLS api <-> runner
+  #   sandbox-api       API que o n8n chama (http://sandbox-api:8080)
+  #   sandbox-runner-1  Docker-in-Docker PRIVILEGIADO que cria os sandboxes
+  # Nenhuma porta é publicada no host: só o n8n (na rede interna) os alcança.
+  # API, runner e imagem do sandbox são uma release só: N8N_SANDBOX_VERSION fixa as três.
+  sandbox-certs:
+    image: ghcr.io/n8n-io/n8n-sandbox-service-api:${N8N_SANDBOX_VERSION:-1.3.4}
+    user: '0:0'
+    entrypoint: ['sh', '-c']
+    command:
+      - >
+        bootstrap-mtls.sh --out-dir /tls --api-san sandbox-api
+        --control-san-prefix sandbox-runner --world-readable &&
+        chown -R sandbox-api:sandbox-api /tls/api && chmod -R a+rX /tls
+    environment:
+      NUM_RUNNERS: '1'
+    volumes:
+      - sandbox_tls:/tls
+
+  sandbox-api:
+    image: ghcr.io/n8n-io/n8n-sandbox-service-api:${N8N_SANDBOX_VERSION:-1.3.4}
+    container_name: fintech-sandbox-api
+    restart: unless-stopped
+    depends_on:
+      sandbox-certs:
+        condition: service_completed_successfully
+    environment:
+      SANDBOX_API_KEYS: ${SANDBOX_API_KEY}                 # = N8N_SANDBOX_SERVICE_API_KEY do n8n
+      SANDBOX_API_RUNNER_REGISTRATION_TOKEN: ${SANDBOX_RUNNER_REGISTRATION_TOKEN}
+      SANDBOX_API_RUNNER_API_KEY: ${SANDBOX_RUNNER_API_KEY}
+      SANDBOX_API_GRPC_TLS_CERT_FILE: /tls/api/grpc-server.crt
+      SANDBOX_API_GRPC_TLS_KEY_FILE: /tls/api/grpc-server.key
+      SANDBOX_API_GRPC_TLS_CLIENT_CA_FILE: /tls/api/ca.crt
+      SANDBOX_API_RUNNER_CONTROL_GRPC_TLS_CA_FILE: /tls/api/ca.crt
+      SANDBOX_API_RUNNER_CONTROL_GRPC_TLS_CERT_FILE: /tls/api/control-grpc-api-client.crt
+      SANDBOX_API_RUNNER_CONTROL_GRPC_TLS_KEY_FILE: /tls/api/control-grpc-api-client.key
+      SANDBOX_API_RUNNER_CONTROL_GRPC_TLS_SERVER_NAME: sandbox-runner-1
+    volumes:
+      - sandbox_tls:/tls:ro
+    healthcheck:
+      test: ['CMD', 'wget', '-qO-', 'http://localhost:8080/healthz']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  sandbox-runner-1:
+    image: ghcr.io/n8n-io/n8n-sandbox-service-runner-dind:${N8N_SANDBOX_VERSION:-1.3.4}
+    container_name: fintech-sandbox-runner
+    restart: unless-stopped
+    privileged: true                       # Docker-in-Docker; nunca publique portas dele
+    depends_on:
+      sandbox-api:
+        condition: service_healthy
+    environment:
+      SANDBOX_RUNNER_REGISTRATION_TOKEN: ${SANDBOX_RUNNER_REGISTRATION_TOKEN}
+      SANDBOX_RUNNER_API_KEYS: ${SANDBOX_RUNNER_API_KEY}
+      SANDBOX_RUNNER_API_GRPC_ADDR: sandbox-api:9090
+      SANDBOX_RUNNER_HTTP_BASE_URL: https://sandbox-runner-1:8080
+      SANDBOX_RUNNER_CONTROL_GRPC_LISTEN_ADDR: ':9091'
+      SANDBOX_RUNNER_CONTROL_GRPC_ADVERTISE_ADDR: sandbox-runner-1:9091
+      SANDBOX_RUNNER_ID: runner-1
+      SANDBOX_RUNNER_DOCKER_SANDBOX_IMAGE: ghcr.io/n8n-io/n8n-sandbox-service-sandbox:${N8N_SANDBOX_VERSION:-1.3.4}
+      SANDBOX_RUNNER_REGISTRATION_GRPC_CA_FILE: /tls/runner/ca.crt
+      SANDBOX_RUNNER_REGISTRATION_GRPC_CERT_FILE: /tls/runner/grpc-client.crt
+      SANDBOX_RUNNER_REGISTRATION_GRPC_KEY_FILE: /tls/runner/grpc-client.key
+      SANDBOX_RUNNER_REGISTRATION_GRPC_SERVER_NAME: sandbox-api
+      SANDBOX_RUNNER_CONTROL_GRPC_TLS_CERT_FILE: /tls/runner/control-grpc-server.crt
+      SANDBOX_RUNNER_CONTROL_GRPC_TLS_KEY_FILE: /tls/runner/control-grpc-server.key
+      SANDBOX_RUNNER_CONTROL_GRPC_TLS_CLIENT_CA_FILE: /tls/runner/ca.crt
+    volumes:
+      - sandbox_tls:/tls:ro
+    healthcheck:
+      # A porta 8080 do runner é HTTPS com mTLS (não dá para sondar sem o
+      # certificado de cliente). Saudável = dockerd interno respondendo e o
+      # processo sandbox-runner vivo (o start-runner.sh só o inicia depois disso).
+      test: ["CMD-SHELL", "docker info >/dev/null 2>&1 && pidof sandbox-runner >/dev/null"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  # ── Web search do n8n Assistant (SearXNG) ───────────────────────────────────
+  # Buscador open-source, sem API key. O searxng-settings.yml liga a API JSON,
+  # que a imagem padrão não serve. Interno: o n8n usa http://searxng:8080.
+  searxng:
+    image: ghcr.io/searxng/searxng:latest
+    container_name: fintech-searxng
+    restart: unless-stopped
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET}
+    volumes:
+      - ./searxng-settings.yml:/etc/searxng/settings.yml:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+  # ── Evolution API (WhatsApp do workflow 04) — OPCIONAL ──────────────────────
+  # Só sobe com o profile "whatsapp":
+  #     docker compose --profile whatsapp up -d
+  # Fica fora do padrão de propósito: emula o WhatsApp Web (não oficial) e o
+  # número pareado pode ser banido. Use um chip de teste.
+  # Guarda as instâncias no database "evolution" do mesmo postgres (criado pelo
+  # postgres/init/01-create-databases.sql) e a sessão do WhatsApp no volume.
+  evolution:
+    image: evoapicloud/evolution-api:${EVOLUTION_VERSION:-v2.3.7}
+    container_name: fintech-evolution
+    restart: unless-stopped
+    profiles: ["whatsapp"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SERVER_TYPE: http
+      SERVER_PORT: 8080
+      SERVER_URL: http://localhost:${EVOLUTION_HOST_PORT:-8085}
+      # apikey global: o n8n manda no header "apikey" (EVOLUTION_API_KEY acima).
+      AUTHENTICATION_API_KEY: ${EVOLUTION_API_KEY:-}
+      DATABASE_ENABLED: "true"
+      DATABASE_PROVIDER: postgresql
+      DATABASE_CONNECTION_URI: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/evolution?schema=public
+      DATABASE_CONNECTION_CLIENT_NAME: fintech
+      # Sem Redis: cache em memória basta para uma instância de teste.
+      CACHE_REDIS_ENABLED: "false"
+      CACHE_LOCAL_ENABLED: "true"
+      LOG_LEVEL: ERROR,WARN,INFO
+      TZ: ${TZ:-America/Sao_Paulo}
+    ports:
+      # 127.0.0.1: painel da Evolution só na máquina (o n8n usa a rede interna).
+      - "127.0.0.1:${EVOLUTION_HOST_PORT:-8085}:8080"
+    volumes:
+      - evolution_instances:/evolution/instances
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO /dev/null http://127.0.0.1:8080/ || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+
+  # ── Cloud Firestore Emulator (Firebase local, sem precisar de conta/chave) ──
+  # Suba com:
+  #     docker compose --profile firebase up -d
+  # e defina em infra/.env:
+  #     SPRING_PROFILE=firebase
+  #     FIRESTORE_EMULATOR_HOST=firebase-emulator:8080
+  firebase-emulator:
+    image: gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators
+    container_name: fintech-firebase-emulator
+    restart: unless-stopped
+    profiles: ["firebase"]
+    command: ["gcloud", "beta", "emulators", "firestore", "start", "--host-port=0.0.0.0:8080"]
+    ports:
+      - "127.0.0.1:${FIRESTORE_EMULATOR_PORT:-8088}:8080"
+    environment:
+      TZ: ${TZ:-America/Sao_Paulo}
+
+volumes:
+  pgdata:
+  n8n_data:
+  backend_uploads:
+  sandbox_tls:
+  evolution_instances:

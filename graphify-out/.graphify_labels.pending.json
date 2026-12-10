@@ -1,0 +1,19 @@
+{
+  "0": "Usuario",
+  "1": "ProfileScreen.jsx",
+  "2": "WhatsappUsuarioController.java",
+  "3": "ContaInvestimento",
+  "6": "BuscarUsuarioPorWhatsappUseCaseTest.java",
+  "8": "BeanConfig.java",
+  "11": "Bots de Telegram e WhatsApp × N8N: diagnóstico e configuração",
+  "12": "SessaoTokenFilter.java",
+  "13": "com.enterprise.gustadev.fintech_app.domain.transacao.port.TransacaoRepositoryPort",
+  "14": "org.springframework.context.annotation.Bean",
+  "15": "BeanConfig",
+  "16": "com.enterprise.gustadev.fintech_app.domain.extrato.port.ExtratoRepositoryPort",
+  "17": "com.enterprise.gustadev.fintech_app.domain.categoria.port.CategoriaRepositoryPort",
+  "18": ".loginUseCase",
+  "19": ".buscarBancoUseCase",
+  "20": ".registrarResultadoExtratoUseCase",
+  "21": ".confirmarRevisaoTransacaoUseCase"
+}

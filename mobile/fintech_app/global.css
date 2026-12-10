@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-background: 249 249 251;
+  --color-foreground: 23 23 28;
+  --color-card: 255 255 255;
+  --color-elevated: 255 255 255;
+  --color-secondary: 242 242 245;
+  --color-muted: 236 236 239;
+  --color-muted-fg: 97 97 107;
+  --color-border: 227 227 232;
+  --color-input: 222 222 227;
+  --color-primary: 91 60 215;
+  --color-primary-pressed: 74 46 192;
+  --color-primary-fg: 91 60 215;
+  --color-accent: 244 218 113;
+  --color-success: 24 129 80;
+  --color-destructive: 206 39 34;
+  --color-warning: 245 151 10;
+  --color-warning-fg: 155 82 8;
+  --color-info: 0 104 214;
+  --color-surface-purple: 236 232 252;
+  --color-surface-green: 223 246 235;
+  --color-surface-pink: 252 233 232;
+  --color-surface-yellow: 251 243 208;
+}

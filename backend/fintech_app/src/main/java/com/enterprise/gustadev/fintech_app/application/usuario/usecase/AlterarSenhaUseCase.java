@@ -1,6 +1,7 @@
 package com.enterprise.gustadev.fintech_app.application.usuario.usecase;
 
 import com.enterprise.gustadev.fintech_app.domain.auth.exception.CredenciaisInvalidasException;
+import com.enterprise.gustadev.fintech_app.domain.auth.model.PoliticaSenha;
 import com.enterprise.gustadev.fintech_app.domain.auth.port.SenhaEncoder;
 import com.enterprise.gustadev.fintech_app.domain.usuario.exception.UsuarioInvalidoException;
 import com.enterprise.gustadev.fintech_app.domain.usuario.model.Usuario;
@@ -26,6 +27,7 @@ public class AlterarSenhaUseCase {
         if (novaSenha == null || novaSenha.isBlank()) {
             throw new UsuarioInvalidoException("Nova senha e obrigatoria");
         }
+        PoliticaSenha.validar(novaSenha);
 
         usuario.setSenha(senhaEncoder.encode(novaSenha));
         return repository.salvar(usuario);
