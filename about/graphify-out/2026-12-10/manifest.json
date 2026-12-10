@@ -1554,9 +1554,9 @@
     "semantic_hash": ""
   },
   "scripts/subir-docker.ps1": {
-    "mtime": 1796908453.729164,
-    "seen": 1796908602.1313953,
-    "ast_hash": "ebd1e98bb1f599da2fda61ef4ec0e0b3",
+    "mtime": 1796912258.5473137,
+    "seen": 1796912330.5251055,
+    "ast_hash": "bbb701ba3ea1b517405554b8d57b62b2",
     "semantic_hash": ""
   },
   "infra/searxng-settings.yml": {
@@ -4380,9 +4380,9 @@
     "semantic_hash": ""
   },
   "mobile/fintech_app/package.json": {
-    "mtime": 1796859452.3838837,
-    "seen": 1796908602.1143048,
-    "ast_hash": "2508ffaf1967d6f37a05e5946e1dbd73",
+    "mtime": 1796911289.239645,
+    "seen": 1796912330.4801161,
+    "ast_hash": "c5e2fc1b3707cc81bd6d83a443c77e7b",
     "semantic_hash": ""
   },
   "mobile/fintech_app/src/core/config/env.ts": {
@@ -5249,6 +5249,12 @@
     "ast_hash": "484be94be6d931deacd1a04b068cf812",
     "semantic_hash": ""
   },
+  "scripts/qr-expo-go.js": {
+    "mtime": 1796912236.563593,
+    "seen": 1796912330.5250955,
+    "ast_hash": "08d2d16106d223dce646ef233f2630b6",
+    "semantic_hash": ""
+  },
   "frontend/fintech_app/package-lock.json": {
     "mtime": 1796495774.8038785,
     "seen": 1796515838.141075,
@@ -5256,9 +5262,9 @@
     "semantic_hash": ""
   },
   "mobile/fintech_app/package-lock.json": {
-    "mtime": 1796859456.7636435,
-    "seen": 1796908602.1443715,
-    "ast_hash": "d1fe6a07f006322ef26ca7ff183eb585",
+    "mtime": 1796911299.9971275,
+    "seen": 1796912330.5457394,
+    "ast_hash": "c281f982e506c497ca7a30b416dc3844",
     "semantic_hash": ""
   },
   "organizacao/package-lock.json": {

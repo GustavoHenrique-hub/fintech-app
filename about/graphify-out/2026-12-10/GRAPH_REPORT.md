@@ -1,25 +1,25 @@
 # Graph Report - fintech-app  (2026-12-10)
 
 ## Corpus Check
-- 847 files · ~270,856 words
+- 848 files · ~271,585 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 37 file(s) not represented in the graph (top: (none) 10, .css 5, .csv 4)
 
 ## Summary
-- 6561 nodes · 19500 edges · 554 communities (162 shown, 392 thin omitted)
+- 6576 nodes · 19518 edges · 568 communities (183 shown, 385 thin omitted)
 - Extraction: 93% EXTRACTED · 7% INFERRED · 0% AMBIGUOUS · INFERRED: 1371 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `daf1b7d7`
+- Built from commit: `187383f9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- Banco
+- BancoRepositoryPort
 - lombok.NoArgsConstructor
-- MetaRepositoryPort
-- RevisarExtratoModal.tsx
+- RotinaMeiaNoite
+- GerenciarCaixinhasModal.tsx
 - ContaBancaria
 - mvnw
 - DemoStore
@@ -34,13 +34,13 @@
 - StatusJob
 - SessaoToken
 - Backend Documentacao & Related
-- .proximoId
+- com.enterprise.gustadev.fintech_app.domain.extrato.model.Extrato
 - Package (Todo List)
-- MovimentadorMeta
+- MovimentarMetaUseCase.java
 - org.junit.jupiter.api.Test
 - org.springframework.web.bind.annotation.PostMapping
 - Components
-- OrigemTransacao
+- ConfirmarRevisaoTransacaoUseCaseTest.java
 - AcaoAuditoria
 - MetaConfig.java
 - Categorias & Related
@@ -53,16 +53,16 @@
 - Todo Fintech Cloud
 - Investimento
 - ContaFinanceiraControllerTest
-- cn
+- EditarContatoModal.tsx
 - MetasFluxoTest
-- expo-router
-- .consultar
+- profile/ProfileScreen.tsx
+- FirestoreSupport
 - Package (Fintech App) #3
 - Origem Auditoria
-- CorsConfig.java
+- .executar
 - Usuario
 - Servlet Initializer
-- screens/TransactionsScreen.tsx
+- confidence-bar.tsx
 - Estratégia De Branches.pdf
 - interval
 - cn
@@ -79,21 +79,20 @@
 - Button
 - ConfirmarRevisaoTransacaoUseCaseTest.java
 - Backend Documentacao (Docs)
-- MetaJpaRepository
+- org.springframework.stereotype.Component
 - Transacao
 - ExtratoControllerUploadTest.java
 - Teste
 - .getConnection
 - environment
-- TransacaoControllerTest
-- XlsExtratoParser.java
-- org.springframework.data.jpa.repository.JpaRepository
+- XlsExtratoParser
+- com.enterprise.gustadev.fintech_app.domain.transacaocancelada.model.TransacaoCancelada
 - MotivoCancelamentoEntity
 - sandbox-certs
 - Extrato Request DTO
-- ListarBancosUseCase
-- .buscarPorId
-- CategoriaFirestoreAdapter
+- dependencies
+- VinculoTelegramUseCaseTest
+- hooks/use-toast.ts
 - RegistrarResultadoExtratoUseCaseTest.java
 - expo
 - useAuth
@@ -109,7 +108,7 @@
 - environment
 - firebase-emulator
 - HELP
-- SnapshotFinanceiroFirestoreAdapter
+- ConfirmarRevisaoTransacaoUseCase
 - GlobalExceptionHandler.java
 - Usuario
 - Usuario
@@ -122,11 +121,11 @@
 - fintech_app/eslint.config.js
 - Placeholder.svg
 - Robots.txt
-- Categoria
-- DataHoraISO
-- vite.config.ts
+- com.enterprise.gustadev.fintech_app.domain.consentimentolgpd.port.ConsentimentoLgpdRepositoryPort
+- RepositorySet.ts
+- qr-expo-go.js
 - SnapshotFinanceiroFirestoreAdapter
-- UsuarioFirestoreAdapter
+- CalculadoraCaixinhasTest.java
 - com.enterprise.gustadev.fintech_app.domain.consentimentolgpd.model.ConsentimentoLgpd
 - evolution
 - ContaCorrente
@@ -164,11 +163,11 @@
 - ContaFinanceiraControllerTest
 - CategoriaRepositoryPort
 - SessaoTokenRepositoryPort
-- CaixinhaOrcamentoFirestoreAdapter
+- AnaliseIaCard.tsx
 - 1. Por que o Instagram dispensa tutorial
 - TransacaoRepositoryPort
 - UsuarioRepositoryPort
-- ContaFinanceiraFirestoreAdapter
+- DispositivoUsuario
 - Stack local em Docker — backend + frontend + banco + n8n
 - TransacaoCancelada
 - .buscarPorId
@@ -176,43 +175,46 @@
 - ProcessamentoJobEntity
 - bigdecimal
 - ParserVersaoRepositoryAdapter
-- Transacao
+- Categoria
 - Extratos × N8N — onde cada coisa roda e como o encaminhamento acontece
-- MetaFirestoreAdapter
+- TransacaoCancelada
 - .executar
 - CategoriaThreshold
 - Meta
-- org.springframework.transaction.annotation.Transactional
+- MovimentoMeta
+- CategoriaThresholdFirestoreAdapter
+- ReenviarExtratoUseCaseTest
 - CsvExtratoParser
 - n8n sem o Cloud: self-hosted + stack Docker local
 - searxng-settings.yml
-- BancoTest
+- .buscarPorIdECode
 - tsconfig.json
 - mobile
-- CalculadoraCaixinhasTest
+- .exigirChaveInterna
 - TransacaoControllerTest.java
-- CodigoVinculoTelegramFirestoreAdapter
+- DataISO
 - Extrato
 - Bots de Telegram e WhatsApp × N8N: diagnóstico e configuração
 - ArmazenamentoArquivoLocalAdapter.java
 - application-hml.yaml Datasource Config
 - application-prd.yaml Datasource Config
 - BancoRepositoryAdapter
-- screens/OverviewScreen.tsx
+- screens/TransactionsScreen.tsx
 - MovimentacaoEconomiaRepositoryPort
-- CodeGenerator.java
+- AprendizadoClassificacaoEntity
+- VinculoTelegramUseCaseTest.java
 - 1. CPF deixou de ser obrigatório
-- UsuarioController.java
+- CancelarTransacaoUseCaseTest
 - Rodar o FinSight localmente: passo a passo
 - Overview.jsx Screen Component
 - src/index.css Design Tokens (HSL CSS vars)
-- MovimentoMeta
+- MovimentoMetaRepositoryAdapter
 - datasource
 - Teste.java
 - BCryptSenhaEncoderAdapter
 - java.time.YearMonth
 - conta.ts
-- RelogioFalso
+- TransacaoController.java
 - firebase
 - .validarConteudo
 - Estudo Técnico: Notificações Push Mobile com Firebase Cloud Messaging (FCM)
@@ -220,7 +222,7 @@
 - 2. O que foi alterado
 - org.slf4j.Logger
 - CaixinhaController
-- categoria.ts
+- GeminiAnaliseFinanceiraAdapter.java
 - mvnw
 - list
 - meta.ts
@@ -228,15 +230,15 @@
 - AuditoriaEvento
 - Firebase no FinSight — login com Google e notificações push
 - 2. E hospedar no Heroku?
-- .registrar
-- Regras de negócio — Metas, origem das transações e rotina da meia-noite
+- jakarta.servlet.http.HttpServletRequest
+- CanalNotificacao
 - extratos-teste/README.md
 - transacao.ts
 - global.d.ts
 - jpa
-- GeminiAnaliseFinanceiraAdapter.java
 - TipoInvestimento
 - DemoStore.ts
+- Regras de negócio — Metas, origem das transações e rotina da meia-noite
 - spring
 - datasource
 - datasource
@@ -245,22 +247,25 @@
 - error
 - AuditoriaEventoFirestoreAdapter
 - n8n
-- CategoriaTest
+- .calcular
 - MetaModal.tsx
 - TransacaoEntity
 - gemini
 - CanceladoPor
 - org
 - 3. Telegram
+- com.enterprise.gustadev.fintech_app.domain.usuario.model.Usuario
+- .processar
 - types/api.ts
 - CredenciaisInvalidasException
+- LancamentoExtraido
 - ConsentimentoLgpdRequestDTO.java
 - AtualizarStatusExtratoRequestDTO.java
 - CriarNotificacaoRequestDTO.java
 - EstornarTransacaoRequestDTO.java
-- date.ts
+- com.enterprise.gustadev.fintech_app.domain.economia.model.MovimentacaoEconomia
 - GeminiAnaliseFinanceiraAdapter
-- CodigoVinculoTelegramRepositoryAdapter
+- CodigoVinculoTelegramFirestoreAdapter
 - .resumir
 - Usuario
 - volumes
@@ -269,24 +274,32 @@
 - GeminiAnaliseFinanceiraAdapterSegurancaTest.java
 - com.enterprise.gustadev.fintech_app.domain.contafinanceira.port.ContaFinanceiraRepositoryPort
 - extrato.ts
+- .executar
 - caixinha.ts
 - compilerOptions
+- .buscarPorId
+- CaixinhaOrcamentoRepositoryAdapter
 - AposCommit.java
+- org.slf4j.Logger
 - transacaoRules.ts
-- Contrato de Integração: Notificações Push (FCM) e E-mail via Firebase
+- CategoriaControllerTest
+- metaRules.ts
 - searxng
-- SessaoTokenRepositoryPort
-- jakarta.servlet.http.HttpServletRequest
+- SenhaEncoder
+- AuthController.java
 - useTheme
 - scripts
+- saldoRules.ts
 - react
+- Resultado
 - overview/OverviewScreen.tsx
-- ProcessamentoJobEntity
+- sonner.tsx
+- tailwindcss
 - scripts
 - tutorial.ts
+- AnaliseFinanceiraIaResponseDTO.java
 - useFinanceData.ts
-- dependencies
-- @vitejs/plugin-react
+- .gerarCodigo
 - BancoRequestDTO.java
 - AnaliseIaIndisponivelException
 - nativewind-env.d.ts
@@ -318,95 +331,99 @@
 ## Import Cycles
 - None detected.
 
-## Communities (554 total, 392 thin omitted)
+## Communities (568 total, 385 thin omitted)
 
-### Community 0 - "Banco"
-Cohesion: 0.12
-Nodes (7): BuscarBancoUseCase, CriarBancoUseCase, BancoInvalidoException, Banco, BancoRepositoryPort, BuscarBancoUseCaseTest, CriarBancoUseCaseTest
+### Community 0 - "BancoRepositoryPort"
+Cohesion: 0.06
+Nodes (12): BancoResponseDTO, BuscarBancoUseCase, CriarBancoUseCase, ListarBancosUseCase, BancoInvalidoException, Banco, BancoRepositoryPort, BancoControllerTest (+4 more)
 
 ### Community 1 - "lombok.NoArgsConstructor"
-Cohesion: 0.23
-Nodes (10): BancoEntity, CategoriaEntity, AprendizadoClassificacaoEntity, ConsentimentoLgpdEntity, MetaEntity, MovimentoMetaEntity, MotivoCancelamentoEntity, ParserVersaoEntity (+2 more)
+Cohesion: 0.19
+Nodes (19): AuditoriaEventoEntity, BancoEntity, CaixinhaOrcamentoEntity, CategoriaEntity, CategoriaThresholdEntity, AprendizadoClassificacaoEntity, ConsentimentoLgpdEntity, ContaFinanceiraEntity (+11 more)
 
-### Community 2 - "MetaRepositoryPort"
-Cohesion: 0.11
-Nodes (10): ConsultarMetasUseCase, Resultado, DEPOSITADO, NADA_A_FAZER, SEM_SALDO, RotinaMetasUseCase, Relatorio, RotinaMeiaNoite (+2 more)
+### Community 2 - "RotinaMeiaNoite"
+Cohesion: 0.27
+Nodes (3): RotinaMeiaNoiteScheduler, Relatorio, RotinaMeiaNoite
 
-### Community 3 - "RevisarExtratoModal.tsx"
-Cohesion: 0.06
-Nodes (55): CaixinhasDoMesCard(), CaixinhasDoMesCardProps, ItemCaixinha(), oculto(), ContaRowProps, MetaModalProps, AcaoExtrato, CaixaSelecao() (+47 more)
+### Community 3 - "GerenciarCaixinhasModal.tsx"
+Cohesion: 0.10
+Nodes (31): CaixinhasDoMesCard(), CaixinhasDoMesCardProps, ItemCaixinha(), oculto(), ContaRowProps, CategoriaOpcao, FORM_VAZIO, GerenciarCaixinhasModalProps (+23 more)
 
 ### Community 6 - "mvnw"
-Cohesion: 0.07
-Nodes (17): GerarAnaliseIaRequestDTO, LoginRequestDTO, CriarCategoriaRequestDTO, ContaFinanceiraRequestDTO, EconomiaRequestDTO, ExtratoRequestDTO, RevogarMetaRequestDTO, Item (+9 more)
+Cohesion: 0.09
+Nodes (11): GerarAnaliseIaRequestDTO, CriarCategoriaRequestDTO, ContaFinanceiraRequestDTO, EconomiaRequestDTO, ExtratoRequestDTO, RevogarMetaRequestDTO, CancelarTransacaoRequestDTO, AlterarSenhaRequestDTO (+3 more)
 
 ### Community 8 - "DemoStore"
-Cohesion: 0.12
-Nodes (5): AppError, getCompetenciaAtual(), getHojeISO(), DemoStore, makeCode()
+Cohesion: 0.10
+Nodes (10): Arquitetura, Build nativo (Android APK/AAB e iOS IPA na nuvem via EAS), Como rodar localmente, Como rodar via Docker (integrado à stack do projeto), FinSight Mobile — React Native + Expo (Android & iOS), Validação de qualidade, AppError, getHojeISO() (+2 more)
 
 ### Community 9 - "AuthContext.tsx"
-Cohesion: 0.08
-Nodes (28): Frontend index.html React Mount Point, App(), CadastroPage, Carregando(), ComponentsShowcase, EsquecerSenhaPage, Index, LoginPage (+20 more)
+Cohesion: 0.07
+Nodes (30): Frontend index.html React Mount Point, App(), CadastroPage, Carregando(), ComponentsShowcase, EsquecerSenhaPage, Index, LoginPage (+22 more)
+
+### Community 10 - "org.springframework.context.annotation.Bean"
+Cohesion: 0.05
+Nodes (5): LoginUseCase, LogoutUseCase, ExcluirContaUsuarioUseCase, BeanConfig, SessaoTokenRepositoryPort
 
 ### Community 11 - "Motivo Cancelamento Repository Port & Related"
-Cohesion: 0.06
-Nodes (17): MotivoCancelamentoResponseDTO, MotivoCancelamentoController, TransacaoCanceladaResponseDTO, BuscarMotivoCancelamentoUseCase, ListarMotivosCancelamentoUseCase, ListarTransacoesCanceladasUseCase, MotivoCancelamentoInvalidoException, MotivoCancelamento (+9 more)
+Cohesion: 0.08
+Nodes (12): MotivoCancelamentoResponseDTO, MotivoCancelamentoController, BuscarMotivoCancelamentoUseCase, ListarMotivosCancelamentoUseCase, MotivoCancelamentoInvalidoException, MotivoCancelamento, MotivoCancelamentoRepositoryPort, OrigemPermitidaCancelamento (+4 more)
 
 ### Community 12 - "Notificacao"
-Cohesion: 0.09
-Nodes (6): NotificacaoResponseDTO, NotificacaoEntity, ListarNotificacoesUseCase, Notificacao, NotificacaoRepositoryPort, TransacaoCanceladaInvalidaException
+Cohesion: 0.19
+Nodes (4): NotificacaoResponseDTO, ListarNotificacoesUseCase, Notificacao, NotificacaoRepositoryPort
 
 ### Community 13 - "org.springframework.stereotype.Component"
-Cohesion: 0.13
-Nodes (4): TravaPessimista, TransacaoEntity, TransacaoJpaRepository, TransacaoRepositoryAdapter
+Cohesion: 0.08
+Nodes (6): TravaPessimista, TransacaoEntity, TransacaoJpaRepository, TransacaoRepositoryAdapter, Transacao, Transacoes
 
 ### Community 14 - "Snapshot Financeiro Repository Port & Related"
-Cohesion: 0.20
+Cohesion: 0.19
 Nodes (5): SnapshotFinanceiroResponseDTO, BuscarSnapshotFinanceiroUseCase, ListarSnapshotsFinanceirosUseCase, SnapshotFinanceiro, SnapshotFinanceiroRepositoryPort
 
 ### Community 15 - "Conta Financeira Repository Port & Related"
 Cohesion: 0.18
 Nodes (3): ParserVersaoNaoEncontradaException, ParserVersao, ParserVersaoRepositoryPort
 
-### Community 16 - "FirebaseFcmPushAdapter.java"
-Cohesion: 0.08
-Nodes (6): DispositivoUsuarioInMemoryAdapter, FirebaseFcmPushAdapter, GerenciarDispositivoUsuarioUseCase, DispositivoUsuario, DispositivoUsuarioRepositoryPort, GerenciarDispositivoUsuarioUseCaseTest
-
 ### Community 17 - "StatusJob"
 Cohesion: 0.08
 Nodes (23): ProcessamentoJob, ProcessamentoJobRepositoryPort, StatusJob, aguardando_ia, cancelado, concluido, dead_letter, enfileirado (+15 more)
 
 ### Community 18 - "SessaoToken"
-Cohesion: 0.09
-Nodes (3): TransacaoController, SessaoToken, RecursoNaoEncontradoException
+Cohesion: 0.08
+Nodes (3): ExtratoController, SessaoToken, RecursoNaoEncontradoException
 
 ### Community 19 - "Backend Documentacao & Related"
 Cohesion: 0.33
 Nodes (3): Extrato Domain Entity, extratos Table (hash_arquivo anti-duplicata), regras_classificacao Table (IA learning rules)
 
-### Community 21 - "Package (Todo List)"
-Cohesion: 0.13
-Nodes (21): devDependencies, eslint@^10.3.0, @eslint/js@^10.0.1, eslint-plugin-react-hooks@^7.1.1, eslint-plugin-react-refresh@^0.5.2, globals@^17.6.0, @types/react@^19.2.14, @types/react-dom@^19.2.3 (+13 more)
+### Community 20 - "com.enterprise.gustadev.fintech_app.domain.extrato.model.Extrato"
+Cohesion: 0.17
+Nodes (3): ExtratoFirestoreAdapter, ExtratoJpaRepository, ExtratoRepositoryAdapter
 
-### Community 22 - "MovimentadorMeta"
-Cohesion: 0.18
-Nodes (8): CategoriaDeMetas, MovimentadorMeta, SaldoInsuficienteParaMetaException, TipoMovimentoMeta, APORTE, DEPOSITO_MENSAL, RESGATE, REVOGACAO
+### Community 21 - "Package (Todo List)"
+Cohesion: 0.10
+Nodes (28): dependencies, react@^19.2.6, react-dom@^19.2.6, devDependencies, eslint@^10.3.0, @eslint/js@^10.0.1, eslint-plugin-react-hooks@^7.1.1, eslint-plugin-react-refresh@^0.5.2 (+20 more)
+
+### Community 22 - "MovimentarMetaUseCase.java"
+Cohesion: 0.09
+Nodes (20): RegrasMeta, MetaConflitoException, EstadoCompetenciaMeta, ATRASADO, DEPOSITADO, DEPOSITADO_AUTO, PAUSADO, PENDENTE (+12 more)
 
 ### Community 23 - "org.junit.jupiter.api.Test"
-Cohesion: 0.05
-Nodes (6): AutenticacaoCallbackN8nTest, UsuarioControllerTest, PoliticaSenhaTest, ContaFinanceiraTest, TransacaoTest, FintechAppApplicationTests
+Cohesion: 0.06
+Nodes (6): AutenticacaoCallbackN8nTest, UsuarioControllerTest, CalculadoraCaixinhasTest, ContaFinanceiraTest, TransacaoTest, FintechAppApplicationTests
 
 ### Community 24 - "org.springframework.web.bind.annotation.PostMapping"
-Cohesion: 0.17
-Nodes (8): DetalheMetaResponseDTO, EncerrarMetaRequestDTO, MetaRequestDTO, Competencia, MetaResponseDTO, MovimentoMetaResponseDTO, ValorMetaRequestDTO, MetaController
+Cohesion: 0.16
+Nodes (7): DetalheMetaResponseDTO, EncerrarMetaRequestDTO, MetaRequestDTO, MetaResponseDTO, MovimentoMetaResponseDTO, ValorMetaRequestDTO, MetaController
 
 ### Community 25 - "Components"
 Cohesion: 0.12
 Nodes (16): aliases, components, hooks, lib, ui, utils, rsc, $schema (+8 more)
 
-### Community 26 - "OrigemTransacao"
-Cohesion: 0.16
-Nodes (8): StatusRevisaoTransacao, ARQUIVADA, CLASSIFICADA, CONFIRMADA, EXTRAIDA, IGNORADA, PENDENTE_REVISAO, CriarTransacaoUseCaseTest
+### Community 26 - "ConfirmarRevisaoTransacaoUseCaseTest.java"
+Cohesion: 0.07
+Nodes (15): Calibracao, CalibradorConfiancaIa, RegistrarResultadoExtratoUseCase, AprendizadoClassificacao, AprendizadoClassificacaoRepositoryPort, StatusRevisaoTransacao, ARQUIVADA, CLASSIFICADA (+7 more)
 
 ### Community 28 - "AcaoAuditoria"
 Cohesion: 0.12
@@ -417,16 +434,16 @@ Cohesion: 0.18
 Nodes (11): categorias, categoriasGasto, categoriasPorId, categoriasReceita, contaPadrao, contas, extratos, snapshotAtual (+3 more)
 
 ### Community 31 - "fintech_app/package.json"
-Cohesion: 0.04
-Nodes (64): dependencies, apexcharts@^4.7.0, axios@^1.18.0, class-variance-authority@^0.7.1, date-fns@^4.3.0, imask@^7.6.1, lucide-react@^0.462.0, next-themes@^0.3.0 (+56 more)
+Cohesion: 0.07
+Nodes (36): devDependencies, autoprefixer@^10.4.21, eslint@^9.32.0, @eslint/js@^9.32.0, eslint-plugin-react-hooks@^5.2.0, eslint-plugin-react-refresh@^0.4.20, globals@^15.15.0, jsdom@^20.0.3 (+28 more)
 
 ### Community 32 - "ContaFinanceira"
-Cohesion: 0.08
-Nodes (7): ContaFinanceira, TipoConta, CARTAO, CORRENTE, DINHEIRO, INVESTIMENTO, POUPANCA
+Cohesion: 0.06
+Nodes (8): Banco, ContaFinanceira, TipoConta, CARTAO, CORRENTE, DINHEIRO, INVESTIMENTO, POUPANCA
 
 ### Community 33 - "Conta Financeira Controller Test"
-Cohesion: 0.12
-Nodes (10): ListarConsentimentosLgpdUseCase, ConsentimentoLgpdInvalidoException, ConsentimentoLgpd, ConsentimentoLgpdRepositoryPort, TipoConsentimentoLgpd, armazenamento_extrato, bot_telegram, bot_whatsapp (+2 more)
+Cohesion: 0.14
+Nodes (9): ListarConsentimentosLgpdUseCase, ConsentimentoLgpd, ConsentimentoLgpdRepositoryPort, TipoConsentimentoLgpd, armazenamento_extrato, bot_telegram, bot_whatsapp, tratamento_dados_financeiros (+1 more)
 
 ### Community 34 - "Auditoria Evento Repository Port"
 Cohesion: 0.07
@@ -436,13 +453,21 @@ Nodes (29): API REST — Endpoints, Arquitetura Hexagonal (Ports & Adapters), Be
 Cohesion: 0.38
 Nodes (9): fetchFromBin(), loadConfig(), loadLocal(), saveConfig(), saveLocal(), saveToBin(), SECTIONS, SetupScreen() (+1 more)
 
-### Community 40 - "cn"
-Cohesion: 0.07
-Nodes (51): react-day-picker@^10.0.1, react-imask@^7.6.1, CategoriaOpcao, FORM_VAZIO, GerenciarCaixinhasModal(), GerenciarCaixinhasModalProps, Vigencia, AddTransactionScreen() (+43 more)
+### Community 40 - "EditarContatoModal.tsx"
+Cohesion: 0.15
+Nodes (21): CampoContato, CAMPOS, ConfigCampo, EditarContatoModal(), touched(), valorInicial(), InputCPF, InputCPFProps (+13 more)
 
-### Community 42 - "expo-router"
-Cohesion: 0.24
-Nodes (6): IndexRoute(), TabsLayout(), expo-router@~58.0.35, CustomTabBar(), QuickActionSheet(), expo-router
+### Community 41 - "MetasFluxoTest"
+Cohesion: 0.17
+Nodes (5): Resultado, DEPOSITADO, NADA_A_FAZER, SEM_SALDO, MetasFluxoTest
+
+### Community 42 - "profile/ProfileScreen.tsx"
+Cohesion: 0.06
+Nodes (43): LoginRoute(), IndexRoute(), TabsLayout(), ProfileRoute(), normalizeBaseUrl(), resolveApiBaseUrl(), AppErrorCode, AuthEventListener (+35 more)
+
+### Community 43 - "FirestoreSupport"
+Cohesion: 0.05
+Nodes (12): AprendizadoClassificacaoFirestoreAdapter, CaixinhaOrcamentoFirestoreAdapter, CategoriaFirestoreAdapter, ContaFinanceiraFirestoreAdapter, FirestoreSupport, MetaFirestoreAdapter, MovimentacaoEconomiaFirestoreAdapter, MovimentoMetaFirestoreAdapter (+4 more)
 
 ### Community 45 - "Package (Fintech App) #3"
 Cohesion: 0.25
@@ -452,9 +477,13 @@ Nodes (8): scripts, build, build:dev, dev, lint, preview, test, test:watch
 Cohesion: 0.10
 Nodes (19): 1. Pré-requisitos, 2. Criando o banco de dados, 3.1 Ambiente local do zero (desenvolvimento), 3.2 Restaurar backup completo legível, 3.3 Restaurar backup binário comprimido (produção), 3.4 Aplicar apenas o schema (CI/CD / migrations), 3. Cenários de uso, 4. Gerando novos dumps (+11 more)
 
-### Community 50 - "screens/TransactionsScreen.tsx"
-Cohesion: 0.06
-Nodes (69): EstornarTransacaoModalProps, EstornoTransacaoScreen(), EstornoTransacaoScreenProps, normalize(), alternar(), CamposFiltro(), CamposFiltroProps, Chip() (+61 more)
+### Community 47 - ".executar"
+Cohesion: 0.08
+Nodes (17): CatalogoCategoriasImportacao, StatusExtrato, aguardando_ia, cancelado, classificando, concluido, erro_classificacao, erro_extracao (+9 more)
+
+### Community 50 - "confidence-bar.tsx"
+Cohesion: 0.29
+Nodes (6): ConfidenceBarProps, getTone(), Tom, TONE_BAR_CLASSES, TONE_LABELS, TONE_TEXT_CLASSES
 
 ### Community 51 - "Estratégia De Branches.pdf"
 Cohesion: 0.50
@@ -465,8 +494,8 @@ Cohesion: 0.11
 Nodes (33): condition, healthcheck, backend, healthcheck, container_name, depends_on, healthcheck, image (+25 more)
 
 ### Community 53 - "cn"
-Cohesion: 0.06
-Nodes (64): AuthLayout(), AuthLayoutProps, BENEFICIOS, MarcaClara(), AvisoErro(), Campo(), CampoProps, CampoSenha() (+56 more)
+Cohesion: 0.08
+Nodes (50): AuthLayout(), AuthLayoutProps, BENEFICIOS, MarcaClara(), AvisoErro(), Campo(), CampoProps, CampoSenha() (+42 more)
 
 ### Community 54 - "environment"
 Cohesion: 0.05
@@ -474,7 +503,7 @@ Nodes (44): environment, APP_FIRESTORE_EMULATOR_HOST, APP_ROTINA_ENDPOINT_DEV_EN
 
 ### Community 55 - "mobile/fintech_app/package.json"
 Cohesion: 0.03
-Nodes (83): clsx@^2.1.1, tailwind-merge@^2.6.0, tailwindcss@^3.4.17, typescript@~5.9, config, { getDefaultConfig }, { withNativeWind }, dependencies (+75 more)
+Nodes (82): config, { getDefaultConfig }, { withNativeWind }, dependencies, axios@^1.22.0, class-variance-authority@^0.7.1, date-fns@^4.4.0, expo@~58.1.2 (+74 more)
 
 ### Community 56 - "Cancelado Por"
 Cohesion: 0.12
@@ -489,20 +518,24 @@ Cohesion: 0.09
 Nodes (22): compilerOptions, allowImportingTsExtensions, baseUrl, jsx, lib, module, moduleDetection, moduleResolution (+14 more)
 
 ### Community 62 - "BuscarUsuarioPorWhatsappUseCase"
-Cohesion: 0.15
-Nodes (5): UsuarioJpaRepository, UsuarioRepositoryAdapter, BuscarUsuarioPorWhatsappUseCase, Resultado, BuscarUsuarioPorWhatsappUseCaseTest
+Cohesion: 0.29
+Nodes (3): BuscarUsuarioPorWhatsappUseCase, Resultado, BuscarUsuarioPorWhatsappUseCaseTest
 
 ### Community 66 - "Button"
-Cohesion: 0.08
-Nodes (67): 🟡 Médias (1 a 2 dias), AlterarSenhaModal(), AlterarSenhaModalProps, inputClass(), ContaRow(), ContasVinculadasModal(), CampoContato, CAMPOS (+59 more)
+Cohesion: 0.06
+Nodes (105): 🟡 Médias (1 a 2 dias), 7.1 Onde está, AlterarSenhaModal(), AlterarSenhaModalProps, inputClass(), ContaRow(), ContasVinculadasModal(), EditarContatoModalProps (+97 more)
 
-### Community 71 - "ExtratoControllerUploadTest.java"
-Cohesion: 0.14
-Nodes (4): AutenticacaoCallbackN8n, ExtratoController, UsuarioWhatsappResponseDTO, ExtratoControllerUploadTest
+### Community 69 - "org.springframework.stereotype.Component"
+Cohesion: 0.11
+Nodes (4): ContaFinanceiraJpaRepository, ContaFinanceiraRepositoryAdapter, MetaJpaRepository, MetaRepositoryAdapter
+
+### Community 70 - "Transacao"
+Cohesion: 0.07
+Nodes (7): CategoriaDAO, Categoria, TipoCategoria, AMBOS, GASTO, RECEITA, Transacao
 
 ### Community 72 - "Teste"
-Cohesion: 0.23
-Nodes (5): Como executar, Entidades com insert() + getAll(), Estrutura, FintechApp - DAO com Oracle (RM570791), Teste
+Cohesion: 0.19
+Nodes (6): Como executar, Entidades com insert() + getAll(), Estrutura, FintechApp - DAO com Oracle (RM570791), BancoDAO, Teste
 
 ### Community 73 - ".getConnection"
 Cohesion: 0.21
@@ -512,13 +545,9 @@ Nodes (4): ConnectionManager, ContaFinanceiraDAO, TransacaoDAO, UsuarioDAO
 Cohesion: 0.11
 Nodes (19): sandbox-certs, SANDBOX_API_GRPC_TLS_CERT_FILE, SANDBOX_API_GRPC_TLS_CLIENT_CA_FILE, SANDBOX_API_GRPC_TLS_KEY_FILE, SANDBOX_API_KEYS, SANDBOX_API_RUNNER_API_KEY, SANDBOX_API_RUNNER_CONTROL_GRPC_TLS_CA_FILE, SANDBOX_API_RUNNER_CONTROL_GRPC_TLS_CERT_FILE (+11 more)
 
-### Community 76 - "XlsExtratoParser.java"
-Cohesion: 0.10
-Nodes (5): ExtratoParsingUtils, LancamentoExtraido, PdfExtratoParser, XlsExtratoParser, XlsExtratoParserTest
-
-### Community 77 - "org.springframework.data.jpa.repository.JpaRepository"
-Cohesion: 0.08
-Nodes (10): AprendizadoClassificacaoJpaRepository, ContaFinanceiraEntity, ContaFinanceiraJpaRepository, MovimentacaoEconomiaEntity, MovimentacaoEconomiaJpaRepository, ExtratoEntity, ExtratoJpaRepository, TransacaoCanceladaEntity (+2 more)
+### Community 78 - "MotivoCancelamentoEntity"
+Cohesion: 0.19
+Nodes (3): MotivoCancelamentoFirestoreAdapter, MotivoCancelamentoJpaRepository, MotivoCancelamentoRepositoryAdapter
 
 ### Community 79 - "sandbox-certs"
 Cohesion: 0.25
@@ -528,28 +557,36 @@ Nodes (8): NUM_RUNNERS, command, entrypoint, environment, image, user, volumes, 
 Cohesion: 0.15
 Nodes (12): 10. Usuario, 11. Regras transversais / agregadas, 1. ContaFinanceira, 2. Categoria e CategoriaThreshold, 3. Transacao, 4. TransacaoCancelada, 5. Extrato, 6. SnapshotFinanceiro (+4 more)
 
-### Community 84 - "RegistrarResultadoExtratoUseCaseTest.java"
+### Community 81 - "dependencies"
 Cohesion: 0.07
-Nodes (11): CallbackExtratoRequestDTO, LancamentoDTO, Calibracao, AprendizadoClassificacao, AprendizadoClassificacaoRepositoryPort, LancamentoProcessado, ResultadoProcessamentoExtrato, TipoTransacao (+3 more)
+Nodes (29): dependencies, apexcharts@^4.7.0, axios@^1.18.0, class-variance-authority@^0.7.1, clsx@^2.1.1, date-fns@^4.3.0, imask@^7.6.1, lucide-react@^0.462.0 (+21 more)
+
+### Community 83 - "hooks/use-toast.ts"
+Cohesion: 0.12
+Nodes (24): Toast, ToastAction, ToastClose, ToastDescription, ToastProps, ToastTitle, toastVariants, ToastViewport (+16 more)
+
+### Community 84 - "RegistrarResultadoExtratoUseCaseTest.java"
+Cohesion: 0.15
+Nodes (5): CallbackExtratoRequestDTO, LancamentoDTO, LancamentoProcessado, ResultadoProcessamentoExtrato, RegistrarResultadoExtratoUseCaseTest
 
 ### Community 85 - "expo"
 Cohesion: 0.06
 Nodes (33): backgroundColor, backgroundImage, foregroundImage, monochromeImage, adaptiveIcon, edgeToEdgeEnabled, package, permissions (+25 more)
 
 ### Community 86 - "useAuth"
-Cohesion: 0.12
-Nodes (31): 2. Como o FinSight está hoje, BottomNav(), BottomNavProps, Marca(), MarcaProps, SimboloFinSight(), abaAtiva(), ItemNav (+23 more)
+Cohesion: 0.07
+Nodes (49): 2. Como o FinSight está hoje, BottomNav(), BottomNavProps, Marca(), MarcaProps, abaAtiva(), ItemNav, ITENS_BOTTOMNAV (+41 more)
 
 ### Community 87 - "environment"
 Cohesion: 0.12
 Nodes (16): SANDBOX_RUNNER_API_GRPC_ADDR, SANDBOX_RUNNER_API_KEYS, SANDBOX_RUNNER_CONTROL_GRPC_ADVERTISE_ADDR, SANDBOX_RUNNER_CONTROL_GRPC_LISTEN_ADDR, SANDBOX_RUNNER_CONTROL_GRPC_TLS_CERT_FILE, SANDBOX_RUNNER_CONTROL_GRPC_TLS_CLIENT_CA_FILE, SANDBOX_RUNNER_CONTROL_GRPC_TLS_KEY_FILE, SANDBOX_RUNNER_DOCKER_SANDBOX_IMAGE (+8 more)
 
 ### Community 88 - "httpClient.ts"
-Cohesion: 0.05
-Nodes (31): resolveApiBaseUrl(), PREF_STORAGE_KEYS, SECURE_STORAGE_KEYS, AppErrorCode, AuthEventListener, AuthEventName, authEvents, listeners (+23 more)
+Cohesion: 0.07
+Nodes (27): RootLayout(), RootNavigator(), PREF_STORAGE_KEYS, SECURE_STORAGE_KEYS, preferencesStorage, SECURE_OPTIONS, secureTokenStorage, webMemoryFallback (+19 more)
 
 ### Community 89 - "com.enterprise.gustadev.fintech_app.domain.notificacao.model.Notificacao"
-Cohesion: 0.19
+Cohesion: 0.17
 Nodes (3): NotificacaoFirestoreAdapter, NotificacaoJpaRepository, NotificacaoRepositoryAdapter
 
 ### Community 91 - "compilerOptions"
@@ -557,12 +594,12 @@ Cohesion: 0.14
 Nodes (13): compilerOptions, allowImportingTsExtensions, lib, module, moduleDetection, moduleResolution, noEmit, skipLibCheck (+5 more)
 
 ### Community 94 - "GerarAnaliseFinanceiraIaUseCase.java"
-Cohesion: 0.05
-Nodes (19): AlertaDTO, AnaliseFinanceiraIaResponseDTO, RecomendacaoDTO, RevisarLoteResponseDTO, AcumuladorCategoria, CacheEntry, ConfirmarRevisaoTransacaoUseCase, FalhaRevisao (+11 more)
+Cohesion: 0.08
+Nodes (11): AcumuladorCategoria, CacheEntry, GerarAnaliseFinanceiraIaUseCase, AlertaIA, AnaliseFinanceiraIA, RecomendacaoIA, CategoriaResumo, ContextoFinanceiroUsuario (+3 more)
 
 ### Community 95 - "CaixinhaOrcamento"
-Cohesion: 0.07
-Nodes (10): CaixinhaOrcamentoRepositoryAdapter, AtualizarCaixinhaUseCase, BuscarResumoCaixinhasUseCase, DesativarCaixinhaUseCase, ListarCaixinhasUseCase, RegrasCaixinha, CaixinhaInvalidaException, CaixinhaOrcamento (+2 more)
+Cohesion: 0.11
+Nodes (4): BuscarCaixinhaDoUsuario, ListarCaixinhasUseCase, CaixinhaOrcamento, Caixinhas
 
 ### Community 97 - "environment"
 Cohesion: 0.17
@@ -576,25 +613,37 @@ Nodes (14): POSTGRES_DB, POSTGRES_PASSWORD, POSTGRES_USER, TZ, command, containe
 Cohesion: 0.40
 Nodes (4): Getting Started, Guides, Maven Parent overrides, Reference Documentation
 
+### Community 102 - "ConfirmarRevisaoTransacaoUseCase"
+Cohesion: 0.16
+Nodes (7): RevisarLoteResponseDTO, TransacaoResponseDTO, ConfirmarRevisaoTransacaoUseCase, FalhaRevisao, ItemRevisao, ResultadoRevisaoLote, DesfazerRevisaoTransacaoUseCaseTest
+
 ### Community 106 - "Usuario"
 Cohesion: 0.28
 Nodes (5): pathFromPoints(), points, renderIcons(), setupBalanceChart(), setupToggleSaldo()
 
-### Community 124 - "Categoria"
-Cohesion: 0.14
-Nodes (6): CategoriaDAO, Categoria, TipoCategoria, AMBOS, GASTO, RECEITA
+### Community 124 - "com.enterprise.gustadev.fintech_app.domain.consentimentolgpd.port.ConsentimentoLgpdRepositoryPort"
+Cohesion: 0.13
+Nodes (6): RegistrarConsentimentoLgpdUseCase, BuscarUsuarioPorTelegramUseCase, Resultado, ConsentimentoBotTelegram, ConsentimentoLgpdInvalidoException, UsuarioNaoVinculadoException
 
-### Community 125 - "DataHoraISO"
-Cohesion: 0.09
-Nodes (22): AlertaIA, AnaliseFinanceiraIA, GerarAnaliseIaInput, RecomendacaoIA, SeveridadeAlertaIA, CompositeKey, DataHoraISO, CanalNotificacao (+14 more)
+### Community 125 - "RepositorySet.ts"
+Cohesion: 0.12
+Nodes (15): AlertaIA, AnaliseFinanceiraIA, GerarAnaliseIaInput, RecomendacaoIA, SeveridadeAlertaIA, Categoria, CriarCategoriaInput, NaturezaCategoria (+7 more)
 
-### Community 126 - "vite.config.ts"
-Cohesion: 0.33
-Nodes (3): @vitejs/plugin-react-swc@^3.11.0, pkg, @vitejs/plugin-react-swc
+### Community 126 - "qr-expo-go.js"
+Cohesion: 0.12
+Nodes (12): @vitejs/plugin-react-swc@^3.11.0, pkg, @vitejs/plugin-react-swc, base, candidatos, fs, n, NivelCorrecao (+4 more)
 
 ### Community 127 - "SnapshotFinanceiroFirestoreAdapter"
-Cohesion: 0.15
-Nodes (5): CaixinhaOrcamentoEntity, CaixinhaOrcamentoJpaRepository, SnapshotFinanceiroEntity, SnapshotFinanceiroJpaRepository, SnapshotFinanceiroRepositoryAdapter
+Cohesion: 0.19
+Nodes (3): SnapshotFinanceiroFirestoreAdapter, SnapshotFinanceiroJpaRepository, SnapshotFinanceiroRepositoryAdapter
+
+### Community 128 - "CalculadoraCaixinhasTest.java"
+Cohesion: 0.14
+Nodes (11): ContaDTO, ItemDTO, ResumoCaixinhasResponseDTO, ResumoCaixinha, ResumoCaixinhas, ResumoContaCaixinhas, StatusCaixinha, DENTRO_DO_LIMITE (+3 more)
+
+### Community 129 - "com.enterprise.gustadev.fintech_app.domain.consentimentolgpd.model.ConsentimentoLgpd"
+Cohesion: 0.20
+Nodes (3): ConsentimentoLgpdFirestoreAdapter, ConsentimentoLgpdJpaRepository, ConsentimentoLgpdRepositoryAdapter
 
 ### Community 130 - "evolution"
 Cohesion: 0.11
@@ -605,12 +654,12 @@ Cohesion: 0.17
 Nodes (12): sandbox-api, searxng, depends_on, condition, container_name, depends_on, image, privileged (+4 more)
 
 ### Community 145 - "ContaFinanceira"
-Cohesion: 0.06
-Nodes (20): ContaFinanceiraResponseDTO, CalibradorConfiancaIa, BuscarContaFinanceiraUseCase, CriarContaFinanceiraUseCase, ListarContasFinanceirasUseCase, RemoverContaFinanceiraUseCase, RegistrarResultadoExtratoUseCase, DesfazerRevisaoTransacaoUseCase (+12 more)
+Cohesion: 0.05
+Nodes (20): ConsentimentoLgpdResponseDTO, ContaFinanceiraResponseDTO, ExtratoResponseDTO, BuscarContaFinanceiraUseCase, CriarContaFinanceiraUseCase, ListarContasFinanceirasUseCase, RemoverContaFinanceiraUseCase, ContaFinanceira (+12 more)
 
 ### Community 146 - "ControleAcesso"
-Cohesion: 0.11
-Nodes (10): BancoController, ConsentimentoLgpdController, EconomiaController, DispositivoUsuarioController, NotificacaoController, RotinaDevController, ControleAcesso, SnapshotFinanceiroController (+2 more)
+Cohesion: 0.08
+Nodes (13): AnaliseFinanceiraIaController, BancoController, CategoriaController, ConsentimentoLgpdController, EconomiaController, NotificacaoController, RotinaDevController, ControleAcesso (+5 more)
 
 ### Community 148 - "ListarTransacoesUseCaseTest.java"
 Cohesion: 0.50
@@ -633,24 +682,32 @@ Cohesion: 0.29
 Nodes (6): TipoTransacao, DEPOSITO, RENDIMENTO, SAQUE, TRANSFERENCIA_ENVIADA, TRANSFERENCIA_RECEBIDA
 
 ### Community 179 - "CategoriaRepositoryPort"
-Cohesion: 0.09
-Nodes (11): BuscarCategoriaUseCase, CriarCategoriaUseCase, ListarCategoriasUseCase, CatalogoCategoriasImportacao, CategoriaInvalidaException, CategoriaRepositoryPort, TipoCategoria, AMBOS (+3 more)
+Cohesion: 0.08
+Nodes (9): BuscarCategoriaUseCase, CriarCategoriaUseCase, CategoriaInvalidaException, TipoCategoria, AMBOS, GASTO, RECEITA, CriarCategoriaUseCaseTest (+1 more)
 
 ### Community 180 - "SessaoTokenRepositoryPort"
 Cohesion: 0.15
 Nodes (12): 10. Armadilhas específicas deste projeto, 11. Variante: hot-reload no frontend, 1. O que o monorepo tem hoje, 2. Arquivos a criar, 3. Backend — `backend/fintech_app/Dockerfile`, 4. Frontend — `frontend/fintech_app/Dockerfile`, 5. `frontend/fintech_app/nginx.conf` — o substituto do proxy do Vite, 6. `docker-compose.yml` (raiz do monorepo) (+4 more)
+
+### Community 181 - "AnaliseIaCard.tsx"
+Cohesion: 0.16
+Nodes (18): AnaliseIaCard(), AnaliseIaCardProps, BADGE_SAUDE, formatarHora(), mensagemErro(), SEVERIDADE_CLASSE, ParamsAnaliseIa, useAnaliseIa() (+10 more)
 
 ### Community 182 - "1. Por que o Instagram dispensa tutorial"
 Cohesion: 0.12
 Nodes (15): 0. De onde vieram as informações, 1.1 Ele não ensina nada novo, usa o que a pessoa já sabe, 1.2 Uma ação principal, sempre no mesmo lugar, 1.3 Navegação rasa e fixa, 1.4 Cadastro: uma pergunta por tela, 1.5 Ensina no lugar, na hora, uma vez, 1.6 Resposta imediata a cada toque, 1.7 Consistência obsessiva (+7 more)
 
 ### Community 183 - "TransacaoRepositoryPort"
-Cohesion: 0.07
-Nodes (10): ResumoPeriodoResponseDTO, BuscarResumoPeriodoUseCase, BuscarTransacaoUseCase, EstornarTransacaoUseCase, ListarTransacoesUseCase, TransacaoNaoEncontradaException, ResumoPeriodo, TransacaoRepositoryPort (+2 more)
+Cohesion: 0.08
+Nodes (11): ResumoPeriodoResponseDTO, BuscarResumoPeriodoUseCase, BuscarTransacaoUseCase, DesfazerRevisaoTransacaoUseCase, EstornarTransacaoUseCase, ListarTransacoesUseCase, TransacaoNaoEncontradaException, ResumoPeriodo (+3 more)
 
 ### Community 184 - "UsuarioRepositoryPort"
-Cohesion: 0.09
-Nodes (14): RegistrarConsentimentoLgpdUseCase, AtualizarUsuarioUseCase, BuscarUsuarioPorTelegramUseCase, Resultado, BuscarUsuarioUseCase, ConsentimentoBotTelegram, DesvincularTelegramUseCase, GerarCodigoVinculoTelegramUseCase (+6 more)
+Cohesion: 0.12
+Nodes (7): CriarNotificacaoUseCase, AtualizarUsuarioUseCase, BuscarUsuarioUseCase, DesvincularTelegramUseCase, ListarUsuariosUseCase, UsuarioInvalidoException, UsuarioRepositoryPort
+
+### Community 186 - "DispositivoUsuario"
+Cohesion: 0.18
+Nodes (3): DispositivoUsuarioInMemoryAdapter, DispositivoUsuarioFirestoreAdapter, DispositivoUsuario
 
 ### Community 188 - "Stack local em Docker — backend + frontend + banco + n8n"
 Cohesion: 0.17
@@ -661,36 +718,48 @@ Cohesion: 0.50
 Nodes (3): TipoCategoria, GASTO, RECEITA
 
 ### Community 190 - ".buscarPorId"
-Cohesion: 0.10
-Nodes (4): ExtratoRepositoryAdapter, ImportarExtratoUseCase, RemoverExtratoUseCase, ImportarExtratoUseCaseTest
+Cohesion: 0.14
+Nodes (5): CriarExtratoUseCase, ImportarExtratoUseCase, CriarExtratoUseCaseTest, ImportarExtratoUseCaseTest, Contas
+
+### Community 193 - "ProcessamentoJobEntity"
+Cohesion: 0.18
+Nodes (3): ProcessamentoJobFirestoreAdapter, ProcessamentoJobJpaRepository, ProcessamentoJobRepositoryAdapter
 
 ### Community 194 - "bigdecimal"
-Cohesion: 0.03
-Nodes (46): ContaDTO, ItemDTO, ResumoCaixinhasResponseDTO, TransacaoResponseDTO, BuscarCaixinhaDoUsuario, Resultado, JA_LANCADO, LANCADO (+38 more)
+Cohesion: 0.06
+Nodes (14): ResumoMeta, OrigemTransacao, api, importado, manual, pdf, sistema, VinculoTransacao (+6 more)
 
 ### Community 195 - "ParserVersaoRepositoryAdapter"
-Cohesion: 0.15
+Cohesion: 0.17
 Nodes (3): ParserVersaoFirestoreAdapter, ParserVersaoJpaRepository, ParserVersaoRepositoryAdapter
 
-### Community 196 - "Transacao"
-Cohesion: 0.05
-Nodes (11): ContaFinanceiraRepositoryAdapter, CalculadoraCaixinhas, Categoria, Transacao, DebitoAutomaticoCaixinhaTest, Caixinhas, Categorias, Contas (+3 more)
+### Community 196 - "Categoria"
+Cohesion: 0.08
+Nodes (7): CategoriaResponseDTO, Categoria, NaturezaCategoria, FIXO, VARIAVEL, Categorias, Fakes
 
 ### Community 197 - "Extratos × N8N — onde cada coisa roda e como o encaminhamento acontece"
 Cohesion: 0.25
 Nodes (8): Autenticação das rotas de callback, Backend (`application.yaml`, bloco `n8n`), Configuração, Endereços (setup local), Extratos × N8N — onde cada coisa roda e como o encaminhamento acontece, N8N (variáveis de ambiente da instância), O caminho completo, Testando sem o N8N
 
-### Community 200 - "CategoriaThreshold"
-Cohesion: 0.21
-Nodes (4): CategoriaThresholdEntity, CategoriaThresholdJpaRepository, CategoriaThreshold, CategoriaThresholdRepositoryPort
+### Community 198 - "TransacaoCancelada"
+Cohesion: 0.16
+Nodes (5): TransacaoCanceladaResponseDTO, TransacaoCanceladaEntity, ListarTransacoesCanceladasUseCase, TransacaoCancelada, TransacaoCanceladaRepositoryPort
 
 ### Community 201 - "Meta"
-Cohesion: 0.11
+Cohesion: 0.10
 Nodes (3): MetaInvalidaException, Meta, Metas
 
-### Community 202 - "org.springframework.transaction.annotation.Transactional"
-Cohesion: 0.18
-Nodes (4): RegrasMeta, DadosMeta, GerenciarMetaUseCase, MovimentarMetaUseCase
+### Community 202 - "MovimentoMeta"
+Cohesion: 0.09
+Nodes (12): MovimentadorMeta, SaldoInsuficienteParaMetaException, ConsultarMetasUseCase, DetalheMeta, DadosMeta, GerenciarMetaUseCase, MovimentarMetaUseCase, RotinaMetasUseCase (+4 more)
+
+### Community 203 - "CategoriaThresholdFirestoreAdapter"
+Cohesion: 0.26
+Nodes (3): CategoriaThresholdFirestoreAdapter, CategoriaThresholdJpaRepository, CategoriaThresholdRepositoryAdapter
+
+### Community 204 - "ReenviarExtratoUseCaseTest"
+Cohesion: 0.17
+Nodes (4): CancelarProcessamentoExtratoUseCase, ArmazenamentoArquivoPort, CancelarProcessamentoExtratoUseCaseTest, ReenviarExtratoUseCaseTest
 
 ### Community 206 - "n8n sem o Cloud: self-hosted + stack Docker local"
 Cohesion: 0.12
@@ -704,13 +773,17 @@ Nodes (3): search, formats, use_default_settings
 Cohesion: 0.11
 Nodes (20): infra, build, additional_contexts, context, dockerfile, EXPO_HOST_MODE, EXPO_PUBLIC_API_URL, EXPO_START_ARGS (+12 more)
 
-### Community 216 - "TransacaoControllerTest.java"
-Cohesion: 0.10
-Nodes (5): CancelarProcessamentoExtratoUseCase, UsuarioNaoVinculadoException, BancoControllerTest, CategoriaControllerTest, CancelarProcessamentoExtratoUseCaseTest
+### Community 214 - ".exigirChaveInterna"
+Cohesion: 0.16
+Nodes (4): AutenticacaoCallbackN8n, UsuarioTelegramResponseDTO, UsuarioWhatsappResponseDTO, VincularTelegramRequestDTO
+
+### Community 217 - "DataISO"
+Cohesion: 0.20
+Nodes (7): DataISO, AlterarSenhaInput, AtualizarUsuarioInput, CadastroUsuarioInput, CodigoVinculoTelegram, Usuario, UsuarioRepository
 
 ### Community 218 - "Extrato"
-Cohesion: 0.04
-Nodes (36): ConsentimentoLgpdResponseDTO, ExtratoResponseDTO, ExtratoParser, AtualizarStatusExtratoUseCase, BuscarExtratoUseCase, EncaminhamentoExtrato, ListarExtratosUseCase, ReenviarExtratoUseCase (+28 more)
+Cohesion: 0.07
+Nodes (19): ListarCategoriasUseCase, ExtratoParser, AtualizarStatusExtratoUseCase, BuscarExtratoUseCase, EncaminhamentoExtrato, ListarExtratosUseCase, ReenviarExtratoUseCase, CategoriaRepositoryPort (+11 more)
 
 ### Community 220 - "Bots de Telegram e WhatsApp × N8N: diagnóstico e configuração"
 Cohesion: 0.13
@@ -720,17 +793,21 @@ Nodes (15): 0. Estado em 05/12/2026, 1. Diagnóstico (03/12/2026), 2. Pré-requi
 Cohesion: 0.13
 Nodes (5): ArmazenamentoArquivoLocalAdapter, GlobalExceptionHandlerTest, ArmazenamentoArquivoLocalAdapterTest, TransacaoIntegridadeTest, Testes adicionados
 
-### Community 225 - "screens/OverviewScreen.tsx"
-Cohesion: 0.05
-Nodes (84): AnaliseIaCard(), AnaliseIaCardProps, BADGE_SAUDE, formatarHora(), mensagemErro(), SEVERIDADE_CLASSE, BalanceChart(), BalanceChartProps (+76 more)
+### Community 224 - "BancoRepositoryAdapter"
+Cohesion: 0.20
+Nodes (3): BancoFirestoreAdapter, BancoJpaRepository, BancoRepositoryAdapter
+
+### Community 225 - "screens/TransactionsScreen.tsx"
+Cohesion: 0.04
+Nodes (123): BalanceChart(), BalanceChartProps, DIAS_LABEL, isoLocal(), MESES_LABEL, montarSerie(), Serie, serieDiaria() (+115 more)
 
 ### Community 226 - "MovimentacaoEconomiaRepositoryPort"
 Cohesion: 0.08
 Nodes (11): MovimentacaoEconomiaResponseDTO, ListarMovimentacoesEconomiaUseCase, RegistrarMovimentacaoEconomiaUseCase, ContaFinanceiraInvalidaException, MovimentacaoEconomiaInvalidaException, MovimentacaoEconomia, MovimentacaoEconomiaRepositoryPort, TipoMovimentacaoEconomia (+3 more)
 
-### Community 230 - "CodeGenerator.java"
-Cohesion: 0.10
-Nodes (6): CodigoVinculoTelegramResponseDTO, NaturezaCategoria, FIXO, VARIAVEL, CodeGenerator, CodigoVinculoTelegram
+### Community 230 - "VinculoTelegramUseCaseTest.java"
+Cohesion: 0.16
+Nodes (5): GerarCodigoVinculoTelegramUseCase, VincularTelegramUseCase, VinculoTelegramInvalidoException, CodigoVinculoTelegram, CodigoVinculoTelegramRepositoryPort
 
 ### Community 231 - "1. CPF deixou de ser obrigatório"
 Cohesion: 0.33
@@ -740,69 +817,57 @@ Nodes (6): 2. Telegram: o que travava e como foi resolvido, 3. Truques de diagn�
 Cohesion: 0.25
 Nodes (8): 1. Configurar o `.env` (só na primeira vez), 2. Subir a stack, 3. Banco (só na primeira vez, ou se o banco veio de antes), 4. n8n (só na primeira vez), 5. Telegram (sempre que for usar o bot), 6. Problemas comuns, Do que você precisa, Rodar o FinSight localmente: passo a passo
 
-### Community 305 - "MovimentoMeta"
-Cohesion: 0.13
-Nodes (5): MovimentoMetaJpaRepository, MovimentoMetaRepositoryAdapter, DetalheMeta, MovimentoMeta, Movimentos
-
 ### Community 306 - "datasource"
 Cohesion: 0.06
 Nodes (32): enabled, app, cors, allowed-origins, driver-class-name, password, url, username (+24 more)
 
-### Community 307 - "Teste.java"
-Cohesion: 0.14
-Nodes (4): BancoDAO, InvestimentoDAO, Banco, CodigoGenerator
+### Community 309 - "java.time.YearMonth"
+Cohesion: 0.10
+Nodes (11): Competencia, NotificacoesMeta, CompetenciaMeta, DisparadorNotificacaoPort, Disparador, Alternativa desacoplada (Outbox automático), Ativação do envio real de e-mails no Firebase Console, Como chamar na regra de negócio (forma recomendada) (+3 more)
 
 ### Community 310 - "conta.ts"
-Cohesion: 0.13
-Nodes (16): IndicadorSN, Banco, ContaFinanceira, ContaFinanceiraDTO, CriarContaInput, MovimentacaoEconomia, MovimentarEconomiaInput, TipoConta (+8 more)
+Cohesion: 0.19
+Nodes (8): Banco, ContaFinanceira, CriarContaInput, MovimentacaoEconomia, MovimentarEconomiaInput, TipoConta, TipoMovimentacaoEconomia, ContaRepository
 
-### Community 311 - "RelogioFalso"
-Cohesion: 0.20
-Nodes (4): Entrada, IdempotenciaRequisicoes, LimitadorEIdempotenciaTest, RelogioFalso
+### Community 311 - "TransacaoController.java"
+Cohesion: 0.10
+Nodes (6): Entrada, IdempotenciaRequisicoes, RegistroAuditoria, TransacaoRequestDTO, TransacaoController, TransacaoControllerTest
 
 ### Community 312 - "firebase"
 Cohesion: 0.17
 Nodes (11): app, persistence, exclude, firebase, credentials-path, database-id, emulator-host, project-id (+3 more)
 
 ### Community 315 - "Estudo Técnico: Notificações Push Mobile com Firebase Cloud Messaging (FCM)"
-Cohesion: 0.15
-Nodes (12): 1. Por que usar Firebase Cloud Messaging (FCM)?, 2. Arquitetura ponta a ponta no FinTech App, 3. Modelagem de dados no Cloud Firestore, 4. Eventos financeiros ideais para notificar o usuário, 5. Boas práticas de segurança e LGPD (obrigatório em FinTech), 6. Implementação no Backend Java (resumo técnico), 7. Guia para a futura aplicação Mobile, Coleção `dispositivos_usuario` (+4 more)
+Cohesion: 0.12
+Nodes (14): FirebaseConfig, 1. Por que usar Firebase Cloud Messaging (FCM)?, 2. Arquitetura ponta a ponta no FinTech App, 3. Modelagem de dados no Cloud Firestore, 4. Eventos financeiros ideais para notificar o usuário, 5. Boas práticas de segurança e LGPD (obrigatório em FinTech), 6. Implementação no Backend Java (resumo técnico), 7. Guia para a futura aplicação Mobile (+6 more)
 
 ### Community 319 - "2. O que foi alterado"
 Cohesion: 0.12
 Nodes (15): 1. Achados, 2. O que foi alterado, 3. Planos Gold / Premium — desenho de segurança, 4. Como verificar, 5. Backlog priorizado, Auditoria (LGPD art. 37), Autenticação e sessão, Autorização (BOLA) (+7 more)
 
 ### Community 321 - "org.slf4j.Logger"
-Cohesion: 0.08
-Nodes (10): FirebaseEmailAdapter, CriarNotificacaoUseCase, DispararNotificacaoFirebaseUseCase, FirebaseConfig, NotificacaoFirebaseConfig, OutboxNotificacoesScheduler, EnviadorEmailPort, EnviadorPushPort (+2 more)
+Cohesion: 0.14
+Nodes (5): DispararNotificacaoFirebaseUseCase, OutboxNotificacoesScheduler, EnviadorEmailPort, EnviadorPushPort, DispararNotificacaoFirebaseUseCaseTest
 
 ### Community 322 - "CaixinhaController"
 Cohesion: 0.30
 Nodes (3): CaixinhaController, CaixinhaRequestDTO, CaixinhaResponseDTO
 
-### Community 323 - "categoria.ts"
-Cohesion: 0.32
-Nodes (5): Categoria, CriarCategoriaInput, NaturezaCategoria, TipoCategoria, CategoriaRepository
-
 ### Community 324 - "mvnw"
-Cohesion: 0.14
-Nodes (6): RevisarTransacaoRequestDTO, DestinoRevisaoLancamento, ECONOMIA, GASTO, RECEITA, TransacaoInvalidaException
-
-### Community 325 - "list"
-Cohesion: 0.07
-Nodes (16): RotinaMeiaNoiteScheduler, AprendizadoClassificacaoFirestoreAdapter, BancoFirestoreAdapter, CategoriaThresholdFirestoreAdapter, FirestoreSupport, MovimentacaoEconomiaFirestoreAdapter, MovimentoMetaFirestoreAdapter, SessaoTokenFirestoreAdapter (+8 more)
+Cohesion: 0.11
+Nodes (8): Item, RevisarLoteRequestDTO, RevisarTransacaoRequestDTO, DestinoRevisaoLancamento, ECONOMIA, GASTO, RECEITA, TransacaoInvalidaException
 
 ### Community 326 - "meta.ts"
-Cohesion: 0.10
-Nodes (16): AporteMetaInput, CompetenciaMeta, CriarMetaInput, DetalheMeta, EstadoCompetenciaMeta, Meta, MovimentoMeta, ResgateMetaInput (+8 more)
+Cohesion: 0.14
+Nodes (12): AporteMetaInput, CompetenciaMeta, CriarMetaInput, DetalheMeta, EstadoCompetenciaMeta, Meta, MovimentoMeta, ResgateMetaInput (+4 more)
 
 ### Community 335 - "gerar-extratos.cjs"
 Cohesion: 0.16
 Nodes (11): crc32(), esc(), fs, gerarXlsx(), linhasPdf, linhasPdf10, linhasXlsx, linhasXlsx9 (+3 more)
 
 ### Community 336 - "AuditoriaEvento"
-Cohesion: 0.10
-Nodes (11): AuditoriaEventoEntity, AuditoriaEventoJpaRepository, AuditoriaEventoRepositoryAdapter, AuditoriaEvento, AuditoriaEventoRepositoryPort, OrigemAuditoria, api, bot_telegram (+3 more)
+Cohesion: 0.14
+Nodes (8): AuditoriaEvento, AuditoriaEventoRepositoryPort, OrigemAuditoria, api, bot_telegram, bot_whatsapp, sistema, web
 
 ### Community 340 - "Firebase no FinSight — login com Google e notificações push"
 Cohesion: 0.15
@@ -812,13 +877,17 @@ Nodes (12): 1. Como o projeto funciona hoje (ponto de partida), 2. Login com Goo
 Cohesion: 0.40
 Nodes (5): 2. E hospedar no Heroku?, Não é grátis, O bloqueio real, Outras armadilhas, Se o objetivo for URL pública gratuita
 
-### Community 344 - "Regras de negócio — Metas, origem das transações e rotina da meia-noite"
-Cohesion: 0.07
-Nodes (24): OpenApiConfig, CanalNotificacao, email, push, telegram, whatsapp, 0. Decisões que precisam ser tomadas antes de implementar, 1.1 Cadastro (+16 more)
+### Community 343 - "jakarta.servlet.http.HttpServletRequest"
+Cohesion: 0.10
+Nodes (8): SessaoTokenFilter, DispositivoResponse, DispositivoUsuarioController, RegistrarDispositivoRequest, CabecalhosSegurancaFilter, GerenciarDispositivoUsuarioUseCase, GerenciarDispositivoUsuarioUseCaseTest, 6. Checklist do vídeo "O que um HACKER testa no teu app feito com IA" (09/12/2026)
+
+### Community 344 - "CanalNotificacao"
+Cohesion: 0.16
+Nodes (10): OpenApiConfig, CanalNotificacao, email, push, telegram, whatsapp, 5.1 O que falta no modelo atual, 5.2 Eventos (+2 more)
 
 ### Community 358 - "transacao.ts"
 Cohesion: 0.13
-Nodes (15): DataISO, AbaTransacao, CriarTransacaoInput, DestinoRevisaoLancamento, FiltroOrigemTransacao, OrigemTransacao, ResumoPeriodo, RevisarLoteItemInput (+7 more)
+Nodes (14): AbaTransacao, CriarTransacaoInput, DestinoRevisaoLancamento, FiltroOrigemTransacao, OrigemTransacao, ResumoPeriodo, RevisarLoteItemInput, RevisarLoteResponse (+6 more)
 
 ### Community 359 - "global.d.ts"
 Cohesion: 0.40
@@ -834,7 +903,11 @@ Nodes (10): TipoInvestimento, ACOES, CDB, CRIPTO, FII, FUNDO, LCA, LCI (+2 more)
 
 ### Community 363 - "DemoStore.ts"
 Cohesion: 0.04
-Nodes (21): Arquitetura, Build nativo (Android APK/AAB e iOS IPA na nuvem via EAS), Como rodar localmente, Como rodar via Docker (integrado à stack do projeto), FinSight Mobile — React Native + Expo (Android & iOS), Validação de qualidade, API_LIMITS, createApiRepositories() (+13 more)
+Nodes (11): API_LIMITS, RawMetaDTO, RawResumoCaixinhaItemDTO, RawResumoCaixinhasDTO, createDemoSeed(), daysAgo(), DemoDatabase, UploadExtratoFile (+3 more)
+
+### Community 364 - "Regras de negócio — Metas, origem das transações e rotina da meia-noite"
+Cohesion: 0.13
+Nodes (14): 0. Decisões que precisam ser tomadas antes de implementar, 1.1 Cadastro, 1.2 Estados da meta, 1.3 Edição, 1.4 O card e o check do mês, 1. Metas (novo agregado `Meta`), 2. Transações geradas por metas e caixinhas, 3. Caixinhas de orçamento: débito automático do gasto fixo (+6 more)
 
 ### Community 365 - "spring"
 Cohesion: 0.22
@@ -860,20 +933,24 @@ Nodes (8): health, web, include, show-details, management, endpoint, endpoints, 
 Cohesion: 0.25
 Nodes (8): include-binding-errors, include-exception, include-message, include-stacktrace, server, error, forward-headers-strategy, port
 
+### Community 371 - "AuditoriaEventoFirestoreAdapter"
+Cohesion: 0.20
+Nodes (3): AuditoriaEventoFirestoreAdapter, AuditoriaEventoJpaRepository, AuditoriaEventoRepositoryAdapter
+
 ### Community 372 - "n8n"
 Cohesion: 0.29
 Nodes (7): n8n, callback-secret, enabled, exigir-assinatura, internal-api-key, timeout-ms, webhook-url
 
 ### Community 374 - "MetaModal.tsx"
-Cohesion: 0.13
-Nodes (30): 7.1 Onde está, Acao, AlvoMetaModal, FORM_VAZIO, MetaModal(), MetasCard(), MetasCardProps, oculto() (+22 more)
+Cohesion: 0.12
+Nodes (23): vitest@^3.2.4, MetasCard(), oculto(), ConfigEstado, dataISO(), ESTADO_MES_META, formatCompetencia(), FormMeta (+15 more)
 
 ### Community 376 - "gemini"
 Cohesion: 0.33
 Nodes (6): gemini, api-key, base-url, fallback-model, model, timeout-ms
 
 ### Community 377 - "CanceladoPor"
-Cohesion: 0.50
+Cohesion: 0.40
 Nodes (4): CanceladoPor, admin, sistema, usuario
 
 ### Community 378 - "org"
@@ -888,12 +965,16 @@ Nodes (5): 3.1 Criar o bot (BotFather), 3.2 Backend: username do bot, 3.3 n8n: c
 Cohesion: 0.03
 Nodes (120): api, apiUnwrap(), axios, AxiosRequestConfig, login(), buscarPorChave(), listar(), criar() (+112 more)
 
-### Community 389 - "date.ts"
-Cohesion: 0.22
-Nodes (12): NotificacoesRoute(), formatDataCurta(), formatDataRelativa(), getIntervaloPeriodo(), getOntemISO(), MESES_CURTOS_PT, MESES_PT, parseISODate() (+4 more)
+### Community 384 - "LancamentoExtraido"
+Cohesion: 0.23
+Nodes (3): ExtratoParsingUtils, LancamentoExtraido, PdfExtratoParser
+
+### Community 479 - "CodigoVinculoTelegramFirestoreAdapter"
+Cohesion: 0.20
+Nodes (3): CodigoVinculoTelegramFirestoreAdapter, CodigoVinculoTelegramJpaRepository, CodigoVinculoTelegramRepositoryAdapter
 
 ### Community 487 - "Usuario"
-Cohesion: 0.13
+Cohesion: 0.12
 Nodes (5): UsuarioEntity, Usuario, 1. CPF deixou de ser obrigatório, formatCPF(), maskCPF()
 
 ### Community 488 - "volumes"
@@ -902,11 +983,11 @@ Nodes (6): volumes, backend_uploads, evolution_instances, n8n_data, pgdata, sand
 
 ### Community 492 - "com.enterprise.gustadev.fintech_app.domain.contafinanceira.port.ContaFinanceiraRepositoryPort"
 Cohesion: 0.08
-Nodes (11): GerarAnaliseFinanceiraIaUseCase, CriarCaixinhaUseCase, DebitarCaixinhaAutomaticoUseCase, CriarExtratoUseCase, CriarTransacaoUseCase, CancelarTransacaoUseCase, AnaliseIaConfig, GeradorAnaliseIaPort (+3 more)
+Nodes (12): AtualizarCaixinhaUseCase, BuscarResumoCaixinhasUseCase, CriarCaixinhaUseCase, DebitarCaixinhaAutomaticoUseCase, DesativarCaixinhaUseCase, RemoverExtratoUseCase, CategoriaDeMetas, CriarTransacaoUseCase (+4 more)
 
 ### Community 493 - "extrato.ts"
-Cohesion: 0.22
-Nodes (7): Extrato, EXTRATO_ERROR_STATUSES, EXTRATO_PROCESSING_STATUSES, StatusExtrato, UploadExtratoFile, UploadExtratoInput, ExtratoRepository
+Cohesion: 0.16
+Nodes (13): CompositeKey, DataHoraISO, IndicadorSN, ContaFinanceiraDTO, Extrato, EXTRATO_ERROR_STATUSES, EXTRATO_PROCESSING_STATUSES, StatusExtrato (+5 more)
 
 ### Community 495 - "caixinha.ts"
 Cohesion: 0.24
@@ -920,37 +1001,53 @@ Nodes (10): compilerOptions, noFallthroughCasesInSwitch, noImplicitReturns, noUn
 Cohesion: 0.36
 Nodes (7): FiltroTransacoes, contaNosTotais(), ehEstorno(), ehMovimentoDeMeta(), filtrarTransacoes(), foiEstornada(), podeEstornarTransacao()
 
-### Community 503 - "Contrato de Integração: Notificações Push (FCM) e E-mail via Firebase"
-Cohesion: 0.29
-Nodes (6): Alternativa desacoplada (Outbox automático), Ativação do envio real de e-mails no Firebase Console, Como chamar na regra de negócio (forma recomendada), Contrato de Integração: Notificações Push (FCM) e E-mail via Firebase, Endpoints de dispositivos (para o futuro app mobile), O que acontece automaticamente ao chamar `notificarUsuario(...)`:
+### Community 504 - "metaRules.ts"
+Cohesion: 0.43
+Nodes (4): calcularMesesNecessarios(), calcularPrevisaoConclusao(), calcularValorProximoDeposito(), calcularValorRestanteMeta()
 
 ### Community 505 - "searxng"
 Cohesion: 0.25
 Nodes (8): SEARXNG_SECRET, container_name, environment, healthcheck, image, restart, volumes, searxng
 
-### Community 506 - "SessaoTokenRepositoryPort"
-Cohesion: 0.15
-Nodes (7): LoginUseCase, AlterarSenhaUseCase, CriarUsuarioUseCase, ExcluirContaUsuarioUseCase, PoliticaSenha, SenhaEncoder, SessaoTokenRepositoryPort
+### Community 506 - "SenhaEncoder"
+Cohesion: 0.16
+Nodes (5): AlterarSenhaUseCase, CriarUsuarioUseCase, PoliticaSenha, SenhaEncoder, PoliticaSenhaTest
 
-### Community 507 - "jakarta.servlet.http.HttpServletRequest"
-Cohesion: 0.05
-Nodes (12): AnaliseFinanceiraIaController, AuthController, LoginResponseDTO, CategoriaResponseDTO, SessaoTokenFilter, CabecalhosSegurancaFilter, Janela, LimitadorTentativas (+4 more)
+### Community 507 - "AuthController.java"
+Cohesion: 0.09
+Nodes (8): AuthController, LoginRequestDTO, LoginResponseDTO, Janela, LimitadorTentativas, MuitasTentativasException, LimitadorEIdempotenciaTest, RelogioFalso
 
 ### Community 508 - "useTheme"
-Cohesion: 0.10
-Nodes (68): CadastroRoute(), LoginRoute(), CaixinhasRoute(), ExtratosRoute(), MetasRoute(), NotFoundRoute(), NovoLancamentoRoute(), AnalyticsRoute() (+60 more)
+Cohesion: 0.09
+Nodes (76): CadastroRoute(), CaixinhasRoute(), ExtratosRoute(), MetasRoute(), NotFoundRoute(), NotificacoesRoute(), NovoLancamentoRoute(), AnalyticsRoute() (+68 more)
 
 ### Community 509 - "scripts"
 Cohesion: 0.40
 Nodes (5): scripts, build, dev, lint, preview
 
+### Community 510 - "saldoRules.ts"
+Cohesion: 0.43
+Nodes (6): calcularPatrimonioTotal(), calcularSaldoLivre(), DEFAULT_BANK_COLORS, enriquecerContasComBancos(), inferBankColor(), round2()
+
 ### Community 530 - "react"
-Cohesion: 0.04
-Nodes (86): haptics, cn(), AnaliseIaSectionProps, CustomTabBarProps, MetaItemCardProps, QuickActionSheetProps, TransactionRowProps, ContextualTutorialCardProps (+78 more)
+Cohesion: 0.05
+Nodes (73): haptics, cn(), AnaliseIaSectionProps, CustomTabBarProps, MetaItemCardProps, QuickActionSheetProps, PrimeirosPassosCardProps, AvatarProps (+65 more)
+
+### Community 531 - "Resultado"
+Cohesion: 0.33
+Nodes (6): Resultado, JA_LANCADO, LANCADO, NADA_A_FAZER, PARCIAL, PENDENTE_REVISAO
 
 ### Community 532 - "overview/OverviewScreen.tsx"
 Cohesion: 0.08
-Nodes (45): OverviewRoute(), BANCO_VISUAL_MAP, BancoVisualTheme, getBancoVisualTheme(), normalizarChaveBanco(), contraste(), corTextoSobre(), hexToRgb() (+37 more)
+Nodes (41): BANCO_VISUAL_MAP, BancoVisualTheme, getBancoVisualTheme(), normalizarChaveBanco(), contraste(), corTextoSobre(), hexToRgb(), luminanciaRelativa() (+33 more)
+
+### Community 533 - "sonner.tsx"
+Cohesion: 0.33
+Nodes (5): next-themes@^0.3.0, sonner@^1.7.4, Toaster(), next-themes, sonner
+
+### Community 534 - "tailwindcss"
+Cohesion: 0.33
+Nodes (5): tailwindcss-animate@^1.0.7, tailwindcss@^3.4.17, tailwindcss@^3.4.19, tailwindcss, tailwindcss-animate
 
 ### Community 535 - "scripts"
 Cohesion: 0.29
@@ -960,33 +1057,33 @@ Nodes (7): scripts, android, ios, start, test, typecheck, web
 Cohesion: 0.33
 Nodes (5): FirstStepId, ScreenGuideContent, ScreenGuideKey, TourStepContent, TutorialPersistedState
 
-### Community 538 - "useFinanceData.ts"
-Cohesion: 0.09
-Nodes (42): RFC-4122, RootLayout(), RootNavigator(), generateIdempotencyKey(), getRepositories(), QUERY_KEYS, useAlterarStatusMetaMutation(), useAportarMetaMutation() (+34 more)
+### Community 537 - "AnaliseFinanceiraIaResponseDTO.java"
+Cohesion: 0.60
+Nodes (3): AlertaDTO, AnaliseFinanceiraIaResponseDTO, RecomendacaoDTO
 
-### Community 540 - "dependencies"
-Cohesion: 0.40
-Nodes (5): dependencies, react@^19.2.6, react-dom@^19.2.6, react, react-dom
+### Community 538 - "useFinanceData.ts"
+Cohesion: 0.13
+Nodes (30): RFC-4122, generateIdempotencyKey(), createApiRepositories(), createDemoRepositories(), demoStore, apiRepos, demoRepos, getRepositories() (+22 more)
 
 ## Knowledge Gaps
-- **201 isolated node(s):** `expo/tsconfig.base`, `admin`, `sistema`, `todos`, `usuario` (+196 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1716 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **392 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **201 isolated node(s):** `admin`, `sistema`, `todos`, `usuario`, `AMBOS` (+196 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1726 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **385 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `7.1 Onde está` connect `MetaModal.tsx` to `.resumir`, `Transacao`, `cn`, `MetasFluxoTest`, `java.time.YearMonth`, `Regras de negócio — Metas, origem das transações e rotina da meia-noite`?**
-  _High betweenness centrality (0.151) - this node is a cross-community bridge._
-- **What connects `expo/tsconfig.base`, `admin`, `sistema` to the rest of the system?**
+- **Why does `7.1 Onde está` connect `Button` to `.resumir`, `MetasFluxoTest`, `Regras de negócio — Metas, origem das transações e rotina da meia-noite`, `java.time.YearMonth`, `MetaModal.tsx`, `.processar`?**
+  _High betweenness centrality (0.159) - this node is a cross-community bridge._
+- **What connects `admin`, `sistema`, `todos` to the rest of the system?**
   _201 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Banco` be split into smaller, more focused modules?**
-  _Cohesion score 0.11895161290322581 - nodes in this community are weakly interconnected._
-- **Why does `react` connect `react` to `screens/OverviewScreen.tsx`, `Button`, `RevisarExtratoModal.tsx`, `App.jsx`, `date.ts`, `cn`, `AuthContext.tsx`, `expo-router`, `screens/TransactionsScreen.tsx`, `overview/OverviewScreen.tsx`, `cn`, `MetaModal.tsx`, `useAuth`, `mobile/fintech_app/package.json`, `useFinanceData.ts`, `httpClient.ts`, `useTheme`?**
-  _High betweenness centrality (0.143) - this node is a cross-community bridge._
-- **Should `MetaRepositoryPort` be split into smaller, more focused modules?**
-  _Cohesion score 0.11396011396011396 - nodes in this community are weakly interconnected._
-- **Why does `1. CPF deixou de ser obrigatório` connect `Usuario` to `cn`, `1. CPF deixou de ser obrigatório`?**
-  _High betweenness centrality (0.102) - this node is a cross-community bridge._
-- **Should `RevisarExtratoModal.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.06265984654731457 - nodes in this community are weakly interconnected._
+- **Should `BancoRepositoryPort` be split into smaller, more focused modules?**
+  _Cohesion score 0.05721153846153846 - nodes in this community are weakly interconnected._
+- **Why does `react` connect `react` to `screens/TransactionsScreen.tsx`, `Button`, `GerenciarCaixinhasModal.tsx`, `App.jsx`, `EditarContatoModal.tsx`, `AuthContext.tsx`, `profile/ProfileScreen.tsx`, `DemoStore.ts`, `hooks/use-toast.ts`, `overview/OverviewScreen.tsx`, `cn`, `AnaliseIaCard.tsx`, `MetaModal.tsx`, `useAuth`, `mobile/fintech_app/package.json`, `httpClient.ts`, `useTheme`?**
+  _High betweenness centrality (0.131) - this node is a cross-community bridge._
+- **Should `GerenciarCaixinhasModal.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.09815078236130868 - nodes in this community are weakly interconnected._
+- **Why does `1. CPF deixou de ser obrigatório` connect `Usuario` to `types/api.ts`, `1. CPF deixou de ser obrigatório`?**
+  _High betweenness centrality (0.073) - this node is a cross-community bridge._
+- **Should `mvnw` be split into smaller, more focused modules?**
+  _Cohesion score 0.09291521486643438 - nodes in this community are weakly interconnected._

@@ -1542,9 +1542,9 @@
     "semantic_hash": ""
   },
   "infra/docker-compose.yml": {
-    "mtime": 1796907258.413232,
-    "seen": 1796908602.1132991,
-    "ast_hash": "a5306852d00248e51203b52b1b1c9ef7",
+    "mtime": 1796912661.0408509,
+    "seen": 1796912735.0832412,
+    "ast_hash": "52c9aa8a3edb96bf115b01e62208c290",
     "semantic_hash": ""
   },
   "docs/n8n-self-hosted-e-stack-docker.md": {
@@ -1554,9 +1554,9 @@
     "semantic_hash": ""
   },
   "scripts/subir-docker.ps1": {
-    "mtime": 1796912258.5473137,
-    "seen": 1796912330.5251055,
-    "ast_hash": "bbb701ba3ea1b517405554b8d57b62b2",
+    "mtime": 1796912669.320781,
+    "seen": 1796912735.1053028,
+    "ast_hash": "c6394078a1335a278fede4b73478a37d",
     "semantic_hash": ""
   },
   "infra/searxng-settings.yml": {
