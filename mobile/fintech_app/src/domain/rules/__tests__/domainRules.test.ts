@@ -1,0 +1,155 @@
+import type { Banco, ContaFinanceiraDTO, Transacao } from "../../entities";
+import {
+  calcularConfiancaMediaIa,
+  calcularMesesNecessarios,
+  calcularProgressoMeta,
+  calcularSaldoLivre,
+  calcularValorProximoDeposito,
+  classificarForcaSenha,
+  classificarStatusCaixinha,
+  contaNosTotais,
+  enriquecerContasComBancos,
+  filtrarTransacoes,
+  podeEstornarTransacao,
+  validarUploadExtrato,
+} from "../index";
+
+describe("domain/rules/saldoRules", () => {
+  it("enriquece contas ativas com nome e cor do banco e ignora removidas", () => {
+    const bancos: Banco[] = [{ id: 1, code: "BCO001", nome: "Nubank", corHex: "#8A05BE" }];
+    const contas: ContaFinanceiraDTO[] = [
+      {
+        id: 10,
+        code: "CTA010",
+        usuarioId: 1,
+        tipo: "corrente",
+        bancoId: 1,
+        bancoCode: "BCO001",
+        saldoInicial: 100,
+        saldoAtual: 500,
+        saldoEconomias: 200,
+        padrao: true,
+        ativa: true,
+        indDelete: "N",
+      },
+      {
+        id: 11,
+        code: "CTA011",
+        usuarioId: 1,
+        tipo: "corrente",
+        bancoId: 1,
+        bancoCode: "BCO001",
+        saldoInicial: 0,
+        saldoAtual: 0,
+        saldoEconomias: 0,
+        padrao: false,
+        ativa: false,
+        indDelete: "S",
+      },
+    ];
+
+    const result = enriquecerContasComBancos(contas, bancos);
+    expect(result).toHaveLength(1);
+    expect(result[0]?.banco).toBe("Nubank");
+    expect(result[0]?.corHex).toBe("#8A05BE");
+  });
+
+  it("calcula saldo livre descontando o reservado restante", () => {
+    expect(calcularSaldoLivre(2500, 1100)).toBe(1400);
+    expect(calcularSaldoLivre(500, 900)).toBe(-400);
+  });
+});
+
+describe("domain/rules/metaRules", () => {
+  it("calcula progresso, meses restantes e limita proximo deposito ao faltante", () => {
+    expect(calcularProgressoMeta({ valorGuardado: 3000, valorAlvo: 6000 })).toBe(50);
+    expect(
+      calcularMesesNecessarios({ valorGuardado: 4800, valorAlvo: 6000, valorMensal: 500 }),
+    ).toBe(3);
+    expect(
+      calcularValorProximoDeposito({ valorGuardado: 5800, valorAlvo: 6000, valorMensal: 500 }),
+    ).toBe(200);
+  });
+});
+
+describe("domain/rules/caixinhaRules", () => {
+  it("classifica status da caixinha em 4 faixas", () => {
+    expect(classificarStatusCaixinha(200, 1000)).toBe("DENTRO_DO_LIMITE");
+    expect(classificarStatusCaixinha(850, 1000)).toBe("PROXIMO_DO_LIMITE");
+    expect(classificarStatusCaixinha(1000, 1000)).toBe("LIMITE_ALCANCADO");
+    expect(classificarStatusCaixinha(1200, 1000)).toBe("ESTOURADA");
+  });
+});
+
+describe("domain/rules/transacaoRules", () => {
+  const baseTrx: Transacao = {
+    id: 1,
+    code: "TRX001",
+    contaId: 1,
+    contaCode: "CTA001",
+    tipo: "GASTO",
+    descricao: "Mercado",
+    estabelecimento: "Pão de Açúcar",
+    valor: 200,
+    dataTransacao: "2026-12-09",
+    categoriaId: 3,
+    origem: "pdf",
+    statusRevisao: "CONFIRMADA",
+    confiancaIa: 97,
+    vinculo: "NENHUM",
+  };
+
+  it("exclui movimentos de meta e estornos dos totais e impede estornar meta", () => {
+    expect(contaNosTotais(baseTrx)).toBe(true);
+    expect(podeEstornarTransacao(baseTrx)).toBe(true);
+
+    const metaTrx: Transacao = { ...baseTrx, id: 2, vinculo: "META_DEPOSITO" };
+    expect(contaNosTotais(metaTrx)).toBe(false);
+    expect(podeEstornarTransacao(metaTrx)).toBe(false);
+
+    const estornada: Transacao = { ...baseTrx, id: 3, estornadoAt: "2026-12-09T12:00:00Z" };
+    expect(contaNosTotais(estornada)).toBe(false);
+    expect(podeEstornarTransacao(estornada)).toBe(false);
+  });
+
+  it("filtra por busca sem acento e calcula media de confianca da IA", () => {
+    const res = filtrarTransacoes([baseTrx], { busca: "pao de acucar" });
+    expect(res).toHaveLength(1);
+
+    const ia = calcularConfiancaMediaIa([baseTrx, { ...baseTrx, id: 2, confiancaIa: 83 }]);
+    expect(ia.media).toBe(90);
+    expect(ia.autoConfirmadas).toBe(1);
+  });
+});
+
+describe("domain/rules/senhaRules", () => {
+  it("avalia forca de senha e valida extensao/tamanho de upload de extrato", () => {
+    expect(classificarForcaSenha("1234").nivel).toBe("fraca");
+    expect(classificarForcaSenha("FinSight2026!").nivel).toBe("forte");
+
+    expect(
+      validarUploadExtrato({
+        uri: "file://x.pdf",
+        name: "extrato.pdf",
+        type: "application/pdf",
+        size: 1024,
+      }).valid,
+    ).toBe(true);
+
+    const invalidExt = validarUploadExtrato({
+      uri: "file://x.exe",
+      name: "malware.exe",
+      type: "application/octet-stream",
+      size: 1024,
+    });
+    expect(invalidExt.valid).toBe(false);
+
+    const tooLarge = validarUploadExtrato({
+      uri: "file://big.pdf",
+      name: "big.pdf",
+      type: "application/pdf",
+      size: 11 * 1024 * 1024,
+    });
+    expect(tooLarge.valid).toBe(false);
+  });
+});

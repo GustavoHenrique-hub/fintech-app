@@ -1,0 +1,12 @@
+node_modules
+.expo
+.expo-*
+dist
+web-build
+coverage
+.git
+*.log
+npm-debug.log*
+.env
+.env.local
+.env.*.local
