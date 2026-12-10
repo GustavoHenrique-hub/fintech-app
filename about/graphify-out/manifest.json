@@ -1542,9 +1542,9 @@
     "semantic_hash": ""
   },
   "infra/docker-compose.yml": {
-    "mtime": 1796685094.7116594,
-    "seen": 1796685492.5279157,
-    "ast_hash": "c1570f0a3d2d53d017a33db938b6c547",
+    "mtime": 1796907258.413232,
+    "seen": 1796908602.1132991,
+    "ast_hash": "a5306852d00248e51203b52b1b1c9ef7",
     "semantic_hash": ""
   },
   "docs/n8n-self-hosted-e-stack-docker.md": {
@@ -1554,9 +1554,9 @@
     "semantic_hash": ""
   },
   "scripts/subir-docker.ps1": {
-    "mtime": 1796515489.3491275,
-    "seen": 1796515838.1410024,
-    "ast_hash": "47c6b0f9b2d84360c55afa1fff0e58a2",
+    "mtime": 1796908453.729164,
+    "seen": 1796908602.1313953,
+    "ast_hash": "ebd1e98bb1f599da2fda61ef4ec0e0b3",
     "semantic_hash": ""
   },
   "infra/searxng-settings.yml": {
@@ -4338,15 +4338,15 @@
     "semantic_hash": ""
   },
   "mobile/fintech_app/app/_layout.tsx": {
-    "mtime": 1796859312.6392314,
-    "seen": 1796859427.656206,
-    "ast_hash": "e9964845ac8ccadb6ae240e796ab057d",
+    "mtime": 1796860409.2201276,
+    "seen": 1796908602.1137683,
+    "ast_hash": "8b06f741da5390190cf3c1f93d6a2f36",
     "semantic_hash": ""
   },
   "mobile/fintech_app/app/index.tsx": {
-    "mtime": 1796859312.6702335,
-    "seen": 1796859427.6562092,
-    "ast_hash": "c2303077de6794e7f292acc61e62c49b",
+    "mtime": 1796860020.4418716,
+    "seen": 1796908602.113776,
+    "ast_hash": "98e1f5b7b50dc9bd2c17168440088989",
     "semantic_hash": ""
   },
   "mobile/fintech_app/babel.config.js": {
@@ -4362,9 +4362,9 @@
     "semantic_hash": ""
   },
   "mobile/fintech_app/jest.config.js": {
-    "mtime": 1796859106.4504538,
-    "seen": 1796859427.6562147,
-    "ast_hash": "c2a5b4913e7801f67aed4b8ee9237d5e",
+    "mtime": 1796860102.5306652,
+    "seen": 1796908602.1141522,
+    "ast_hash": "ea940049d2fd95d61638e662303715b9",
     "semantic_hash": ""
   },
   "mobile/fintech_app/metro.config.js": {
@@ -4374,21 +4374,21 @@
     "semantic_hash": ""
   },
   "mobile/fintech_app/nativewind-env.d.ts": {
-    "mtime": 1796859106.364447,
-    "seen": 1796859427.6562183,
-    "ast_hash": "b02bcf4fde15f746f6e5248537d0b156",
+    "mtime": 1796860131.3562586,
+    "seen": 1796908602.1143017,
+    "ast_hash": "a6963515c1b6fe227cf200c7bc1326c9",
     "semantic_hash": ""
   },
   "mobile/fintech_app/package.json": {
-    "mtime": 1796859265.4426396,
-    "seen": 1796859427.6562202,
-    "ast_hash": "61730442857a1ce7ae9bd5c5e14e3bce",
+    "mtime": 1796859452.3838837,
+    "seen": 1796908602.1143048,
+    "ast_hash": "2508ffaf1967d6f37a05e5946e1dbd73",
     "semantic_hash": ""
   },
   "mobile/fintech_app/src/core/config/env.ts": {
-    "mtime": 1796859152.985867,
-    "seen": 1796859427.656223,
-    "ast_hash": "b6908b10187802f2ba587ac2927d0dcb",
+    "mtime": 1796860408.9003415,
+    "seen": 1796908602.1143076,
+    "ast_hash": "3483f5f69780246752ce88a8b4531fe9",
     "semantic_hash": ""
   },
   "mobile/fintech_app/src/core/constants/apiLimits.ts": {
@@ -4470,9 +4470,9 @@
     "semantic_hash": ""
   },
   "mobile/fintech_app/src/data/repositories/api/ApiRepositories.ts": {
-    "mtime": 1796859299.4687915,
-    "seen": 1796859427.6562548,
-    "ast_hash": "ffd2055e8dcd0c589971e8165c927092",
+    "mtime": 1796860409.0534434,
+    "seen": 1796908602.117884,
+    "ast_hash": "2a53c138cf912fc9cb3ef02012bb7e2c",
     "semantic_hash": ""
   },
   "mobile/fintech_app/src/data/storage/preferencesStorage.ts": {
@@ -4614,9 +4614,9 @@
     "semantic_hash": ""
   },
   "mobile/fintech_app/tsconfig.json": {
-    "mtime": 1796859106.3924553,
-    "seen": 1796859427.656301,
-    "ast_hash": "71fc2147b9d0bcb48cf0845961b27f8c",
+    "mtime": 1796908503.2552612,
+    "seen": 1796908602.128809,
+    "ast_hash": "851876caeff798115e9ea5dc045d3899",
     "semantic_hash": ""
   },
   "frontend/fintech_app/public/icon-maskable.svg": {
@@ -4667,6 +4667,588 @@
     "ast_hash": "97dae5a0e62ad8551d8a31897b425e63",
     "semantic_hash": ""
   },
+  "mobile/fintech_app/app/(auth)/_layout.tsx": {
+    "mtime": 1796860020.4718695,
+    "seen": 1796908602.1137335,
+    "ast_hash": "a5275f4e5bb72bf70027ede6a1c94690",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/app/(auth)/cadastro.tsx": {
+    "mtime": 1796860020.5278637,
+    "seen": 1796908602.113739,
+    "ast_hash": "9ce7c46b1bf8b6a7b2c52edbad3d7a7e",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/app/(auth)/login.tsx": {
+    "mtime": 1796860020.5008738,
+    "seen": 1796908602.1137524,
+    "ast_hash": "d9e8e6b982e8cdc8b56131cd7e9c4e99",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/app/(tabs)/_layout.tsx": {
+    "mtime": 1796860020.5533955,
+    "seen": 1796908602.113756,
+    "ast_hash": "f83fc41c9ac524ce5e13fe61ce3ef83b",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/app/(tabs)/analises.tsx": {
+    "mtime": 1796860020.6251564,
+    "seen": 1796908602.1137576,
+    "ast_hash": "22d013be33201f3634fc6ff4a958f791",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/app/(tabs)/index.tsx": {
+    "mtime": 1796860020.5930786,
+    "seen": 1796908602.1137595,
+    "ast_hash": "95d40ecfad86fa42d58796c4d985abd6",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/app/(tabs)/perfil.tsx": {
+    "mtime": 1796860020.7014568,
+    "seen": 1796908602.1137614,
+    "ast_hash": "bc41dc18edaa4438ee867f1659b0cef5",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/app/(tabs)/transacoes.tsx": {
+    "mtime": 1796860020.6687844,
+    "seen": 1796908602.1137633,
+    "ast_hash": "14c69bcee3ab64ff250a23395cfa3146",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/app/+not-found.tsx": {
+    "mtime": 1796860038.0124896,
+    "seen": 1796908602.113765,
+    "ast_hash": "9192b56dafdb099be115fd43a5d4c443",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/app/caixinhas.tsx": {
+    "mtime": 1796860037.9302852,
+    "seen": 1796908602.1137707,
+    "ast_hash": "b181c30237553160e64708d351527c40",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/app/extratos.tsx": {
+    "mtime": 1796860037.9022365,
+    "seen": 1796908602.1137733,
+    "ast_hash": "5f3e4172ba5050a8d247ffe681a92b90",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/app/metas.tsx": {
+    "mtime": 1796860037.9572885,
+    "seen": 1796908602.113778,
+    "ast_hash": "a593ef53fa39067b871497e81601dd14",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/app/notificacoes.tsx": {
+    "mtime": 1796860037.9859242,
+    "seen": 1796908602.1137803,
+    "ast_hash": "50089b5dda7d8e5bee5b0040cc80da89",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/app/novo-lancamento.tsx": {
+    "mtime": 1796860037.8702369,
+    "seen": 1796908602.113782,
+    "ast_hash": "5a95e39aeac4272c59c7df19fd67624a",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/core/utils/__tests__/coreUtils.test.ts": {
+    "mtime": 1796860067.7576306,
+    "seen": 1796908602.1160693,
+    "ast_hash": "3ab65c546a3dcdf65c86ac128e9802f1",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/data/repositories/demo/DemoRepositories.ts": {
+    "mtime": 1796860430.270342,
+    "seen": 1796908602.117888,
+    "ast_hash": "b6f935b4c39f7f77b98e0bfaec00e886",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/data/repositories/demo/DemoStore.ts": {
+    "mtime": 1796860430.227706,
+    "seen": 1796908602.1178913,
+    "ast_hash": "99125171ea60d697183800b0c51f34d0",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/data/repositories/demo/__tests__/DemoStore.test.ts": {
+    "mtime": 1796860067.8308468,
+    "seen": 1796908602.1178935,
+    "ast_hash": "3b22e7165f481ee246fabbda709fa59f",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/data/repositories/demo/demoSeed.ts": {
+    "mtime": 1796859441.5293005,
+    "seen": 1796908602.1178973,
+    "ast_hash": "bfe6749b400d419be4e698d8fb62adfb",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/data/repositories/repositoryFactory.ts": {
+    "mtime": 1796859441.6094604,
+    "seen": 1796908602.117902,
+    "ast_hash": "ff97e6afd975612d6496b6ea15da5528",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/domain/rules/__tests__/domainRules.test.ts": {
+    "mtime": 1796860067.7964692,
+    "seen": 1796908602.1247268,
+    "ast_hash": "3f5f92799360cb8a825f803a34bd9184",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/domain/AnaliseIaSection.tsx": {
+    "mtime": 1796859824.683514,
+    "seen": 1796908602.1281674,
+    "ast_hash": "4fc028239765b17411751ee57858c0c5",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/domain/BankHeroCard.tsx": {
+    "mtime": 1796860377.638019,
+    "seen": 1796908602.128171,
+    "ast_hash": "f555dd436753b489624744ec5c84b6de",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/domain/CaixinhaItemCard.tsx": {
+    "mtime": 1796859824.6335206,
+    "seen": 1796908602.1281738,
+    "ast_hash": "1362ca0318ddc7ece84fea51e17bcd31",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/domain/ContaSelectorSheet.tsx": {
+    "mtime": 1796859824.7380478,
+    "seen": 1796908602.1281772,
+    "ast_hash": "6a6c2991064047ddc519ab4101a187f7",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/domain/CustomTabBar.tsx": {
+    "mtime": 1796860377.5738952,
+    "seen": 1796908602.1281798,
+    "ast_hash": "48128d747c27d19e90a3a4cca2a9ab92",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/domain/MetaItemCard.tsx": {
+    "mtime": 1796860409.1484656,
+    "seen": 1796908602.1281817,
+    "ast_hash": "be0fc4986fe9db9189376dce7ba1a4de",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/domain/QuickActionSheet.tsx": {
+    "mtime": 1796860377.6670928,
+    "seen": 1796908602.1281838,
+    "ast_hash": "e34aadb94079323bf5dffd8079f25c62",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/domain/TransactionRow.tsx": {
+    "mtime": 1796859824.5993426,
+    "seen": 1796908602.1281865,
+    "ast_hash": "49c285742dbade6cd7e374f0a090d5bf",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/domain/index.ts": {
+    "mtime": 1796859824.7983055,
+    "seen": 1796908602.1281886,
+    "ast_hash": "86fb92827d9b9a6467e2d469e5e2454f",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/tutorial/ContextualTutorialCard.tsx": {
+    "mtime": 1796859757.8640716,
+    "seen": 1796908602.128191,
+    "ast_hash": "7fab59009f9b419036bae4180dca7f5d",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/tutorial/HelpTutorialBadge.tsx": {
+    "mtime": 1796859757.9927328,
+    "seen": 1796908602.1281934,
+    "ast_hash": "904d12e5c8d89e7e000f9da31b5b1512",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/tutorial/PostSignupTourModal.tsx": {
+    "mtime": 1796860377.542493,
+    "seen": 1796908602.1281955,
+    "ast_hash": "7f06f158800e795b2cfdd369c8f5c96a",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/tutorial/PrimeirosPassosCard.tsx": {
+    "mtime": 1796859757.9377253,
+    "seen": 1796908602.128198,
+    "ast_hash": "ad212db71e5cbf9a23ac9f7be94aa6ce",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/tutorial/index.ts": {
+    "mtime": 1796859758.0491927,
+    "seen": 1796908602.1282,
+    "ast_hash": "dd90d7dfd82a3dc01d35ae66931f5e1b",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/Avatar.tsx": {
+    "mtime": 1796859671.6192482,
+    "seen": 1796908602.1282024,
+    "ast_hash": "bb202f883c68df7cfa9728f814053f11",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/Badge.tsx": {
+    "mtime": 1796859633.896352,
+    "seen": 1796908602.128205,
+    "ast_hash": "3d7397855df72b395243a4f65f970709",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/BankLogo.tsx": {
+    "mtime": 1796859671.642248,
+    "seen": 1796908602.1282077,
+    "ast_hash": "8699f30f5fcc970c313c3840b1972102",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/BottomSheet.tsx": {
+    "mtime": 1796860409.1864116,
+    "seen": 1796908602.1282105,
+    "ast_hash": "e7bb53a83962afe70ebd535a928acf73",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/BrandLogo.tsx": {
+    "mtime": 1796859592.4937074,
+    "seen": 1796908602.1282127,
+    "ast_hash": "508c80bea5072b3b9181ad3b3709f34d",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/Button.tsx": {
+    "mtime": 1796859592.5397992,
+    "seen": 1796908602.1282163,
+    "ast_hash": "0d7318716699a5c58c7f257564180a6e",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/Card.tsx": {
+    "mtime": 1796859592.6099842,
+    "seen": 1796908602.1282198,
+    "ast_hash": "a0866a75b8034c656f75dfccba34a944",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/CategoryIcon.tsx": {
+    "mtime": 1796859671.6632893,
+    "seen": 1796908602.128224,
+    "ast_hash": "22fd0a9bd2e4928103a4711e98052482",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/Checkbox.tsx": {
+    "mtime": 1796859633.9395413,
+    "seen": 1796908602.1282268,
+    "ast_hash": "6f4d7d30f84004b2991d6eb61ddb9949",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/Chip.tsx": {
+    "mtime": 1796859633.8782814,
+    "seen": 1796908602.1282291,
+    "ast_hash": "8f424090c8002c8a897c20c12370f48c",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/ConfidenceBar.tsx": {
+    "mtime": 1796859671.732844,
+    "seen": 1796908602.1282318,
+    "ast_hash": "7644b66f36dbf535d60f4178aff8f620",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/CurrencyInput.tsx": {
+    "mtime": 1796859633.8374043,
+    "seen": 1796908602.128234,
+    "ast_hash": "c98bbb6f621c4c0b3e434dca5def2ebe",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/Divider.tsx": {
+    "mtime": 1796859671.684297,
+    "seen": 1796908602.1282365,
+    "ast_hash": "b7fc63030cfada3a24405b08f3232874",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/EmptyState.tsx": {
+    "mtime": 1796859717.4583945,
+    "seen": 1796908602.1282396,
+    "ast_hash": "700c595fb30bd339effa3dc4c9321475",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/ErrorState.tsx": {
+    "mtime": 1796859717.4873574,
+    "seen": 1796908602.128242,
+    "ast_hash": "1ea8ce969df741b8487e58706b4b06ae",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/FabButton.tsx": {
+    "mtime": 1796859592.5790167,
+    "seen": 1796908602.1282446,
+    "ast_hash": "d100350d0e26e8dc4b9f89621e3b17c5",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/GradientCard.tsx": {
+    "mtime": 1796859592.6322381,
+    "seen": 1796908602.1282477,
+    "ast_hash": "a871731d0394869d52ac6ca0c4ef36e9",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/Header.tsx": {
+    "mtime": 1796859717.534006,
+    "seen": 1796908602.1282501,
+    "ast_hash": "029d2590e688a8699b7b5847a72e411b",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/IconButton.tsx": {
+    "mtime": 1796859592.5597994,
+    "seen": 1796908602.1282527,
+    "ast_hash": "fb31de669ae6ffa6df03b2e45f427cb8",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/InputText.tsx": {
+    "mtime": 1796859633.7902443,
+    "seen": 1796908602.1282556,
+    "ast_hash": "e3b7a8d2a95eef2b665d9a2c4ad1b57b",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/ListItem.tsx": {
+    "mtime": 1796859717.579103,
+    "seen": 1796908602.1282578,
+    "ast_hash": "e4710b52cda998bc8aa971446b685977",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/ModalDialog.tsx": {
+    "mtime": 1796860377.5085757,
+    "seen": 1796908602.1282606,
+    "ast_hash": "37b02ef43f7d53aca2a8da817ee4e912",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/MoneyText.tsx": {
+    "mtime": 1796859592.5197072,
+    "seen": 1796908602.1282632,
+    "ast_hash": "ecc894f01f673b1018704d12070bcf24",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/PasswordInput.tsx": {
+    "mtime": 1796859633.8105223,
+    "seen": 1796908602.1282654,
+    "ast_hash": "b961eb94b5952a8dd0bedb57c8e23e88",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/ProgressBar.tsx": {
+    "mtime": 1796859671.7083657,
+    "seen": 1796908602.1282678,
+    "ast_hash": "1cc61eff26b10a6b54891927d2263e7e",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/ScreenContainer.tsx": {
+    "mtime": 1796860409.2635348,
+    "seen": 1796908602.12827,
+    "ast_hash": "268fd3a6aa20e3acbf9961f284601573",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/SearchInput.tsx": {
+    "mtime": 1796859633.8572743,
+    "seen": 1796908602.1282723,
+    "ast_hash": "594b99d3a317482c80ffd2cf6f824212",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/SectionHeader.tsx": {
+    "mtime": 1796859717.556009,
+    "seen": 1796908602.1282744,
+    "ast_hash": "6dc2059b3b8f0d47adad35de5183f834",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/SegmentedControl.tsx": {
+    "mtime": 1796859633.9605424,
+    "seen": 1796908602.128287,
+    "ast_hash": "99351c7f6d1e0b51c06cfbd561315c3b",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/Select.tsx": {
+    "mtime": 1796859671.596246,
+    "seen": 1796908602.1282895,
+    "ast_hash": "e097acf5a47504834971b47019e6132b",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/Skeleton.tsx": {
+    "mtime": 1796859671.7553008,
+    "seen": 1796908602.1282916,
+    "ast_hash": "8f90f21e39db2b78a37a7a422ebd9b14",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/StatCard.tsx": {
+    "mtime": 1796859592.6547377,
+    "seen": 1796908602.1282942,
+    "ast_hash": "09a7c9169c09245a04ce22a0388a6ef2",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/Switch.tsx": {
+    "mtime": 1796859633.9194152,
+    "seen": 1796908602.1282961,
+    "ast_hash": "5b51c061a26d363541b59f109992c3a1",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/charts/AreaBalanceChart.tsx": {
+    "mtime": 1796859717.6001062,
+    "seen": 1796908602.1282997,
+    "ast_hash": "fb6d8dc750e6b27154c4d90eceb0558d",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/charts/CategoryDonutChart.tsx": {
+    "mtime": 1796859717.6550858,
+    "seen": 1796908602.128303,
+    "ast_hash": "2645951a41980534d6a4b357dc30add4",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/charts/IncomeExpenseBarChart.tsx": {
+    "mtime": 1796859717.6222844,
+    "seen": 1796908602.128306,
+    "ast_hash": "c9510da08c71817dac5b67d386327cf9",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/components/ui/index.ts": {
+    "mtime": 1796859717.6752164,
+    "seen": 1796908602.1283083,
+    "ast_hash": "e8a1ab8c77120ee58c14ef9dac223caa",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/hooks/useFinanceData.ts": {
+    "mtime": 1796860409.1012075,
+    "seen": 1796908602.1283107,
+    "ast_hash": "0506868d8d4b2e53dc63e262dbe79975",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/providers/AppProviders.tsx": {
+    "mtime": 1796859555.9986,
+    "seen": 1796908602.1283133,
+    "ast_hash": "4f2325bca9b1cb1db8e45c1bc86080e7",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/providers/AuthProvider.tsx": {
+    "mtime": 1796859555.962595,
+    "seen": 1796908602.1283162,
+    "ast_hash": "054b908083c7b6b65eb8851bc5fbbc09",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/providers/ContaProvider.tsx": {
+    "mtime": 1796859555.9795861,
+    "seen": 1796908602.1283193,
+    "ast_hash": "64e8d7995b7e2d351ff282e92e85a5a2",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/providers/QueryProvider.tsx": {
+    "mtime": 1796859555.92206,
+    "seen": 1796908602.1283224,
+    "ast_hash": "ae75291df120cfca115250c273663990",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/providers/ThemeProvider.tsx": {
+    "mtime": 1796860377.438951,
+    "seen": 1796908602.1283252,
+    "ast_hash": "5dc3cbe10ce4ed5cb597e109658dc397",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/providers/ToastProvider.tsx": {
+    "mtime": 1796860409.3318505,
+    "seen": 1796908602.1283274,
+    "ast_hash": "ef619b67be619d1f6324ba7782092ee3",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/screens/analytics/AnalyticsScreen.tsx": {
+    "mtime": 1796859935.1285024,
+    "seen": 1796908602.1283298,
+    "ast_hash": "2c932055c68fea4b76a18597d71e695d",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/screens/auth/CadastroScreen.tsx": {
+    "mtime": 1796860377.9180017,
+    "seen": 1796908602.1283321,
+    "ast_hash": "78d75b441e9b201ec08aa660b39d1be6",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/screens/auth/LoginScreen.tsx": {
+    "mtime": 1796860429.982645,
+    "seen": 1796908602.128334,
+    "ast_hash": "0cdb58ca7972fe741ebd5210455e6106",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/screens/caixinhas/CaixinhasScreen.tsx": {
+    "mtime": 1796860001.9394667,
+    "seen": 1796908602.1283364,
+    "ast_hash": "9e5f283da48647769eb5d445a34985db",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/screens/extratos/ExtratosScreen.tsx": {
+    "mtime": 1796860001.9114177,
+    "seen": 1796908602.1283395,
+    "ast_hash": "5a4b5ffc114e968a51282a72d17b6e65",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/screens/metas/MetasScreen.tsx": {
+    "mtime": 1796860001.9690106,
+    "seen": 1796908602.1283424,
+    "ast_hash": "02f12f9e6ed60fbc2c381621ebdbb075",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/screens/notifications/NotificacoesScreen.tsx": {
+    "mtime": 1796860002.005005,
+    "seen": 1796908602.128345,
+    "ast_hash": "23e09f2462a55c50e366b7d4d6cd9b73",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/screens/overview/OverviewScreen.tsx": {
+    "mtime": 1796860377.7848368,
+    "seen": 1796908602.1283474,
+    "ast_hash": "749db9a41072a97f686024ef989aa495",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/screens/profile/ProfileScreen.tsx": {
+    "mtime": 1796860430.0770466,
+    "seen": 1796908602.1283505,
+    "ast_hash": "5d3bc70a063279ffa913707ff483b838",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/screens/transactions/NovoLancamentoScreen.tsx": {
+    "mtime": 1796859935.2035203,
+    "seen": 1796908602.128353,
+    "ast_hash": "2341e6c253a231484173e8ae107f50d4",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/screens/transactions/TransactionsScreen.tsx": {
+    "mtime": 1796859935.1584349,
+    "seen": 1796908602.1283555,
+    "ast_hash": "4bfc5ea74ce2c002c1c8d03d25767d5e",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/stores/__tests__/tutorialStore.test.ts": {
+    "mtime": 1796860102.5655503,
+    "seen": 1796908602.1283588,
+    "ast_hash": "ab17e02afcbc9c42cc39c51a5cd53fde",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/stores/appModeStore.ts": {
+    "mtime": 1796859498.1576474,
+    "seen": 1796908602.1283615,
+    "ast_hash": "3b3ec18c761f9282c8d9ba3b07bb73aa",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/stores/tutorialContent.ts": {
+    "mtime": 1796859498.1767037,
+    "seen": 1796908602.1283638,
+    "ast_hash": "d8e414768f25079c913803f145282578",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/stores/tutorialStore.ts": {
+    "mtime": 1796859498.197705,
+    "seen": 1796908602.1283658,
+    "ast_hash": "c3cbce73e92ecc4503d4b88aefd9631f",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/theme/shadows.ts": {
+    "mtime": 1796859498.1386127,
+    "seen": 1796908602.128368,
+    "ast_hash": "1dbd3f9e53e30c2a1b9d322b0afe97a4",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/src/presentation/theme/tokens.ts": {
+    "mtime": 1796859498.1188745,
+    "seen": 1796908602.128371,
+    "ast_hash": "b11d6b6c8e4254c0d0bed8c97fe8dd69",
+    "semantic_hash": ""
+  },
+  "mobile/fintech_app/README.md": {
+    "mtime": 1796907258.4906518,
+    "seen": 1796908602.1370285,
+    "ast_hash": "484be94be6d931deacd1a04b068cf812",
+    "semantic_hash": ""
+  },
   "frontend/fintech_app/package-lock.json": {
     "mtime": 1796495774.8038785,
     "seen": 1796515838.141075,
@@ -4674,9 +5256,9 @@
     "semantic_hash": ""
   },
   "mobile/fintech_app/package-lock.json": {
-    "mtime": 1796859266.0254872,
-    "seen": 1796859427.6685975,
-    "ast_hash": "0ef9a0d8427bad1ffa0e2e70561b1cd3",
+    "mtime": 1796859456.7636435,
+    "seen": 1796908602.1443715,
+    "ast_hash": "d1fe6a07f006322ef26ca7ff183eb585",
     "semantic_hash": ""
   },
   "organizacao/package-lock.json": {
