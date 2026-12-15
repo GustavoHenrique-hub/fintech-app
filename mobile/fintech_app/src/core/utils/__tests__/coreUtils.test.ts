@@ -11,6 +11,8 @@ import { generateIdempotencyKey } from "../idempotency";
 describe("core/utils/currency", () => {
   it("formata moeda BRL corretamente e respeita modo oculto", () => {
     expect(formatBRL(1234.56)).toContain("1.234,56");
+    expect(formatBRL(340.5, { compact: true })).toContain("340,50");
+    expect(formatBRL(8300, { compact: true })).toContain("8.300,00");
     expect(formatBRL(1234.56, { hidden: true })).toBe("R$ •••••");
     expect(formatBRLSigned(250, "RECEITA")).toContain("+");
     expect(formatBRLSigned(250, "GASTO")).toContain("-");

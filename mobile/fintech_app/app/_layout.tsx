@@ -1,6 +1,6 @@
 import "../global.css";
 import React, { useEffect } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { ActivityIndicator, LogBox, View } from "react-native";
 import { Stack, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import {
@@ -14,6 +14,10 @@ import {
 import { AppProviders } from "@/presentation/providers/AppProviders";
 import { useAuth } from "@/presentation/providers/AuthProvider";
 import { useTheme } from "@/presentation/providers/ThemeProvider";
+
+// O react-native-css-interop (NativeWind v4) registra remapProps em ImageBackground
+// na inicialização, disparando este aviso externo no React Native 0.88.
+LogBox.ignoreLogs(["ImageBackground is deprecated"]);
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 

@@ -1,5 +1,15 @@
-import React, { useEffect, useState } from "react";
-import { Modal, Pressable, ScrollView, Text, View } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import {
+  Animated,
+  Dimensions,
+  Easing,
+  Modal,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   Compass,
@@ -20,6 +30,8 @@ import { POST_SIGNUP_TOUR_STEPS } from "../../stores/tutorialContent";
 import { useTutorialStore } from "../../stores/tutorialStore";
 import { Badge, Button } from "../ui";
 
+const TOUR_OFFSET = Math.min(Dimensions.get("window").height * 0.55, 420);
+
 function StepIcon({ icon, color }: { icon: TourStepContent["icon"]; color: string }) {
   switch (icon) {
     case "wallet":
@@ -39,12 +51,60 @@ export function PostSignupTourModal() {
   const visible = useTutorialStore((s) => s.isTourModalVisible);
   const closeTourModal = useTutorialStore((s) => s.closeTourModal);
   const [index, setIndex] = useState(0);
+  const [rendered, setRendered] = useState(visible);
   const { colors, themeVars } = useTheme();
   const insets = useSafeAreaInsets();
 
+  const backdropOpacity = useRef(new Animated.Value(0)).current;
+  const sheetTranslateY = useRef(new Animated.Value(TOUR_OFFSET)).current;
+
   useEffect(() => {
-    if (visible) setIndex(0);
-  }, [visible]);
+    if (visible) {
+      setIndex(0);
+      setRendered(true);
+      backdropOpacity.stopAnimation();
+      sheetTranslateY.stopAnimation();
+      backdropOpacity.setValue(0);
+      sheetTranslateY.setValue(TOUR_OFFSET);
+
+      Animated.parallel([
+        Animated.timing(backdropOpacity, {
+          toValue: 1,
+          duration: 240,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+        Animated.timing(sheetTranslateY, {
+          toValue: 0,
+          duration: 280,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+      ]).start();
+    } else if (rendered) {
+      backdropOpacity.stopAnimation();
+      sheetTranslateY.stopAnimation();
+
+      Animated.parallel([
+        Animated.timing(backdropOpacity, {
+          toValue: 0,
+          duration: 200,
+          easing: Easing.in(Easing.cubic),
+          useNativeDriver: true,
+        }),
+        Animated.timing(sheetTranslateY, {
+          toValue: TOUR_OFFSET,
+          duration: 220,
+          easing: Easing.in(Easing.cubic),
+          useNativeDriver: true,
+        }),
+      ]).start(({ finished }) => {
+        if (finished) setRendered(false);
+      });
+    }
+  }, [visible, rendered, backdropOpacity, sheetTranslateY]);
+
+  if (!rendered) return null;
 
   const step = POST_SIGNUP_TOUR_STEPS[index] ?? POST_SIGNUP_TOUR_STEPS[0]!;
   const isLast = index === POST_SIGNUP_TOUR_STEPS.length - 1;
@@ -71,9 +131,9 @@ export function PostSignupTourModal() {
 
   return (
     <Modal
-      visible={visible}
+      visible={rendered}
       transparent
-      animationType="fade"
+      animationType="none"
       statusBarTranslucent
       onRequestClose={handleSkip}
     >
@@ -82,10 +142,19 @@ export function PostSignupTourModal() {
           themeVars,
           { paddingTop: insets.top + 16, paddingBottom: Math.max(insets.bottom + 16, 28) },
         ]}
-        className="flex-1 justify-end bg-black/65 px-4"
+        className="flex-1 justify-end px-4"
       >
-        <View
-          style={{ maxHeight: "88%" }}
+        <Animated.View
+          style={[
+            StyleSheet.absoluteFill,
+            { backgroundColor: "rgba(0, 0, 0, 0.62)", opacity: backdropOpacity },
+          ]}
+        >
+          <Pressable onPress={handleSkip} style={StyleSheet.absoluteFill} />
+        </Animated.View>
+
+        <Animated.View
+          style={{ maxHeight: "88%", transform: [{ translateY: sheetTranslateY }] }}
           className="w-full rounded-[28px] border border-border bg-elevated p-6"
         >
           {/* Top bar */}
@@ -206,7 +275,7 @@ export function PostSignupTourModal() {
               className="flex-1"
             />
           </View>
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   );

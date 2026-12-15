@@ -54,14 +54,12 @@ import {
 import { useContaSelecionada } from "../../providers/ContaProvider";
 import { useTheme } from "../../providers/ThemeProvider";
 import { useToast } from "../../providers/ToastProvider";
-import { useAppModeStore } from "../../stores/appModeStore";
 import { useTutorialStore } from "../../stores/tutorialStore";
 import type { Meta } from "../../../domain/entities";
 
 export function OverviewScreen() {
   const { colors } = useTheme();
   const toast = useToast();
-  const mode = useAppModeStore((s) => s.mode);
   const { contas, contaAtual, isLoading: loadingContas } = useContaSelecionada();
   const { data: usuario } = useUsuario();
   const { data: categorias = [] } = useCategorias();
@@ -174,13 +172,6 @@ export function OverviewScreen() {
             <Text className="font-extrabold text-[22px] tracking-tight text-foreground">
               Olá, {primeiroNome}
             </Text>
-            {mode === "demo" ? (
-              <Badge
-                variant="purple"
-                label="Demo"
-                icon={<Sparkles size={10} color={colors.primaryFg} />}
-              />
-            ) : null}
           </View>
           <Text className="mt-0.5 font-sans text-[12px] capitalize text-muted-foreground">
             {formatSaudacaoData()}

@@ -37,11 +37,8 @@ export function ListItem({
         onPress();
       }}
       accessibilityRole={onPress ? "button" : undefined}
-      className={cn(
-        "min-h-[58px] flex-row items-center px-4 py-3",
-        onPress && "active:bg-muted/60",
-        className,
-      )}
+      style={({ pressed }) => (onPress && pressed ? { opacity: 0.75 } : undefined)}
+      className={cn("min-h-[58px] flex-row items-center px-4 py-3", className)}
     >
       {leftIcon ? <View className="mr-3.5">{leftIcon}</View> : null}
 

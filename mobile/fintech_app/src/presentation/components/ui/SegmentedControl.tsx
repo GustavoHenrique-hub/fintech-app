@@ -2,6 +2,8 @@ import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { haptics } from "../../../core/haptics/haptics";
 import { cn } from "../../../core/utils/cn";
+import { useTheme } from "../../providers/ThemeProvider";
+import { getCardShadow } from "../../theme/shadows";
 
 export interface SegmentedOption<T extends string> {
   value: T;
@@ -22,6 +24,9 @@ export function SegmentedControl<T extends string>({
   onChange,
   className,
 }: SegmentedControlProps<T>) {
+  const { isDark } = useTheme();
+  const activeShadow = getCardShadow(isDark);
+
   return (
     <View className={cn("flex-row rounded-full bg-muted p-1", className)}>
       {options.map((opt) => {
@@ -37,9 +42,10 @@ export function SegmentedControl<T extends string>({
             }}
             accessibilityRole="tab"
             accessibilityState={{ selected: active }}
+            style={active ? activeShadow : undefined}
             className={cn(
               "flex-1 flex-row items-center justify-center gap-1 rounded-full py-2.5",
-              active ? "bg-card shadow-sm" : "bg-transparent",
+              active ? "bg-card" : "bg-transparent",
             )}
           >
             <Text

@@ -17,7 +17,6 @@ export interface SessaoUsuario {
   idUsuario: number;
   usuarioCode: string;
   expiraEm: DataHoraISO;
-  isDemo?: boolean;
 }
 
 export interface LoginCredentials {

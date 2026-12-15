@@ -14,10 +14,7 @@ export function normalizeBaseUrl(raw?: string | null): string | null {
   return trimmed;
 }
 
-export function resolveApiBaseUrl(overrideUrl?: string | null): string {
-  const fromOverride = normalizeBaseUrl(overrideUrl);
-  if (fromOverride) return fromOverride;
-
+export function resolveApiBaseUrl(): string {
   const fromEnv = normalizeBaseUrl(process.env.EXPO_PUBLIC_API_URL);
   if (fromEnv) return fromEnv;
 

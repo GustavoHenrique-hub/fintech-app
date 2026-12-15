@@ -17,7 +17,6 @@ import {
   InputText,
   PasswordInput,
   ScreenContainer,
-  Switch,
 } from "../../components/ui";
 import { useAuth } from "../../providers/AuthProvider";
 import { useTheme } from "../../providers/ThemeProvider";
@@ -47,7 +46,6 @@ export function CadastroScreen() {
   const [confirmarSenha, setConfirmarSenha] = useState("");
   const [selectedBanco, setSelectedBanco] = useState<(typeof BANCOS_ONBOARDING)[number] | null>(null);
   const [saldoInicial, setSaldoInicial] = useState(0);
-  const [usarContaLocalDemo, setUsarContaLocalDemo] = useState(true);
   const [errors, setErrors] = useState<Record<string, string | undefined>>({});
   const [submitting, setSubmitting] = useState(false);
 
@@ -115,10 +113,10 @@ export function CadastroScreen() {
           dataNascimento: brToIsoDate(dataNascimentoBr) || "2000-01-15",
         },
         {
-          useDemoFallback: usarContaLocalDemo,
           bancoInicial:
             !skipBank && selectedBanco
               ? {
+                  nome: selectedBanco.nome,
                   bancoId: selectedBanco.id,
                   bancoCode: selectedBanco.code,
                   saldoInicial,
@@ -295,15 +293,6 @@ export function CadastroScreen() {
               />
             </Card>
           ) : null}
-
-          <Card variant="purple" padding="md" className="mt-4">
-            <Switch
-              label="Explorar offline com dados de exemplo"
-              description="Ideal para experimentar o app e os tutoriais na hora. Desative apenas para criar sua conta na nuvem."
-              value={usarContaLocalDemo}
-              onValueChange={setUsarContaLocalDemo}
-            />
-          </Card>
 
           <View className="mt-6 gap-3">
             <Button

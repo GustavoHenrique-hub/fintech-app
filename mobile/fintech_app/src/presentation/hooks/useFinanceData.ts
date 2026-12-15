@@ -18,7 +18,6 @@ import {
   type UploadExtratoInput,
 } from "../../domain/entities";
 import { useAuth } from "../providers/AuthProvider";
-import { useAppModeStore } from "../stores/appModeStore";
 import { useTutorialStore } from "../stores/tutorialStore";
 
 export const QUERY_KEYS = {
@@ -39,8 +38,7 @@ export const QUERY_KEYS = {
 };
 
 export function useRepositories() {
-  const mode = useAppModeStore((s) => s.mode);
-  return getRepositories(mode);
+  return getRepositories();
 }
 
 export function useInvalidarFinanceiro() {

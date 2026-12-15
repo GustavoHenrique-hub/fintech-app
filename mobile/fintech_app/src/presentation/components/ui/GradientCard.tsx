@@ -1,7 +1,6 @@
 import React from "react";
-import { View, type ViewStyle } from "react-native";
+import { StyleSheet, View, type ViewStyle } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-import { cn } from "../../../core/utils/cn";
 import { getHeroShadow } from "../../theme/shadows";
 
 export interface GradientCardProps {
@@ -19,20 +18,37 @@ export function GradientCard({
   start = { x: 0, y: 0 },
   end = { x: 1, y: 1 },
   glowColor,
-  className,
   style,
   children,
 }: GradientCardProps) {
   return (
-    <View style={[glowColor ? getHeroShadow(glowColor) : undefined, style]}>
+    <View
+      style={[
+        styles.wrapper,
+        glowColor ? getHeroShadow(glowColor) : undefined,
+        style,
+      ]}
+    >
       <LinearGradient
         colors={colors}
         start={start}
         end={end}
-        className={cn("overflow-hidden rounded-3xl p-5", className)}
+        style={styles.gradient}
       >
         {children}
       </LinearGradient>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  wrapper: {
+    borderRadius: 24,
+  },
+  gradient: {
+    borderRadius: 24,
+    padding: 20,
+    overflow: "hidden",
+    position: "relative",
+  },
+});

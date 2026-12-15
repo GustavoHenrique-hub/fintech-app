@@ -3,6 +3,7 @@ import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AlertCircle, CheckCircle2, Info, AlertTriangle, X } from "lucide-react-native";
 import { haptics } from "../../core/haptics/haptics";
+import { getCardShadow } from "../theme/shadows";
 import { useTheme } from "./ThemeProvider";
 
 export type ToastVariant = "success" | "error" | "warning" | "info";
@@ -28,7 +29,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const insets = useSafeAreaInsets();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
 
   const dismiss = useCallback(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -93,7 +94,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             zIndex: 9999,
           }}
         >
-          <View className="flex-row items-center rounded-2xl border border-border bg-elevated px-4 py-3.5 shadow-lg">
+          <View
+            style={getCardShadow(isDark)}
+            className="flex-row items-center rounded-2xl border border-border bg-elevated px-4 py-3.5"
+          >
             <View className="mr-3">{renderIcon(toast.variant)}</View>
             <View className="flex-1">
               <Text className="font-semibold text-[14px] text-foreground">{toast.title}</Text>

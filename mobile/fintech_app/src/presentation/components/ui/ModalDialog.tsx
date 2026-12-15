@@ -1,5 +1,5 @@
-import React from "react";
-import { Modal, Pressable, Text, View } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import { Animated, Easing, Modal, Pressable, StyleSheet, Text, View } from "react-native";
 import { cn } from "../../../core/utils/cn";
 import { useTheme } from "../../providers/ThemeProvider";
 import { Button } from "./Button";
@@ -32,18 +32,79 @@ export function ModalDialog({
   children,
 }: ModalDialogProps) {
   const { themeVars } = useTheme();
+  const [rendered, setRendered] = useState(visible);
+  const backdropOpacity = useRef(new Animated.Value(0)).current;
+  const cardScale = useRef(new Animated.Value(0.94)).current;
+
+  useEffect(() => {
+    if (visible) {
+      setRendered(true);
+      backdropOpacity.stopAnimation();
+      cardScale.stopAnimation();
+      backdropOpacity.setValue(0);
+      cardScale.setValue(0.94);
+
+      Animated.parallel([
+        Animated.timing(backdropOpacity, {
+          toValue: 1,
+          duration: 220,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+        Animated.timing(cardScale, {
+          toValue: 1,
+          duration: 240,
+          easing: Easing.out(Easing.cubic),
+          useNativeDriver: true,
+        }),
+      ]).start();
+    } else if (rendered) {
+      backdropOpacity.stopAnimation();
+      cardScale.stopAnimation();
+
+      Animated.parallel([
+        Animated.timing(backdropOpacity, {
+          toValue: 0,
+          duration: 180,
+          easing: Easing.in(Easing.cubic),
+          useNativeDriver: true,
+        }),
+        Animated.timing(cardScale, {
+          toValue: 0.94,
+          duration: 180,
+          easing: Easing.in(Easing.cubic),
+          useNativeDriver: true,
+        }),
+      ]).start(({ finished }) => {
+        if (finished) setRendered(false);
+      });
+    }
+  }, [visible, rendered, backdropOpacity, cardScale]);
+
+  if (!rendered) return null;
 
   return (
     <Modal
-      visible={visible}
+      visible={rendered}
       transparent
-      animationType="fade"
+      animationType="none"
       statusBarTranslucent
       onRequestClose={onClose}
     >
-      <View style={themeVars} className="flex-1 items-center justify-center bg-black/60 px-6">
-        <Pressable onPress={onClose} className="absolute inset-0" />
-        <View className="w-full max-w-[380px] rounded-3xl border border-border bg-elevated p-6">
+      <View style={themeVars} className="flex-1 items-center justify-center px-6">
+        <Animated.View
+          style={[
+            StyleSheet.absoluteFill,
+            { backgroundColor: "rgba(0, 0, 0, 0.58)", opacity: backdropOpacity },
+          ]}
+        >
+          <Pressable onPress={onClose} style={StyleSheet.absoluteFill} />
+        </Animated.View>
+
+        <Animated.View
+          style={{ opacity: backdropOpacity, transform: [{ scale: cardScale }] }}
+          className="w-full max-w-[380px] rounded-3xl border border-border bg-elevated p-6"
+        >
           {icon ? (
             <View
               className={cn(
@@ -83,7 +144,7 @@ export function ModalDialog({
               />
             ) : null}
           </View>
-        </View>
+        </Animated.View>
       </View>
     </Modal>
   );

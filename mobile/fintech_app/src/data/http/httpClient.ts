@@ -12,14 +12,8 @@ declare module "axios" {
   }
 }
 
-let customBaseUrl: string | null = null;
-
-export function setApiBaseUrlOverride(url: string | null): void {
-  customBaseUrl = url;
-}
-
 export function getActiveApiBaseUrl(): string {
-  return resolveApiBaseUrl(customBaseUrl);
+  return resolveApiBaseUrl();
 }
 
 function mapStatusToCode(status?: number): AppErrorCode {
@@ -54,7 +48,7 @@ function normalizeAxiosError(error: AxiosError<{ error?: string; message?: strin
 
   if (!error.response) {
     return new AppError(
-      "Sem conexão com o servidor FinSight. Verifique a URL da API ou use o Modo Demonstração.",
+      "Sem conexão com o servidor FinSight. Verifique se o backend está no ar e confira a URL da API.",
       { code: "NETWORK_ERROR" },
     );
   }

@@ -10,13 +10,10 @@ import {
   MessageCircle,
   Moon,
   RefreshCw,
-  Server,
   ShieldCheck,
   Sparkles,
 } from "lucide-react-native";
-import { normalizeBaseUrl } from "../../../core/config/env";
 import { maskEmail } from "../../../core/utils/currency";
-import { getActiveApiBaseUrl } from "../../../data/http/httpClient";
 import { ContaSelectorSheet } from "../../components/domain";
 import {
   Avatar,
@@ -26,7 +23,6 @@ import {
   Card,
   Divider,
   Header,
-  InputText,
   ListItem,
   ModalDialog,
   ScreenContainer,
@@ -48,22 +44,17 @@ export function ProfileScreen() {
   const { contas } = useContaSelecionada();
   const { data: usuario } = useUsuario();
 
-  const mode = useAppModeStore((s) => s.mode);
   const saldoOculto = useAppModeStore((s) => s.saldoOculto);
   const setSaldoOculto = useAppModeStore((s) => s.setSaldoOculto);
   const themePreference = useAppModeStore((s) => s.themePreference);
   const setThemePreference = useAppModeStore((s) => s.setThemePreference);
-  const apiUrlOverride = useAppModeStore((s) => s.apiUrlOverride);
-  const setApiUrlOverride = useAppModeStore((s) => s.setApiUrlOverride);
 
   const openTourNow = useTutorialStore((s) => s.openTourNow);
   const resetAllTutorials = useTutorialStore((s) => s.resetAllTutorials);
 
   const [contaSheetOpen, setContaSheetOpen] = useState(false);
   const [tutorialsSheetOpen, setTutorialsSheetOpen] = useState(false);
-  const [apiSheetOpen, setApiSheetOpen] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
-  const [urlDraft, setUrlDraft] = useState(apiUrlOverride ?? getActiveApiBaseUrl());
 
   const handleLogout = async () => {
     setLogoutModalOpen(false);
@@ -84,7 +75,6 @@ export function ProfileScreen() {
               <Text className="font-extrabold text-[18px] text-foreground" numberOfLines={1}>
                 {usuario?.nome ?? "Usuário FinSight"}
               </Text>
-              {mode === "demo" ? <Badge variant="purple" label="Demo" /> : null}
             </View>
             <Text className="mt-0.5 font-sans text-[13px] text-muted-foreground">
               {usuario?.email ? maskEmail(usuario.email) : "—"}
@@ -189,25 +179,11 @@ export function ProfileScreen() {
         </View>
       </Card>
 
-      {/* Segurança & API */}
+      {/* Segurança */}
       <Text className="mb-2 px-1 font-bold text-[12px] uppercase tracking-wider text-muted-foreground">
-        Segurança e conexão
+        Segurança
       </Text>
       <Card padding="none" className="mb-6">
-        <ListItem
-          title="Servidor da API Backend"
-          subtitle={mode === "demo" ? "Rodando em Modo Demonstração local" : getActiveApiBaseUrl()}
-          leftIcon={
-            <View className="h-9 w-9 items-center justify-center rounded-xl bg-muted">
-              <Server size={18} color={colors.foreground} />
-            </View>
-          }
-          onPress={() => {
-            setUrlDraft(apiUrlOverride ?? getActiveApiBaseUrl());
-            setApiSheetOpen(true);
-          }}
-        />
-        <Divider />
         <ListItem
           title="Privacidade e LGPD"
           subtitle="Seus tokens ficam protegidos no Keychain / Android Keystore"
@@ -260,47 +236,6 @@ export function ProfileScreen() {
                 "Tutoriais reativados!",
                 "Os guias voltarão a aparecer em cada tela que você visitar.",
               );
-            }}
-            fullWidth
-          />
-        </View>
-      </BottomSheet>
-
-      {/* API Config Sheet */}
-      <BottomSheet
-        visible={apiSheetOpen}
-        onClose={() => setApiSheetOpen(false)}
-        title="Endereço do servidor Spring Boot"
-      >
-        <View className="gap-4">
-          <InputText
-            label="URL base da API"
-            value={urlDraft}
-            onChangeText={setUrlDraft}
-            placeholder="http://10.0.2.2:8082"
-            autoCapitalize="none"
-            autoCorrect={false}
-          />
-          <Button
-            title="Salvar URL"
-            onPress={async () => {
-              const trimmed = urlDraft.trim();
-              if (trimmed) {
-                const normalized = normalizeBaseUrl(trimmed);
-                if (!normalized) {
-                  toast.error(
-                    "URL inválida",
-                    "Informe um endereço começando com http:// (dev) ou https://.",
-                  );
-                  return;
-                }
-                await setApiUrlOverride(normalized);
-                toast.success("Endereço salvo!", normalized);
-              } else {
-                await setApiUrlOverride(null);
-                toast.success("Endereço restaurado para o padrão local!");
-              }
-              setApiSheetOpen(false);
             }}
             fullWidth
           />
