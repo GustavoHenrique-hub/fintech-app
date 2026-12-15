@@ -16,6 +16,7 @@ fintech-app/
 ├── .claude/skills/         # Skills do Claude Code usadas neste projeto
 ├── backend/fintech_app/    # API REST — Java 17 + Spring Boot 4
 ├── frontend/fintech_app/   # Interface — React 18 + Vite
+├── mobile/fintech_app/     # App Mobile — React Native + Expo Go (Android e iOS)
 ├── infra/                  # Docker Compose, Dockerfiles e nginx
 ├── automacao/n8n/          # Workflows de importação de extratos (JSON)
 ├── docs/                   # Documentação, ADRs e diagramas
@@ -80,6 +81,10 @@ Para gerar um valor aleatório para cada segredo do `.env`:
 | Health | [localhost:8082/actuator/health](http://localhost:8082/actuator/health) |
 | n8n | [localhost:5678](http://localhost:5678) |
 | PostgreSQL | `localhost:5433` (usuário e senha do `infra/.env`) |
+
+> **App Mobile (Expo Go):** o app mobile roda **localmente fora do Docker** via
+> Node/Expo (`cd mobile/fintech_app && npx expo start`). Veja detalhes em
+> [`mobile/fintech_app/README.md`](mobile/fintech_app/README.md).
 
 #### Comandos do dia a dia
 

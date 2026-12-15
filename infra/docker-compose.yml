@@ -6,10 +6,10 @@
 #    postgres  :5433  banco de dados (fintech_app_dev / _hml / _prd); 5432 na rede
 #    backend   :8082  API Spring Boot (mesma porta do setup local, sem surpresa)
 #    frontend  :3000  build de produção do Vite servido por nginx (+ proxy /api)
-#    mobile    :8081  Expo / Metro Dev Server (Android + iOS via Expo Go / Emulador)
 #    n8n       :5678  automação de extratos e bots (workflows em ../automacao/n8n)
 #    sandbox-* / searxng   apoio do n8n Assistant (só na rede interna)
 #    evolution :8085  Evolution API do bot de WhatsApp (opcional: --profile whatsapp)
+#    ngrok     :4040  túnel HTTPS fixo para webhooks do n8n (opcional: --profile tunnel)
 #
 #  Ordem de subida (depends_on com condição, cada serviço tem healthcheck):
 #    postgres ─▶ backend ─▶ frontend
@@ -148,42 +148,6 @@ services:
       retries: 5
       start_period: 5s
 
-  # ── Mobile (Expo / React Native — Android e iOS via Expo Go ou Emulador) ────
-  # Sobe o Metro Bundler na porta 8081 com hot-reload sobre ../mobile/fintech_app.
-  # Para ver o QR Code do Expo Go:
-  #     docker compose logs -f mobile
-  # Para celular físico na mesma rede Wi-Fi, preencha MOBILE_HOST_IP em infra/.env
-  # com o IP local da sua máquina (ex.: 192.168.1.50).
-  mobile:
-    build:
-      context: ../mobile/fintech_app
-      dockerfile: ../../infra/mobile.Dockerfile
-    image: fintech-app/mobile:local
-    container_name: fintech-mobile
-    restart: unless-stopped
-    stdin_open: true
-    tty: true
-    environment:
-      REACT_NATIVE_PACKAGER_HOSTNAME: ${MOBILE_HOST_IP:-localhost}
-      EXPO_PUBLIC_API_URL: ${MOBILE_API_URL:-}
-      EXPO_HOST_MODE: ${MOBILE_EXPO_HOST:-lan}
-      EXPO_START_ARGS: ${MOBILE_EXPO_ARGS:-}
-      TZ: ${TZ:-America/Sao_Paulo}
-    ports:
-      - "${MOBILE_PORT:-8081}:8081"
-    volumes:
-      - ../mobile/fintech_app:/app
-      # Volumes anônimos evitam conflito entre node_modules Windows/Linux e
-      # impedem o OneDrive de sincronizar caches do Metro/.expo do container.
-      - /app/node_modules
-      - /app/.expo
-    healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8081/status').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-      interval: 15s
-      timeout: 5s
-      retries: 10
-      start_period: 30s
-
   # ── Automação n8n (self-hosted, Community Edition — gratuito) ───────────────
   n8n:
     image: docker.n8n.io/n8nio/n8n:latest
@@ -239,6 +203,12 @@ services:
       EVOLUTION_API_URL: http://evolution:8080
       EVOLUTION_INSTANCE: ${EVOLUTION_INSTANCE:-fintech}
       EVOLUTION_API_KEY: ${EVOLUTION_API_KEY:-}
+
+      # --- lidos pelo workflow 04-meta (WhatsApp Cloud API oficial da Meta) ---
+      META_WHATSAPP_API_VERSION: ${META_WHATSAPP_API_VERSION:-v22.0}
+      META_WHATSAPP_PHONE_NUMBER_ID: ${META_WHATSAPP_PHONE_NUMBER_ID:-}
+      META_WHATSAPP_ACCESS_TOKEN: ${META_WHATSAPP_ACCESS_TOKEN:-}
+      META_WHATSAPP_VERIFY_TOKEN: ${META_WHATSAPP_VERIFY_TOKEN:-}
     ports:
       # 127.0.0.1: editor do n8n só na máquina; o cloudflared roda no host e alcança.
       - "127.0.0.1:${N8N_HOST_PORT:-5678}:5678"
@@ -422,6 +392,27 @@ services:
       - "127.0.0.1:${FIRESTORE_EMULATOR_PORT:-8088}:8080"
     environment:
       TZ: ${TZ:-America/Sao_Paulo}
+
+  # ── Túnel HTTPS público para o n8n (ngrok) — OPCIONAL ───────────────────────
+  # Expõe o n8n em HTTPS com domínio estático gratuito do ngrok para receber
+  # webhooks da WhatsApp Cloud API (Meta) e do Telegram.
+  # Suba com:
+  #     docker compose --profile tunnel up -d
+  # Preencha NGROK_AUTHTOKEN, NGROK_DOMAIN e N8N_WEBHOOK_PUBLIC_URL em infra/.env.
+  # Painel de inspeção de webhooks recebidos: http://localhost:4040
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: fintech-ngrok
+    restart: unless-stopped
+    profiles: ["tunnel"]
+    depends_on:
+      n8n:
+        condition: service_healthy
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:-}
+    command: ["http", "--url=${NGROK_DOMAIN:-}", "n8n:5678"]
+    ports:
+      - "127.0.0.1:${NGROK_INSPECT_PORT:-4040}:4040"
 
 volumes:
   pgdata:
