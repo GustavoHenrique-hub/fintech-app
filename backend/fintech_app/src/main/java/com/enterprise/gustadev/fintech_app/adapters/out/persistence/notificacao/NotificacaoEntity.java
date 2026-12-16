@@ -3,6 +3,7 @@ package com.enterprise.gustadev.fintech_app.adapters.out.persistence.notificacao
 import com.enterprise.gustadev.fintech_app.adapters.out.persistence.usuario.UsuarioEntity;
 import com.enterprise.gustadev.fintech_app.domain.notificacao.model.Notificacao;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.CanalNotificacao;
+import com.enterprise.gustadev.fintech_app.domain.shared.enums.PrioridadeNotificacao;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -68,6 +69,9 @@ public class NotificacaoEntity {
     @Column(columnDefinition = "TEXT")
     private String mensagem;
 
+    @Column(nullable = false, columnDefinition = "integer default 2")
+    private int prioridade = PrioridadeNotificacao.NORMAL.getPeso();
+
     @Column(nullable = false)
     private boolean enviada = false;
 
@@ -93,6 +97,10 @@ public class NotificacaoEntity {
         entity.tipo = domain.getTipo();
         entity.titulo = domain.getTitulo();
         entity.mensagem = domain.getMensagem();
+        PrioridadeNotificacao p = domain.getPrioridade() != null
+                ? domain.getPrioridade()
+                : PrioridadeNotificacao.NORMAL;
+        entity.prioridade = p.getPeso();
         entity.enviada = domain.isEnviada();
         entity.enviadaEm = domain.getEnviadaEm();
         entity.erro = domain.getErro();
@@ -103,6 +111,7 @@ public class NotificacaoEntity {
 
     public Notificacao toDomain() {
         return new Notificacao(id, code, usuarioId, usuarioCode, canal, tipo, titulo, mensagem,
+                PrioridadeNotificacao.fromPeso(prioridade),
                 enviada, enviadaEm, erro, tentativas, criadoEm);
     }
 }

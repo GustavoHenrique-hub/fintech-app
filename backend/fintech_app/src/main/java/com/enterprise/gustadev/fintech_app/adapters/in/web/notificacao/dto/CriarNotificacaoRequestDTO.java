@@ -9,5 +9,6 @@ public record CriarNotificacaoRequestDTO(
         @NotBlank String canal,
         @NotBlank String tipo,
         String titulo,
-        String mensagem
+        String mensagem,
+        String prioridade
 ) {}

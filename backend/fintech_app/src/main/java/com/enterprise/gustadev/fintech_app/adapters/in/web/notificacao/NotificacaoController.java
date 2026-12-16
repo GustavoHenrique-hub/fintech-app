@@ -9,6 +9,7 @@ import com.enterprise.gustadev.fintech_app.application.notificacao.usecase.Criar
 import com.enterprise.gustadev.fintech_app.application.notificacao.usecase.ListarNotificacoesUseCase;
 import com.enterprise.gustadev.fintech_app.domain.notificacao.model.Notificacao;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.CanalNotificacao;
+import com.enterprise.gustadev.fintech_app.domain.shared.enums.PrioridadeNotificacao;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -59,7 +60,8 @@ public class NotificacaoController {
                 dto.usuarioId(),
                 null,
                 CanalNotificacao.valueOf(dto.canal()),
-                dto.tipo(), dto.titulo(), dto.mensagem()
+                dto.tipo(), dto.titulo(), dto.mensagem(),
+                PrioridadeNotificacao.fromNomeOuPadrao(dto.prioridade())
         );
         NotificacaoResponseDTO response = NotificacaoResponseDTO.fromDomain(criarUseCase.executar(notificacao));
         return ResponseEntity.created(URI.create("/notificacoes/" + response.id())).body(response);

@@ -31,7 +31,14 @@ public class NotificacaoRepositoryAdapter implements NotificacaoRepositoryPort {
 
     @Override
     public List<Notificacao> listarNaoEnviadas() {
-        return jpaRepository.findByEnviadaFalse().stream()
+        return jpaRepository.findByEnviadaFalseOrderByPrioridadeDescCriadoEmAsc().stream()
+                .map(NotificacaoEntity::toDomain).toList();
+    }
+
+    @Override
+    public List<Notificacao> listarPendentesParaEnvio(short maxTentativas) {
+        return jpaRepository.findByEnviadaFalseAndTentativasLessThanOrderByPrioridadeDescCriadoEmAsc(maxTentativas)
+                .stream()
                 .map(NotificacaoEntity::toDomain).toList();
     }
 

@@ -66,6 +66,7 @@ import com.enterprise.gustadev.fintech_app.domain.economia.port.MovimentacaoEcon
 import com.enterprise.gustadev.fintech_app.domain.extrato.port.ArmazenamentoArquivoPort;
 import com.enterprise.gustadev.fintech_app.domain.extrato.port.ExtratoRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.extrato.port.ProcessamentoExtratoPort;
+import com.enterprise.gustadev.fintech_app.domain.notificacao.port.DespachanteNotificacaoUrgentePort;
 import com.enterprise.gustadev.fintech_app.domain.notificacao.port.NotificacaoRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.snapshotfinanceiro.port.SnapshotFinanceiroRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.transacao.port.TransacaoRepositoryPort;
@@ -424,8 +425,9 @@ public class BeanConfig {
     // ── Notificacao ──────────────────────────────────────────────────────
     @Bean
     public CriarNotificacaoUseCase criarNotificacaoUseCase(NotificacaoRepositoryPort repository,
-                                                            UsuarioRepositoryPort usuarioRepository) {
-        return new CriarNotificacaoUseCase(repository, usuarioRepository);
+                                                            UsuarioRepositoryPort usuarioRepository,
+                                                            DespachanteNotificacaoUrgentePort despachanteUrgente) {
+        return new CriarNotificacaoUseCase(repository, usuarioRepository, despachanteUrgente);
     }
 
     @Bean
