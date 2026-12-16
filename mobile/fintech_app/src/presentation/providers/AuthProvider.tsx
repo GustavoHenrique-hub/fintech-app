@@ -15,11 +15,9 @@ interface AuthContextValue {
   registerAndLogin: (
     input: CadastroUsuarioInput,
     options?: {
-      useDemoFallback?: boolean;
-      bancoInicial?: { bancoId: number; bancoCode: string; saldoInicial: number } | null;
+      bancoInicial?: { nome: string; bancoId: number; bancoCode: string; saldoInicial: number } | null;
     },
   ) => Promise<void>;
-  enterDemoMode: (options?: { showTour?: boolean }) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -31,7 +29,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const queryClient = useQueryClient();
 
   const hydrateMode = useAppModeStore((s) => s.hydrate);
-  const setMode = useAppModeStore((s) => s.setMode);
   const hydrateTutorials = useTutorialStore((s) => s.hydrate);
   const schedulePostSignupTour = useTutorialStore((s) => s.schedulePostSignupTour);
 
@@ -46,17 +43,19 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
       if (!active) return;
 
-      if (token && savedSession) {
+      const legacyDemo =
+        token === "demo-session-token" ||
+        Boolean((savedSession as (SessaoUsuario & { isDemo?: boolean }) | null)?.isDemo);
+
+      if (legacyDemo) {
+        await secureTokenStorage.clearAuth();
+        setSession(null);
+      } else if (token && savedSession) {
         const exp = Date.parse(savedSession.expiraEm);
-        if (!Number.isNaN(exp) && exp < Date.now() && !savedSession.isDemo) {
+        if (!Number.isNaN(exp) && exp < Date.now()) {
           await secureTokenStorage.clearAuth();
           setSession(null);
         } else {
-          if (savedSession.isDemo) {
-            await setMode("demo");
-          } else {
-            await setMode("api");
-          }
           setSession(savedSession);
         }
       }
@@ -66,14 +65,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => {
       active = false;
     };
-  }, [hydrateMode, hydrateTutorials, setMode]);
+  }, [hydrateMode, hydrateTutorials]);
 
   const logout = useCallback(async () => {
-    const mode = useAppModeStore.getState().mode;
     try {
-      if (mode === "api") {
-        await getRepositories("api").auth.logout();
-      }
+      await getRepositories().auth.logout();
     } catch {
       // Clear local credentials even if network logout fails
     } finally {
@@ -92,33 +88,28 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const loginApi = useCallback(
     async (credentials: LoginCredentials) => {
-      await setMode("api");
-      const repos = getRepositories("api");
+      const repos = getRepositories();
       const res = await repos.auth.login(credentials);
       const nextSession: SessaoUsuario = {
         idUsuario: res.idUsuario,
         usuarioCode: res.usuarioCode,
         expiraEm: res.expiraEm,
-        isDemo: false,
       };
       await secureTokenStorage.saveAuth(res.token, nextSession);
       queryClient.clear();
       setSession(nextSession);
     },
-    [queryClient, setMode],
+    [queryClient],
   );
 
   const registerAndLogin = useCallback(
     async (
       input: CadastroUsuarioInput,
       options?: {
-        useDemoFallback?: boolean;
-        bancoInicial?: { bancoId: number; bancoCode: string; saldoInicial: number } | null;
+        bancoInicial?: { nome: string; bancoId: number; bancoCode: string; saldoInicial: number } | null;
       },
     ) => {
-      const targetMode = options?.useDemoFallback ? "demo" : "api";
-      await setMode(targetMode);
-      const repos = getRepositories(targetMode);
+      const repos = getRepositories();
 
       await repos.usuario.cadastrar(input);
       const loginRes = await repos.auth.login({
@@ -130,19 +121,33 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         idUsuario: loginRes.idUsuario,
         usuarioCode: loginRes.usuarioCode,
         expiraEm: loginRes.expiraEm,
-        isDemo: targetMode === "demo",
       };
 
       await secureTokenStorage.saveAuth(loginRes.token, nextSession);
 
       if (options?.bancoInicial) {
         try {
+          let bancoId = options.bancoInicial.bancoId;
+          let bancoCode = options.bancoInicial.bancoCode;
+          const bancosApi = await repos.conta.listarBancos();
+          const alvo = options.bancoInicial.nome.toLowerCase();
+          const match = bancosApi.find(
+            (b) =>
+              b.nome.toLowerCase() === alvo ||
+              b.nome.toLowerCase().includes(alvo) ||
+              b.code === bancoCode,
+          );
+          if (match) {
+            bancoId = match.id;
+            bancoCode = match.code;
+          }
+
           await repos.conta.criar({
             usuarioId: loginRes.idUsuario,
             usuarioCode: loginRes.usuarioCode,
             tipo: "corrente",
-            bancoId: options.bancoInicial.bancoId,
-            bancoCode: options.bancoInicial.bancoCode,
+            bancoId,
+            bancoCode,
             saldoInicial: options.bancoInicial.saldoInicial,
             padrao: true,
           });
@@ -152,36 +157,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
       }
 
-      // Dispara os pequenos tutoriais interativos assim que o usuário cria a conta!
       await schedulePostSignupTour();
       queryClient.clear();
       setSession(nextSession);
     },
-    [queryClient, schedulePostSignupTour, setMode],
-  );
-
-  const enterDemoMode = useCallback(
-    async (options?: { showTour?: boolean }) => {
-      await setMode("demo");
-      const repos = getRepositories("demo");
-      const res = await repos.auth.login({ email: "", senha: "" });
-      const nextSession: SessaoUsuario = {
-        idUsuario: res.idUsuario,
-        usuarioCode: res.usuarioCode,
-        expiraEm: res.expiraEm,
-        isDemo: true,
-      };
-      await secureTokenStorage.saveAuth(res.token, nextSession);
-
-      const tut = useTutorialStore.getState();
-      if (options?.showTour || !tut.hasCompletedPostSignupTour) {
-        await schedulePostSignupTour();
-      }
-
-      queryClient.clear();
-      setSession(nextSession);
-    },
-    [queryClient, schedulePostSignupTour, setMode],
+    [queryClient, schedulePostSignupTour],
   );
 
   return (
@@ -192,7 +172,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         session,
         loginApi,
         registerAndLogin,
-        enterDemoMode,
         logout,
       }}
     >

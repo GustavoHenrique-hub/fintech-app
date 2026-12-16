@@ -48,8 +48,8 @@ public class FirebaseFcmPushAdapter implements EnviadorPushPort {
         }
 
         if (FirebaseApp.getApps().isEmpty()) {
-            log.warn("FirebaseApp não inicializado (modo local/emulador sem credenciais) — push FCM ignorado para usuário {}.", usuarioId);
-            return 0;
+            throw new IllegalStateException(
+                    "FirebaseApp não inicializado — push FCM indisponível neste ambiente.");
         }
 
         List<String> tokens = dispositivos.stream()

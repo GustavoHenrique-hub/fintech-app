@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Text, View } from "react-native";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import {
   Bell,
   BookOpen,
@@ -10,14 +10,11 @@ import {
   MessageCircle,
   Moon,
   RefreshCw,
-  Server,
   ShieldCheck,
   Sparkles,
 } from "lucide-react-native";
-import { normalizeBaseUrl } from "../../../core/config/env";
 import { maskEmail } from "../../../core/utils/currency";
-import { getActiveApiBaseUrl } from "../../../data/http/httpClient";
-import { ContaSelectorSheet } from "../../components/domain";
+import { BotIntegrationsSheet, ContaSelectorSheet } from "../../components/domain";
 import {
   Avatar,
   Badge,
@@ -26,14 +23,13 @@ import {
   Card,
   Divider,
   Header,
-  InputText,
   ListItem,
   ModalDialog,
   ScreenContainer,
   SegmentedControl,
   Switch,
 } from "../../components/ui";
-import { useUsuario } from "../../hooks/useFinanceData";
+import { consentimentoAtivo, useConsentimentos, useUsuario } from "../../hooks/useFinanceData";
 import { useAuth } from "../../providers/AuthProvider";
 import { useContaSelecionada } from "../../providers/ContaProvider";
 import { useTheme } from "../../providers/ThemeProvider";
@@ -47,23 +43,32 @@ export function ProfileScreen() {
   const { logout } = useAuth();
   const { contas } = useContaSelecionada();
   const { data: usuario } = useUsuario();
+  const { data: consentimentos = [] } = useConsentimentos();
+  const params = useLocalSearchParams<{ openBots?: string }>();
 
-  const mode = useAppModeStore((s) => s.mode);
   const saldoOculto = useAppModeStore((s) => s.saldoOculto);
   const setSaldoOculto = useAppModeStore((s) => s.setSaldoOculto);
   const themePreference = useAppModeStore((s) => s.themePreference);
   const setThemePreference = useAppModeStore((s) => s.setThemePreference);
-  const apiUrlOverride = useAppModeStore((s) => s.apiUrlOverride);
-  const setApiUrlOverride = useAppModeStore((s) => s.setApiUrlOverride);
 
   const openTourNow = useTutorialStore((s) => s.openTourNow);
   const resetAllTutorials = useTutorialStore((s) => s.resetAllTutorials);
 
   const [contaSheetOpen, setContaSheetOpen] = useState(false);
+  const [botsSheetOpen, setBotsSheetOpen] = useState(false);
   const [tutorialsSheetOpen, setTutorialsSheetOpen] = useState(false);
-  const [apiSheetOpen, setApiSheetOpen] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
-  const [urlDraft, setUrlDraft] = useState(apiUrlOverride ?? getActiveApiBaseUrl());
+
+  const telegramConectado = Boolean(usuario?.telegramChatId);
+  const whatsappAtivo = consentimentoAtivo(consentimentos, "bot_whatsapp");
+  const botsConectados = (telegramConectado ? 1 : 0) + (whatsappAtivo ? 1 : 0);
+
+  useEffect(() => {
+    if (params.openBots === "1") {
+      setBotsSheetOpen(true);
+      router.setParams({ openBots: undefined });
+    }
+  }, [params.openBots]);
 
   const handleLogout = async () => {
     setLogoutModalOpen(false);
@@ -84,7 +89,6 @@ export function ProfileScreen() {
               <Text className="font-extrabold text-[18px] text-foreground" numberOfLines={1}>
                 {usuario?.nome ?? "Usuário FinSight"}
               </Text>
-              {mode === "demo" ? <Badge variant="purple" label="Demo" /> : null}
             </View>
             <Text className="mt-0.5 font-sans text-[13px] text-muted-foreground">
               {usuario?.email ? maskEmail(usuario.email) : "—"}
@@ -123,16 +127,17 @@ export function ProfileScreen() {
           }
           rightElement={
             <Badge
-              variant={usuario?.telegramChatId ? "green" : "neutral"}
-              label={usuario?.telegramChatId ? "Conectado" : "Configurar"}
+              variant={botsConectados > 0 ? "green" : "neutral"}
+              label={
+                botsConectados === 2
+                  ? "2 ativos"
+                  : botsConectados === 1
+                    ? "Conectado"
+                    : "Configurar"
+              }
             />
           }
-          onPress={() =>
-            toast.info(
-              "Integração com bots",
-              "Conecte ao backend Spring Boot para gerar seu código de vínculo @FinSightBot.",
-            )
-          }
+          onPress={() => setBotsSheetOpen(true)}
         />
       </Card>
 
@@ -189,25 +194,11 @@ export function ProfileScreen() {
         </View>
       </Card>
 
-      {/* Segurança & API */}
+      {/* Segurança */}
       <Text className="mb-2 px-1 font-bold text-[12px] uppercase tracking-wider text-muted-foreground">
-        Segurança e conexão
+        Segurança
       </Text>
       <Card padding="none" className="mb-6">
-        <ListItem
-          title="Servidor da API Backend"
-          subtitle={mode === "demo" ? "Rodando em Modo Demonstração local" : getActiveApiBaseUrl()}
-          leftIcon={
-            <View className="h-9 w-9 items-center justify-center rounded-xl bg-muted">
-              <Server size={18} color={colors.foreground} />
-            </View>
-          }
-          onPress={() => {
-            setUrlDraft(apiUrlOverride ?? getActiveApiBaseUrl());
-            setApiSheetOpen(true);
-          }}
-        />
-        <Divider />
         <ListItem
           title="Privacidade e LGPD"
           subtitle="Seus tokens ficam protegidos no Keychain / Android Keystore"
@@ -266,48 +257,13 @@ export function ProfileScreen() {
         </View>
       </BottomSheet>
 
-      {/* API Config Sheet */}
-      <BottomSheet
-        visible={apiSheetOpen}
-        onClose={() => setApiSheetOpen(false)}
-        title="Endereço do servidor Spring Boot"
-      >
-        <View className="gap-4">
-          <InputText
-            label="URL base da API"
-            value={urlDraft}
-            onChangeText={setUrlDraft}
-            placeholder="http://10.0.2.2:8082"
-            autoCapitalize="none"
-            autoCorrect={false}
-          />
-          <Button
-            title="Salvar URL"
-            onPress={async () => {
-              const trimmed = urlDraft.trim();
-              if (trimmed) {
-                const normalized = normalizeBaseUrl(trimmed);
-                if (!normalized) {
-                  toast.error(
-                    "URL inválida",
-                    "Informe um endereço começando com http:// (dev) ou https://.",
-                  );
-                  return;
-                }
-                await setApiUrlOverride(normalized);
-                toast.success("Endereço salvo!", normalized);
-              } else {
-                await setApiUrlOverride(null);
-                toast.success("Endereço restaurado para o padrão local!");
-              }
-              setApiSheetOpen(false);
-            }}
-            fullWidth
-          />
-        </View>
-      </BottomSheet>
-
       <ContaSelectorSheet visible={contaSheetOpen} onClose={() => setContaSheetOpen(false)} />
+
+      <BotIntegrationsSheet
+        visible={botsSheetOpen}
+        onClose={() => setBotsSheetOpen(false)}
+        usuario={usuario}
+      />
 
       <ModalDialog
         visible={logoutModalOpen}

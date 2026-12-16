@@ -26,6 +26,11 @@ n8n:
   exigir-assinatura: ${N8N_EXIGIR_ASSINATURA:true}
 
 app:
+  logging:
+    sql:
+      enabled: false
+    http:
+      enabled: true
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:https://localhost,capacitor://localhost}
 

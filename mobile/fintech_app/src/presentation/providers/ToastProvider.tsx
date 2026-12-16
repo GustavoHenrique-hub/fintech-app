@@ -1,8 +1,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { GlassView } from "expo-glass-effect";
 import { AlertCircle, CheckCircle2, Info, AlertTriangle, X } from "lucide-react-native";
 import { haptics } from "../../core/haptics/haptics";
+import { supportsLiquidGlass } from "../../core/platform/liquidGlass";
+import { getCardShadow } from "../theme/shadows";
 import { useTheme } from "./ThemeProvider";
 
 export type ToastVariant = "success" | "error" | "warning" | "info";
@@ -28,7 +31,8 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const insets = useSafeAreaInsets();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
+  const hasLiquidGlass = supportsLiquidGlass();
 
   const dismiss = useCallback(() => {
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -79,6 +83,29 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const renderToastContent = (current: ToastMessage) => (
+    <>
+      <View className="mr-3">{renderIcon(current.variant)}</View>
+      <View className="flex-1">
+        <Text className="font-semibold text-[14px] text-foreground">{current.title}</Text>
+        {current.description ? (
+          <Text className="mt-0.5 font-sans text-[12px] text-muted-foreground">
+            {current.description}
+          </Text>
+        ) : null}
+      </View>
+      <Pressable
+        onPress={dismiss}
+        hitSlop={10}
+        accessibilityRole="button"
+        accessibilityLabel="Fechar aviso"
+        className="ml-2 p-1"
+      >
+        <X size={16} color={colors.mutedForeground} />
+      </Pressable>
+    </>
+  );
+
   return (
     <ToastContext.Provider value={value}>
       {children}
@@ -93,26 +120,29 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             zIndex: 9999,
           }}
         >
-          <View className="flex-row items-center rounded-2xl border border-border bg-elevated px-4 py-3.5 shadow-lg">
-            <View className="mr-3">{renderIcon(toast.variant)}</View>
-            <View className="flex-1">
-              <Text className="font-semibold text-[14px] text-foreground">{toast.title}</Text>
-              {toast.description ? (
-                <Text className="mt-0.5 font-sans text-[12px] text-muted-foreground">
-                  {toast.description}
-                </Text>
-              ) : null}
-            </View>
-            <Pressable
-              onPress={dismiss}
-              hitSlop={10}
-              accessibilityRole="button"
-              accessibilityLabel="Fechar aviso"
-              className="ml-2 p-1"
+          {hasLiquidGlass ? (
+            <GlassView
+              glassEffectStyle="regular"
+              isInteractive
+              colorScheme={isDark ? "dark" : "light"}
+              style={{
+                borderRadius: 22,
+                paddingHorizontal: 16,
+                paddingVertical: 14,
+                flexDirection: "row",
+                alignItems: "center",
+              }}
             >
-              <X size={16} color={colors.mutedForeground} />
-            </Pressable>
-          </View>
+              {renderToastContent(toast)}
+            </GlassView>
+          ) : (
+            <View
+              style={getCardShadow(isDark)}
+              className="flex-row items-center rounded-[22px] border border-border bg-elevated px-4 py-3.5"
+            >
+              {renderToastContent(toast)}
+            </View>
+          )}
         </View>
       ) : null}
     </ToastContext.Provider>

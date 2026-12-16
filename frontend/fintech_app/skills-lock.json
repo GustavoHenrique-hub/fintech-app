@@ -1,0 +1,68 @@
+{
+  "skills": {
+    "expose-localhost": {
+      "commit": "ae2de9d5ce9ea434d3cb7afd7f3da1e6e0e3ed75",
+      "computedHash": "91d2f0ffd88353865c38a478937af6776b631134299785b6cf6d2327777c20cd",
+      "skillPath": "skills/expose-localhost/SKILL.md",
+      "source": "ngrok/skills",
+      "sourceType": "github"
+    },
+    "ngrok-engine": {
+      "commit": "ae2de9d5ce9ea434d3cb7afd7f3da1e6e0e3ed75",
+      "computedHash": "f31aa627e10b832c94958a7835726a19a80a8bcb196081ba911cec898acc7a3e",
+      "skillPath": "skills/ngrok-engine/SKILL.md",
+      "source": "ngrok/skills",
+      "sourceType": "github"
+    },
+    "ngrok-setup": {
+      "commit": "ae2de9d5ce9ea434d3cb7afd7f3da1e6e0e3ed75",
+      "computedHash": "95731a959d70986a48189d3ffc2e14baa39e4d665e49b14624a6a9cdcd959af6",
+      "skillPath": "skills/ngrok-setup/SKILL.md",
+      "source": "ngrok/skills",
+      "sourceType": "github"
+    },
+    "ngrok-surfaces": {
+      "commit": "ae2de9d5ce9ea434d3cb7afd7f3da1e6e0e3ed75",
+      "computedHash": "e6060746b62ff2702125f90ce9f6438ae80c4184c06af8ad39cc8a31fcf36bbc",
+      "skillPath": "skills/ngrok-surfaces/SKILL.md",
+      "source": "ngrok/skills",
+      "sourceType": "github"
+    },
+    "provision-sandbox-access": {
+      "commit": "ae2de9d5ce9ea434d3cb7afd7f3da1e6e0e3ed75",
+      "computedHash": "985b19838a0461336020f244c94c98ece789a861eb106e38a3138241099d9283",
+      "skillPath": "skills/provision-sandbox-access/SKILL.md",
+      "source": "ngrok/skills",
+      "sourceType": "github"
+    },
+    "receive-webhooks": {
+      "commit": "ae2de9d5ce9ea434d3cb7afd7f3da1e6e0e3ed75",
+      "computedHash": "561d34f5e2192d140d40190c03bb8a0a135cf5ab699d5b2f47a7804384ac0b5c",
+      "skillPath": "skills/receive-webhooks/SKILL.md",
+      "source": "ngrok/skills",
+      "sourceType": "github"
+    },
+    "run-mcp-gateway": {
+      "commit": "ae2de9d5ce9ea434d3cb7afd7f3da1e6e0e3ed75",
+      "computedHash": "d7507837db441be1e7923ab8a7bac6234f439f9422451313258d79c72c8ec1b5",
+      "skillPath": "skills/run-mcp-gateway/SKILL.md",
+      "source": "ngrok/skills",
+      "sourceType": "github"
+    },
+    "secure-endpoint": {
+      "commit": "ae2de9d5ce9ea434d3cb7afd7f3da1e6e0e3ed75",
+      "computedHash": "15a13b6d3b1b7ea215d6e71fc7a874db89619ab146fe045526736657235cd1b6",
+      "skillPath": "skills/secure-endpoint/SKILL.md",
+      "source": "ngrok/skills",
+      "sourceType": "github"
+    },
+    "troubleshoot-ngrok": {
+      "commit": "ae2de9d5ce9ea434d3cb7afd7f3da1e6e0e3ed75",
+      "computedHash": "2805e145b7b5cf4963da6478dcf2f3e17871f409234b1dfa09c200f070d8d08c",
+      "skillPath": "skills/troubleshoot-ngrok/SKILL.md",
+      "source": "ngrok/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

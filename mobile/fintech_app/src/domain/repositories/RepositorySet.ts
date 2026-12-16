@@ -8,6 +8,7 @@ import type {
   Caixinha,
   Categoria,
   CodigoVinculoTelegram,
+  ConsentimentoLgpd,
   ContaFinanceira,
   CriarCaixinhaInput,
   CriarCategoriaInput,
@@ -24,6 +25,7 @@ import type {
   MovimentarEconomiaInput,
   MovimentoMeta,
   Notificacao,
+  RegistrarConsentimentoInput,
   ResgateMetaInput,
   ResumoCaixinhas,
   ResumoPeriodo,
@@ -136,6 +138,11 @@ export interface NotificacaoRepository {
   listarPorUsuario(usuarioId: number): Promise<Notificacao[]>;
 }
 
+export interface ConsentimentoRepository {
+  listarPorUsuario(usuarioId: number): Promise<ConsentimentoLgpd[]>;
+  registrar(input: RegistrarConsentimentoInput): Promise<ConsentimentoLgpd>;
+}
+
 export interface RepositorySet {
   auth: AuthRepository;
   usuario: UsuarioRepository;
@@ -147,4 +154,5 @@ export interface RepositorySet {
   meta: MetaRepository;
   analiseIa: AnaliseIaRepository;
   notificacao: NotificacaoRepository;
+  consentimento: ConsentimentoRepository;
 }

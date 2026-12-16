@@ -1,6 +1,7 @@
 import React from "react";
 import { Switch as RNSwitch, Text, View } from "react-native";
 import { haptics } from "../../../core/haptics/haptics";
+import { trackPress } from "../../../core/logger/logger";
 import { cn } from "../../../core/utils/cn";
 import { useTheme } from "../../providers/ThemeProvider";
 
@@ -35,6 +36,7 @@ export function Switch({
         value={value}
         disabled={disabled}
         onValueChange={(next) => {
+          trackPress("Switch", label, next ? "on" : "off");
           haptics.selection();
           onValueChange(next);
         }}

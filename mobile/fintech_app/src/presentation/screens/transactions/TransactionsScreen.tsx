@@ -190,7 +190,9 @@ export function TransactionsScreen() {
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ gap: 8, paddingBottom: 14 }}
+        style={{ flexGrow: 0 }}
+        className="mb-3.5"
+        contentContainerStyle={{ gap: 8, paddingRight: 4 }}
       >
         <Chip label="Todas" selected={aba === "TODAS"} onPress={() => setAba("TODAS")} />
         <Chip label="Receitas" selected={aba === "RECEITA"} onPress={() => setAba("RECEITA")} />

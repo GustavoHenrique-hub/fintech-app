@@ -8,7 +8,7 @@
 //
 // A navegação continua em state local — é o mesmo padrão do Linear, Notion
 // e bancos digitais, onde a URL não muda a cada troca de aba.
-import { lazy, Suspense, useCallback, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 
 import { TopBar } from "@/components/finsight/TopBar";
 import { BottomNav } from "@/components/finsight/BottomNav";
@@ -18,6 +18,7 @@ import { OverviewScreen } from "@/components/finsight/screens/OverviewScreen";
 import { NovoLancamentoModal, type DestinoLancamento } from "@/components/finsight/NovoLancamentoModal";
 import { ContaSelecionadaProvider } from "@/context/ContaSelecionadaContext";
 import { SkeletonCard } from "@/components/ui/skeleton";
+import { definirTelaAtual } from "@/lib/logger";
 
 // A Visão geral é a primeira tela e vem no mesmo arquivo; as demais só são
 // baixadas quando o usuário abre cada uma.
@@ -42,6 +43,10 @@ const Index = () => {
   const [lancarAberto, setLancarAberto] = useState(false);
   // true só quando o Perfil foi aberto pela opção "Enviar pelo Telegram ou WhatsApp".
   const [focarIntegracoes, setFocarIntegracoes] = useState(false);
+
+  useEffect(() => {
+    definirTelaAtual(screen);
+  }, [screen]);
 
   // Trocar de tela sempre volta ao topo da nova tela (a área rolável é recriada).
   const navegar = useCallback((destino: Screen) => {

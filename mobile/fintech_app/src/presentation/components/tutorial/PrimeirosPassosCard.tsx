@@ -125,9 +125,10 @@ export function PrimeirosPassosCard({
               haptics.light();
               step.onPress();
             }}
+            style={({ pressed }) => (!step.done && pressed ? { opacity: 0.78 } : undefined)}
             className={cn(
               "min-h-[54px] flex-row items-center rounded-2xl px-3 py-2.5",
-              step.done ? "bg-surface-green/60" : "bg-muted/60 active:bg-muted",
+              step.done ? "bg-surface-green/60" : "bg-muted/60",
             )}
           >
             <View className="mr-3">

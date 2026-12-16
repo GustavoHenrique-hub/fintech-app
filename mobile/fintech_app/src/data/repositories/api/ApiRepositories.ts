@@ -5,6 +5,7 @@ import type {
   Caixinha,
   Categoria,
   CodigoVinculoTelegram,
+  ConsentimentoLgpd,
   ContaFinanceira,
   ContaFinanceiraDTO,
   DetalheMeta,
@@ -366,6 +367,19 @@ export function createApiRepositories(): RepositorySet {
     notificacao: {
       async listarPorUsuario(usuarioId) {
         const { data } = await httpClient.get<Notificacao[]>(`/notificacoes/usuario/${usuarioId}`);
+        return data;
+      },
+    },
+
+    consentimento: {
+      async listarPorUsuario(usuarioId) {
+        const { data } = await httpClient.get<ConsentimentoLgpd[]>(
+          `/consentimentos/usuario/${usuarioId}`,
+        );
+        return data;
+      },
+      async registrar(input) {
+        const { data } = await httpClient.post<ConsentimentoLgpd>("/consentimentos", input);
         return data;
       },
     },

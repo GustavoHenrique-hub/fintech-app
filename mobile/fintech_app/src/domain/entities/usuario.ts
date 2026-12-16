@@ -17,7 +17,6 @@ export interface SessaoUsuario {
   idUsuario: number;
   usuarioCode: string;
   expiraEm: DataHoraISO;
-  isDemo?: boolean;
 }
 
 export interface LoginCredentials {
@@ -53,7 +52,7 @@ export interface AlterarSenhaInput {
 
 export interface CodigoVinculoTelegram {
   codigo: string;
-  link: string;
-  botUsername: string;
+  link: string | null;
+  botUsername: string | null;
   expiraEm: DataHoraISO;
 }

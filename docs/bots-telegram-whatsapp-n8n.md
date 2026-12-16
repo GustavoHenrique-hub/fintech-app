@@ -138,7 +138,28 @@ Como o número do WhatsApp é casado com o usuário:
 
 O Telegram e a Meta precisam chamar o n8n de fora da sua máquina.
 
-**Opção rápida (grátis, a URL muda a cada execução): Cloudflare quick tunnel**
+**Opção recomendada (grátis com domínio fixo): ngrok no Docker Compose**
+
+1. Crie uma conta gratuita em <https://dashboard.ngrok.com>, copie seu **Authtoken** e gere seu **domínio estático gratuito** (ex.: `meu-app.ngrok-free.app`).
+2. Preencha em `infra/.env`:
+   ```env
+   NGROK_AUTHTOKEN=<seu_authtoken>
+   NGROK_DOMAIN=meu-app.ngrok-free.app
+   N8N_WEBHOOK_PUBLIC_URL=https://meu-app.ngrok-free.app/
+   ```
+3. Suba a stack com o profile `tunnel` (dentro de `infra/`):
+   ```powershell
+   docker compose --profile tunnel up -d
+   ```
+   O painel de inspeção de requisições fica em `http://localhost:4040`. Se preferir rodar o `ngrok` fora do Docker no PowerShell:
+   ```powershell
+   ngrok config add-authtoken <seu_authtoken>
+   ngrok http --url=meu-app.ngrok-free.app 5678
+   ```
+
+Com domínio estático você configura o `.env` **uma única vez** e a URL não muda ao reiniciar.
+
+**Alternativa rápida (URL muda a cada execução): Cloudflare quick tunnel**
 
 ```powershell
 winget install --id Cloudflare.cloudflared
@@ -306,26 +327,27 @@ O workflow 04 está escrito para a **Evolution API**. Há dois caminhos:
      **`messages`**.
    - Cada app da Meta tem **um** callback. Use um app por ambiente.
 
-**No n8n**
+**No n8n (workflow pronto no repositório)**
 
-1. Credenciais:
-   - **WhatsApp OAuth API** (para o trigger): o *App ID* e o *App Secret* do app
-     (App settings → Basic);
-   - **WhatsApp API** (para enviar e baixar): o token permanente e o *Business
-     Account ID*.
-2. Duplique o workflow 04 e troque **só** estes nós:
+O workflow pronto para a API oficial da Meta está em `automacao/n8n/04-extratos-entrada-whatsapp-meta.json` — ele já trata a verificação `GET hub.challenge`, responde `200 OK` imediato no `POST` (evitando retries da Meta), checa o usuário/consentimento LGPD, baixa a mídia na Graph API, chama o Core IA e devolve a resposta ao usuário.
 
-   | Nó do workflow 04 | Troque por |
-   |---|---|
-   | `Webhook · WhatsApp` | **WhatsApp Trigger**, Updates: `messages` |
-   | `Tem mídia?` | `{{ !!$json.messages?.[0]?.document \|\| !!$json.messages?.[0]?.image }}` |
-   | `Baixar mídia (Evolution)` | **WhatsApp Business Cloud → Media → Download**, Media ID: `{{ $json.messages[0].document?.id \|\| $json.messages[0].image?.id }}` |
-   | `Resolver usuário pelo número` | mesma URL, com `{{ $('WhatsApp Trigger').first().json.messages[0].from }}` no fim |
-   | `Montar contexto` | leia `numero = msg.from`, o nome de `msg.document?.filename` e o mime de `msg.document?.mime_type \|\| msg.image?.mime_type`. O arquivo já vem como **binário**: use `Extract from File → base64` no lugar do campo `base64` da Evolution. |
-   | 3 nós `WhatsApp · …` (envio) | **WhatsApp Business Cloud → Message → Send**, Phone Number ID do passo 2, *Recipient* = `numero`, *Text* = a mesma mensagem |
-
-3. Ative o workflow **antes** de clicar em *Verify and save* na Meta. A
-   verificação precisa do webhook de produção registrado.
+1. Preencha em `infra/.env` (o compose injeta tudo no container `n8n`):
+   ```env
+   META_WHATSAPP_API_VERSION=v22.0
+   META_WHATSAPP_PHONE_NUMBER_ID=<Phone number ID da Meta>
+   META_WHATSAPP_ACCESS_TOKEN=<Token permanente System User ou teste 24h>
+   META_WHATSAPP_VERIFY_TOKEN=<valor gerado no infra/.env>
+   ```
+2. Recrie o container do n8n com o túnel ativo (`cd infra && docker compose --profile tunnel up -d`).
+3. Importe `automacao/n8n/04-extratos-entrada-whatsapp-meta.json` na UI do n8n (`http://localhost:5678`) ou por CLI:
+   ```powershell
+   docker compose exec n8n n8n import:workflow --input=/workflows/04-extratos-entrada-whatsapp-meta.json
+   ```
+4. Abra o nó **Executar core IA**, selecione `Extratos · Core IA` no lugar de `COLE_AQUI_O_ID_DO_WORKFLOW_CORE` e **ative** o workflow.
+5. No portal da Meta (**WhatsApp → Configuration → Webhook → Edit**):
+   - **Callback URL:** `https://<NGROK_DOMAIN>/webhook/extratos/whatsapp-meta`
+   - **Verify token:** exatamente o valor de `META_WHATSAPP_VERIFY_TOKEN` no seu `infra/.env`
+   - Clique em **Verify and save** e, em **Webhook fields**, assine **`messages`**.
 
 > A resposta automática só pode ser texto livre dentro de **24 h** depois da
 > última mensagem do usuário. É o caso do bot, que sempre responde a um envio.

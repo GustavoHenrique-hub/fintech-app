@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useMemo } from "react";
-import { View, useColorScheme, type ViewStyle } from "react-native";
+import React, { createContext, useContext, useEffect, useMemo } from "react";
+import { Appearance, Platform, View, useColorScheme, type ViewStyle } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import { useAppModeStore } from "../stores/appModeStore";
 import {
@@ -25,6 +25,16 @@ const ThemeContext = createContext<ThemeContextValue>({
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const systemScheme = useColorScheme();
   const themePreference = useAppModeStore((s) => s.themePreference);
+
+  // Sincroniza o colorScheme nativo (iOS Liquid Glass NativeTabs, UISwitch, teclado e Android)
+  useEffect(() => {
+    if (Platform.OS === "web") return;
+    try {
+      Appearance.setColorScheme(themePreference === "system" ? "unspecified" : themePreference);
+    } catch {
+      // Ignora em ambientes de teste ou plataformas que não suportam override dinâmico
+    }
+  }, [themePreference]);
 
   const isDark =
     themePreference === "dark" ||

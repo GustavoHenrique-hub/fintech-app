@@ -69,3 +69,6 @@ docker-compose.override.yml
 # ─── FIREBASE CREDENTIALS ─────────────────────────────────────────────────────
 infra/firebase/*.json
 *serviceAccountKey*.json
+
+# Traffic policy do ngrok (contém e-mail autorizado)
+infra/ngrok/policy.yaml

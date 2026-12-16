@@ -35,7 +35,31 @@ spring:
       max-file-size: 10MB
       max-request-size: 10MB
 
+  # E-mail SMTP real (Spring Mail — usado quando app.notificacoes.email.provider=smtp).
+  # Compatível com Gmail App Password, Brevo, Resend SMTP, Amazon SES ou Mailpit local.
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:true}
+          starttls:
+            enable: ${MAIL_SMTP_STARTTLS:true}
+          connectiontimeout: 10000
+          timeout: 10000
+          writetimeout: 10000
+
 app:
+  logging:
+    # SQL formatado com origem (Controller -> UseCase -> Adapter) só no perfil dev.
+    sql:
+      enabled: ${APP_LOG_SQL_ENABLED:false}
+    http:
+      enabled: ${APP_LOG_HTTP_ENABLED:true}
   upload:
     dir: ${APP_UPLOAD_DIR:./uploads/extratos}
   sessao:
@@ -43,6 +67,19 @@ app:
     duracao-horas: ${SESSAO_DURACAO_HORAS:168}
   cors:
     allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173,capacitor://localhost,http://localhost,https://localhost}
+  notificacoes:
+    # Fila/outbox roda a cada 1 hora (3600000 ms). Notificações ALTA/URGENTE furam a fila
+    # e disparam imediatamente de forma assíncrona, além de irem primeiro na fila em caso de retry.
+    outbox-enabled: ${NOTIFICACOES_OUTBOX_ENABLED:true}
+    outbox-interval-ms: ${NOTIFICACOES_OUTBOX_INTERVAL_MS:3600000}
+    outbox-initial-delay-ms: ${NOTIFICACOES_OUTBOX_INITIAL_DELAY_MS:60000}
+    email:
+      # smtp (padrão) | resend | firebase
+      provider: ${EMAIL_PROVIDER:smtp}
+      from: ${EMAIL_FROM:${MAIL_USERNAME:}}
+      from-name: ${EMAIL_FROM_NAME:FinSight}
+      resend:
+        api-key: ${RESEND_API_KEY:}
 
 # Actuator: só o health (usado pelo healthcheck do Docker), sem detalhes de banco/disco.
 management:

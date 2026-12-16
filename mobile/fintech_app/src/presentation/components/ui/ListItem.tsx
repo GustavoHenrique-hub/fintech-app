@@ -1,7 +1,8 @@
 import React from "react";
-import { Pressable, Text, View } from "react-native";
+import { Platform, Pressable, Text, View } from "react-native";
 import { ChevronRight } from "lucide-react-native";
 import { haptics } from "../../../core/haptics/haptics";
+import { trackPress } from "../../../core/logger/logger";
 import { cn } from "../../../core/utils/cn";
 import { useTheme } from "../../providers/ThemeProvider";
 
@@ -26,22 +27,30 @@ export function ListItem({
   onPress,
   className,
 }: ListItemProps) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
 
   return (
     <Pressable
       disabled={!onPress}
+      android_ripple={
+        Platform.OS === "android" && onPress
+          ? {
+              color: isDark ? "rgba(255,255,255,0.08)" : "rgba(91,60,215,0.08)",
+              borderless: false,
+            }
+          : undefined
+      }
       onPress={() => {
         if (!onPress) return;
+        trackPress("ListItem", title);
         haptics.light();
         onPress();
       }}
       accessibilityRole={onPress ? "button" : undefined}
-      className={cn(
-        "min-h-[58px] flex-row items-center px-4 py-3",
-        onPress && "active:bg-muted/60",
-        className,
-      )}
+      style={({ pressed }) =>
+        Platform.OS !== "android" && onPress && pressed ? { opacity: 0.72 } : undefined
+      }
+      className={cn("min-h-[58px] flex-row items-center px-4 py-3", className)}
     >
       {leftIcon ? <View className="mr-3.5">{leftIcon}</View> : null}
 

@@ -6,6 +6,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
 
 import java.time.OffsetDateTime;
@@ -18,11 +19,11 @@ import java.util.Map;
  * na coleção {@code mail} do Cloud Firestore — formato padrão da extensão oficial
  * <b>Trigger Email from Firestore</b> ({@code firestore-send-email}).
  *
- * <p>Quando a extensão está instalada no projeto Firebase, ela consome automaticamente
- * cada documento criado em {@code mail}, envia o e-mail via SMTP configurado e grava
- * o resultado em {@code delivery.state}.
+ * <p>Só é ativado quando {@code app.notificacoes.email.provider=firebase}.
+ * Para uso com PostgreSQL, use {@code smtp} (padrão) ou {@code resend}.</p>
  */
 @Component
+@ConditionalOnProperty(name = "app.notificacoes.email.provider", havingValue = "firebase")
 public class FirebaseEmailAdapter implements EnviadorEmailPort {
 
     private static final Logger log = LoggerFactory.getLogger(FirebaseEmailAdapter.class);
@@ -45,9 +46,9 @@ public class FirebaseEmailAdapter implements EnviadorEmailPort {
 
         FirestoreSupport fs = firestoreProvider.getIfAvailable();
         if (fs == null) {
-            log.warn("Cloud Firestore não está ativo neste perfil — e-mail '{}' para {} registrado apenas em log.",
-                    assunto, destinatarioEmail);
-            return;
+            throw new IllegalStateException(
+                    "Cloud Firestore não está ativo neste perfil para envio de e-mail via Firebase. "
+                            + "Use EMAIL_PROVIDER=smtp ou EMAIL_PROVIDER=resend.");
         }
 
         Long id = fs.proximoId(colecaoEmail);

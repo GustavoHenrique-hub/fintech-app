@@ -15,5 +15,9 @@
   "18": ".loginUseCase",
   "19": ".buscarBancoUseCase",
   "20": ".registrarResultadoExtratoUseCase",
-  "21": ".confirmarRevisaoTransacaoUseCase"
+  "21": ".confirmarRevisaoTransacaoUseCase",
+  "22": "CadastroPage.jsx",
+  "23": "EditarContatoModal.jsx",
+  "24": "input-telefone.jsx",
+  "25": "ContaCorrente"
 }

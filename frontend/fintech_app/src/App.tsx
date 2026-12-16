@@ -1,11 +1,12 @@
-import { lazy, Suspense } from "react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { lazy, Suspense, useEffect } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AuthProvider } from "@/context/AuthContext";
 import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
+import { definirTelaAtual, instalarRastreadorDeCliques } from "@/lib/logger";
 
 import NotFound from "./pages/NotFound";
 
@@ -25,12 +26,27 @@ const Carregando = () => (
   </div>
 );
 
+const RastreadorObservabilidade = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => instalarRastreadorDeCliques(), []);
+
+  useEffect(() => {
+    if (pathname !== "/") {
+      definirTelaAtual(pathname);
+    }
+  }, [pathname]);
+
+  return null;
+};
+
 const App = () => (
   <TooltipProvider>
     <Toaster />
     <Sonner />
 
     <BrowserRouter>
+      <RastreadorObservabilidade />
       <AuthProvider>
         <Suspense fallback={<Carregando />}>
         <Routes>

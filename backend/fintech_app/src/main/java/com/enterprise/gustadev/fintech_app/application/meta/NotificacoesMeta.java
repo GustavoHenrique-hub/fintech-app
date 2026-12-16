@@ -2,6 +2,7 @@ package com.enterprise.gustadev.fintech_app.application.meta;
 
 import com.enterprise.gustadev.fintech_app.domain.meta.model.Meta;
 import com.enterprise.gustadev.fintech_app.domain.notificacao.port.DisparadorNotificacaoPort;
+import com.enterprise.gustadev.fintech_app.domain.shared.enums.PrioridadeNotificacao;
 
 import java.math.BigDecimal;
 import java.text.NumberFormat;
@@ -32,33 +33,35 @@ public class NotificacoesMeta {
                 "Guardamos " + reais(valor) + " na meta " + meta.getNome(),
                 "Você não marcou " + mes(competencia) + " até o dia " + meta.getDiaDeposito()
                         + ", então movemos " + reais(valor) + " da conta da meta." + faltam,
-                valor);
+                valor, PrioridadeNotificacao.ALTA);
     }
 
     public void semSaldo(Meta meta, BigDecimal valor, YearMonth competencia) {
         enviar(meta, "META_DEPOSITO_SEM_SALDO", competencia,
                 "Não deu para guardar na meta " + meta.getNome(),
                 "A conta da meta não tem " + reais(valor) + " disponíveis. Tentamos de novo à meia-noite até o fim do mês.",
-                valor);
+                valor, PrioridadeNotificacao.URGENTE);
     }
 
     public void mesPulado(Meta meta, YearMonth competencia, YearMonth novaPrevisao) {
         String previsao = novaPrevisao != null ? " Sua nova previsão de conclusão é " + mesLongo(novaPrevisao) + "." : "";
         enviar(meta, "META_MES_PULADO", competencia,
                 capitalizar(mesLongo(competencia)) + " ficou sem depósito na meta " + meta.getNome(),
-                "O mês terminou sem depósito." + previsao, null);
+                "O mês terminou sem depósito." + previsao, null, PrioridadeNotificacao.NORMAL);
     }
 
     public void concluida(Meta meta) {
         enviar(meta, "META_CONCLUIDA", YearMonth.now(Meta.FUSO),
                 "Meta " + meta.getNome() + " concluída!",
-                "Você juntou " + reais(meta.getValorGuardado()) + ".", meta.getValorGuardado());
+                "Você juntou " + reais(meta.getValorGuardado()) + ".", meta.getValorGuardado(),
+                PrioridadeNotificacao.NORMAL);
     }
 
     public void revogada(Meta meta, BigDecimal valor, YearMonth competencia, String justificativa) {
         enviar(meta, "META_REVOGADA", competencia,
                 "Depósito de " + mes(competencia) + " revogado",
-                reais(valor) + " voltaram para a conta. Motivo: " + justificativa, valor);
+                reais(valor) + " voltaram para a conta. Motivo: " + justificativa, valor,
+                PrioridadeNotificacao.ALTA);
     }
 
     /** Notificações da caixinha usam o mesmo disparador. */
@@ -72,10 +75,12 @@ public class NotificacoesMeta {
         dados.put("competencia", competencia.toString());
         dados.put("chaveDeduplicacao", tipo + ":" + caixinhaCode + ":" + competencia);
         if (valor != null) dados.put("valor", valor.toPlainString());
-        AposCommit.executar(() -> disparador.notificarUsuario(usuarioId, usuarioCode, tipo, titulo, mensagem, dados));
+        AposCommit.executar(() -> disparador.notificarUsuario(
+                usuarioId, usuarioCode, tipo, titulo, mensagem, dados, PrioridadeNotificacao.ALTA));
     }
 
-    private void enviar(Meta meta, String tipo, YearMonth competencia, String titulo, String mensagem, BigDecimal valor) {
+    private void enviar(Meta meta, String tipo, YearMonth competencia, String titulo, String mensagem,
+                        BigDecimal valor, PrioridadeNotificacao prioridade) {
         Map<String, String> dados = new HashMap<>();
         dados.put("route", "/metas/" + meta.getCode());
         dados.put("referenciaTipo", "META");
@@ -87,7 +92,8 @@ public class NotificacoesMeta {
         if (valor != null) dados.put("valor", valor.toPlainString());
         Long usuarioId = meta.getUsuarioId();
         String usuarioCode = meta.getUsuarioCode();
-        AposCommit.executar(() -> disparador.notificarUsuario(usuarioId, usuarioCode, tipo, titulo, mensagem, dados));
+        AposCommit.executar(() -> disparador.notificarUsuario(
+                usuarioId, usuarioCode, tipo, titulo, mensagem, dados, prioridade));
     }
 
     public static String reais(BigDecimal valor) {

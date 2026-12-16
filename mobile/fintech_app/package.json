@@ -17,6 +17,7 @@
     "expo-crypto": "~58.0.9",
     "expo-document-picker": "~58.0.5",
     "expo-font": "~58.0.12",
+    "expo-glass-effect": "~58.0.6",
     "expo-haptics": "~58.0.8",
     "expo-linear-gradient": "~58.0.4",
     "expo-linking": "~58.0.17",
@@ -51,6 +52,9 @@
   },
   "scripts": {
     "start": "expo start",
+    "start:lan": "expo start --lan --port 8081",
+    "start:tunnel": "expo start --tunnel",
+    "start:clear": "expo start --clear",
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",

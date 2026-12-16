@@ -39,15 +39,16 @@ export function StatCard({
 }: StatCardProps) {
   return (
     <Card padding="sm" className={cn("flex-1", className)}>
-      <View className="flex-row items-center justify-between">
+      <View className="flex-row items-center justify-between gap-1">
         <Text
-          className="font-medium text-[11px] uppercase tracking-wider text-muted-foreground"
+          className="flex-1 font-medium text-[10px] uppercase tracking-wide text-muted-foreground"
           numberOfLines={1}
+          ellipsizeMode="tail"
         >
           {label}
         </Text>
         {icon ? (
-          <View className={cn("h-6 w-6 items-center justify-center rounded-lg", TONE_ICON_BG[tone])}>
+          <View className={cn("h-6 w-6 shrink-0 items-center justify-center rounded-lg", TONE_ICON_BG[tone])}>
             {icon}
           </View>
         ) : null}
@@ -56,6 +57,8 @@ export function StatCard({
         amount={amount}
         size="sm"
         compact={compact}
+        adjustsFontSizeToFit
+        minimumFontScale={0.72}
         className={cn("mt-2 font-bold", TONE_AMOUNT_CLASS[tone])}
       />
       {subtitle ? (

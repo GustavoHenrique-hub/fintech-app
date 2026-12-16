@@ -9,5 +9,6 @@ public interface NotificacaoRepositoryPort {
     Notificacao salvar(Notificacao notificacao);
     List<Notificacao> listarPorUsuario(Long usuarioId);
     List<Notificacao> listarNaoEnviadas();
+    List<Notificacao> listarPendentesParaEnvio(short maxTentativas);
     Optional<Notificacao> buscarPorId(Long id);
 }

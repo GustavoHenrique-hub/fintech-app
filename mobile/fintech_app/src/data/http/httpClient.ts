@@ -1,25 +1,32 @@
-import axios, { AxiosError, type AxiosInstance, type InternalAxiosRequestConfig } from "axios";
+import axios, {
+  AxiosError,
+  type AxiosInstance,
+  type AxiosRequestConfig,
+  type InternalAxiosRequestConfig,
+} from "axios";
 import { resolveApiBaseUrl } from "../../core/config/env";
 import { API_LIMITS } from "../../core/constants/apiLimits";
 import { AppError, type AppErrorCode } from "../../core/errors/AppError";
 import { authEvents } from "../../core/events/authEvents";
-import { logger } from "../../core/logger/logger";
+import {
+  type ApiTraceMeta,
+  captureCallOrigin,
+  createApiTrace,
+  logApiError,
+  logApiStart,
+  logApiSuccess,
+} from "../../core/logger/logger";
 import { secureTokenStorage } from "../storage/secureTokenStorage";
 
 declare module "axios" {
   export interface AxiosRequestConfig {
     skipAuthLogout?: boolean;
+    __trace?: ApiTraceMeta;
   }
 }
 
-let customBaseUrl: string | null = null;
-
-export function setApiBaseUrlOverride(url: string | null): void {
-  customBaseUrl = url;
-}
-
 export function getActiveApiBaseUrl(): string {
-  return resolveApiBaseUrl(customBaseUrl);
+  return resolveApiBaseUrl();
 }
 
 function mapStatusToCode(status?: number): AppErrorCode {
@@ -54,7 +61,7 @@ function normalizeAxiosError(error: AxiosError<{ error?: string; message?: strin
 
   if (!error.response) {
     return new AppError(
-      "Sem conexão com o servidor FinSight. Verifique a URL da API ou use o Modo Demonstração.",
+      "Sem conexão com o servidor FinSight. Verifique se o backend está no ar e confira a URL da API.",
       { code: "NETWORK_ERROR" },
     );
   }
@@ -89,6 +96,15 @@ function normalizeAxiosError(error: AxiosError<{ error?: string; message?: strin
   });
 }
 
+function attachTrace<D>(config?: AxiosRequestConfig<D>): AxiosRequestConfig<D> {
+  if (config?.__trace) return config;
+  const caller = captureCallOrigin();
+  return {
+    ...config,
+    __trace: createApiTrace(caller),
+  };
+}
+
 export function createHttpClient(): AxiosInstance {
   const client = axios.create({
     timeout: API_LIMITS.DEFAULT_TIMEOUT_MS,
@@ -98,26 +114,60 @@ export function createHttpClient(): AxiosInstance {
     },
   });
 
+  // Captura a origem síncrona da chamada antes da fila de Promises do Axios.
+  const origRequest = client.request.bind(client);
+  client.request = ((config: AxiosRequestConfig) =>
+    origRequest(attachTrace(config))) as typeof client.request;
+
+  for (const method of ["get", "delete", "head", "options"] as const) {
+    const original = client[method].bind(client);
+    client[method] = ((url: string, config?: AxiosRequestConfig) =>
+      original(url, attachTrace(config))) as (typeof client)[typeof method];
+  }
+
+  for (const method of ["post", "put", "patch", "postForm", "putForm", "patchForm"] as const) {
+    const original = client[method].bind(client);
+    client[method] = ((url: string, data?: unknown, config?: AxiosRequestConfig) =>
+      original(url, data, attachTrace(config))) as (typeof client)[typeof method];
+  }
+
   client.interceptors.request.use(async (config: InternalAxiosRequestConfig) => {
     config.baseURL = getActiveApiBaseUrl();
     const token = await secureTokenStorage.getToken();
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+
+    const trace = config.__trace ?? createApiTrace();
+    config.__trace = trace;
+    config.headers["X-Request-Id"] = trace.reqId;
+    config.headers["X-Client-Origin"] = trace.clientOrigin;
+
+    logApiStart(trace, config.method ?? "GET", config.url ?? "");
     return config;
   });
 
   client.interceptors.response.use(
-    (response) => response,
+    (response) => {
+      logApiSuccess(
+        response.config.__trace,
+        response.status,
+        response.config.method ?? "GET",
+        response.config.url ?? "",
+      );
+      return response;
+    },
     async (rawError: AxiosError<{ error?: string; message?: string }>) => {
       const appError = normalizeAxiosError(rawError);
       const skipAuthLogout = rawError.config?.skipAuthLogout === true;
 
-      logger.warn("API request failed", {
-        url: rawError.config?.url,
-        status: appError.status,
-        code: appError.code,
-      });
+      logApiError(
+        rawError.config?.__trace,
+        appError.status ?? "NETWORK",
+        appError.code,
+        rawError.config?.method ?? "GET",
+        rawError.config?.url ?? "",
+      );
 
       if (appError.isUnauthorized && !skipAuthLogout) {
         await secureTokenStorage.clearAuth();
