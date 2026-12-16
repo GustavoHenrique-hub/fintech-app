@@ -101,7 +101,10 @@ export function ModalDialog({
 
       <Text className="font-bold text-[18px] text-foreground">{title}</Text>
       {description ? (
-        <Text className="mt-1.5 font-sans text-[14px] leading-[20px] text-muted-foreground">
+        <Text
+          selectable
+          className="mt-1.5 font-sans text-[14px] leading-[20px] text-muted-foreground"
+        >
           {description}
         </Text>
       ) : null}
@@ -109,13 +112,15 @@ export function ModalDialog({
       {children ? <View className="mt-4">{children}</View> : null}
 
       <View className="mt-6 flex-row gap-3">
-        <Button
-          title={cancelLabel}
-          variant="outline"
-          size="md"
-          onPress={onClose}
-          className="flex-1"
-        />
+        {cancelLabel ? (
+          <Button
+            title={cancelLabel}
+            variant="outline"
+            size="md"
+            onPress={onClose}
+            className="flex-1"
+          />
+        ) : null}
         {onConfirm ? (
           <Button
             title={confirmLabel}

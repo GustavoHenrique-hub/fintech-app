@@ -138,21 +138,22 @@ export function SegmentedControl<T extends string>({
 
   if (hasLiquidGlass) {
     return (
-      <GlassView
-        glassEffectStyle="regular"
-        isInteractive
-        colorScheme={isDark ? "dark" : "light"}
-        onLayout={(e) => setTrackWidth(e.nativeEvent.layout.width)}
-        style={{
-          borderRadius: 999,
-          padding: TRACK_PADDING,
-          flexDirection: "row",
-          position: "relative",
-        }}
-        className={className}
-      >
-        {content}
-      </GlassView>
+      <View className={className}>
+        <GlassView
+          glassEffectStyle="regular"
+          isInteractive
+          colorScheme={isDark ? "dark" : "light"}
+          onLayout={(e) => setTrackWidth(e.nativeEvent.layout.width)}
+          style={{
+            borderRadius: 999,
+            padding: TRACK_PADDING,
+            flexDirection: "row",
+            position: "relative",
+          }}
+        >
+          {content}
+        </GlassView>
+      </View>
     );
   }
 

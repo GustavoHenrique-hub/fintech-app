@@ -37,6 +37,7 @@ export function InputText({
   inputAccessoryViewID,
   returnKeyType,
   multiline,
+  style,
   onFocus,
   onBlur,
   ...rest
@@ -85,8 +86,14 @@ export function InputText({
             setFocused(false);
             onBlur?.(e);
           }}
+          style={[
+            multiline
+              ? { paddingVertical: 12, textAlignVertical: "top" }
+              : { height: 48, paddingVertical: 0, textAlignVertical: "center" },
+            style,
+          ]}
           className={cn(
-            "flex-1 py-3 font-sans text-[16px] text-foreground",
+            "flex-1 font-sans text-[16px] text-foreground",
             inputClassName,
           )}
           {...rest}

@@ -2,6 +2,7 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import { useQueryClient } from "@tanstack/react-query";
 import { authEvents } from "../../core/events/authEvents";
 import { getRepositories } from "../../data/repositories/repositoryFactory";
+import { clearFinanceCache } from "../../data/storage/financeCacheStorage";
 import { secureTokenStorage } from "../../data/storage/secureTokenStorage";
 import type { CadastroUsuarioInput, LoginCredentials, SessaoUsuario } from "../../domain/entities";
 import { useAppModeStore } from "../stores/appModeStore";
@@ -74,6 +75,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       // Clear local credentials even if network logout fails
     } finally {
       await secureTokenStorage.clearAuth();
+      await clearFinanceCache();
       queryClient.clear();
       setSession(null);
     }
@@ -81,6 +83,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     return authEvents.on("auth:logout", () => {
+      void clearFinanceCache();
       queryClient.clear();
       setSession(null);
     });

@@ -1,7 +1,13 @@
+import { useEffect } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { API_LIMITS } from "../../core/constants/apiLimits";
 import { generateIdempotencyKey } from "../../core/utils/idempotency";
 import { getRepositories } from "../../data/repositories/repositoryFactory";
+import {
+  getMemoryTransacoesCache,
+  loadTransacoesCache,
+  saveTransacoesCache,
+} from "../../data/storage/financeCacheStorage";
 import {
   EXTRATO_PROCESSING_STATUSES,
   type AporteMetaInput,
@@ -105,10 +111,43 @@ export function useCategorias() {
 export function useTransacoes() {
   const repos = useRepositories();
   const { session } = useAuth();
+  const queryClient = useQueryClient();
+  const usuarioId = session?.idUsuario;
+
+  // Hidrata do cache local (AsyncStorage) na abertura da sessão para resposta instantânea.
+  useEffect(() => {
+    if (!usuarioId) return;
+    const key = [...QUERY_KEYS.transacoes, usuarioId];
+    if (queryClient.getQueryData(key)) return;
+    let active = true;
+    void loadTransacoesCache(usuarioId).then((cached) => {
+      if (!active || !cached) return;
+      if (!queryClient.getQueryData(key)) {
+        queryClient.setQueryData(key, cached.data, { updatedAt: cached.updatedAt });
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, [usuarioId, queryClient]);
+
+  const memCached = usuarioId ? getMemoryTransacoesCache(usuarioId) : null;
+
   return useQuery({
-    queryKey: [...QUERY_KEYS.transacoes, session?.idUsuario],
-    queryFn: () => repos.transacao.listarPorUsuario(session!.idUsuario),
-    enabled: Boolean(session),
+    queryKey: [...QUERY_KEYS.transacoes, usuarioId],
+    queryFn: async () => {
+      const list = await repos.transacao.listarPorUsuario(usuarioId!);
+      await saveTransacoesCache(usuarioId!, list);
+      return list;
+    },
+    enabled: Boolean(usuarioId),
+    initialData: memCached?.data,
+    initialDataUpdatedAt: memCached?.updatedAt,
+    staleTime: 15 * 60_000,
+    gcTime: 30 * 60_000,
+    refetchOnMount: false,
+    refetchOnWindowFocus: false,
+    refetchOnReconnect: false,
   });
 }
 

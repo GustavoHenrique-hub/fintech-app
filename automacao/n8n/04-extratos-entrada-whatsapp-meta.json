@@ -365,12 +365,43 @@
       "onError": "continueErrorOutput"
     },
     {
+      "id": "http-meta-send-received",
+      "name": "Meta · extrato recebido",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2120,
+        140
+      ],
+      "parameters": {
+        "options": {
+          "timeout": 15000
+        },
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $env.META_WHATSAPP_API_VERSION || 'v22.0' }}/{{ $env.META_WHATSAPP_PHONE_NUMBER_ID || $('Montar contexto').first().json.phoneNumberId }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.META_WHATSAPP_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', to: $('Montar contexto').first().json.numero, type: 'text', text: { body: '📥 Extrato recebido! (' + $('Montar contexto').first().json.arquivoNome + ')\\n\\nEstou processando e classificando seus lançamentos. Assim que concluir, te aviso por aqui.' } }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
       "id": "exec-meta-core",
       "name": "Executar core IA",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2140,
+        2360,
         140
       ],
       "parameters": {
@@ -382,10 +413,10 @@
         "workflowInputs": {
           "mappingMode": "defineBelow",
           "value": {
-            "extratoId": "={{ $json.id }}",
-            "extratoCode": "={{ $json.code }}",
-            "usuarioId": "={{ $json.usuarioId }}",
-            "contaId": "={{ $json.contaId }}",
+            "extratoId": "={{ $('Registrar extrato (dedup)').first().json.id }}",
+            "extratoCode": "={{ $('Registrar extrato (dedup)').first().json.code }}",
+            "usuarioId": "={{ $('Registrar extrato (dedup)').first().json.usuarioId }}",
+            "contaId": "={{ $('Registrar extrato (dedup)').first().json.contaId }}",
             "arquivoNome": "={{ $('Montar contexto').first().json.arquivoNome }}",
             "mimeType": "={{ $('Montar contexto').first().json.mimeType }}",
             "arquivoBase64": "={{ $('Montar contexto').first().json.arquivoBase64 }}",
@@ -743,7 +774,7 @@
       "main": [
         [
           {
-            "node": "Executar core IA",
+            "node": "Meta · extrato recebido",
             "type": "main",
             "index": 0
           }
@@ -751,6 +782,17 @@
         [
           {
             "node": "Meta · falha no upload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meta · extrato recebido": {
+      "main": [
+        [
+          {
+            "node": "Executar core IA",
             "type": "main",
             "index": 0
           }

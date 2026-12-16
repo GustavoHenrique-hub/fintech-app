@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import type { ApexOptions } from "apexcharts";
 import type { LucideIcon } from "lucide-react";
 import {
-  AlertTriangle, ArrowDownLeft, ArrowUpRight, BarChart3, Inbox, PiggyBank, Sparkles,
+  AlertTriangle, ArrowDownLeft, ArrowUpRight, BarChart3, Inbox, PiggyBank,
   TrendingDown, TrendingUp,
 } from "lucide-react";
 import Chart from "react-apexcharts";
@@ -23,7 +23,6 @@ import {
 import { formatBRL } from "@/lib/format";
 import { contaNosTotais, valorAbsoluto } from "@/lib/transacoes";
 import { cn } from "@/lib/utils";
-import { ConfidenceBar } from "@/components/ui/confidence-bar";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Segmentado } from "@/components/ui/segmentado";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -325,12 +324,6 @@ export const AnalyticsScreen = () => {
 
   const totalGastosCat = fatias.reduce((acc, f) => acc + f.total, 0);
 
-  // Média só entre lançamentos que a IA classificou (os manuais não têm confiança).
-  const comConfianca = transacoesDaConta.filter(
-    (t): t is Transacao & { confiancaIa: number } => t.confiancaIa != null,
-  );
-  const confiancaMedia = comConfianca.reduce((acc, t) => acc + t.confiancaIa, 0) / (comConfianca.length || 1);
-  const autoClassificadas = comConfianca.filter((t) => t.confiancaIa >= 95 && t.statusRevisao === "CONFIRMADA").length;
   const pendentesRevisao = transacoesDaConta.filter((t) => t.statusRevisao === "PENDENTE_REVISAO").length;
 
   // Destaques calculados dos números acima — nada de texto de exemplo.
@@ -487,25 +480,7 @@ export const AnalyticsScreen = () => {
           </section>
         </div>
 
-        <div className="grid gap-5 lg:grid-cols-3 lg:gap-6">
-          <section className="card-soft space-y-3 p-4 lg:p-6" aria-labelledby="titulo-ia">
-            <div>
-              <h2 id="titulo-ia" className="section-label flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-primary" strokeWidth={2.5} aria-hidden="true" /> Acuracidade da IA
-              </h2>
-              <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
-                Confiança média nos lançamentos importados. A partir de 95% o lançamento é confirmado
-                automaticamente{autoClassificadas > 0 ? ` — ${autoClassificadas} até agora` : ""}.
-              </p>
-            </div>
-            {comConfianca.length > 0 ? (
-              <ConfidenceBar value={confiancaMedia} label="Confiança média" />
-            ) : (
-              <p className="text-[12px] font-medium text-muted-foreground">Nenhum extrato importado nesta conta ainda.</p>
-            )}
-          </section>
-
-          <section className="lg:col-span-2" aria-labelledby="titulo-destaques">
+        <section aria-labelledby="titulo-destaques">
             <h2 id="titulo-destaques" className="section-label mb-2">Destaques do período</h2>
             {destaques.length === 0 ? (
               <div className="card-soft p-4">
@@ -530,7 +505,6 @@ export const AnalyticsScreen = () => {
               </ul>
             )}
           </section>
-        </div>
       </div>
     </div>
   );

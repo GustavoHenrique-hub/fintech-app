@@ -18,7 +18,6 @@ import { getIconeCategoria } from "@/lib/categoria-icones";
 import { Button } from "@/components/ui/button";
 import { Combobox } from "@/components/ui/combobox";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { ConfidenceBar } from "@/components/ui/confidence-bar";
 import { Modal, ModalContent, ModalHeader, ModalTitle, ModalDescription } from "@/components/ui/modal";
 import { toast } from "@/hooks/use-toast";
 import { SeletorDestino } from "./SeletorDestino";
@@ -202,11 +201,6 @@ export function TransacaoDetalheModal({ transacao: t, categorias, onClose, onEst
               {t.observacao && <Linha label="Observação">{t.observacao}</Linha>}
               <Linha label="Saldo da conta">{t.saldoAplicado ? "Já considerado" : "Entra ao confirmar"}</Linha>
               <Linha label="Código">{t.code}</Linha>
-              {t.confiancaIa != null && (
-                <div className="py-2.5">
-                  <ConfidenceBar value={t.confiancaIa} label="Confiança da IA" />
-                </div>
-              )}
             </div>
 
             {pendente && (

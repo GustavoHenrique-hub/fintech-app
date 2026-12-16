@@ -32,7 +32,6 @@ import { Modal, ModalContent, ModalHeader, ModalTitle, ModalDescription } from "
 import { Button } from "@/components/ui/button";
 import { Combobox } from "@/components/ui/combobox";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { ConfidenceBar } from "@/components/ui/confidence-bar";
 import { SkeletonRow } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/ui/empty-state";
 import { useContas } from "@/hooks/use-contas";
@@ -511,12 +510,6 @@ export function RevisarExtratoModal({ open, onOpenChange, extrato }: RevisarExtr
                       </p>
                     </div>
                   </div>
-
-                  {t.confiancaIa != null && (
-                    <div className="max-w-[220px]">
-                      <ConfidenceBar value={t.confiancaIa} label="Confiança da IA" />
-                    </div>
-                  )}
 
                   {pendente && marcado && (
                     <p className="pl-8 text-[12px] font-medium text-primary">

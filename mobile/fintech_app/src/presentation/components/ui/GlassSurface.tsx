@@ -50,17 +50,17 @@ export function GlassSurface({
 
   if (hasLiquidGlass) {
     return (
-      <GlassView
-        glassEffectStyle={glassStyle}
-        isInteractive={interactive}
-        tintColor={tintColor}
-        colorScheme={isDark ? "dark" : "light"}
-        style={[{ borderRadius }, style]}
-        className={className}
-        {...rest}
-      >
-        {children}
-      </GlassView>
+      <View className={className} style={style} {...rest}>
+        <GlassView
+          glassEffectStyle={glassStyle}
+          isInteractive={interactive}
+          tintColor={tintColor}
+          colorScheme={isDark ? "dark" : "light"}
+          style={{ borderRadius, flex: 1 }}
+        >
+          {children}
+        </GlassView>
+      </View>
     );
   }
 

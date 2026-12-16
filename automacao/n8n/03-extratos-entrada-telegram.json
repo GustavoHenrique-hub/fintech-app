@@ -208,12 +208,39 @@
       "onError": "continueErrorOutput"
     },
     {
+      "id": "tg-recebido-39b",
+      "name": "Telegram · extrato recebido",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1660,
+        540
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Montar contexto').first().json.chatId }}",
+        "text": "=📥 *Extrato recebido!* (`{{ $('Montar contexto').first().json.arquivoNome }}`)\n\nEstou processando e classificando seus lançamentos. Assim que concluir, te aviso por aqui.",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "telegramFintech",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
       "id": "exec-40",
       "name": "Executar core IA",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        1680,
+        1900,
         540
       ],
       "parameters": {
@@ -225,10 +252,10 @@
         "workflowInputs": {
           "mappingMode": "defineBelow",
           "value": {
-            "extratoId": "={{ $json.id }}",
-            "extratoCode": "={{ $json.code }}",
-            "usuarioId": "={{ $json.usuarioId }}",
-            "contaId": "={{ $json.contaId }}",
+            "extratoId": "={{ $('Registrar extrato (dedup)').first().json.id }}",
+            "extratoCode": "={{ $('Registrar extrato (dedup)').first().json.code }}",
+            "usuarioId": "={{ $('Registrar extrato (dedup)').first().json.usuarioId }}",
+            "contaId": "={{ $('Registrar extrato (dedup)').first().json.contaId }}",
             "arquivoNome": "={{ $('Montar contexto').first().json.arquivoNome }}",
             "mimeType": "={{ $('Montar contexto').first().json.mimeType }}",
             "arquivoBase64": "={{ $('Montar contexto').first().json.arquivoBase64 }}",
@@ -756,7 +783,7 @@
       "main": [
         [
           {
-            "node": "Executar core IA",
+            "node": "Telegram · extrato recebido",
             "type": "main",
             "index": 0
           }
@@ -764,6 +791,17 @@
         [
           {
             "node": "Telegram · falha no upload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram · extrato recebido": {
+      "main": [
+        [
+          {
+            "node": "Executar core IA",
             "type": "main",
             "index": 0
           }

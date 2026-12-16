@@ -20,6 +20,7 @@ export * from "./Header";
 export * from "./IconButton";
 export * from "./InputText";
 export * from "./KeyboardDoneAccessory";
+export * from "./LastUpdatedBar";
 export * from "./ListItem";
 export * from "./ModalDialog";
 export * from "./MoneyText";

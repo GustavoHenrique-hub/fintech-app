@@ -98,7 +98,9 @@ public class GeminiAnaliseFinanceiraAdapter implements GeradorAnaliseIaPort {
             @Value("${gemini.base-url:https://generativelanguage.googleapis.com/v1beta}") String baseUrl,
             @Value("${gemini.timeout-ms:30000}") long timeoutMs,
             ObjectMapper objectMapper) {
-        this.apiKey = apiKey != null ? apiKey.trim() : "";
+        String rawKey = apiKey != null ? apiKey.trim() : "";
+        // Comentário inline no .env (ex.: "GEMINI_API_KEY=  # opcional") vira valor literal no Docker Compose.
+        this.apiKey = rawKey.startsWith("#") ? "" : rawKey;
         this.modeloPrincipal = modeloPrincipal != null && !modeloPrincipal.isBlank()
                 ? modeloPrincipal.trim() : "gemini-3.8-flash";
         this.modeloFallback = modeloFallback != null ? modeloFallback.trim() : "";
@@ -132,14 +134,25 @@ public class GeminiAnaliseFinanceiraAdapter implements GeradorAnaliseIaPort {
         }
 
         Exception ultimoErro = null;
+        boolean chaveInvalida = false;
         for (String modelo : modelos) {
             try {
                 String textoResposta = chamarGemini(modelo, contextoJson);
                 return parsearResposta(textoResposta, modelo);
             } catch (Exception e) {
                 ultimoErro = e;
+                String msg = e.getMessage() != null ? e.getMessage() : "";
+                if (msg.contains("API_KEY_INVALID") || msg.contains("API key not valid")) {
+                    chaveInvalida = true;
+                }
                 log.warn("Falha ao gerar análise financeira no modelo Gemini '{}': {}", modelo, e.getMessage());
             }
+        }
+
+        if (chaveInvalida) {
+            throw new AnaliseIaIndisponivelException(
+                    "Chave da IA (GEMINI_API_KEY) inválida no backend. Atualize GEMINI_API_KEY em infra/.env e reinicie o servidor.",
+                    ultimoErro);
         }
 
         throw new AnaliseIaIndisponivelException(

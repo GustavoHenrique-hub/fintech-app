@@ -1,14 +1,17 @@
-import React, { useMemo, useState } from "react";
-import { ScrollView, Text, View } from "react-native";
+import React, { startTransition, useDeferredValue, useMemo, useState } from "react";
+import { Pressable, ScrollView, Text, View } from "react-native";
 import { router } from "expo-router";
 import {
   ArrowLeftRight,
   CheckCircle2,
+  ChevronRight,
   FileUp,
   RotateCcw,
   SlidersHorizontal,
 } from "lucide-react-native";
 import { getErrorMessage } from "../../../core/errors/AppError";
+import { haptics } from "../../../core/haptics/haptics";
+import { trackPress } from "../../../core/logger/logger";
 import { formatDataRelativa } from "../../../core/utils/date";
 import type {
   AbaTransacao,
@@ -28,6 +31,7 @@ import {
   EmptyState,
   Header,
   IconButton,
+  LastUpdatedBar,
   ModalDialog,
   MoneyText,
   ScreenContainer,
@@ -44,25 +48,46 @@ import { useContaSelecionada } from "../../providers/ContaProvider";
 import { useTheme } from "../../providers/ThemeProvider";
 import { useToast } from "../../providers/ToastProvider";
 
+const LIMITE_DESCRICAO_CURTA = 26;
+
 export function TransactionsScreen() {
   const { colors } = useTheme();
   const toast = useToast();
   const { contaAtual } = useContaSelecionada();
-  const { data: transacoes = [], refetch, isRefetching } = useTransacoes();
+  const {
+    data: transacoes = [],
+    dataUpdatedAt,
+    refetch,
+    isLoading,
+    isRefetching,
+  } = useTransacoes();
   const { data: categorias = [] } = useCategorias();
   const estornar = useEstornarTransacaoMutation();
   const revisar = useRevisarTransacaoMutation();
 
   const [busca, setBusca] = useState("");
+  const buscaDiferida = useDeferredValue(busca);
   const [aba, setAba] = useState<AbaTransacao>("TODAS");
   const [origemFiltro, setOrigemFiltro] = useState<FiltroOrigemTransacao>("TODAS");
+  const [categoriaIds, setCategoriaIds] = useState<number[]>([]);
   const [somenteRecorrentes, setSomenteRecorrentes] = useState(false);
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const [selectedTrx, setSelectedTrx] = useState<Transacao | null>(null);
+  const [descricaoDetalheAberta, setDescricaoDetalheAberta] = useState(false);
   const [confirmEstorno, setConfirmEstorno] = useState(false);
 
   const catMap = useMemo(() => new Map(categorias.map((c) => [c.id, c])), [categorias]);
   const catNameMap = useMemo(() => new Map(categorias.map((c) => [c.id, c.nome])), [categorias]);
+
+  // Apenas categorias que aparecem nas transações da conta (para filtro rápido em memória).
+  const categoriasPresentes = useMemo(() => {
+    const ids = new Set<number>();
+    for (const t of transacoes) {
+      if (contaAtual && t.contaId !== contaAtual.id) continue;
+      if (t.categoriaId) ids.add(t.categoriaId);
+    }
+    return categorias.filter((c) => ids.has(c.id));
+  }, [transacoes, contaAtual, categorias]);
 
   const pendentesCount = useMemo(
     () =>
@@ -76,20 +101,31 @@ export function TransactionsScreen() {
     [transacoes, contaAtual],
   );
 
+  // Filtragem 100% em memória sobre o cache da sessão (zero consultas ao backend ao trocar filtros).
   const filtradas = useMemo(
     () =>
       filtrarTransacoes(
         transacoes,
         {
-          busca,
+          busca: buscaDiferida,
           aba,
           origemFiltro,
           somenteRecorrentes,
+          categoriaIds: categoriaIds.length > 0 ? categoriaIds : undefined,
           contaId: contaAtual?.id ?? null,
         },
         catNameMap,
       ),
-    [transacoes, busca, aba, origemFiltro, somenteRecorrentes, contaAtual, catNameMap],
+    [
+      transacoes,
+      buscaDiferida,
+      aba,
+      origemFiltro,
+      somenteRecorrentes,
+      categoriaIds,
+      contaAtual,
+      catNameMap,
+    ],
   );
 
   const agrupadasPorData = useMemo(() => {
@@ -104,7 +140,26 @@ export function TransactionsScreen() {
   }, [filtradas]);
 
   const activeFiltersCount =
-    (origemFiltro !== "TODAS" ? 1 : 0) + (somenteRecorrentes ? 1 : 0);
+    (origemFiltro !== "TODAS" ? 1 : 0) +
+    (somenteRecorrentes ? 1 : 0) +
+    categoriaIds.length;
+
+  const filtrosBloqueados = (isLoading && transacoes.length === 0) || isRefetching;
+
+  const trocarAba = (novaAba: AbaTransacao) => {
+    if (filtrosBloqueados || novaAba === aba) return;
+    startTransition(() => {
+      setAba(novaAba);
+    });
+  };
+
+  const alternarCategoria = (catId: number) => {
+    startTransition(() => {
+      setCategoriaIds((prev) =>
+        prev.includes(catId) ? prev.filter((id) => id !== catId) : [...prev, catId],
+      );
+    });
+  };
 
   const handleAprovar = async (trx: Transacao) => {
     try {
@@ -138,6 +193,8 @@ export function TransactionsScreen() {
     selectedTrx?.statusRevisao === "PENDENTE_REVISAO" ||
     selectedTrx?.statusRevisao === "EXTRAIDA" ||
     selectedTrx?.statusRevisao === "CLASSIFICADA";
+  const selectedDescricao = selectedTrx?.descricao?.trim() ?? "";
+  const descricaoEhLonga = selectedDescricao.length > LIMITE_DESCRICAO_CURTA;
 
   return (
     <ScreenContainer
@@ -163,6 +220,7 @@ export function TransactionsScreen() {
                 variant={activeFiltersCount > 0 ? "primary" : "default"}
                 size="sm"
                 accessibilityLabel="Filtros avançados"
+                disabled={filtrosBloqueados}
                 icon={
                   <SlidersHorizontal
                     size={17}
@@ -183,27 +241,52 @@ export function TransactionsScreen() {
         value={busca}
         onChangeText={setBusca}
         placeholder="Buscar estabelecimento, categoria ou valor..."
-        className="mb-3"
+        className="mb-3.5"
       />
 
-      {/* Horizontal Filter Chips */}
+      {/* Horizontal Filter Chips — margens laterais livres para evitar recorte nas bordas */}
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}
         style={{ flexGrow: 0 }}
-        className="mb-3.5"
-        contentContainerStyle={{ gap: 8, paddingRight: 4 }}
+        className="-mx-4 mb-3"
+        contentContainerStyle={{ gap: 8, paddingHorizontal: 16, paddingVertical: 4 }}
       >
-        <Chip label="Todas" selected={aba === "TODAS"} onPress={() => setAba("TODAS")} />
-        <Chip label="Receitas" selected={aba === "RECEITA"} onPress={() => setAba("RECEITA")} />
-        <Chip label="Gastos" selected={aba === "GASTO"} onPress={() => setAba("GASTO")} />
+        <Chip
+          label="Todas"
+          selected={aba === "TODAS"}
+          disabled={filtrosBloqueados}
+          onPress={() => trocarAba("TODAS")}
+        />
+        <Chip
+          label="Receitas"
+          selected={aba === "RECEITA"}
+          disabled={filtrosBloqueados}
+          onPress={() => trocarAba("RECEITA")}
+        />
+        <Chip
+          label="Gastos"
+          selected={aba === "GASTO"}
+          disabled={filtrosBloqueados}
+          onPress={() => trocarAba("GASTO")}
+        />
         <Chip
           label="Para revisar"
           selected={aba === "PENDENTE_REVISAO"}
+          disabled={filtrosBloqueados}
           badgeCount={pendentesCount}
-          onPress={() => setAba("PENDENTE_REVISAO")}
+          onPress={() => trocarAba("PENDENTE_REVISAO")}
         />
       </ScrollView>
+
+      {/* Barra de sincronização estilo PicPay (dados em cache local + atualização manual) */}
+      <LastUpdatedBar
+        updatedAt={dataUpdatedAt}
+        isRefreshing={isRefetching}
+        onRefresh={() => refetch()}
+        countLabel={`${filtradas.length} ${filtradas.length === 1 ? "item" : "itens"}`}
+        className="mb-4"
+      />
 
       {/* Grouped List */}
       {agrupadasPorData.length > 0 ? (
@@ -240,7 +323,7 @@ export function TransactionsScreen() {
         />
       )}
 
-      {/* Advanced Filters Bottom Sheet */}
+      {/* Advanced Filters Bottom Sheet (100% em memória) */}
       <BottomSheet
         visible={filterSheetOpen}
         onClose={() => setFilterSheetOpen(false)}
@@ -248,7 +331,7 @@ export function TransactionsScreen() {
       >
         <View className="gap-4">
           <View>
-            <Text className="mb-2 font-semibold text-[13px] text-foreground">Origem</Text>
+            <Text className="mb-2.5 font-semibold text-[13px] text-foreground">Origem</Text>
             <View className="flex-row flex-wrap gap-2">
               {(
                 [
@@ -268,6 +351,22 @@ export function TransactionsScreen() {
             </View>
           </View>
 
+          {categoriasPresentes.length > 0 ? (
+            <View>
+              <Text className="mb-2.5 font-semibold text-[13px] text-foreground">Categorias</Text>
+              <View className="flex-row flex-wrap gap-2">
+                {categoriasPresentes.map((cat) => (
+                  <Chip
+                    key={cat.id}
+                    label={cat.nome}
+                    selected={categoriaIds.includes(cat.id)}
+                    onPress={() => alternarCategoria(cat.id)}
+                  />
+                ))}
+              </View>
+            </View>
+          ) : null}
+
           <Switch
             label="Somente recorrentes"
             description="Exibe apenas gastos ou receitas marcadas como recorrentes"
@@ -282,6 +381,7 @@ export function TransactionsScreen() {
               size="md"
               onPress={() => {
                 setOrigemFiltro("TODAS");
+                setCategoriaIds([]);
                 setSomenteRecorrentes(false);
                 setFilterSheetOpen(false);
               }}
@@ -300,7 +400,10 @@ export function TransactionsScreen() {
       {/* Transaction Detail Bottom Sheet (includes Estorno!) */}
       <BottomSheet
         visible={Boolean(selectedTrx)}
-        onClose={() => setSelectedTrx(null)}
+        onClose={() => {
+          setDescricaoDetalheAberta(false);
+          setSelectedTrx(null);
+        }}
         title={selectedTrx?.estabelecimento || selectedTrx?.descricao || "Detalhes"}
         subtitle={selectedTrx ? formatDataRelativa(selectedTrx.dataTransacao) : undefined}
       >
@@ -318,31 +421,53 @@ export function TransactionsScreen() {
             </View>
 
             <Card padding="md" className="gap-2.5">
-              <View className="flex-row justify-between">
-                <Text className="font-sans text-[13px] text-muted-foreground">Categoria</Text>
-                <Text className="font-semibold text-[13px] text-foreground">
+              <View className="flex-row items-center justify-between gap-4">
+                <Text className="shrink-0 font-sans text-[13px] text-muted-foreground">
+                  Categoria
+                </Text>
+                <Text
+                  className="flex-1 text-right font-semibold text-[13px] text-foreground"
+                  numberOfLines={1}
+                  ellipsizeMode="tail"
+                >
                   {selectedCat?.nome ?? "Sem categoria"}
                 </Text>
               </View>
               <Divider />
-              <View className="flex-row justify-between">
-                <Text className="font-sans text-[13px] text-muted-foreground">Descrição</Text>
-                <Text className="font-semibold text-[13px] text-foreground">
-                  {selectedTrx.descricao || "—"}
+              <Pressable
+                disabled={!selectedDescricao}
+                onPress={() => {
+                  if (!selectedDescricao) return;
+                  trackPress("TransactionDetail", "Ver descrição completa");
+                  haptics.light();
+                  setDescricaoDetalheAberta(true);
+                }}
+                accessibilityRole={selectedDescricao ? "button" : undefined}
+                accessibilityLabel={
+                  selectedDescricao ? "Ver descrição completa da transação" : undefined
+                }
+                className="flex-row items-center justify-between gap-4 py-0.5 active:opacity-70"
+              >
+                <Text className="shrink-0 font-sans text-[13px] text-muted-foreground">
+                  Descrição
                 </Text>
-              </View>
-              {typeof selectedTrx.confiancaIa === "number" ? (
-                <>
-                  <Divider />
-                  <View className="flex-row justify-between">
-                    <Text className="font-sans text-[13px] text-muted-foreground">
-                      Confiança da IA
-                    </Text>
-                    <Text className="font-semibold text-[13px] text-primary-fg">
-                      {selectedTrx.confiancaIa}%
-                    </Text>
-                  </View>
-                </>
+                <View className="flex-1 flex-row items-center justify-end gap-1">
+                  <Text
+                    className="flex-1 text-right font-semibold text-[13px] text-foreground"
+                    numberOfLines={1}
+                    ellipsizeMode="tail"
+                  >
+                    {selectedDescricao || "—"}
+                  </Text>
+                  {descricaoEhLonga ? (
+                    <ChevronRight size={15} color={colors.primaryFg} />
+                  ) : null}
+                </View>
+              </Pressable>
+              {descricaoEhLonga ? (
+                <Text className="text-right font-medium text-[11px] text-primary-fg">
+                  Toque na descrição para ver completa
+                </Text>
               ) : null}
             </Card>
 
@@ -369,6 +494,16 @@ export function TransactionsScreen() {
           </View>
         ) : null}
       </BottomSheet>
+
+      <ModalDialog
+        visible={descricaoDetalheAberta && Boolean(selectedDescricao)}
+        onClose={() => setDescricaoDetalheAberta(false)}
+        title="Descrição completa"
+        description={selectedDescricao}
+        confirmLabel="Fechar"
+        cancelLabel=""
+        onConfirm={() => setDescricaoDetalheAberta(false)}
+      />
 
       <ModalDialog
         visible={confirmEstorno}

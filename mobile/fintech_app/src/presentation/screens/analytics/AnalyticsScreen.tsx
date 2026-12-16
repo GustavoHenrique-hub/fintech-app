@@ -1,18 +1,18 @@
 import React, { useMemo, useState } from "react";
-import { Text, View } from "react-native";
-import { ArrowDownLeft, ArrowUpRight, Sparkles, Wallet } from "lucide-react-native";
+import { View } from "react-native";
+import { ArrowDownLeft, ArrowUpRight, Wallet } from "lucide-react-native";
 import { getErrorMessage } from "../../../core/errors/AppError";
 import { getIntervaloPeriodo, type PeriodoFiltro } from "../../../core/utils/date";
 import type { AnaliseFinanceiraIA } from "../../../domain/entities";
-import { calcularConfiancaMediaIa, contaNosTotais, valorAbsoluto } from "../../../domain/rules";
+import { contaNosTotais, valorAbsoluto } from "../../../domain/rules";
 import { AnaliseIaSection } from "../../components/domain";
 import { ContextualTutorialCard, HelpTutorialBadge } from "../../components/tutorial";
 import {
   Card,
   CategoryDonutChart,
-  ConfidenceBar,
   Header,
   IncomeExpenseBarChart,
+  LastUpdatedBar,
   ScreenContainer,
   SectionHeader,
   SegmentedControl,
@@ -37,7 +37,12 @@ export function AnalyticsScreen() {
   const { colors } = useTheme();
   const toast = useToast();
   const { contaAtual } = useContaSelecionada();
-  const { data: transacoes = [] } = useTransacoes();
+  const {
+    data: transacoes = [],
+    dataUpdatedAt,
+    refetch,
+    isRefetching,
+  } = useTransacoes();
   const { data: categorias = [] } = useCategorias();
   const gerarIa = useGerarAnaliseIaMutation();
 
@@ -109,8 +114,6 @@ export function AnalyticsScreen() {
       .slice(0, 6);
   }, [transacoesFiltradas, catMap]);
 
-  const iaStats = useMemo(() => calcularConfiancaMediaIa(transacoes), [transacoes]);
-
   const handleGerarIa = async (forcarAtualizacao: boolean) => {
     try {
       const result = await gerarIa.mutateAsync({
@@ -127,7 +130,12 @@ export function AnalyticsScreen() {
   };
 
   return (
-    <ScreenContainer scrollable bottomTabPadding>
+    <ScreenContainer
+      scrollable
+      bottomTabPadding
+      refreshing={isRefetching}
+      onRefresh={() => refetch()}
+    >
       <Header
         title="Análises"
         subtitle={escopoTodasContas ? "Todas as contas" : (contaAtual?.banco ?? "Visão consolidada")}
@@ -140,6 +148,13 @@ export function AnalyticsScreen() {
         options={PERIOD_OPTIONS}
         value={periodo}
         onChange={setPeriodo}
+        className="mb-3.5"
+      />
+
+      <LastUpdatedBar
+        updatedAt={dataUpdatedAt}
+        isRefreshing={isRefetching}
+        onRefresh={() => refetch()}
         className="mb-4"
       />
 
@@ -184,23 +199,6 @@ export function AnalyticsScreen() {
       <SectionHeader title="Gastos por categoria" subtitle="Toque em uma categoria para destacar" />
       <Card padding="md" className="mb-5">
         <CategoryDonutChart slices={donutSlices} />
-      </Card>
-
-      {/* AI Accuracy Card */}
-      <SectionHeader title="Classificação automática por IA" />
-      <Card padding="md" className="mb-2">
-        <ConfidenceBar confidence={iaStats.media} label="Confiança média nas categorias" />
-        <View className="mt-3 flex-row items-center justify-between rounded-xl bg-muted/60 px-3 py-2.5">
-          <View className="flex-row items-center gap-2">
-            <Sparkles size={15} color={colors.primaryFg} />
-            <Text className="font-medium text-[12px] text-muted-foreground">
-              Auto-confirmadas (≥ 95%)
-            </Text>
-          </View>
-          <Text className="font-bold text-[13px] text-foreground">
-            {iaStats.autoConfirmadas} de {iaStats.totalClassificadas}
-          </Text>
-        </View>
       </Card>
     </ScreenContainer>
   );

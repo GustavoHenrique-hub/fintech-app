@@ -28,7 +28,6 @@ import type { Screen } from "../navegacao";
 import type { ModalControlado } from "../tipos";
 import { Button } from "@/components/ui/button";
 import { StatusBadge, STATUS_REVISAO } from "@/components/ui/status-badge";
-import { ConfidenceBar } from "@/components/ui/confidence-bar";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Segmentado } from "@/components/ui/segmentado";
 import { SkeletonRow } from "@/components/ui/skeleton";
@@ -267,10 +266,6 @@ function LinhaTransacao({ t, categoria, original, onClick }: LinhaTransacaoProps
   const valor = valorExibido(t);
   const cor = categoria?.corHex ?? "#64748B";
   const titulo = t.descricao ?? t.estabelecimento ?? "Lançamento";
-  const mostrarConfianca =
-    !estorno && !estornada &&
-    t.confiancaIa != null &&
-    (t.statusRevisao === "PENDENTE_REVISAO" || t.statusRevisao === "CLASSIFICADA" || t.statusRevisao === "EXTRAIDA");
   const mostrarStatus = !estorno && !estornada && t.statusRevisao !== "CONFIRMADA";
   // Estornos e estornadas ficam em cinza: o valor não conta mais no saldo.
   const classeValor = cn(
@@ -308,14 +303,9 @@ function LinhaTransacao({ t, categoria, original, onClick }: LinhaTransacaoProps
             <p className={classeValor}>{formatBRLSigned(valor)}</p>
           </div>
 
-          {(mostrarStatus || mostrarConfianca || selo) && (
+          {(mostrarStatus || selo) && (
             <div className="flex w-full items-center gap-2 pl-[52px]">
               {selo ?? <StatusBadge kind="revisao" value={t.statusRevisao} />}
-              {mostrarConfianca && (
-                <div className="max-w-[140px] flex-1">
-                  <ConfidenceBar value={t.confiancaIa ?? 0} showQualitative={false} />
-                </div>
-              )}
             </div>
           )}
         </div>
@@ -337,11 +327,6 @@ function LinhaTransacao({ t, categoria, original, onClick }: LinhaTransacaoProps
               <StatusBadge kind="revisao" value={t.statusRevisao} />
             ) : (
               <span className="text-[13px] font-medium text-muted-foreground">Confirmada</span>
-            )}
-            {mostrarConfianca && (
-              <div className="w-full max-w-[150px]">
-                <ConfidenceBar value={t.confiancaIa ?? 0} showQualitative={false} />
-              </div>
             )}
           </div>
           <p className={cn(classeValor, "text-right")}>{formatBRLSigned(valor)}</p>

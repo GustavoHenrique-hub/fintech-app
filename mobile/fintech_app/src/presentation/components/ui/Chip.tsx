@@ -10,6 +10,7 @@ import { useTheme } from "../../providers/ThemeProvider";
 export interface ChipProps {
   label: string;
   selected?: boolean;
+  disabled?: boolean;
   onPress?: () => void;
   icon?: React.ReactNode;
   badgeCount?: number;
@@ -19,6 +20,7 @@ export interface ChipProps {
 export function Chip({
   label,
   selected = false,
+  disabled = false,
   onPress,
   icon,
   badgeCount,
@@ -52,6 +54,7 @@ export function Chip({
   );
 
   const handlePress = () => {
+    if (disabled) return;
     trackPress("Chip", label);
     haptics.selection();
     onPress?.();
@@ -60,14 +63,15 @@ export function Chip({
   if (hasLiquidGlass) {
     return (
       <Pressable
+        disabled={disabled}
         onPress={handlePress}
         accessibilityRole="button"
-        accessibilityState={{ selected }}
-        className={className}
+        accessibilityState={{ selected, disabled }}
+        className={cn(disabled && "opacity-50", className)}
       >
         <GlassView
           glassEffectStyle="regular"
-          isInteractive
+          isInteractive={!disabled}
           tintColor={selected ? colors.primary : undefined}
           colorScheme={isDark ? "dark" : "light"}
           style={{
@@ -87,8 +91,9 @@ export function Chip({
 
   return (
     <Pressable
+      disabled={disabled}
       android_ripple={
-        Platform.OS === "android"
+        Platform.OS === "android" && !disabled
           ? {
               color: selected
                 ? "rgba(255,255,255,0.24)"
@@ -101,11 +106,12 @@ export function Chip({
       }
       onPress={handlePress}
       accessibilityRole="button"
-      accessibilityState={{ selected }}
+      accessibilityState={{ selected, disabled }}
       style={Platform.OS === "android" ? { overflow: "hidden" } : undefined}
       className={cn(
         "h-10 flex-row items-center gap-1.5 rounded-full border px-3.5 active:scale-95",
         selected ? "border-primary bg-primary" : "border-border bg-card",
+        disabled && "opacity-50",
         className,
       )}
     >

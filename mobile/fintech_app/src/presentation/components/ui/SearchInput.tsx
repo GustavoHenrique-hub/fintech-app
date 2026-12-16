@@ -35,6 +35,7 @@ export function SearchInput({
         placeholderTextColor={colors.mutedForeground}
         autoFocus={autoFocus}
         returnKeyType="search"
+        style={{ height: 44, paddingVertical: 0, textAlignVertical: "center" }}
         className="ml-2.5 flex-1 font-sans text-[15px] text-foreground"
       />
       {value.length > 0 ? (
@@ -56,21 +57,22 @@ export function SearchInput({
 
   if (hasLiquidGlass) {
     return (
-      <GlassView
-        glassEffectStyle="regular"
-        isInteractive
-        colorScheme={isDark ? "dark" : "light"}
-        style={{
-          height: 48,
-          borderRadius: 999,
-          paddingHorizontal: 16,
-          flexDirection: "row",
-          alignItems: "center",
-        }}
-        className={className}
-      >
-        {inner}
-      </GlassView>
+      <View className={className}>
+        <GlassView
+          glassEffectStyle="regular"
+          isInteractive
+          colorScheme={isDark ? "dark" : "light"}
+          style={{
+            height: 48,
+            borderRadius: 999,
+            paddingHorizontal: 16,
+            flexDirection: "row",
+            alignItems: "center",
+          }}
+        >
+          {inner}
+        </GlassView>
+      </View>
     );
   }
 

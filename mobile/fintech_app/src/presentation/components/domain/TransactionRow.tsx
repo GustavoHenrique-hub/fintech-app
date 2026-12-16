@@ -1,6 +1,5 @@
 import React from "react";
 import { Pressable, Text, View } from "react-native";
-import { Sparkles } from "lucide-react-native";
 import { haptics } from "../../../core/haptics/haptics";
 import { trackPress } from "../../../core/logger/logger";
 import { cn } from "../../../core/utils/cn";
@@ -17,7 +16,7 @@ export interface TransactionRowProps {
   showDate?: boolean;
 }
 
-export function TransactionRow({
+export const TransactionRow = React.memo(function TransactionRow({
   transacao,
   categoria,
   onPress,
@@ -89,15 +88,7 @@ export function TransactionRow({
           size="md"
           className={cn(isEstornada && "text-muted-foreground line-through")}
         />
-        {typeof transacao.confiancaIa === "number" && transacao.confiancaIa > 0 && isPendente ? (
-          <View className="mt-0.5 flex-row items-center gap-0.5">
-            <Sparkles size={10} color={colors.primaryFg} />
-            <Text className="font-medium text-[10px] text-primary-fg">
-              IA {transacao.confiancaIa}%
-            </Text>
-          </View>
-        ) : null}
       </View>
     </Pressable>
   );
-}
+});

@@ -36,6 +36,7 @@ import {
   Divider,
   EmptyState,
   IconButton,
+  LastUpdatedBar,
   ModalDialog,
   MoneyText,
   ScreenContainer,
@@ -64,7 +65,12 @@ export function OverviewScreen() {
   const { contas, contaAtual, isLoading: loadingContas } = useContaSelecionada();
   const { data: usuario } = useUsuario();
   const { data: categorias = [] } = useCategorias();
-  const { data: transacoes = [], isLoading: loadingTrx } = useTransacoes();
+  const {
+    data: transacoes = [],
+    dataUpdatedAt: trxUpdatedAt,
+    isLoading: loadingTrx,
+    isRefetching: isRefetchingTrx,
+  } = useTransacoes();
   const { data: metas = [] } = useMetas();
   const { data: notificacoes = [] } = useNotificacoes();
   const invalidar = useInvalidarFinanceiro();
@@ -194,6 +200,14 @@ export function OverviewScreen() {
       <View className="mt-1">
         <BankHeroCard conta={contaAtual} onPressSelectBank={() => setContaSheetOpen(true)} />
       </View>
+
+      {/* Barra de sincronização estilo PicPay */}
+      <LastUpdatedBar
+        updatedAt={trxUpdatedAt}
+        isRefreshing={refreshing || isRefetchingTrx}
+        onRefresh={handleRefresh}
+        className="mt-3"
+      />
 
       {/* Period KPIs */}
       <View className="mt-4 flex-row gap-2.5">

@@ -118,3 +118,36 @@ export function getIntervaloPeriodo(
   }
   return { inicio: toISODate(inicio), fim: toISODate(fim) };
 }
+
+export function formatUltimaAtualizacao(updatedAt?: number | null, now = new Date()): string {
+  if (!updatedAt || !Number.isFinite(updatedAt) || updatedAt <= 0) {
+    return "Toque para atualizar";
+  }
+
+  const d = new Date(updatedAt);
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mm = String(d.getMinutes()).padStart(2, "0");
+  const hora = `${hh}h${mm}`;
+
+  const sameDay =
+    d.getFullYear() === now.getFullYear() &&
+    d.getMonth() === now.getMonth() &&
+    d.getDate() === now.getDate();
+  if (sameDay) {
+    return `Atualizado hoje às ${hora}`;
+  }
+
+  const yesterday = new Date(now);
+  yesterday.setDate(now.getDate() - 1);
+  const isYesterday =
+    d.getFullYear() === yesterday.getFullYear() &&
+    d.getMonth() === yesterday.getMonth() &&
+    d.getDate() === yesterday.getDate();
+  if (isYesterday) {
+    return `Atualizado ontem às ${hora}`;
+  }
+
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mo = String(d.getMonth() + 1).padStart(2, "0");
+  return `Atualizado em ${dd}/${mo} às ${hora}`;
+}
