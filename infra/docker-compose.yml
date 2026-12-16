@@ -99,6 +99,20 @@ services:
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
       GEMINI_FALLBACK_MODEL: ${GEMINI_FALLBACK_MODEL:-gemini-3.5-flash-lite}
 
+      # Notificações: fila horária (3600000 ms) + envio real de e-mail (smtp | resend | firebase).
+      NOTIFICACOES_OUTBOX_ENABLED: ${NOTIFICACOES_OUTBOX_ENABLED:-true}
+      NOTIFICACOES_OUTBOX_INTERVAL_MS: ${NOTIFICACOES_OUTBOX_INTERVAL_MS:-3600000}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-smtp}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      EMAIL_FROM_NAME: ${EMAIL_FROM_NAME:-FinSight}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-587}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-true}
+      MAIL_SMTP_STARTTLS: ${MAIL_SMTP_STARTTLS:-true}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+
       # Firebase / Cloud Firestore (usado quando SPRING_PROFILE=firebase).
       FIREBASE_PROJECT_ID: ${FIREBASE_PROJECT_ID:-fintech-app-local}
       FIREBASE_DATABASE_ID: ${FIREBASE_DATABASE_ID:-(default)}
@@ -160,6 +174,10 @@ services:
       N8N_PROTOCOL: http
       WEBHOOK_URL: ${N8N_WEBHOOK_PUBLIC_URL:-http://localhost:5678/}
       N8N_WEBHOOK_URL: ${N8N_WEBHOOK_PUBLIC_URL:-http://localhost:5678/}   # nome novo no n8n 3.x; WEBHOOK_URL fica por compatibilidade
+      # Links gerados pelo editor (callback OAuth de credenciais, convites) usam a URL pública.
+      N8N_EDITOR_BASE_URL: ${N8N_WEBHOOK_PUBLIC_URL:-http://localhost:5678/}
+      # O ngrok é 1 proxy na frente do n8n: confia no X-Forwarded-For dele.
+      N8N_PROXY_HOPS: 1
       N8N_SECURE_COOKIE: "false"            # permite login via http em dev
       N8N_DIAGNOSTICS_ENABLED: "false"
       N8N_RUNNERS_ENABLED: "true"           # exigido pelo n8n >= 1.7x
@@ -410,7 +428,11 @@ services:
         condition: service_healthy
     environment:
       NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:-}
-    command: ["http", "--url=${NGROK_DOMAIN:-}", "n8n:5678"]
+    # Traffic policy: login Google no editor do n8n, webhooks públicos.
+    # Crie infra/ngrok/policy.yaml a partir de infra/ngrok/policy.example.yaml.
+    command: ["http", "--url=${NGROK_DOMAIN:-}", "--traffic-policy-file=/etc/ngrok/policy.yaml", "n8n:5678"]
+    volumes:
+      - ./ngrok/policy.yaml:/etc/ngrok/policy.yaml:ro
     ports:
       - "127.0.0.1:${NGROK_INSPECT_PORT:-4040}:4040"
 

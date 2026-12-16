@@ -1,0 +1,24 @@
+# Traffic Policy do ngrok para o n8n.
+# Copie para infra/ngrok/policy.yaml (ignorado pelo git) e troque o e-mail.
+#
+# - Painel/editor do n8n: exige login Google e só libera o e-mail autorizado.
+# - /webhook/ e /webhook-test/: ficam públicos, porque a Meta (WhatsApp) e o
+#   Telegram chamam esses endpoints sem conseguir fazer login OAuth.
+# - /mcp-server/, /mcp-oauth/ e /.well-known/oauth-*: MCP do n8n para o Claude
+#   Code. Ficam fora do login Google porque o n8n já exige OAuth/token próprio.
+
+on_http_request:
+  # Login Google em tudo que NÃO é webhook nem MCP
+  - expressions:
+      - "!(req.url.path.startsWith('/webhook/') || req.url.path.startsWith('/webhook-test/') || req.url.path.startsWith('/mcp-server/') || req.url.path.startsWith('/mcp-oauth/') || req.url.path.startsWith('/.well-known/oauth-'))"
+    actions:
+      - type: oauth
+        config:
+          provider: google
+
+  # Nega quem logou mas não é o e-mail autorizado
+  - expressions:
+      - "!(req.url.path.startsWith('/webhook/') || req.url.path.startsWith('/webhook-test/') || req.url.path.startsWith('/mcp-server/') || req.url.path.startsWith('/mcp-oauth/') || req.url.path.startsWith('/.well-known/oauth-'))"
+      - "actions.ngrok.oauth.identity.email != 'SEU_EMAIL@gmail.com'"
+    actions:
+      - type: deny
