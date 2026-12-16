@@ -5,16 +5,20 @@ import { getRepositories } from "../../data/repositories/repositoryFactory";
 import {
   EXTRATO_PROCESSING_STATUSES,
   type AporteMetaInput,
+  type AtualizarUsuarioInput,
+  type ConsentimentoLgpd,
   type CriarCaixinhaInput,
   type CriarContaInput,
   type CriarMetaInput,
   type CriarTransacaoInput,
   type GerarAnaliseIaInput,
   type MovimentarEconomiaInput,
+  type RegistrarConsentimentoInput,
   type ResgateMetaInput,
   type RevisarLoteItemInput,
   type RevisarTransacaoInput,
   type RevogarMetaInput,
+  type TipoConsentimentoLgpd,
   type UploadExtratoInput,
 } from "../../domain/entities";
 import { useAuth } from "../providers/AuthProvider";
@@ -35,6 +39,7 @@ export const QUERY_KEYS = {
   metaDetalhe: (id: number) => ["meta-detalhe", id] as const,
   analiseIa: ["analise-ia"] as const,
   notificacoes: ["notificacoes"] as const,
+  consentimentos: ["consentimentos"] as const,
 };
 
 export function useRepositories() {
@@ -159,6 +164,31 @@ export function useNotificacoes() {
     queryFn: () => repos.notificacao.listarPorUsuario(session!.idUsuario),
     enabled: Boolean(session),
   });
+}
+
+export function useConsentimentos() {
+  const repos = useRepositories();
+  const { session } = useAuth();
+  return useQuery({
+    queryKey: [...QUERY_KEYS.consentimentos, session?.idUsuario],
+    queryFn: () => repos.consentimento.listarPorUsuario(session!.idUsuario),
+    enabled: Boolean(session),
+  });
+}
+
+export function consentimentoAtivo(
+  consentimentos: ConsentimentoLgpd[] | null | undefined,
+  tipo: TipoConsentimentoLgpd,
+): boolean {
+  const doTipo = (consentimentos ?? []).filter((c) => c.tipo === tipo);
+  if (doTipo.length === 0) return false;
+  const maisRecente = doTipo.reduce((a, b) => {
+    const ta = new Date(a.criadoEm).getTime();
+    const tb = new Date(b.criadoEm).getTime();
+    if (ta !== tb) return tb > ta ? b : a;
+    return (b.id ?? 0) > (a.id ?? 0) ? b : a;
+  });
+  return Boolean(maisRecente.consentido) && !maisRecente.revogadoEm;
 }
 
 export function useCriarContaMutation() {
@@ -408,5 +438,58 @@ export function useGerarAnaliseIaMutation() {
   const repos = useRepositories();
   return useMutation({
     mutationFn: (input: GerarAnaliseIaInput) => repos.analiseIa.gerar(input),
+  });
+}
+
+export function useRegistrarConsentimentoMutation() {
+  const repos = useRepositories();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (input: RegistrarConsentimentoInput) => repos.consentimento.registrar(input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.consentimentos });
+    },
+  });
+}
+
+export function useGerarCodigoTelegramMutation() {
+  const repos = useRepositories();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: async (usuarioId: number) => {
+      await repos.consentimento.registrar({
+        usuarioId,
+        tipo: "bot_telegram",
+        versaoPolitica: "1.0",
+        consentido: true,
+      });
+      return repos.usuario.gerarCodigoTelegram();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.consentimentos });
+    },
+  });
+}
+
+export function useDesvincularTelegramMutation() {
+  const repos = useRepositories();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => repos.usuario.desvincularTelegram(),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.usuario });
+    },
+  });
+}
+
+export function useAtualizarUsuarioMutation() {
+  const repos = useRepositories();
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, input }: { id: number; input: AtualizarUsuarioInput }) =>
+      repos.usuario.atualizar(id, input),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.usuario });
+    },
   });
 }

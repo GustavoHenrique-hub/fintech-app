@@ -39,7 +39,7 @@ export function ScreenContainer({
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
 
-  const bottomPad = bottomTabPadding ? insets.bottom + 104 : Math.max(insets.bottom + 20, 28);
+  const bottomPad = bottomTabPadding ? insets.bottom + 124 : Math.max(insets.bottom + 20, 28);
 
   const inner = scrollable ? (
     <ScrollView

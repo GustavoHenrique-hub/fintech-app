@@ -10,6 +10,7 @@ import {
   Target,
 } from "lucide-react-native";
 import { haptics } from "../../../core/haptics/haptics";
+import { trackPress } from "../../../core/logger/logger";
 import { useTheme } from "../../providers/ThemeProvider";
 import { Badge, BottomSheet } from "../ui";
 
@@ -21,7 +22,16 @@ export interface QuickActionSheetProps {
 export function QuickActionSheet({ visible, onClose }: QuickActionSheetProps) {
   const { colors } = useTheme();
 
-  const navigateAndClose = (path: "/novo-lancamento" | "/extratos" | "/caixinhas" | "/metas" | "/(tabs)/perfil") => {
+  const navigateAndClose = (
+    path:
+      | "/novo-lancamento"
+      | "/extratos"
+      | "/caixinhas"
+      | "/metas"
+      | "/(tabs)/perfil"
+      | "/(tabs)/perfil?openBots=1",
+  ) => {
+    trackPress("QuickActionSheet", path);
     haptics.light();
     onClose();
     setTimeout(() => router.push(path), 80);
@@ -73,7 +83,7 @@ export function QuickActionSheet({ visible, onClose }: QuickActionSheetProps) {
         </Pressable>
 
         <Pressable
-          onPress={() => navigateAndClose("/(tabs)/perfil")}
+          onPress={() => navigateAndClose("/(tabs)/perfil?openBots=1")}
           className="min-h-[68px] flex-row items-center rounded-2xl border border-warning/25 bg-surface-yellow px-4 py-3.5 active:opacity-85"
         >
           <View className="h-11 w-11 items-center justify-center rounded-xl bg-warning">

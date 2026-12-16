@@ -1,4 +1,5 @@
 export * from "./BankHeroCard";
+export * from "./BotIntegrationsSheet";
 export * from "./TransactionRow";
 export * from "./CaixinhaItemCard";
 export * from "./MetaItemCard";

@@ -1,8 +1,16 @@
-import React, { useState } from "react";
-import { Text, TextInput, View, type TextInputProps } from "react-native";
+import React, { useId, useState } from "react";
+import { Platform, Text, TextInput, View, type TextInputProps } from "react-native";
 import { AlertCircle } from "lucide-react-native";
 import { cn } from "../../../core/utils/cn";
 import { useTheme } from "../../providers/ThemeProvider";
+import { KeyboardDoneAccessory } from "./KeyboardDoneAccessory";
+
+const NUMERIC_KEYBOARDS = new Set<TextInputProps["keyboardType"]>([
+  "number-pad",
+  "numeric",
+  "decimal-pad",
+  "phone-pad",
+]);
 
 export interface InputTextProps extends TextInputProps {
   label?: string;
@@ -12,6 +20,7 @@ export interface InputTextProps extends TextInputProps {
   rightElement?: React.ReactNode;
   containerClassName?: string;
   inputClassName?: string;
+  doneAccessoryLabel?: string;
 }
 
 export function InputText({
@@ -22,13 +31,25 @@ export function InputText({
   rightElement,
   containerClassName,
   inputClassName,
+  doneAccessoryLabel,
   editable = true,
+  keyboardType,
+  inputAccessoryViewID,
+  returnKeyType,
+  multiline,
   onFocus,
   onBlur,
   ...rest
 }: InputTextProps) {
   const [focused, setFocused] = useState(false);
   const { colors } = useTheme();
+  const generatedId = useId();
+
+  const needsNumericDoneBar =
+    Platform.OS === "ios" && !inputAccessoryViewID && NUMERIC_KEYBOARDS.has(keyboardType);
+  const accessoryId = needsNumericDoneBar
+    ? `input-done-${generatedId.replace(/[^a-zA-Z0-9_-]/g, "")}`
+    : inputAccessoryViewID;
 
   return (
     <View className={cn("w-full", containerClassName)}>
@@ -51,6 +72,10 @@ export function InputText({
 
         <TextInput
           editable={editable}
+          keyboardType={keyboardType}
+          multiline={multiline}
+          returnKeyType={returnKeyType ?? (multiline ? undefined : "done")}
+          inputAccessoryViewID={accessoryId}
           placeholderTextColor={colors.mutedForeground}
           onFocus={(e) => {
             setFocused(true);
@@ -77,6 +102,10 @@ export function InputText({
         </View>
       ) : helperText ? (
         <Text className="mt-1.5 font-sans text-[12px] text-muted-foreground">{helperText}</Text>
+      ) : null}
+
+      {needsNumericDoneBar && accessoryId ? (
+        <KeyboardDoneAccessory nativeID={accessoryId} label={doneAccessoryLabel} />
       ) : null}
     </View>
   );

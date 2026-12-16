@@ -29,4 +29,12 @@ export interface ConsentimentoLgpd {
   versaoPolitica: string;
   consentido: boolean;
   criadoEm: DataHoraISO;
+  revogadoEm?: DataHoraISO | null;
+}
+
+export interface RegistrarConsentimentoInput {
+  usuarioId: number;
+  tipo: TipoConsentimentoLgpd;
+  versaoPolitica: string;
+  consentido: boolean;
 }

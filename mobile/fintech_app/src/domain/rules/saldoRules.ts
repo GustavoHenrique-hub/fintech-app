@@ -1,4 +1,90 @@
-import type { Banco, ContaFinanceira, ContaFinanceiraDTO } from "../entities";
+import type { Banco, ContaFinanceira, ContaFinanceiraDTO, Transacao } from "../entities";
+import { contaNosTotais, valorAbsoluto } from "./transacaoRules";
+
+export interface BalanceEvolutionPoint {
+  label: string;
+  value: number;
+}
+
+export interface BalanceEvolutionResult {
+  suficiente: boolean;
+  pontos: BalanceEvolutionPoint[];
+  diasDistintos: number;
+}
+
+export const MIN_DIAS_EVOLUCAO_SALDO = 2;
+
+function getLocalHojeISO(referencia: Date = new Date()): string {
+  const y = referencia.getFullYear();
+  const m = String(referencia.getMonth() + 1).padStart(2, "0");
+  const d = String(referencia.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function formatShortDateLabel(isoDate: string, hojeIso: string): string {
+  if (isoDate === hojeIso) return "Hoje";
+  const parts = isoDate.split("-");
+  if (parts.length === 3) {
+    return `${parts[2]}/${parts[1]}`;
+  }
+  return isoDate;
+}
+
+/**
+ * Reconstrói a evolução real do saldo a partir das transações confirmadas da conta.
+ * Não gera dados fictícios ou prévias: exige movimentações confirmadas em pelo menos
+ * `MIN_DIAS_EVOLUCAO_SALDO` dias distintos para montar o gráfico corretamente.
+ */
+export function construirSerieEvolucaoSaldo(
+  transacoes: Transacao[],
+  saldoAtual: number | null | undefined,
+  options?: { maxPontos?: number; hojeIso?: string },
+): BalanceEvolutionResult {
+  if (saldoAtual == null || !Number.isFinite(saldoAtual)) {
+    return { suficiente: false, pontos: [], diasDistintos: 0 };
+  }
+
+  const maxPontos = options?.maxPontos ?? 7;
+  const hojeIso = options?.hojeIso ?? getLocalHojeISO();
+
+  const netPorDia = new Map<string, number>();
+  for (const t of transacoes) {
+    if (!contaNosTotais(t)) continue;
+    const dataIso = t.dataTransacao?.slice(0, 10);
+    if (!dataIso || !/^\d{4}-\d{2}-\d{2}$/.test(dataIso)) continue;
+    const delta = t.tipo === "RECEITA" ? valorAbsoluto(t) : -valorAbsoluto(t);
+    netPorDia.set(dataIso, round2((netPorDia.get(dataIso) ?? 0) + delta));
+  }
+
+  const datasOrdenadas = Array.from(netPorDia.keys()).sort();
+  if (datasOrdenadas.length < MIN_DIAS_EVOLUCAO_SALDO) {
+    return {
+      suficiente: false,
+      pontos: [],
+      diasDistintos: datasOrdenadas.length,
+    };
+  }
+
+  const saldos: number[] = new Array(datasOrdenadas.length).fill(0);
+  saldos[datasOrdenadas.length - 1] = round2(saldoAtual);
+  for (let i = datasOrdenadas.length - 2; i >= 0; i--) {
+    const proxData = datasOrdenadas[i + 1]!;
+    const netProx = netPorDia.get(proxData) ?? 0;
+    saldos[i] = round2(saldos[i + 1]! - netProx);
+  }
+
+  const startIdx = Math.max(0, datasOrdenadas.length - maxPontos);
+  const pontos: BalanceEvolutionPoint[] = datasOrdenadas.slice(startIdx).map((iso, idx) => ({
+    label: formatShortDateLabel(iso, hojeIso),
+    value: saldos[startIdx + idx]!,
+  }));
+
+  return {
+    suficiente: pontos.length >= MIN_DIAS_EVOLUCAO_SALDO,
+    pontos,
+    diasDistintos: datasOrdenadas.length,
+  };
+}
 
 const DEFAULT_BANK_COLORS: Record<string, string> = {
   nubank: "#8A05BE",

@@ -52,7 +52,7 @@ export interface AlterarSenhaInput {
 
 export interface CodigoVinculoTelegram {
   codigo: string;
-  link: string;
-  botUsername: string;
+  link: string | null;
+  botUsername: string | null;
   expiraEm: DataHoraISO;
 }

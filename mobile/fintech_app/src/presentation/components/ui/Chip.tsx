@@ -1,7 +1,11 @@
 import React from "react";
-import { Pressable, Text, View } from "react-native";
+import { Platform, Pressable, Text, View } from "react-native";
+import { GlassView } from "expo-glass-effect";
 import { haptics } from "../../../core/haptics/haptics";
+import { trackPress } from "../../../core/logger/logger";
+import { supportsLiquidGlass } from "../../../core/platform/liquidGlass";
 import { cn } from "../../../core/utils/cn";
+import { useTheme } from "../../providers/ThemeProvider";
 
 export interface ChipProps {
   label: string;
@@ -20,22 +24,11 @@ export function Chip({
   badgeCount,
   className,
 }: ChipProps) {
-  return (
-    <Pressable
-      onPress={() => {
-        haptics.selection();
-        onPress?.();
-      }}
-      accessibilityRole="button"
-      accessibilityState={{ selected }}
-      className={cn(
-        "h-10 flex-row items-center gap-1.5 rounded-full border px-3.5 active:scale-95",
-        selected
-          ? "border-primary bg-primary"
-          : "border-border bg-card",
-        className,
-      )}
-    >
+  const { colors, isDark } = useTheme();
+  const hasLiquidGlass = supportsLiquidGlass();
+
+  const inner = (
+    <>
       {icon ? <View>{icon}</View> : null}
       <Text
         className={cn(
@@ -55,6 +48,68 @@ export function Chip({
           <Text className="font-bold text-[10px] text-white">{badgeCount}</Text>
         </View>
       ) : null}
+    </>
+  );
+
+  const handlePress = () => {
+    trackPress("Chip", label);
+    haptics.selection();
+    onPress?.();
+  };
+
+  if (hasLiquidGlass) {
+    return (
+      <Pressable
+        onPress={handlePress}
+        accessibilityRole="button"
+        accessibilityState={{ selected }}
+        className={className}
+      >
+        <GlassView
+          glassEffectStyle="regular"
+          isInteractive
+          tintColor={selected ? colors.primary : undefined}
+          colorScheme={isDark ? "dark" : "light"}
+          style={{
+            height: 40,
+            borderRadius: 999,
+            paddingHorizontal: 14,
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 6,
+          }}
+        >
+          {inner}
+        </GlassView>
+      </Pressable>
+    );
+  }
+
+  return (
+    <Pressable
+      android_ripple={
+        Platform.OS === "android"
+          ? {
+              color: selected
+                ? "rgba(255,255,255,0.24)"
+                : isDark
+                  ? "rgba(255,255,255,0.14)"
+                  : "rgba(91,60,215,0.14)",
+              borderless: false,
+            }
+          : undefined
+      }
+      onPress={handlePress}
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+      style={Platform.OS === "android" ? { overflow: "hidden" } : undefined}
+      className={cn(
+        "h-10 flex-row items-center gap-1.5 rounded-full border px-3.5 active:scale-95",
+        selected ? "border-primary bg-primary" : "border-border bg-card",
+        className,
+      )}
+    >
+      {inner}
     </Pressable>
   );
 }

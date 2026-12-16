@@ -2,6 +2,7 @@ import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { Sparkles } from "lucide-react-native";
 import { haptics } from "../../../core/haptics/haptics";
+import { trackPress } from "../../../core/logger/logger";
 import { cn } from "../../../core/utils/cn";
 import { formatDataCurta } from "../../../core/utils/date";
 import type { Categoria, Transacao } from "../../../domain/entities";
@@ -37,6 +38,7 @@ export function TransactionRow({
     <Pressable
       onPress={() => {
         if (!onPress) return;
+        trackPress("TransactionRow", `transacao#${transacao.id}`);
         haptics.light();
         onPress(transacao);
       }}

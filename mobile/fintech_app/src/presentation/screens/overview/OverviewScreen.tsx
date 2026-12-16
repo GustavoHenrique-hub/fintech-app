@@ -9,12 +9,13 @@ import {
   PiggyBank,
   Sparkles,
   Target,
+  TrendingUp,
 } from "lucide-react-native";
 import { getErrorMessage } from "../../../core/errors/AppError";
 import { haptics } from "../../../core/haptics/haptics";
 import { formatBRL } from "../../../core/utils/currency";
 import { formatMesAno, formatSaudacaoData, getCompetenciaAtual } from "../../../core/utils/date";
-import { contaNosTotais, valorAbsoluto } from "../../../domain/rules";
+import { construirSerieEvolucaoSaldo, contaNosTotais, valorAbsoluto } from "../../../domain/rules";
 import {
   BankHeroCard,
   CaixinhaItemCard,
@@ -110,16 +111,10 @@ export function OverviewScreen() {
     };
   }, [transacoesConta, contaAtual]);
 
-  const balancePoints = useMemo(() => {
-    const base = contaAtual?.saldoAtual ?? 2400;
-    return [
-      { label: "S-4", value: Math.max(0, base * 0.72) },
-      { label: "S-3", value: Math.max(0, base * 0.81) },
-      { label: "S-2", value: Math.max(0, base * 0.78) },
-      { label: "S-1", value: Math.max(0, base * 0.92) },
-      { label: "Hoje", value: base },
-    ];
-  }, [contaAtual]);
+  const evolucaoSaldo = useMemo(
+    () => construirSerieEvolucaoSaldo(transacoesConta, contaAtual?.saldoAtual),
+    [transacoesConta, contaAtual?.saldoAtual],
+  );
 
   const unreadNotifs = notificacoes.filter((n) => !n.lida).length;
   const primeiroNome = (usuario?.nome ?? "Olá").trim().split(/\s+/)[0] ?? "Olá";
@@ -317,10 +312,33 @@ export function OverviewScreen() {
 
       {/* Balance Evolution Chart */}
       <View className="mt-4">
-        <SectionHeader title="Evolução do saldo" subtitle="Toque nos períodos para detalhar" />
-        <Card padding="md">
-          <AreaBalanceChart data={balancePoints} />
-        </Card>
+        <SectionHeader
+          title="Evolução do saldo"
+          subtitle={
+            evolucaoSaldo.suficiente
+              ? "Toque nos períodos para detalhar"
+              : "Histórico baseado nas suas movimentações reais"
+          }
+        />
+        {evolucaoSaldo.suficiente ? (
+          <Card padding="md">
+            <AreaBalanceChart data={evolucaoSaldo.pontos} />
+          </Card>
+        ) : (
+          <Card padding="lg" className="items-center">
+            <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-surface-purple">
+              <TrendingUp size={22} color={colors.primaryFg} />
+            </View>
+            <Text className="text-center font-bold text-[15px] text-foreground">
+              Ainda não há dados suficientes
+            </Text>
+            <Text className="mt-1.5 max-w-[290px] text-center font-sans text-[13px] leading-[19px] text-muted-foreground">
+              {evolucaoSaldo.diasDistintos === 1
+                ? "Encontramos movimentações em apenas 1 dia. Assim que você registrar lançamentos em pelo menos 2 dias diferentes, montaremos o gráfico de evolução do seu saldo."
+                : "Registre lançamentos ou importe um extrato com movimentações em pelo menos 2 dias diferentes para acompanhar a evolução real do seu saldo."}
+            </Text>
+          </Card>
+        )}
       </View>
 
       {/* Recent Activity */}

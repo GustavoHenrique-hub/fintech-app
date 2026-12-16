@@ -7,6 +7,7 @@ import {
   calcularValorProximoDeposito,
   classificarForcaSenha,
   classificarStatusCaixinha,
+  construirSerieEvolucaoSaldo,
   contaNosTotais,
   enriquecerContasComBancos,
   filtrarTransacoes,
@@ -57,6 +58,52 @@ describe("domain/rules/saldoRules", () => {
   it("calcula saldo livre descontando o reservado restante", () => {
     expect(calcularSaldoLivre(2500, 1100)).toBe(1400);
     expect(calcularSaldoLivre(500, 900)).toBe(-400);
+  });
+
+  it("valida dados suficientes e monta evolucao real do saldo sem previa", () => {
+    const mkTrx = (id: number, tipo: "GASTO" | "RECEITA", valor: number, dataTransacao: string): Transacao => ({
+      id,
+      code: `TRX${id}`,
+      contaId: 1,
+      contaCode: "CTA1",
+      tipo,
+      descricao: "Teste",
+      valor,
+      dataTransacao,
+      origem: "manual",
+      statusRevisao: "CONFIRMADA",
+      vinculo: "NENHUM",
+    });
+
+    // Sem transacoes -> nao monta previa
+    const vazio = construirSerieEvolucaoSaldo([], 5000);
+    expect(vazio.suficiente).toBe(false);
+    expect(vazio.pontos).toHaveLength(0);
+
+    // Apenas 1 dia de movimentacao -> insuficiente
+    const umDia = construirSerieEvolucaoSaldo(
+      [mkTrx(1, "GASTO", 100, "2026-12-10"), mkTrx(2, "GASTO", 50, "2026-12-10")],
+      4850,
+    );
+    expect(umDia.suficiente).toBe(false);
+    expect(umDia.diasDistintos).toBe(1);
+
+    // 2+ dias distintos -> reconstroi saldos reais de tras para frente
+    const real = construirSerieEvolucaoSaldo(
+      [
+        mkTrx(1, "RECEITA", 500, "2026-12-10"),
+        mkTrx(2, "GASTO", 200, "2026-12-12"),
+        mkTrx(3, "GASTO", 100, "2026-12-16"),
+      ],
+      4700,
+      { hojeIso: "2026-12-16" },
+    );
+    expect(real.suficiente).toBe(true);
+    expect(real.pontos).toEqual([
+      { label: "10/12", value: 5000 },
+      { label: "12/12", value: 4800 },
+      { label: "Hoje", value: 4700 },
+    ]);
   });
 });
 

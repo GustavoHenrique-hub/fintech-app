@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Text, View } from "react-native";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import {
   Bell,
   BookOpen,
@@ -14,7 +14,7 @@ import {
   Sparkles,
 } from "lucide-react-native";
 import { maskEmail } from "../../../core/utils/currency";
-import { ContaSelectorSheet } from "../../components/domain";
+import { BotIntegrationsSheet, ContaSelectorSheet } from "../../components/domain";
 import {
   Avatar,
   Badge,
@@ -29,7 +29,7 @@ import {
   SegmentedControl,
   Switch,
 } from "../../components/ui";
-import { useUsuario } from "../../hooks/useFinanceData";
+import { consentimentoAtivo, useConsentimentos, useUsuario } from "../../hooks/useFinanceData";
 import { useAuth } from "../../providers/AuthProvider";
 import { useContaSelecionada } from "../../providers/ContaProvider";
 import { useTheme } from "../../providers/ThemeProvider";
@@ -43,6 +43,8 @@ export function ProfileScreen() {
   const { logout } = useAuth();
   const { contas } = useContaSelecionada();
   const { data: usuario } = useUsuario();
+  const { data: consentimentos = [] } = useConsentimentos();
+  const params = useLocalSearchParams<{ openBots?: string }>();
 
   const saldoOculto = useAppModeStore((s) => s.saldoOculto);
   const setSaldoOculto = useAppModeStore((s) => s.setSaldoOculto);
@@ -53,8 +55,20 @@ export function ProfileScreen() {
   const resetAllTutorials = useTutorialStore((s) => s.resetAllTutorials);
 
   const [contaSheetOpen, setContaSheetOpen] = useState(false);
+  const [botsSheetOpen, setBotsSheetOpen] = useState(false);
   const [tutorialsSheetOpen, setTutorialsSheetOpen] = useState(false);
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
+
+  const telegramConectado = Boolean(usuario?.telegramChatId);
+  const whatsappAtivo = consentimentoAtivo(consentimentos, "bot_whatsapp");
+  const botsConectados = (telegramConectado ? 1 : 0) + (whatsappAtivo ? 1 : 0);
+
+  useEffect(() => {
+    if (params.openBots === "1") {
+      setBotsSheetOpen(true);
+      router.setParams({ openBots: undefined });
+    }
+  }, [params.openBots]);
 
   const handleLogout = async () => {
     setLogoutModalOpen(false);
@@ -113,16 +127,17 @@ export function ProfileScreen() {
           }
           rightElement={
             <Badge
-              variant={usuario?.telegramChatId ? "green" : "neutral"}
-              label={usuario?.telegramChatId ? "Conectado" : "Configurar"}
+              variant={botsConectados > 0 ? "green" : "neutral"}
+              label={
+                botsConectados === 2
+                  ? "2 ativos"
+                  : botsConectados === 1
+                    ? "Conectado"
+                    : "Configurar"
+              }
             />
           }
-          onPress={() =>
-            toast.info(
-              "Integração com bots",
-              "Conecte ao backend Spring Boot para gerar seu código de vínculo @FinSightBot.",
-            )
-          }
+          onPress={() => setBotsSheetOpen(true)}
         />
       </Card>
 
@@ -243,6 +258,12 @@ export function ProfileScreen() {
       </BottomSheet>
 
       <ContaSelectorSheet visible={contaSheetOpen} onClose={() => setContaSheetOpen(false)} />
+
+      <BotIntegrationsSheet
+        visible={botsSheetOpen}
+        onClose={() => setBotsSheetOpen(false)}
+        usuario={usuario}
+      />
 
       <ModalDialog
         visible={logoutModalOpen}

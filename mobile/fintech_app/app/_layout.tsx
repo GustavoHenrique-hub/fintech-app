@@ -1,7 +1,7 @@
 import "../global.css";
 import React, { useEffect } from "react";
 import { ActivityIndicator, LogBox, View } from "react-native";
-import { Stack, useRouter, useSegments } from "expo-router";
+import { Stack, usePathname, useRouter, useSegments } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import {
   Inter_400Regular,
@@ -11,6 +11,7 @@ import {
   Inter_800ExtraBold,
   useFonts,
 } from "@expo-google-fonts/inter";
+import { setCurrentScreen } from "@/core/logger/logger";
 import { AppProviders } from "@/presentation/providers/AppProviders";
 import { useAuth } from "@/presentation/providers/AuthProvider";
 import { useTheme } from "@/presentation/providers/ThemeProvider";
@@ -24,8 +25,15 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 function RootNavigator() {
   const { isReady, isAuthenticated } = useAuth();
   const { colors } = useTheme();
+  const pathname = usePathname();
   const segments = useSegments();
   const router = useRouter();
+
+  useEffect(() => {
+    if (pathname) {
+      setCurrentScreen(pathname);
+    }
+  }, [pathname]);
 
   useEffect(() => {
     if (!isReady) return;

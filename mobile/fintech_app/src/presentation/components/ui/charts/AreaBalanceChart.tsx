@@ -24,9 +24,12 @@ export function AreaBalanceChart({ data, height = 160 }: AreaBalanceChartProps) 
 
   if (data.length < 2) {
     return (
-      <View className="h-[120px] items-center justify-center">
-        <Text className="font-sans text-[13px] text-muted-foreground">
-          Adicione movimentações para ver a evolução do saldo.
+      <View className="min-h-[120px] items-center justify-center px-4 py-5">
+        <Text className="text-center font-semibold text-[14px] text-foreground">
+          Ainda não há dados suficientes
+        </Text>
+        <Text className="mt-1 text-center font-sans text-[12px] leading-[18px] text-muted-foreground">
+          Registre movimentações em pelo menos 2 dias diferentes para ver a evolução do saldo.
         </Text>
       </View>
     );

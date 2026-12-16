@@ -1,10 +1,9 @@
 import React, { useMemo, useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { router } from "expo-router";
-import { Check, FileText } from "lucide-react-native";
+import { FileText } from "lucide-react-native";
 import { getErrorMessage } from "../../../core/errors/AppError";
 import { haptics } from "../../../core/haptics/haptics";
-import { cn } from "../../../core/utils/cn";
 import { getHojeISO, getOntemISO } from "../../../core/utils/date";
 import { generateIdempotencyKey } from "../../../core/utils/idempotency";
 import { ContextualTutorialCard, HelpTutorialBadge } from "../../components/tutorial";
@@ -191,43 +190,32 @@ export function NovoLancamentoScreen() {
         autoFocus
       />
 
-      {/* Category Quick Grid */}
-      {tab !== "GUARDAR" ? (
-        <View className="mb-4">
-          <Text className="mb-2 font-semibold text-[13px] text-foreground">Categoria</Text>
-          <View className="flex-row flex-wrap gap-2">
-            {categoriasFiltradas.map((cat) => {
-              const selected = (categoriaId ?? categoriasFiltradas[0]?.id) === cat.id;
-              return (
-                <Pressable
-                  key={cat.id}
-                  onPress={() => {
-                    haptics.selection();
-                    setCategoriaId(cat.id);
-                  }}
-                  className={cn(
-                    "flex-row items-center gap-2 rounded-2xl border px-3 py-2",
-                    selected ? "border-primary bg-surface-purple" : "border-border bg-card",
-                  )}
-                >
-                  <CategoryIcon iconKey={cat.icone} colorHex={cat.corHex} size={15} containerSize="sm" />
-                  <Text
-                    className={cn(
-                      "font-semibold text-[13px]",
-                      selected ? "text-primary-fg" : "text-foreground",
-                    )}
-                  >
-                    {cat.nome}
-                  </Text>
-                  {selected ? <Check size={13} color={colors.primaryFg} strokeWidth={2.8} /> : null}
-                </Pressable>
-              );
-            })}
-          </View>
-        </View>
-      ) : null}
-
       <Card padding="md" className="gap-4">
+        {tab !== "GUARDAR" ? (
+          <Select
+            label="Categoria"
+            placeholder="Selecione uma categoria..."
+            searchable
+            searchPlaceholder="Buscar categoria..."
+            emptySearchText="Nenhuma categoria encontrada para essa busca."
+            value={categoriaId ?? categoriasFiltradas[0]?.id ?? null}
+            onChange={(val) => setCategoriaId(val)}
+            options={categoriasFiltradas.map((cat) => ({
+              value: cat.id,
+              label: cat.nome,
+              subtitle:
+                cat.natureza === "FIXO"
+                  ? "Categoria fixa"
+                  : cat.natureza === "VARIAVEL"
+                    ? "Categoria variável"
+                    : undefined,
+              leftElement: (
+                <CategoryIcon iconKey={cat.icone} colorHex={cat.corHex} size={15} containerSize="sm" />
+              ),
+            }))}
+          />
+        ) : null}
+
         <Select
           label="Conta bancária"
           value={contaEscolhida?.id ?? null}

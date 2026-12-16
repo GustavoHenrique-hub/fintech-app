@@ -167,6 +167,9 @@ export function CaixinhasScreen() {
           <Select
             label="Categoria"
             placeholder="Escolha uma categoria de gasto"
+            searchable
+            searchPlaceholder="Buscar categoria..."
+            emptySearchText="Nenhuma categoria encontrada."
             value={categoriaId}
             onChange={(val) => {
               setCategoriaId(val);
@@ -199,9 +202,11 @@ export function CaixinhasScreen() {
                 {debitoAutomatico ? (
                   <InputText
                     label="Dia do débito (1 a 28)"
+                    placeholder="Ex: 10"
                     value={diaDebito}
-                    onChangeText={setDiaDebito}
+                    onChangeText={(text) => setDiaDebito(text.replace(/\D/g, "").slice(0, 2))}
                     keyboardType="number-pad"
+                    maxLength={2}
                   />
                 ) : null}
               </Card>

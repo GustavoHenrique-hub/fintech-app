@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Text, View } from "react-native";
+import { Keyboard, Text, View } from "react-native";
 import { PauseCircle, PlayCircle, Plus, Target } from "lucide-react-native";
 import { getErrorMessage } from "../../../core/errors/AppError";
 import type { Meta } from "../../../domain/entities";
@@ -210,9 +210,13 @@ export function MetasScreen() {
           />
           <InputText
             label="Dia do depósito mensal (1 a 28)"
+            placeholder="Ex: 10"
             value={diaDeposito}
-            onChangeText={setDiaDeposito}
+            onChangeText={(text) => setDiaDeposito(text.replace(/\D/g, "").slice(0, 2))}
             keyboardType="number-pad"
+            maxLength={2}
+            returnKeyType="done"
+            onSubmitEditing={() => Keyboard.dismiss()}
             helperText="Se você não marcar o check antes desse dia, a rotina pode depositar automaticamente."
           />
           <Button

@@ -1,9 +1,10 @@
-import React, { useState } from "react";
-import { Text, TextInput, View } from "react-native";
+import React, { useId, useState } from "react";
+import { Platform, Text, TextInput, View } from "react-native";
 import { AlertCircle } from "lucide-react-native";
 import { cn } from "../../../core/utils/cn";
 import { formatCurrencyInput, parseCurrencyDigits } from "../../../core/utils/currency";
 import { useTheme } from "../../providers/ThemeProvider";
+import { KeyboardDoneAccessory } from "./KeyboardDoneAccessory";
 
 export interface CurrencyInputProps {
   label?: string;
@@ -30,6 +31,11 @@ export function CurrencyInput({
 }: CurrencyInputProps) {
   const [focused, setFocused] = useState(false);
   const { colors } = useTheme();
+  const generatedId = useId();
+  const accessoryId =
+    Platform.OS === "ios"
+      ? `currency-done-${generatedId.replace(/[^a-zA-Z0-9_-]/g, "")}`
+      : undefined;
   const formatted = formatCurrencyInput(value);
 
   const handleTextChange = (text: string) => {
@@ -50,6 +56,7 @@ export function CurrencyInput({
             value={formatted}
             onChangeText={handleTextChange}
             keyboardType="number-pad"
+            inputAccessoryViewID={accessoryId}
             autoFocus={autoFocus}
             selectTextOnFocus
             accessibilityLabel={label ?? "Valor em reais"}
@@ -66,6 +73,7 @@ export function CurrencyInput({
             <Text className="font-medium text-[12px] text-destructive">{error}</Text>
           </View>
         ) : null}
+        {accessoryId ? <KeyboardDoneAccessory nativeID={accessoryId} /> : null}
       </View>
     );
   }
@@ -90,6 +98,7 @@ export function CurrencyInput({
           value={formatted}
           onChangeText={handleTextChange}
           keyboardType="number-pad"
+          inputAccessoryViewID={accessoryId}
           autoFocus={autoFocus}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
@@ -106,6 +115,7 @@ export function CurrencyInput({
       ) : helperText ? (
         <Text className="mt-1.5 font-sans text-[12px] text-muted-foreground">{helperText}</Text>
       ) : null}
+      {accessoryId ? <KeyboardDoneAccessory nativeID={accessoryId} /> : null}
     </View>
   );
 }

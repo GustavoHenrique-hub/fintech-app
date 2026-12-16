@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Animated, Easing, Modal, Pressable, StyleSheet, Text, View } from "react-native";
+import { GlassView } from "expo-glass-effect";
+import { supportsLiquidGlass } from "../../../core/platform/liquidGlass";
 import { cn } from "../../../core/utils/cn";
 import { useTheme } from "../../providers/ThemeProvider";
 import { Button } from "./Button";
@@ -31,7 +33,8 @@ export function ModalDialog({
   onConfirm,
   children,
 }: ModalDialogProps) {
-  const { themeVars } = useTheme();
+  const { isDark, themeVars } = useTheme();
+  const hasLiquidGlass = supportsLiquidGlass();
   const [rendered, setRendered] = useState(visible);
   const backdropOpacity = useRef(new Animated.Value(0)).current;
   const cardScale = useRef(new Animated.Value(0.94)).current;
@@ -83,6 +86,50 @@ export function ModalDialog({
 
   if (!rendered) return null;
 
+  const dialogInner = (
+    <>
+      {icon ? (
+        <View
+          className={cn(
+            "mb-4 h-12 w-12 items-center justify-center rounded-2xl",
+            destructive ? "bg-surface-pink" : "bg-surface-purple",
+          )}
+        >
+          {icon}
+        </View>
+      ) : null}
+
+      <Text className="font-bold text-[18px] text-foreground">{title}</Text>
+      {description ? (
+        <Text className="mt-1.5 font-sans text-[14px] leading-[20px] text-muted-foreground">
+          {description}
+        </Text>
+      ) : null}
+
+      {children ? <View className="mt-4">{children}</View> : null}
+
+      <View className="mt-6 flex-row gap-3">
+        <Button
+          title={cancelLabel}
+          variant="outline"
+          size="md"
+          onPress={onClose}
+          className="flex-1"
+        />
+        {onConfirm ? (
+          <Button
+            title={confirmLabel}
+            variant={destructive ? "destructiveSolid" : "primary"}
+            size="md"
+            loading={loading}
+            onPress={onConfirm}
+            className="flex-1"
+          />
+        ) : null}
+      </View>
+    </>
+  );
+
   return (
     <Modal
       visible={rendered}
@@ -95,55 +142,40 @@ export function ModalDialog({
         <Animated.View
           style={[
             StyleSheet.absoluteFill,
-            { backgroundColor: "rgba(0, 0, 0, 0.58)", opacity: backdropOpacity },
+            { backgroundColor: "rgba(0, 0, 0, 0.56)", opacity: backdropOpacity },
           ]}
         >
           <Pressable onPress={onClose} style={StyleSheet.absoluteFill} />
         </Animated.View>
 
         <Animated.View
-          style={{ opacity: backdropOpacity, transform: [{ scale: cardScale }] }}
-          className="w-full max-w-[380px] rounded-3xl border border-border bg-elevated p-6"
+          style={{
+            opacity: backdropOpacity,
+            transform: [{ scale: cardScale }],
+            width: "100%",
+            maxWidth: 380,
+          }}
         >
-          {icon ? (
-            <View
-              className={cn(
-                "mb-4 h-12 w-12 items-center justify-center rounded-2xl",
-                destructive ? "bg-surface-pink" : "bg-surface-purple",
-              )}
+          {hasLiquidGlass ? (
+            <GlassView
+              glassEffectStyle="regular"
+              colorScheme={isDark ? "dark" : "light"}
+              style={{
+                borderRadius: 28,
+                padding: 24,
+                backgroundColor: isDark ? "rgba(24, 24, 34, 0.55)" : "rgba(255, 255, 255, 0.65)",
+              }}
             >
-              {icon}
+              {dialogInner}
+            </GlassView>
+          ) : (
+            <View
+              style={{ elevation: 8 }}
+              className="w-full rounded-[28px] border border-border bg-elevated p-6"
+            >
+              {dialogInner}
             </View>
-          ) : null}
-
-          <Text className="font-bold text-[18px] text-foreground">{title}</Text>
-          {description ? (
-            <Text className="mt-1.5 font-sans text-[14px] leading-[20px] text-muted-foreground">
-              {description}
-            </Text>
-          ) : null}
-
-          {children ? <View className="mt-4">{children}</View> : null}
-
-          <View className="mt-6 flex-row gap-3">
-            <Button
-              title={cancelLabel}
-              variant="outline"
-              size="md"
-              onPress={onClose}
-              className="flex-1"
-            />
-            {onConfirm ? (
-              <Button
-                title={confirmLabel}
-                variant={destructive ? "destructiveSolid" : "primary"}
-                size="md"
-                loading={loading}
-                onPress={onConfirm}
-                className="flex-1"
-              />
-            ) : null}
-          </View>
+          )}
         </Animated.View>
       </View>
     </Modal>
