@@ -225,7 +225,7 @@ O objetivo é cobrar assinatura sem trazer dados de cartão para o FinSight, o q
 | B1 | Alta | Autenticar o webhook `extratos/whatsapp` do n8n: header secreto configurado na Evolution (`webhook.headers`) e conferido no nó Webhook (Header Auth), ou validar o `apikey` da instância. |
 | B2 | Alta | Verificar o telefone antes de vincular o WhatsApp: código enviado pelo bot e confirmado no app, como já é feito no Telegram. Deixar de casar pelo `telefone` livre do cadastro. |
 | B3 | Alta | Sessão em **cookie HttpOnly + Secure + SameSite=Strict** no lugar do `localStorage`, com um token CSRF de duplo envio. |
-| B4 | Alta | **HTTPS** de ponta a ponta: certificado (Let's Encrypt, ou Cloudflare na frente), redirect 80→443, HSTS no nginx e `N8N_SECURE_COOKIE=true`. |
+| B4 | Alta | **HTTPS** de ponta a ponta: certificado (Let's Encrypt), redirect 80→443, HSTS no nginx e `N8N_SECURE_COOKIE=true`. |
 | B5 | Alta | **MFA** (TOTP) opcional para todos e obrigatório para os planos pagos; alerta de login em dispositivo novo; recuperação de senha com token de uso único e curta validade. |
 | B6 | Média | Deduplicação de extrato com escopo **por usuário** (índice único `(usuario_id, hash)`). |
 | B7 | Média | Papel de administrador: `POST /bancos` e `POST /categorias` só para admin, ou categorias por usuário. |
@@ -236,7 +236,7 @@ O objetivo é cobrar assinatura sem trazer dados de cartão para o FinSight, o q
 | B12 | Média | Migrar para o Spring Security quando houver papéis, MFA ou OAuth. |
 | B13 | Média | **Secrets manager** (Doppler, Vault, AWS/GCP Secret Manager) no lugar do `infra/.env`; rotação de `INTERNAL_API_KEY`, `N8N_CALLBACK_SECRET` e da chave do Gemini. |
 | B14 | Média | Ligar `N8N_EXIGIR_ASSINATURA=true` no dev também, depois de preencher o segredo nos nós crypto dos workflows. |
-| B15 | Baixa | **WAF**/rate limit na borda (Cloudflare) e `limit_req` no nginx para `/api/auth/login`. |
+| B15 | Baixa | **WAF**/rate limit na borda do frontend (o túnel do n8n já tem rate limit na traffic policy do ngrok) e `limit_req` no nginx para `/api/auth/login`. |
 | B16 | Baixa | Coluna `@Version` (lock otimista) em `contas_financeiras` e `transacoes`, com teste de concorrência real em Postgres (Testcontainers). |
 | B17 | Baixa | Política de retenção e exclusão de conta (direito de eliminação, LGPD art. 18) com expurgo dos arquivos de extrato. |
 | B18 | Baixa | Antivírus (ClamAV) nos uploads antes de mandar ao n8n. |

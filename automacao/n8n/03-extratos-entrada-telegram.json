@@ -208,19 +208,19 @@
       "onError": "continueErrorOutput"
     },
     {
-      "id": "tg-recebido-39b",
-      "name": "Telegram · extrato recebido",
+      "id": "tg-45",
+      "name": "Telegram · recebido (em análise)",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1660,
+        1680,
         540
       ],
       "parameters": {
         "resource": "message",
         "operation": "sendMessage",
         "chatId": "={{ $('Montar contexto').first().json.chatId }}",
-        "text": "=📥 *Extrato recebido!* (`{{ $('Montar contexto').first().json.arquivoNome }}`)\n\nEstou processando e classificando seus lançamentos. Assim que concluir, te aviso por aqui.",
+        "text": "=📄 Recebemos seu documento ({{ String($('Montar contexto').first().json.arquivoNome || 'extrato').replace(/([_*`\\[])/g, '\\\\$1') }}) e ele já está *em análise*.\n\nVocê pode acompanhar o progresso pelo aplicativo na aba *Extratos*. Assim que concluir, eu te aviso por aqui.",
         "additionalFields": {
           "appendAttribution": false,
           "parse_mode": "Markdown"
@@ -240,7 +240,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        1900,
+        1920,
         540
       ],
       "parameters": {
@@ -370,7 +370,7 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1920,
+        2160,
         540
       ],
       "parameters": {
@@ -783,7 +783,12 @@
       "main": [
         [
           {
-            "node": "Telegram · extrato recebido",
+            "node": "Telegram · recebido (em análise)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Executar core IA",
             "type": "main",
             "index": 0
           }
@@ -791,17 +796,6 @@
         [
           {
             "node": "Telegram · falha no upload",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Telegram · extrato recebido": {
-      "main": [
-        [
-          {
-            "node": "Executar core IA",
             "type": "main",
             "index": 0
           }

@@ -20,6 +20,7 @@ import {
   BankHeroCard,
   CaixinhaItemCard,
   ContaSelectorSheet,
+  ExtratoProcessingBanner,
   MetaItemCard,
   TransactionRow,
 } from "../../components/domain";
@@ -46,6 +47,7 @@ import {
 import {
   useCategorias,
   useDepositarMesMetaMutation,
+  useExtratos,
   useInvalidarFinanceiro,
   useMetas,
   useNotificacoes,
@@ -72,6 +74,7 @@ export function OverviewScreen() {
     isRefetching: isRefetchingTrx,
   } = useTransacoes();
   const { data: metas = [] } = useMetas();
+  const { data: extratos = [] } = useExtratos();
   const { data: notificacoes = [] } = useNotificacoes();
   const invalidar = useInvalidarFinanceiro();
   const depositarMes = useDepositarMesMetaMutation();
@@ -208,6 +211,9 @@ export function OverviewScreen() {
         onRefresh={handleRefresh}
         className="mt-3"
       />
+
+      {/* Banner ao vivo de processamento de extrato (quando houver arquivo na fila/IA) */}
+      <ExtratoProcessingBanner extratos={extratos} className="mt-3" />
 
       {/* Period KPIs */}
       <View className="mt-4 flex-row gap-2.5">

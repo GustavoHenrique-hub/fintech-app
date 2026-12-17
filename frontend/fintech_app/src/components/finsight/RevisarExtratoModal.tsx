@@ -136,8 +136,6 @@ export function RevisarExtratoModal({ open, onOpenChange, extrato }: RevisarExtr
     queryKey: ["transacoes-extrato", extrato?.id],
     queryFn: () => transacaoService.listarPorExtrato(extrato!.id),
     enabled: open && !!extrato?.id,
-    // Enquanto a automação processa, as transações ainda não existem: pergunta de novo.
-    refetchInterval: open && processando ? 4000 : false,
   });
 
   // Cada lançamento começa com a direção sugerida pela extração; o usuário troca se quiser.

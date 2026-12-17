@@ -22,7 +22,10 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -34,6 +37,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
@@ -60,7 +64,9 @@ public class ExtratoController {
     private final CancelarProcessamentoExtratoUseCase cancelarUseCase;
     private final AutenticacaoCallbackN8n autenticacaoCallback;
     private final ObjectMapper objectMapper;
+    private final ExtratoEventosBroadcaster eventosBroadcaster;
 
+    @Autowired
     public ExtratoController(CriarExtratoUseCase criarUseCase,
                               ImportarExtratoUseCase importarUseCase,
                               ListarExtratosUseCase listarUseCase,
@@ -72,7 +78,8 @@ public class ExtratoController {
                               CancelarProcessamentoExtratoUseCase cancelarUseCase,
                               AutenticacaoCallbackN8n autenticacaoCallback,
                               ObjectMapper objectMapper,
-            ControleAcesso controleAcesso) {
+                              ControleAcesso controleAcesso,
+                              ExtratoEventosBroadcaster eventosBroadcaster) {
         this.controleAcesso = controleAcesso;
         this.criarUseCase = criarUseCase;
         this.importarUseCase = importarUseCase;
@@ -85,6 +92,24 @@ public class ExtratoController {
         this.cancelarUseCase = cancelarUseCase;
         this.autenticacaoCallback = autenticacaoCallback;
         this.objectMapper = objectMapper;
+        this.eventosBroadcaster = eventosBroadcaster;
+    }
+
+    public ExtratoController(CriarExtratoUseCase criarUseCase,
+                              ImportarExtratoUseCase importarUseCase,
+                              ListarExtratosUseCase listarUseCase,
+                              BuscarExtratoUseCase buscarUseCase,
+                              RemoverExtratoUseCase removerUseCase,
+                              AtualizarStatusExtratoUseCase atualizarStatusUseCase,
+                              RegistrarResultadoExtratoUseCase registrarResultadoUseCase,
+                              ReenviarExtratoUseCase reenviarUseCase,
+                              CancelarProcessamentoExtratoUseCase cancelarUseCase,
+                              AutenticacaoCallbackN8n autenticacaoCallback,
+                              ObjectMapper objectMapper,
+                              ControleAcesso controleAcesso) {
+        this(criarUseCase, importarUseCase, listarUseCase, buscarUseCase, removerUseCase,
+                atualizarStatusUseCase, registrarResultadoUseCase, reenviarUseCase, cancelarUseCase,
+                autenticacaoCallback, objectMapper, controleAcesso, new ExtratoEventosBroadcaster(false));
     }
 
     @Operation(summary = "Upload de extrato", description = "Recebe o arquivo do extrato bancário (PDF, CSV, TXT, XLS ou XLSX). "
@@ -136,6 +161,7 @@ public class ExtratoController {
         if (viaAutomacao) {
             ExtratoResponseDTO response = ExtratoResponseDTO.fromDomain(
                     importarUseCase.registrarParaAutomacao(usuarioId, contaId, arquivo.getOriginalFilename(), conteudo));
+            eventosBroadcaster.publicarAtualizacao(response, "automacao");
             return ResponseEntity.accepted()
                     .location(URI.create("/extratos/" + response.id() + "/" + response.code()))
                     .body(response);
@@ -143,6 +169,7 @@ public class ExtratoController {
 
         ExtratoResponseDTO response = ExtratoResponseDTO.fromDomain(
                 importarUseCase.executar(usuarioId, contaId, arquivo.getOriginalFilename(), conteudo));
+        eventosBroadcaster.publicarAtualizacao(response, "app");
         return ResponseEntity.created(URI.create("/extratos/" + response.id() + "/" + response.code())).body(response);
     }
 
@@ -161,8 +188,10 @@ public class ExtratoController {
             @RequestHeader(value = "X-Internal-Api-Key", required = false) String chaveInterna,
             @Valid @RequestBody AtualizarStatusExtratoRequestDTO dto) {
         autenticacaoCallback.exigirChaveInterna(chaveInterna);
-        return ResponseEntity.ok(ExtratoResponseDTO.fromDomain(
-                atualizarStatusUseCase.executar(idExtratos, dto.status())));
+        ExtratoResponseDTO response = ExtratoResponseDTO.fromDomain(
+                atualizarStatusUseCase.executar(idExtratos, dto.status()));
+        eventosBroadcaster.publicarAtualizacao(response, dto.origem());
+        return ResponseEntity.ok(response);
     }
 
     @Operation(summary = "[N8N] Receber o resultado do processamento",
@@ -193,8 +222,10 @@ public class ExtratoController {
             throw new ExtratoInvalidoException("Payload do callback inválido");
         }
 
-        return ResponseEntity.ok(ExtratoResponseDTO.fromDomain(
-                registrarResultadoUseCase.executar(idExtratos, dto.toDomain())));
+        ExtratoResponseDTO response = ExtratoResponseDTO.fromDomain(
+                registrarResultadoUseCase.executar(idExtratos, dto.toDomain()));
+        eventosBroadcaster.publicarAtualizacao(response, "callback");
+        return ResponseEntity.ok(response);
     }
 
     @Operation(summary = "Criar extrato", description = "Registra os metadados de um extrato bancário importado (nome_completo, ID e hash do arquivo).")
@@ -211,6 +242,20 @@ public class ExtratoController {
                 criarUseCase.executar(dto.usuarioId(), dto.contaId(),
                         dto.arquivoNome(), dto.arquivoUuid(), dto.hashArquivo()));
         return ResponseEntity.created(URI.create("/extratos/" + response.id() + "/" + response.code())).body(response);
+    }
+
+    @Operation(summary = "Stream em tempo real dos extratos do usuário (SSE)",
+            description = "Abre um canal Server-Sent Events autenticado para receber instantaneamente qualquer criação ou mudança de status dos extratos do usuário (app, Telegram, WhatsApp ou N8N), eliminando polling periódico.")
+    @ApiResponse(responseCode = "200", description = "Canal SSE aberto")
+    @GetMapping(value = "/usuario/{usuarioId}/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public SseEmitter streamPorUsuario(
+            @Parameter(description = "ID do usuário") @PathVariable Long usuarioId,
+            @RequestAttribute("sessaoToken") SessaoToken sessao,
+            HttpServletResponse response) {
+        controleAcesso.exigirProprioUsuario(sessao, usuarioId);
+        response.setHeader("Cache-Control", "no-cache, no-transform");
+        response.setHeader("X-Accel-Buffering", "no");
+        return eventosBroadcaster.conectar(usuarioId);
     }
 
     @Operation(summary = "Listar extratos do usuário", description = "Retorna todos os extratos importados por um usuário.")
@@ -236,7 +281,9 @@ public class ExtratoController {
             @Parameter(description = "Código alfanumérico de 6 caracteres (extratos_code)") @PathVariable("extratos_code") String extratosCode,
             @RequestAttribute("sessaoToken") SessaoToken sessao) {
         controleAcesso.exigirExtrato(sessao, idExtratos, extratosCode);
-        return ResponseEntity.ok(ExtratoResponseDTO.fromDomain(removerUseCase.executar(idExtratos, extratosCode)));
+        ExtratoResponseDTO response = ExtratoResponseDTO.fromDomain(removerUseCase.executar(idExtratos, extratosCode));
+        eventosBroadcaster.publicarRemocao(response);
+        return ResponseEntity.ok(response);
     }
 
     @Operation(summary = "Reenviar extrato para processamento",
@@ -254,7 +301,9 @@ public class ExtratoController {
             @Parameter(description = "Código alfanumérico de 6 caracteres (extratos_code)") @PathVariable("extratos_code") String extratosCode,
             @RequestAttribute("sessaoToken") SessaoToken sessao) {
         controleAcesso.exigirExtrato(sessao, idExtratos, extratosCode);
-        return ResponseEntity.ok(ExtratoResponseDTO.fromDomain(reenviarUseCase.executar(idExtratos, extratosCode)));
+        ExtratoResponseDTO response = ExtratoResponseDTO.fromDomain(reenviarUseCase.executar(idExtratos, extratosCode));
+        eventosBroadcaster.publicarAtualizacao(response, "app");
+        return ResponseEntity.ok(response);
     }
 
     @Operation(summary = "Cancelar processamento do extrato",
@@ -271,7 +320,9 @@ public class ExtratoController {
             @Parameter(description = "Código alfanumérico de 6 caracteres (extratos_code)") @PathVariable("extratos_code") String extratosCode,
             @RequestAttribute("sessaoToken") SessaoToken sessao) {
         controleAcesso.exigirExtrato(sessao, idExtratos, extratosCode);
-        return ResponseEntity.ok(ExtratoResponseDTO.fromDomain(cancelarUseCase.executar(idExtratos, extratosCode)));
+        ExtratoResponseDTO response = ExtratoResponseDTO.fromDomain(cancelarUseCase.executar(idExtratos, extratosCode));
+        eventosBroadcaster.publicarAtualizacao(response, "app");
+        return ResponseEntity.ok(response);
     }
 
     @Operation(summary = "Buscar extrato por ID e código",

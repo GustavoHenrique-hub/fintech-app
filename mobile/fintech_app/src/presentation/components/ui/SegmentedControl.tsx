@@ -22,7 +22,8 @@ export interface SegmentedControlProps<T extends string> {
   className?: string;
 }
 
-const TRACK_PADDING = 4;
+const TRACK_PADDING = 5;
+const SEGMENT_GAP = 4;
 
 export function SegmentedControl<T extends string>({
   options,
@@ -39,16 +40,17 @@ export function SegmentedControl<T extends string>({
     0,
     options.findIndex((o) => o.value === value),
   );
+  const totalGap = SEGMENT_GAP * Math.max(0, options.length - 1);
   const segmentWidth =
-    trackWidth > TRACK_PADDING * 2 && options.length > 0
-      ? (trackWidth - TRACK_PADDING * 2) / options.length
+    trackWidth > TRACK_PADDING * 2 + totalGap && options.length > 0
+      ? (trackWidth - TRACK_PADDING * 2 - totalGap) / options.length
       : 0;
 
   const translateX = useSharedValue(0);
 
   useEffect(() => {
     if (segmentWidth <= 0) return;
-    translateX.value = withSpring(activeIndex * segmentWidth, {
+    translateX.value = withSpring(activeIndex * (segmentWidth + SEGMENT_GAP), {
       damping: 22,
       stiffness: 280,
       mass: 0.7,
@@ -114,7 +116,7 @@ export function SegmentedControl<T extends string>({
             }}
             accessibilityRole="tab"
             accessibilityState={{ selected: active }}
-            className="flex-1 flex-row items-center justify-center gap-1 rounded-full py-2.5"
+            className="flex-1 flex-row items-center justify-center gap-1.5 rounded-full px-2 py-3"
           >
             <Text
               className={cn(
@@ -148,6 +150,7 @@ export function SegmentedControl<T extends string>({
             borderRadius: 999,
             padding: TRACK_PADDING,
             flexDirection: "row",
+            gap: SEGMENT_GAP,
             position: "relative",
           }}
         >
@@ -160,7 +163,7 @@ export function SegmentedControl<T extends string>({
   return (
     <View
       onLayout={(e) => setTrackWidth(e.nativeEvent.layout.width)}
-      style={{ padding: TRACK_PADDING }}
+      style={{ padding: TRACK_PADDING, gap: SEGMENT_GAP }}
       className={cn("relative flex-row rounded-full bg-muted", className)}
     >
       {content}

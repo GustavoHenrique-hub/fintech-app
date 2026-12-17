@@ -366,11 +366,11 @@
     },
     {
       "id": "http-meta-send-received",
-      "name": "Meta · extrato recebido",
+      "name": "Meta · recebido (em análise)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2120,
+        2140,
         140
       ],
       "parameters": {
@@ -391,7 +391,7 @@
         "sendBody": true,
         "contentType": "json",
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', to: $('Montar contexto').first().json.numero, type: 'text', text: { body: '📥 Extrato recebido! (' + $('Montar contexto').first().json.arquivoNome + ')\\n\\nEstou processando e classificando seus lançamentos. Assim que concluir, te aviso por aqui.' } }) }}"
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', to: $('Montar contexto').first().json.numero, type: 'text', text: { body: '📄 Recebemos seu documento (*' + String($('Montar contexto').first().json.arquivoNome || 'extrato').replace(/\\*/g, '') + '*) e ele já está *em análise*.\\n\\nVocê pode acompanhar o progresso pelo aplicativo na aba *Extratos*. Assim que concluir, eu te aviso por aqui.' } }) }}"
       },
       "onError": "continueRegularOutput"
     },
@@ -401,7 +401,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2360,
+        2380,
         140
       ],
       "parameters": {
@@ -531,7 +531,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2380,
+        2620,
         140
       ],
       "parameters": {
@@ -774,7 +774,12 @@
       "main": [
         [
           {
-            "node": "Meta · extrato recebido",
+            "node": "Meta · recebido (em análise)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Executar core IA",
             "type": "main",
             "index": 0
           }
@@ -782,17 +787,6 @@
         [
           {
             "node": "Meta · falha no upload",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Meta · extrato recebido": {
-      "main": [
-        [
-          {
-            "node": "Executar core IA",
             "type": "main",
             "index": 0
           }

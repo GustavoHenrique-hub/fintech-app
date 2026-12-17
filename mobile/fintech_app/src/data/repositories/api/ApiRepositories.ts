@@ -229,14 +229,18 @@ export function createApiRepositories(): RepositorySet {
         formData.append("usuarioId", String(input.usuarioId));
         formData.append("contaId", String(input.contaId));
         formData.append("assincrono", String(Boolean(input.assincrono)));
-        formData.append("arquivo", {
-          uri: input.arquivo.uri,
-          name: input.arquivo.name,
-          type: input.arquivo.type || "application/octet-stream",
-        } as unknown as Blob);
+        if (input.arquivo.webFile) {
+          formData.append("arquivo", input.arquivo.webFile, input.arquivo.name);
+        } else {
+          formData.append("arquivo", {
+            uri: input.arquivo.uri,
+            name: input.arquivo.name,
+            type: input.arquivo.type || "application/octet-stream",
+          } as unknown as Blob);
+        }
 
         const { data } = await httpClient.post<Extrato>("/extratos/upload", formData, {
-          headers: { "Content-Type": "multipart/form-data" },
+          headers: { "Content-Type": input.arquivo.webFile ? undefined : "multipart/form-data" },
           transformRequest: (d) => d,
           timeout: API_LIMITS.UPLOAD_TIMEOUT_MS,
         });

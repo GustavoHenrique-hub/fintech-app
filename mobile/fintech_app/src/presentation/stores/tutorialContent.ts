@@ -70,10 +70,10 @@ export const SCREEN_GUIDES: Record<ScreenGuideKey, ScreenGuideContent> = {
   },
   statements: {
     key: "statements",
-    title: "Importe extratos e deixe a IA categorizar",
-    what: "Importador de arquivos PDF, CSV ou planilhas exportadas do aplicativo do seu banco.",
-    why: "Evitar digitar dezenas de compras uma por uma — a IA lê e sugere categorias automaticamente.",
-    how: 'Toque em "Selecionar arquivo", aguarde a leitura e depois toque em "Aprovar tudo" ou ajuste item por item.',
+    title: "Importe extratos e acompanhe a IA ao vivo",
+    what: "Tela dedicada para enviar PDF, CSV ou planilhas do seu banco e acompanhar cada etapa da leitura.",
+    why: "Você vê o progresso do processamento em tempo real e evita digitar lançamentos um por um.",
+    how: 'Escolha a conta, toque em "Selecionar arquivo", acompanhe a barra de etapas e confirme tudo em lote ou item a item.',
   },
   buckets: {
     key: "buckets",

@@ -1,24 +1,75 @@
-# Traffic Policy do ngrok para o n8n.
-# Copie para infra/ngrok/policy.yaml (ignorado pelo git) e troque o e-mail.
+# Traffic Policy do ngrok — túnel EXCLUSIVO dos webhooks do n8n (serviço "ngrok" do compose).
+# Copie para infra/ngrok/policy.yaml (ignorado pelo git). Não há nada para trocar.
 #
-# - Painel/editor do n8n: exige login Google e só libera o e-mail autorizado.
-# - /webhook/ e /webhook-test/: ficam públicos, porque a Meta (WhatsApp) e o
-#   Telegram chamam esses endpoints sem conseguir fazer login OAuth.
-# - /mcp-server/, /mcp-oauth/ e /.well-known/oauth-*: MCP do n8n para o Claude
-#   Code. Ficam fora do login Google porque o n8n já exige OAuth/token próprio.
+# Pelo túnel só entram duas coisas, cada uma com a sua trava:
+#   - Webhook do Telegram (workflow 03, nó Telegram Trigger, webhookId
+#     fintech-extratos-telegram): só POST e só dos IPs do Telegram
+#     (https://core.telegram.org/bots/webhooks: 149.154.160.0/20 e 91.108.4.0/22).
+#   - Webhook da WhatsApp Cloud API da Meta (workflow 04-meta): GET de verificação
+#     e POST das mensagens. A Meta não publica uma faixa fixa de IPs.
+#
+# Todo o resto responde 404, inclusive o editor do n8n: abra-o em
+# http://localhost:5678. O editor baixa ~300 arquivos a cada carregamento, o que
+# gastaria a cota mensal de requisições do plano grátis do ngrok.
+# Os demais webhooks (extratos/processar, extratos/whatsapp) são chamados por
+# dentro da rede Docker, em http://n8n:5678, e não precisam do túnel.
 
 on_http_request:
-  # Login Google em tudo que NÃO é webhook nem MCP
-  - expressions:
-      - "!(req.url.path.startsWith('/webhook/') || req.url.path.startsWith('/webhook-test/') || req.url.path.startsWith('/mcp-server/') || req.url.path.startsWith('/mcp-oauth/') || req.url.path.startsWith('/.well-known/oauth-'))"
-    actions:
-      - type: oauth
-        config:
-          provider: google
-
-  # Nega quem logou mas não é o e-mail autorizado
-  - expressions:
-      - "!(req.url.path.startsWith('/webhook/') || req.url.path.startsWith('/webhook-test/') || req.url.path.startsWith('/mcp-server/') || req.url.path.startsWith('/mcp-oauth/') || req.url.path.startsWith('/.well-known/oauth-'))"
-      - "actions.ngrok.oauth.identity.email != 'SEU_EMAIL@gmail.com'"
+  # ── Só os dois webhooks públicos passam ───────────────────────────────────
+  - name: fora dos webhooks públicos, 404
+    expressions:
+      - "!req.url.path.matches('^/webhook(-test)?/(fintech-extratos-telegram/webhook|extratos/whatsapp-meta)$')"
     actions:
       - type: deny
+        config:
+          status_code: 404
+
+  - name: rate limit por IP
+    actions:
+      - type: rate-limit
+        config:
+          name: por-ip
+          algorithm: sliding_window
+          capacity: 120
+          rate: 60s
+          bucket_key:
+            - conn.client_ip
+
+  # ── Telegram ──────────────────────────────────────────────────────────────
+  - name: telegram só aceita POST
+    expressions:
+      - "req.url.path.matches('^/webhook(-test)?/fintech-extratos-telegram/webhook$')"
+      - "req.method != 'POST'"
+    actions:
+      - type: deny
+        config:
+          status_code: 405
+
+  - name: telegram só dos IPs do Telegram
+    expressions:
+      - "req.url.path.matches('^/webhook(-test)?/fintech-extratos-telegram/webhook$')"
+    actions:
+      - type: restrict-ips
+        config:
+          enforce: true
+          allow:
+            - 149.154.160.0/20
+            - 91.108.4.0/22
+
+  # ── WhatsApp Cloud API (Meta) ─────────────────────────────────────────────
+  - name: meta só GET e POST
+    expressions:
+      - "req.url.path.matches('^/webhook(-test)?/extratos/whatsapp-meta$')"
+      - "!(req.method in ['GET', 'POST'])"
+    actions:
+      - type: deny
+        config:
+          status_code: 405
+
+on_http_response:
+  - name: HSTS
+    actions:
+      - type: add-headers
+        config:
+          headers:
+            strict-transport-security: "max-age=31536000"

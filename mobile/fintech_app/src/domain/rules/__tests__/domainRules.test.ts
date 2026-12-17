@@ -1,4 +1,4 @@
-import type { Banco, ContaFinanceiraDTO, Transacao } from "../../entities";
+import type { Banco, Categoria, ContaFinanceiraDTO, Transacao } from "../../entities";
 import {
   calcularConfiancaMediaIa,
   calcularMesesNecessarios,
@@ -7,7 +7,9 @@ import {
   calcularValorProximoDeposito,
   classificarForcaSenha,
   classificarStatusCaixinha,
+  construirDistribuicaoCategorias,
   construirSerieEvolucaoSaldo,
+  construirSerieReceitasGastos,
   contaNosTotais,
   enriquecerContasComBancos,
   filtrarTransacoes,
@@ -198,5 +200,95 @@ describe("domain/rules/senhaRules", () => {
       size: 11 * 1024 * 1024,
     });
     expect(tooLarge.valid).toBe(false);
+  });
+});
+
+describe("domain/rules/analyticsRules", () => {
+  const mkTrx = (
+    id: number,
+    tipo: "GASTO" | "RECEITA",
+    valor: number,
+    dataTransacao: string,
+    categoriaId = 1,
+  ): Transacao => ({
+    id,
+    code: `TRX${id}`,
+    contaId: 1,
+    contaCode: "CTA1",
+    tipo,
+    descricao: "Teste",
+    valor,
+    dataTransacao,
+    categoriaId,
+    origem: "manual",
+    statusRevisao: "CONFIRMADA",
+    vinculo: "NENHUM",
+  });
+
+  it("exige pelo menos 2 dias distintos confirmados no periodo igual ao Overview", () => {
+    const intervalo = { inicio: "2026-12-01", fim: "2026-12-31" };
+
+    const vazio = construirSerieReceitasGastos([], "mes", intervalo);
+    expect(vazio.suficiente).toBe(false);
+    expect(vazio.buckets).toHaveLength(0);
+    expect(vazio.diasDistintos).toBe(0);
+
+    const umDia = construirSerieReceitasGastos(
+      [mkTrx(1, "RECEITA", 1000, "2026-12-05"), mkTrx(2, "GASTO", 200, "2026-12-05")],
+      "mes",
+      intervalo,
+    );
+    expect(umDia.suficiente).toBe(false);
+    expect(umDia.diasDistintos).toBe(1);
+
+    const suficiente = construirSerieReceitasGastos(
+      [
+        mkTrx(1, "RECEITA", 2000, "2026-12-05"),
+        mkTrx(2, "GASTO", 450, "2026-12-12"),
+        mkTrx(3, "GASTO", 300, "2026-12-20"),
+      ],
+      "mes",
+      intervalo,
+    );
+    expect(suficiente.suficiente).toBe(true);
+    expect(suficiente.diasDistintos).toBe(3);
+    expect(suficiente.buckets).toHaveLength(4);
+    expect(suficiente.buckets[0]?.receitas).toBe(2000);
+    expect(suficiente.buckets[1]?.gastos).toBe(450);
+    expect(suficiente.buckets[2]?.gastos).toBe(300);
+  });
+
+  it("consolida gastos por categoria com ticket medio e agrupa excedentes em Outras", () => {
+    const catMap = new Map<number, Categoria>();
+    for (let i = 1; i <= 7; i++) {
+      catMap.set(i, {
+        id: i,
+        code: `CAT${i}`,
+        nome: `Cat ${i}`,
+        tipo: "GASTO",
+        corHex: "#5B3CD7",
+        padrao: true,
+      });
+    }
+
+    const lista = [
+      mkTrx(1, "GASTO", 400, "2026-12-01", 1),
+      mkTrx(2, "GASTO", 200, "2026-12-02", 1),
+      mkTrx(3, "GASTO", 300, "2026-12-03", 2),
+      mkTrx(4, "GASTO", 250, "2026-12-04", 3),
+      mkTrx(5, "GASTO", 200, "2026-12-05", 4),
+      mkTrx(6, "GASTO", 150, "2026-12-06", 5),
+      mkTrx(7, "GASTO", 100, "2026-12-07", 6),
+      mkTrx(8, "GASTO", 50, "2026-12-08", 7),
+    ];
+
+    const slices = construirDistribuicaoCategorias(lista, catMap);
+    expect(slices).toHaveLength(6);
+    expect(slices[0]?.label).toBe("Cat 1");
+    expect(slices[0]?.value).toBe(600);
+    expect(slices[0]?.quantidade).toBe(2);
+    expect(slices[0]?.ticketMedio).toBe(300);
+    expect(slices[5]?.label).toBe("Outras (2)");
+    expect(slices[5]?.value).toBe(150);
   });
 });

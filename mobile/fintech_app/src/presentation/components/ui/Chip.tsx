@@ -77,7 +77,7 @@ export function Chip({
           style={{
             height: 40,
             borderRadius: 999,
-            paddingHorizontal: 14,
+            paddingHorizontal: 16,
             flexDirection: "row",
             alignItems: "center",
             gap: 6,
@@ -109,7 +109,7 @@ export function Chip({
       accessibilityState={{ selected, disabled }}
       style={Platform.OS === "android" ? { overflow: "hidden" } : undefined}
       className={cn(
-        "h-10 flex-row items-center gap-1.5 rounded-full border px-3.5 active:scale-95",
+        "h-10 flex-row items-center gap-1.5 rounded-full border px-4 active:scale-95",
         selected ? "border-primary bg-primary" : "border-border bg-card",
         disabled && "opacity-50",
         className,

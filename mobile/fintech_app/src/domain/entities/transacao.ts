@@ -62,8 +62,8 @@ export interface CriarTransacaoInput {
 
 export interface RevisarTransacaoInput {
   destino?: DestinoRevisaoLancamento;
-  categoriaId?: number;
-  categoriaCode?: string;
+  categoriaId?: number | null;
+  categoriaCode?: string | null;
 }
 
 export interface RevisarLoteItemInput extends RevisarTransacaoInput {

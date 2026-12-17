@@ -25,7 +25,7 @@ export function QuickActionSheet({ visible, onClose }: QuickActionSheetProps) {
   const navigateAndClose = (
     path:
       | "/novo-lancamento"
-      | "/extratos"
+      | "/(tabs)/extratos"
       | "/caixinhas"
       | "/metas"
       | "/(tabs)/perfil"
@@ -64,7 +64,7 @@ export function QuickActionSheet({ visible, onClose }: QuickActionSheetProps) {
         </Pressable>
 
         <Pressable
-          onPress={() => navigateAndClose("/extratos")}
+          onPress={() => navigateAndClose("/(tabs)/extratos")}
           className="min-h-[68px] flex-row items-center rounded-2xl border border-success/20 bg-surface-green px-4 py-3.5 active:opacity-85"
         >
           <View className="h-11 w-11 items-center justify-center rounded-xl bg-success">

@@ -129,8 +129,14 @@ public class GeminiAnaliseFinanceiraAdapter implements GeradorAnaliseIaPort {
 
         List<String> modelos = new ArrayList<>();
         modelos.add(modeloPrincipal);
-        if (!modeloFallback.isBlank() && !modeloFallback.equals(modeloPrincipal)) {
+        if (!modeloFallback.isBlank() && !modelos.contains(modeloFallback)) {
             modelos.add(modeloFallback);
+        }
+        // Reservas adicionais estáveis caso o modelo principal e o reserva configurado estejam em 503/429.
+        for (String extra : List.of("gemini-2.5-flash", "gemini-2.5-flash-lite")) {
+            if (!modelos.contains(extra)) {
+                modelos.add(extra);
+            }
         }
 
         Exception ultimoErro = null;
@@ -191,11 +197,37 @@ public class GeminiAnaliseFinanceiraAdapter implements GeradorAnaliseIaPort {
         }
 
         JsonNode root = objectMapper.readTree(rawResponse);
-        JsonNode textNode = root.path("candidates").path(0).path("content").path("parts").path(0).path("text");
-        if (textNode.isMissingNode() || textNode.asText().isBlank()) {
+        JsonNode parts = root.path("candidates").path(0).path("content").path("parts");
+        String textoExtraido = extrairTextoResposta(parts);
+        if (textoExtraido.isBlank()) {
             throw new IllegalStateException("Resposta do Gemini sem conteúdo de texto em candidates[0]");
         }
-        return textNode.asText();
+        return textoExtraido;
+    }
+
+    /**
+     * Modelos Gemini 2.5+/3.x podem incluir partes de raciocínio ({@code "thought": true})
+     * antes da resposta JSON final. Ignora essas partes e retorna o texto útil da resposta.
+     */
+    static String extrairTextoResposta(JsonNode parts) {
+        if (parts == null || !parts.isArray() || parts.isEmpty()) {
+            return "";
+        }
+        StringBuilder resposta = new StringBuilder();
+        String fallback = "";
+        for (JsonNode part : parts) {
+            String text = part.path("text").asText("");
+            if (text.isBlank()) continue;
+            if (part.path("thought").asBoolean(false)) {
+                fallback = text;
+                continue;
+            }
+            if (!resposta.isEmpty()) {
+                resposta.append('\n');
+            }
+            resposta.append(text);
+        }
+        return !resposta.isEmpty() ? resposta.toString() : fallback;
     }
 
     /**
@@ -281,8 +313,14 @@ public class GeminiAnaliseFinanceiraAdapter implements GeradorAnaliseIaPort {
             if (s.endsWith("```")) {
                 s = s.substring(0, s.length() - 3);
             }
+            s = s.trim();
         }
-        return s.trim();
+        int inicioObj = s.indexOf('{');
+        int fimObj = s.lastIndexOf('}');
+        if (inicioObj >= 0 && fimObj > inicioObj) {
+            return s.substring(inicioObj, fimObj + 1).trim();
+        }
+        return s;
     }
 
     private static String normalizarClassificacao(String raw, int score) {

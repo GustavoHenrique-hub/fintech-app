@@ -217,12 +217,12 @@
       "onError": "continueErrorOutput"
     },
     {
-      "id": "http-wpp-recebido-53b",
-      "name": "WhatsApp · extrato recebido",
+      "id": "http-59",
+      "name": "WhatsApp · recebido (em análise)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1440,
+        1460,
         180
       ],
       "parameters": {
@@ -243,7 +243,7 @@
         "sendBody": true,
         "contentType": "json",
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ number: $('Montar contexto').first().json.numero, text: '📥 Extrato recebido! (' + $('Montar contexto').first().json.arquivoNome + ')\\n\\nEstou processando e classificando seus lançamentos. Assim que concluir, te aviso por aqui.' }) }}"
+        "jsonBody": "={{ JSON.stringify({ number: $('Montar contexto').first().json.numero, text: '📄 Recebemos seu documento (*' + String($('Montar contexto').first().json.arquivoNome || 'extrato').replace(/\\*/g, '') + '*) e ele já está *em análise*.\\n\\nVocê pode acompanhar o progresso pelo aplicativo na aba *Extratos*. Assim que concluir, eu te aviso por aqui.' }) }}"
       },
       "onError": "continueRegularOutput"
     },
@@ -253,7 +253,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        1680,
+        1700,
         180
       ],
       "parameters": {
@@ -383,7 +383,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1700,
+        1940,
         180
       ],
       "parameters": {
@@ -564,7 +564,7 @@
       "main": [
         [
           {
-            "node": "WhatsApp · extrato recebido",
+            "node": "WhatsApp · recebido (em análise)",
             "type": "main",
             "index": 0
           }
@@ -578,7 +578,7 @@
         ]
       ]
     },
-    "WhatsApp · extrato recebido": {
+    "WhatsApp · recebido (em análise)": {
       "main": [
         [
           {
