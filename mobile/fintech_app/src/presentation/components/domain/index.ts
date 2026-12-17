@@ -7,3 +7,6 @@ export * from "./AnaliseIaSection";
 export * from "./QuickActionSheet";
 export * from "./ContaSelectorSheet";
 export * from "./CustomTabBar";
+export * from "./ExtratoProcessingStepper";
+export * from "./ExtratoProcessingBanner";
+export * from "./RevisarExtratoSheet";

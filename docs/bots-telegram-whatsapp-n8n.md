@@ -42,41 +42,6 @@ Webhooks registrados no n8n local no momento do diagnóstico:
 > trocar cada `$env.X` por `$vars.X` (o recurso Variables, só nos planos pagos) e
 > expor o backend na internet. O self-hosted evita as duas coisas.
 
-### Servidor MCP do n8n (Claude Code)
-
-Há duas entradas `n8n` no `~/.claude.json`:
-
-| Escopo | URL | Por que falha |
-|---|---|---|
-| usuário (global) | `https://gustautomation.app.n8n.cloud/mcp-server/http` | a instância Cloud não existe mais (`ENDPOINT_NOT_FOUND` / 404) |
-| projeto `fintech-app` (vence a global) | `http://localhost:5678/mcp-server/http` | `ECONNREFUSED`: o n8n local estava fora do ar quando a sessão abriu. Também falta o header de autenticação. |
-
-Como corrigir (no n8n local):
-
-1. Abra `http://localhost:5678` → **Settings → Instance-level MCP**, ligue o acesso
-   e copie a URL e o token que a tela mostra. O caminho costuma ser
-   `/mcp-server/http`, mas use exatamente o que aparecer lá.
-2. Em cada workflow que o Claude deve enxergar, abra **Settings do workflow** e
-   ligue **"Available in MCP"**.
-3. Recadastre o servidor com o token. Em um terminal na raiz do projeto:
-
-   ```powershell
-   claude mcp remove n8n -s project
-   ```
-
-   ```powershell
-   claude mcp add --transport http n8n http://localhost:5678/mcp-server/http -s project --header "Authorization: Bearer <TOKEN_DO_N8N>"
-   ```
-
-4. Remova a entrada global que aponta para o Cloud morto:
-
-   ```powershell
-   claude mcp remove n8n -s user
-   ```
-
-5. Reinicie a sessão do Claude Code **com o n8n já no ar**. O MCP só conecta
-   quando a sessão abre.
-
 ### O que está pronto
 
 **Telegram (ponta a ponta no código):**
@@ -138,55 +103,45 @@ Como o número do WhatsApp é casado com o usuário:
 
 O Telegram e a Meta precisam chamar o n8n de fora da sua máquina.
 
-**Opção recomendada (grátis com domínio fixo): ngrok no Docker Compose**
+**ngrok no Docker Compose (túnel exclusivo do n8n, domínio fixo e grátis)**
 
-1. Crie uma conta gratuita em <https://dashboard.ngrok.com>, copie seu **Authtoken** e gere seu **domínio estático gratuito** (ex.: `meu-app.ngrok-free.app`).
+O serviço `ngrok` do compose aponta só para `n8n:5678`. Frontend e backend não
+saem por ele.
+
+1. Crie uma conta gratuita em <https://dashboard.ngrok.com>, copie seu **Authtoken** e pegue seu **domínio estático gratuito** (ex.: `meu-app.ngrok-free.dev`).
 2. Preencha em `infra/.env`:
    ```env
    NGROK_AUTHTOKEN=<seu_authtoken>
-   NGROK_DOMAIN=meu-app.ngrok-free.app
-   N8N_WEBHOOK_PUBLIC_URL=https://meu-app.ngrok-free.app/
+   COMPOSE_PROFILES=tunnel
+   NGROK_DOMAIN=meu-app.ngrok-free.dev
+   N8N_WEBHOOK_PUBLIC_URL=https://meu-app.ngrok-free.dev/
    ```
-3. Suba a stack com o profile `tunnel` (dentro de `infra/`):
+   `COMPOSE_PROFILES=tunnel` faz o túnel subir junto com o resto da stack.
+3. Crie `infra/ngrok/policy.yaml` copiando `infra/ngrok/policy.example.yaml`.
+4. Suba (dentro de `infra/`):
    ```powershell
-   docker compose --profile tunnel up -d
+   docker compose up -d
    ```
-   O painel de inspeção de requisições fica em `http://localhost:4040`. Se preferir rodar o `ngrok` fora do Docker no PowerShell:
-   ```powershell
-   ngrok config add-authtoken <seu_authtoken>
-   ngrok http --url=meu-app.ngrok-free.app 5678
-   ```
+   O painel de inspeção das requisições fica em `http://localhost:4040`.
 
-Com domínio estático você configura o `.env` **uma única vez** e a URL não muda ao reiniciar.
+A policy deixa passar só o que precisa:
 
-**Alternativa rápida (URL muda a cada execução): Cloudflare quick tunnel**
+| Caminho | Quem acessa |
+|---|---|
+| `/webhook/fintech-extratos-telegram/webhook` | só `POST` e só dos IPs do Telegram (`149.154.160.0/20`, `91.108.4.0/22`) |
+| `/webhook/extratos/whatsapp-meta` | `GET` (verificação) e `POST` da Meta |
+| demais `/webhook/...` (ex.: `extratos/processar`) | ninguém de fora: 404. O backend chama por dentro, em `http://n8n:5678` |
+| editor, `/rest` e qualquer outro caminho | 404. Abra o editor em `http://localhost:5678` |
 
-```powershell
-winget install --id Cloudflare.cloudflared
-```
+O editor fica de fora de propósito: cada carregamento baixa uns 300 arquivos, e
+o plano grátis do ngrok tem cota mensal de requisições. O Telegram não precisa
+dele: só chama o webhook, e as respostas do n8n saem direto para
+`api.telegram.org`.
 
-```powershell
-cloudflared tunnel --url http://localhost:5678
-```
-
-Copie a URL `https://<algo>.trycloudflare.com` que aparece no terminal.
-
-**Opção estável:** o ngrok com o domínio estático grátis da conta
-(`ngrok http --url=<seu-dominio>.ngrok-free.app 5678`), ou um *named tunnel* do
-Cloudflare num domínio seu. Com URL fixa você não precisa refazer os passos
-abaixo a cada reinício.
-
-Depois:
-
-1. Em `infra/.env`, adicione `N8N_WEBHOOK_PUBLIC_URL=https://<sua-url>/`, com a
-   barra no final.
-2. Recrie o container do n8n para ele ler o novo `WEBHOOK_URL`
-   (`docker compose up -d n8n` dentro de `infra/`).
-3. Desative e reative os workflows 03/04. É na ativação que o n8n registra o
-   webhook com a URL pública.
-
-> Com o quick tunnel, **toda vez** que o `cloudflared` reinicia a URL muda e os
-> passos 1–3 precisam ser repetidos.
+Com domínio estático você configura o `.env` **uma única vez** e a URL não muda
+ao reiniciar. O n8n registra o webhook no Telegram com `N8N_WEBHOOK_PUBLIC_URL`
+quando o workflow 03 é ativado (e de novo quando o n8n reinicia). Se a URL mudar,
+recrie o n8n (`docker compose up -d n8n`) e desative/reative o workflow 03.
 
 ---
 

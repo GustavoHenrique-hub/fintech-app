@@ -1,6 +1,7 @@
+import { useEffect } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { API_LIMITS } from "../../core/constants/apiLimits";
 import { generateIdempotencyKey } from "../../core/utils/idempotency";
+import { subscribeExtratoStream } from "../../data/http/extratoStream";
 import { getRepositories } from "../../data/repositories/repositoryFactory";
 import {
   EXTRATO_PROCESSING_STATUSES,
@@ -11,6 +12,7 @@ import {
   type CriarContaInput,
   type CriarMetaInput,
   type CriarTransacaoInput,
+  type Extrato,
   type GerarAnaliseIaInput,
   type MovimentarEconomiaInput,
   type RegistrarConsentimentoInput,
@@ -112,6 +114,17 @@ export function useTransacoes() {
   });
 }
 
+function upsertExtratoCache(list: Extrato[] | undefined, updated: Extrato): Extrato[] {
+  const current = list ?? [];
+  const idx = current.findIndex((item) => item.id === updated.id);
+  if (idx === -1) {
+    return [updated, ...current];
+  }
+  const next = [...current];
+  next[idx] = updated;
+  return next;
+}
+
 export function useTransacoesExtrato(extratoId: number | null) {
   const repos = useRepositories();
   return useQuery({
@@ -123,16 +136,50 @@ export function useTransacoesExtrato(extratoId: number | null) {
 
 export function useExtratos() {
   const repos = useRepositories();
+  const queryClient = useQueryClient();
   const { session } = useAuth();
+  const usuarioId = session?.idUsuario;
+
+  useEffect(() => {
+    if (!usuarioId) return;
+
+    return subscribeExtratoStream(usuarioId, {
+      onEvent: (event) => {
+        const extratosKey = [...QUERY_KEYS.extratos, usuarioId];
+
+        if (event.tipo === "extrato_removido") {
+          queryClient.setQueryData<Extrato[]>(extratosKey, (current) =>
+            (current ?? []).filter((e) => e.id !== event.extrato.id),
+          );
+          return;
+        }
+
+        queryClient.setQueryData<Extrato[]>(extratosKey, (current) =>
+          upsertExtratoCache(current, event.extrato),
+        );
+
+        // Quando o processamento encerra (pendente_revisao, concluido ou erro_*),
+        // recarrega lançamentos, saldo e caixinhas instantaneamente — zero polling.
+        if (!EXTRATO_PROCESSING_STATUSES.has(event.extrato.status)) {
+          queryClient.invalidateQueries({
+            queryKey: QUERY_KEYS.transacoesExtrato(event.extrato.id),
+          });
+          queryClient.invalidateQueries({ queryKey: QUERY_KEYS.transacoes });
+          queryClient.invalidateQueries({ queryKey: QUERY_KEYS.contas });
+          queryClient.invalidateQueries({ queryKey: QUERY_KEYS.resumoPeriodo });
+          queryClient.invalidateQueries({ queryKey: ["resumo-caixinhas"] });
+        }
+      },
+      onReconnect: () => {
+        queryClient.invalidateQueries({ queryKey: [...QUERY_KEYS.extratos, usuarioId] });
+      },
+    });
+  }, [usuarioId, queryClient]);
+
   return useQuery({
-    queryKey: [...QUERY_KEYS.extratos, session?.idUsuario],
-    queryFn: () => repos.extrato.listarPorUsuario(session!.idUsuario),
-    enabled: Boolean(session),
-    refetchInterval: (query) => {
-      const list = query.state.data;
-      const hasProcessing = list?.some((e) => EXTRATO_PROCESSING_STATUSES.has(e.status));
-      return hasProcessing ? API_LIMITS.EXTRATO_POLLING_INTERVAL_MS : false;
-    },
+    queryKey: [...QUERY_KEYS.extratos, usuarioId],
+    queryFn: () => repos.extrato.listarPorUsuario(usuarioId!),
+    enabled: Boolean(usuarioId),
   });
 }
 
@@ -285,6 +332,16 @@ export function useRevisarLoteMutation() {
   });
 }
 
+export function useDesfazerRevisaoTransacaoMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  return useMutation({
+    mutationFn: ({ id, code }: { id: number; code: string }) =>
+      repos.transacao.desfazerRevisao(id, code),
+    onSuccess: invalidar,
+  });
+}
+
 export function useUploadExtratoMutation() {
   const repos = useRepositories();
   const invalidar = useInvalidarFinanceiro();
@@ -295,6 +352,24 @@ export function useUploadExtratoMutation() {
       invalidar();
       completeFirstStep("transaction");
     },
+  });
+}
+
+export function useReenviarExtratoMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  return useMutation({
+    mutationFn: ({ id, code }: { id: number; code: string }) => repos.extrato.reenviar(id, code),
+    onSuccess: invalidar,
+  });
+}
+
+export function useCancelarExtratoMutation() {
+  const repos = useRepositories();
+  const invalidar = useInvalidarFinanceiro();
+  return useMutation({
+    mutationFn: ({ id, code }: { id: number; code: string }) => repos.extrato.cancelar(id, code),
+    onSuccess: invalidar,
   });
 }
 

@@ -145,6 +145,35 @@ class GerarAnaliseFinanceiraIaUseCaseTest {
     }
 
     @Test
+    void deveOrientarRevisaoQuandoExistemApenasLancamentosPendentes() {
+        ContaFinanceira conta = new ContaFinanceira(
+                10L, 2L, "USR002", TipoConta.corrente, 1L, "BNC001",
+                BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO,
+                true, true, OffsetDateTime.now(), null, "N", null);
+
+        Transacao pendente = new Transacao(
+                200L, conta, "N", "Extrato pendente", new BigDecimal("150.00"),
+                LocalDate.of(2026, 12, 10), 2L, "CAT002", "Padaria",
+                OrigemTransacao.importado, StatusRevisaoTransacao.PENDENTE_REVISAO, (short) 80,
+                false, null, null, 1, OffsetDateTime.now(), null, null);
+        pendente.setCategoriaTipo(TipoCategoria.GASTO);
+        pendente.setSaldoAplicado(false);
+
+        when(contaRepository.listarPorUsuario(2L)).thenReturn(List.of(conta));
+        when(economiaRepository.listarPorConta(10L)).thenReturn(List.of());
+        when(transacaoRepository.listarPorUsuario(2L)).thenReturn(List.of(pendente));
+        when(categoriaRepository.listarPadrao()).thenReturn(List.of());
+
+        AnaliseFinanceiraIA resultado = useCase.executar(
+                2L, 10L, LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 31), false);
+
+        assertEquals("SEM_DADOS", resultado.classificacaoSaude());
+        assertTrue(resultado.resumoExecutivo().contains("1 lançamento pendente"));
+        assertFalse(resultado.alertas().isEmpty());
+        verify(geradorIa, never()).gerarAnalise(any());
+    }
+
+    @Test
     void deveRecusarContaQueNaoPertenceAoUsuario() {
         when(contaRepository.listarPorUsuario(1L)).thenReturn(List.of());
 

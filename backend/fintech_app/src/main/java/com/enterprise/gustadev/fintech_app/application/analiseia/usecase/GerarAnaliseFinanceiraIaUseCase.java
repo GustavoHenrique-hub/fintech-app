@@ -100,7 +100,7 @@ public class GerarAnaliseFinanceiraIaUseCase {
 
         ContextoFinanceiroUsuario contexto = montarContexto(usuarioId, contaId, inicio, fim);
         if (contexto.semMovimentacao()) {
-            return analiseSemDados();
+            return analiseSemDados(contexto.pendentesRevisao());
         }
 
         AnaliseFinanceiraIA gerada = geradorIa.gerarAnalise(contexto);
@@ -166,7 +166,10 @@ public class GerarAnaliseFinanceiraIaUseCase {
                 .toList();
 
         int pendentesRevisao = (int) todasUsuario.stream()
-                .filter(t -> t.getStatusRevisao() == StatusRevisaoTransacao.PENDENTE_REVISAO)
+                .filter(t -> t.getStatusRevisao() == StatusRevisaoTransacao.PENDENTE_REVISAO
+                        || (!t.saldoJaAplicado()
+                            && (t.getStatusRevisao() == StatusRevisaoTransacao.EXTRAIDA
+                                || t.getStatusRevisao() == StatusRevisaoTransacao.CLASSIFICADA)))
                 .count();
 
         List<Transacao> efetivas = todasUsuario.stream()
@@ -326,7 +329,33 @@ public class GerarAnaliseFinanceiraIaUseCase {
         return "Lançamento";
     }
 
-    private static AnaliseFinanceiraIA analiseSemDados() {
+    private static AnaliseFinanceiraIA analiseSemDados(int pendentesRevisao) {
+        if (pendentesRevisao > 0) {
+            String plural = pendentesRevisao == 1 ? "lançamento pendente" : "lançamentos pendentes";
+            return new AnaliseFinanceiraIA(
+                    0,
+                    "SEM_DADOS",
+                    "Ainda não há lançamentos confirmados neste período, mas encontramos " + pendentesRevisao
+                            + " " + plural + " de revisão aguardando sua confirmação.",
+                    "Nenhuma receita confirmada no período selecionado.",
+                    "Nenhum gasto confirmado no período selecionado.",
+                    "Nenhuma movimentação de economias registrada até o momento.",
+                    List.of(new AnaliseFinanceiraIA.AlertaIA(
+                            pendentesRevisao + " " + plural + " de revisão",
+                            "Lançamentos importados de extratos só entram nos cálculos e no diagnóstico após você confirmá-los.",
+                            "MEDIA"
+                    )),
+                    List.of(new AnaliseFinanceiraIA.RecomendacaoIA(
+                            "Revise e confirme seus lançamentos pendentes",
+                            "Acesse Transações → Para revisar (ou abra o extrato importado) e confirme os lançamentos para liberar a análise completa com IA.",
+                            "Ativa o diagnóstico real com base no seu extrato"
+                    )),
+                    BigDecimal.ZERO,
+                    "sem-dados",
+                    OffsetDateTime.now(),
+                    false
+            );
+        }
         return new AnaliseFinanceiraIA(
                 0,
                 "SEM_DADOS",

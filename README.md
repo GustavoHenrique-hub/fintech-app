@@ -22,7 +22,7 @@ fintech-app/
 ├── docs/                   # Documentação, ADRs e diagramas
 ├── scripts/                # SQL de schema/carga e auto-commit
 ├── organizacao/            # Roadmap, to-do list e planejamento
-└── about/                  # Entregas FIAP e grafo de conhecimento do código (graphify)
+└── about/                  # Entregas FIAP e documentação complementar
 ```
 
 ---

@@ -7,7 +7,7 @@ serviço estão em [`docker-local.md`](docker-local.md), e os dos bots em
 ## Do que você precisa
 
 - **Docker Desktop** aberto: `winget install -e --id Docker.DockerDesktop`
-- **cloudflared**, só para os bots: `winget install --id Cloudflare.cloudflared`
+- Conta grátis no **ngrok** (authtoken + domínio estático), só para os bots: <https://dashboard.ngrok.com>
 - Uma chave do **Gemini**: <https://aistudio.google.com/apikey> (formato `AIza...`)
 - Um bot do **Telegram** criado no @BotFather (`/newbot`), só para o bot
 
@@ -85,21 +85,21 @@ Get-Content scripts/migracao_cpf_opcional.sql | docker compose -f infra/docker-c
 
 ## 5. Telegram (sempre que for usar o bot)
 
-O Telegram só entrega mensagens em um endereço HTTPS público. O túnel grátis
-gera um endereço novo **a cada vez que é iniciado**, então este passo se repete
-em toda sessão.
+O Telegram só entrega mensagens em um endereço HTTPS público. Quem dá esse
+endereço é o serviço `ngrok` do compose, exclusivo do n8n e com domínio fixo:
+os passos abaixo são feitos **uma vez**.
 
-1. Em um terminal que **fica aberto**:
+1. Em `infra/.env`, preencha `NGROK_AUTHTOKEN`, `COMPOSE_PROFILES=tunnel`,
+   `NGROK_DOMAIN=<seu-dominio>.ngrok-free.dev` e a URL com a barra no final:
+   ```
+   N8N_WEBHOOK_PUBLIC_URL=https://<seu-dominio>.ngrok-free.dev/
+   ```
+2. Crie `infra/ngrok/policy.yaml` copiando `infra/ngrok/policy.example.yaml`.
+   O túnel só deixa passar os webhooks: o editor do n8n continua em
+   `http://localhost:5678`.
+3. Suba o túnel:
    ```powershell
-   cloudflared tunnel --url http://localhost:5678
-   ```
-2. Pegue a URL do túnel:
-   ```powershell
-   Invoke-RestMethod http://127.0.0.1:20241/quicktunnel
-   ```
-3. Em `infra/.env`, coloque a URL com a barra no final:
-   ```
-   N8N_WEBHOOK_PUBLIC_URL=https://<hostname-que-apareceu>/
+   docker compose -f infra/docker-compose.yml up -d ngrok
    ```
 4. Recrie o n8n:
    ```powershell
@@ -119,7 +119,7 @@ em toda sessão.
    ```powershell
    (Invoke-RestMethod "https://api.telegram.org/bot<TOKEN>/getWebhookInfo").result
    ```
-   `url` precisa começar com a URL do passo 2.
+   `url` precisa ser `https://<seu-dominio>.ngrok-free.dev/webhook/fintech-extratos-telegram/webhook`.
 
 **Vincular a conta (uma vez por usuário):** no app, vá em **Perfil →
 Integrações → Telegram → Gerar link**. Se o botão START BOT da página não fizer
@@ -129,17 +129,13 @@ nada (acontece quando você usa o Telegram pelo navegador), mande
 **Testar:** mande ao bot um arquivo de `scripts/extratos-teste/`. Ele responde
 "✅ Extrato … processado: N lançamentos aguardando sua revisão no app".
 
-> **Para não refazer o passo 5 toda vez:** use um túnel com URL fixa, como o
-> domínio estático grátis do ngrok
-> (`ngrok http --url=<seu-dominio>.ngrok-free.app 5678`) ou um named tunnel do
-> Cloudflare. Com a URL fixa, os passos 2 a 5 só são feitos uma vez.
 
 ## 6. Problemas comuns
 
 | Sintoma | O que fazer |
 |---|---|
-| `cloudflared` não é reconhecido | Abra um terminal novo, ou use `& "C:\Program Files (x86)\cloudflared\cloudflared.exe"` |
-| O bot não responde | `getWebhookInfo`: se a URL for de um túnel antigo, refaça os passos 5.2 a 5.5 |
+| `ERR_NGROK_` nos logs do `fintech-ngrok` | `docker logs fintech-ngrok`: authtoken ou domínio errado no `infra/.env`, ou o mesmo domínio já aberto por outro ngrok (no host) |
+| O bot não responde | `getWebhookInfo`: se a URL não for a do ngrok, refaça os passos 5.4 e 5.5. Em `http://localhost:4040` dá para ver se o Telegram chegou e qual status recebeu |
 | "Não consegui registrar esse extrato… duplicado" | É a mensagem genérica de falha no upload. Olhe `docker logs fintech-backend --since 10m`. |
 | Erro do Gemini no workflow 01 | A credencial não está selecionada no nó *Gemini · Extrair + Classificar*, ou a cota grátis acabou |
 | `Required request parameter 'usuarioId'` | O workflow 03 ou 04 importado é anterior a 05/12/2026. Reimporte do repositório e reconfigure as credenciais. |

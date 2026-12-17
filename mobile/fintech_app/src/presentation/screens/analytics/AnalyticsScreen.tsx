@@ -1,15 +1,33 @@
-import React, { useMemo, useState } from "react";
-import { Text, View } from "react-native";
-import { ArrowDownLeft, ArrowUpRight, Sparkles, Wallet } from "lucide-react-native";
+import React, { useEffect, useMemo, useState } from "react";
+import { ScrollView, Text, View } from "react-native";
+import {
+  ArrowDownLeft,
+  ArrowUpRight,
+  BarChart3,
+  PieChart,
+  Sparkles,
+  Wallet,
+} from "lucide-react-native";
 import { getErrorMessage } from "../../../core/errors/AppError";
-import { getIntervaloPeriodo, type PeriodoFiltro } from "../../../core/utils/date";
+import {
+  formatDataCurta,
+  getIntervaloPeriodo,
+  type PeriodoFiltro,
+} from "../../../core/utils/date";
 import type { AnaliseFinanceiraIA } from "../../../domain/entities";
-import { calcularConfiancaMediaIa, contaNosTotais, valorAbsoluto } from "../../../domain/rules";
+import {
+  calcularConfiancaMediaIa,
+  construirDistribuicaoCategorias,
+  construirSerieReceitasGastos,
+  filtrarTransacoesNoPeriodo,
+  valorAbsoluto,
+} from "../../../domain/rules";
 import { AnaliseIaSection } from "../../components/domain";
 import { ContextualTutorialCard, HelpTutorialBadge } from "../../components/tutorial";
 import {
   Card,
   CategoryDonutChart,
+  Chip,
   ConfidenceBar,
   Header,
   IncomeExpenseBarChart,
@@ -36,25 +54,48 @@ const PERIOD_OPTIONS = [
 export function AnalyticsScreen() {
   const { colors } = useTheme();
   const toast = useToast();
-  const { contaAtual } = useContaSelecionada();
-  const { data: transacoes = [] } = useTransacoes();
+  const { contas, contaAtual } = useContaSelecionada();
+  const { data: transacoes = [], refetch, isRefetching } = useTransacoes();
   const { data: categorias = [] } = useCategorias();
   const gerarIa = useGerarAnaliseIaMutation();
 
   const [periodo, setPeriodo] = useState<PeriodoFiltro>("mes");
   const [escopoTodasContas, setEscopoTodasContas] = useState(false);
   const [analiseIa, setAnaliseIa] = useState<AnaliseFinanceiraIA | null>(null);
+  const [erroIa, setErroIa] = useState<string | null>(null);
 
   const catMap = useMemo(() => new Map(categorias.map((c) => [c.id, c])), [categorias]);
   const intervalo = useMemo(() => getIntervaloPeriodo(periodo), [periodo]);
 
-  const transacoesFiltradas = useMemo(
+  // Limpa diagnóstico anterior ao trocar período ou conta para evitar exibir dados de outro filtro
+  useEffect(() => {
+    setAnaliseIa(null);
+    setErroIa(null);
+  }, [periodo, escopoTodasContas, contaAtual?.id]);
+
+  const transacoesEscopo = useMemo(
     () =>
       transacoes.filter((t) => {
         if (!escopoTodasContas && contaAtual && t.contaId !== contaAtual.id) return false;
-        return contaNosTotais(t);
+        return true;
       }),
     [transacoes, contaAtual, escopoTodasContas],
+  );
+
+  const pendentesNoEscopo = useMemo(
+    () =>
+      transacoesEscopo.filter(
+        (t) =>
+          t.statusRevisao === "PENDENTE_REVISAO" ||
+          t.statusRevisao === "EXTRAIDA" ||
+          t.statusRevisao === "CLASSIFICADA",
+      ).length,
+    [transacoesEscopo],
+  );
+
+  const transacoesFiltradas = useMemo(
+    () => filtrarTransacoesNoPeriodo(transacoesEscopo, intervalo.inicio, intervalo.fim),
+    [transacoesEscopo, intervalo],
   );
 
   const resumo = useMemo(() => {
@@ -67,51 +108,25 @@ export function AnalyticsScreen() {
     return { receitas, gastos, sobra: receitas - gastos };
   }, [transacoesFiltradas]);
 
-  const barBuckets = useMemo(() => {
-    const baseR = resumo.receitas || 3200;
-    const baseG = resumo.gastos || 2100;
-    if (periodo === "semana") {
-      return [
-        { label: "Seg", receitas: baseR * 0.1, gastos: baseG * 0.14 },
-        { label: "Ter", receitas: baseR * 0.05, gastos: baseG * 0.18 },
-        { label: "Qua", receitas: baseR * 0.35, gastos: baseG * 0.12 },
-        { label: "Qui", receitas: baseR * 0.08, gastos: baseG * 0.22 },
-        { label: "Sex", receitas: baseR * 0.28, gastos: baseG * 0.2 },
-        { label: "Sáb", receitas: baseR * 0.14, gastos: baseG * 0.14 },
-      ];
-    }
-    return [
-      { label: "S1", receitas: baseR * 0.45, gastos: baseG * 0.28 },
-      { label: "S2", receitas: baseR * 0.12, gastos: baseG * 0.24 },
-      { label: "S3", receitas: baseR * 0.28, gastos: baseG * 0.26 },
-      { label: "S4", receitas: baseR * 0.15, gastos: baseG * 0.22 },
-    ];
-  }, [periodo, resumo]);
+  const serieReceitasGastos = useMemo(
+    () => construirSerieReceitasGastos(transacoesEscopo, periodo, intervalo),
+    [transacoesEscopo, periodo, intervalo],
+  );
 
-  const donutSlices = useMemo(() => {
-    const totalsByCat = new Map<number, number>();
-    for (const t of transacoesFiltradas) {
-      if (t.tipo !== "GASTO") continue;
-      const key = t.categoriaId ?? 0;
-      totalsByCat.set(key, (totalsByCat.get(key) ?? 0) + valorAbsoluto(t));
-    }
-    return Array.from(totalsByCat.entries())
-      .map(([catId, value]) => {
-        const cat = catMap.get(catId);
-        return {
-          id: catId,
-          label: cat?.nome ?? "Outros",
-          value,
-          color: cat?.corHex ?? "#94A3B8",
-        };
-      })
-      .sort((a, b) => b.value - a.value)
-      .slice(0, 6);
-  }, [transacoesFiltradas, catMap]);
+  const donutSlices = useMemo(
+    () => construirDistribuicaoCategorias(transacoesFiltradas, catMap),
+    [transacoesFiltradas, catMap],
+  );
 
-  const iaStats = useMemo(() => calcularConfiancaMediaIa(transacoes), [transacoes]);
+  const iaStats = useMemo(
+    () => calcularConfiancaMediaIa(transacoesEscopo),
+    [transacoesEscopo],
+  );
+
+  const periodoResumoLabel = `${formatDataCurta(intervalo.inicio)} – ${formatDataCurta(intervalo.fim)}`;
 
   const handleGerarIa = async (forcarAtualizacao: boolean) => {
+    setErroIa(null);
     try {
       const result = await gerarIa.mutateAsync({
         contaId: escopoTodasContas ? null : (contaAtual?.id ?? null),
@@ -120,31 +135,74 @@ export function AnalyticsScreen() {
         forcarAtualizacao,
       });
       setAnaliseIa(result);
-      toast.success("Diagnóstico pronto!", `Pontuação de saúde financeira: ${result.scoreSaude}/100`);
+      if (result.classificacaoSaude === "SEM_DADOS") {
+        toast.info(
+          "Sem movimentações confirmadas",
+          "Confirme lançamentos neste período para gerar a pontuação completa.",
+        );
+      } else {
+        toast.success(
+          "Diagnóstico pronto!",
+          `Pontuação de saúde financeira: ${result.scoreSaude}/100`,
+        );
+      }
     } catch (err) {
-      toast.error("Erro na análise com IA", getErrorMessage(err));
+      const msg = getErrorMessage(err);
+      setErroIa(msg);
+      toast.error("Erro na análise com IA", msg);
     }
   };
 
   return (
-    <ScreenContainer scrollable bottomTabPadding>
+    <ScreenContainer
+      scrollable
+      bottomTabPadding
+      refreshing={isRefetching}
+      onRefresh={() => refetch()}
+    >
       <Header
         title="Análises"
-        subtitle={escopoTodasContas ? "Todas as contas" : (contaAtual?.banco ?? "Visão consolidada")}
+        subtitle={
+          escopoTodasContas
+            ? `Todas as contas · ${periodoResumoLabel}`
+            : `${contaAtual?.banco ?? "Visão consolidada"} · ${periodoResumoLabel}`
+        }
         rightSlot={<HelpTutorialBadge screenKey="analytics" />}
       />
 
       <ContextualTutorialCard screenKey="analytics" />
 
-      <SegmentedControl
-        options={PERIOD_OPTIONS}
-        value={periodo}
-        onChange={setPeriodo}
-        className="mb-4"
-      />
+      {/* Filtros bem espaçados: período + escopo de conta */}
+      <View className="mb-5 gap-3.5">
+        <SegmentedControl
+          options={PERIOD_OPTIONS}
+          value={periodo}
+          onChange={setPeriodo}
+        />
+
+        {contas.length > 0 ? (
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            style={{ flexGrow: 0 }}
+            contentContainerStyle={{ gap: 12, paddingVertical: 2, paddingHorizontal: 2 }}
+          >
+            <Chip
+              label={contaAtual ? `Conta ${contaAtual.banco}` : "Conta atual"}
+              selected={!escopoTodasContas}
+              onPress={() => setEscopoTodasContas(false)}
+            />
+            <Chip
+              label="Todas as contas"
+              selected={escopoTodasContas}
+              onPress={() => setEscopoTodasContas(true)}
+            />
+          </ScrollView>
+        ) : null}
+      </View>
 
       {/* Period Summary KPIs */}
-      <View className="mb-5 flex-row gap-2.5">
+      <View className="mb-5 flex-row gap-3">
         <StatCard
           label="Receitas"
           amount={resumo.receitas}
@@ -169,22 +227,71 @@ export function AnalyticsScreen() {
       <AnaliseIaSection
         analise={analiseIa}
         loading={gerarIa.isPending}
+        errorMessage={erroIa}
         escopoTodasContas={escopoTodasContas}
         onToggleEscopo={setEscopoTodasContas}
         onGerar={handleGerarIa}
       />
 
-      {/* Bar Chart: Receitas vs Gastos */}
-      <SectionHeader title="Receitas vs. Gastos" subtitle="Toque nas colunas para ver o saldo líquido" />
-      <Card padding="md" className="mb-5">
-        <IncomeExpenseBarChart data={barBuckets} />
-      </Card>
+      {/* Bar Chart: Receitas vs Gastos — mesma regra de suficiência da tela de Overview */}
+      <SectionHeader
+        title="Receitas vs. Gastos"
+        subtitle={
+          serieReceitasGastos.suficiente
+            ? "Toque em qualquer coluna para detalhar receitas, gastos e saldo"
+            : "Comparativo baseado nas suas movimentações reais"
+        }
+      />
+      {serieReceitasGastos.suficiente ? (
+        <Card padding="md" className="mb-5">
+          <IncomeExpenseBarChart data={serieReceitasGastos.buckets} />
+        </Card>
+      ) : (
+        <Card padding="lg" className="mb-5 items-center">
+          <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-surface-purple">
+            <BarChart3 size={22} color={colors.primaryFg} />
+          </View>
+          <Text className="text-center font-bold text-[15px] text-foreground">
+            Ainda não há dados suficientes
+          </Text>
+          <Text className="mt-1.5 max-w-[300px] text-center font-sans text-[13px] leading-[19px] text-muted-foreground">
+            {serieReceitasGastos.diasDistintos === 1
+              ? "Encontramos movimentações confirmadas em apenas 1 dia neste período. Assim que você registrar lançamentos em pelo menos 2 dias diferentes, montaremos o gráfico comparativo."
+              : pendentesNoEscopo > 0
+                ? `Você tem ${pendentesNoEscopo} ${pendentesNoEscopo === 1 ? "lançamento pendente" : "lançamentos pendentes"} de revisão. Confirme movimentações em pelo menos 2 dias diferentes para visualizar o gráfico real.`
+                : "Registre lançamentos ou importe um extrato com movimentações em pelo menos 2 dias diferentes neste período para comparar receitas e gastos reais."}
+          </Text>
+        </Card>
+      )}
 
       {/* Donut Chart: Gastos por categoria */}
-      <SectionHeader title="Gastos por categoria" subtitle="Toque em uma categoria para destacar" />
-      <Card padding="md" className="mb-5">
-        <CategoryDonutChart slices={donutSlices} />
-      </Card>
+      <SectionHeader
+        title="Gastos por categoria"
+        subtitle={
+          donutSlices.length > 0
+            ? "Toque em uma categoria para ver participação e ticket médio"
+            : "Distribuição real das despesas confirmadas no período"
+        }
+      />
+      {donutSlices.length > 0 ? (
+        <Card padding="md" className="mb-5">
+          <CategoryDonutChart slices={donutSlices} totalReceitas={resumo.receitas} />
+        </Card>
+      ) : (
+        <Card padding="lg" className="mb-5 items-center">
+          <View className="mb-3 h-12 w-12 items-center justify-center rounded-2xl bg-surface-purple">
+            <PieChart size={22} color={colors.primaryFg} />
+          </View>
+          <Text className="text-center font-bold text-[15px] text-foreground">
+            Ainda não há dados suficientes
+          </Text>
+          <Text className="mt-1.5 max-w-[300px] text-center font-sans text-[13px] leading-[19px] text-muted-foreground">
+            {pendentesNoEscopo > 0
+              ? `Você tem ${pendentesNoEscopo} ${pendentesNoEscopo === 1 ? "lançamento pendente" : "lançamentos pendentes"} de revisão. Confirme seus gastos para acompanhar a distribuição por categoria.`
+              : "Sem gastos confirmados neste período. Registre uma despesa ou confirme lançamentos de um extrato para ver o gráfico por categoria."}
+          </Text>
+        </Card>
+      )}
 
       {/* AI Accuracy Card */}
       <SectionHeader title="Classificação automática por IA" />

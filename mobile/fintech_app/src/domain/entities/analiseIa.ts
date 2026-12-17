@@ -23,7 +23,7 @@ export interface AnaliseFinanceiraIA {
   analiseEconomias: string;
   alertas: AlertaIA[];
   recomendacoes: RecomendacaoIA[];
-  metaEconomiaSugerida?: string | null;
+  metaEconomiaSugerida?: number | string | null;
   modeloUtilizado?: string | null;
   geradaEm: DataHoraISO;
   emCache?: boolean;

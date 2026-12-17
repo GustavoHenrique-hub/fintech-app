@@ -173,20 +173,20 @@
       }
     },
     {
-      "id": "http-7",
-      "name": "Status → extraindo",
+      "id": "http-7a",
+      "name": "Status → validando",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        780,
-        180
+        320,
+        60
       ],
       "parameters": {
         "options": {
-          "timeout": 10000
+          "timeout": 5000
         },
         "method": "PATCH",
-        "url": "={{ $('⚙️ Config').first().json.apiBaseUrl }}/extratos/{{ $json.extratoId }}/status",
+        "url": "={{ $('⚙️ Config').first().json.apiBaseUrl }}/extratos/{{ $('Entrada do sub-workflow').first().json.extratoId }}/status",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -199,7 +199,71 @@
         "sendBody": true,
         "contentType": "json",
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ status: \"extraindo\", origem: $json.origem, execucaoN8n: $execution.id }) }}"
+        "jsonBody": "={{ JSON.stringify({ status: \"validando\", origem: $('Entrada do sub-workflow').first().json.origem || \"app\", execucaoN8n: $execution.id }) }}"
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "http-7",
+      "name": "Status → extraindo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        780,
+        20
+      ],
+      "parameters": {
+        "options": {
+          "timeout": 5000
+        },
+        "method": "PATCH",
+        "url": "={{ $('⚙️ Config').first().json.apiBaseUrl }}/extratos/{{ $('Preparar arquivo').first().json.extratoId }}/status",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Internal-Api-Key",
+              "value": "={{ $('⚙️ Config').first().json.internalApiKey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ status: \"extraindo\", origem: $('Preparar arquivo').first().json.origem || \"app\", execucaoN8n: $execution.id }) }}"
+      },
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true
+    },
+    {
+      "id": "http-7b",
+      "name": "Status → classificando",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1220,
+        20
+      ],
+      "parameters": {
+        "options": {
+          "timeout": 5000
+        },
+        "method": "PATCH",
+        "url": "={{ $('⚙️ Config').first().json.apiBaseUrl }}/extratos/{{ $('Preparar arquivo').first().json.extratoId }}/status",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Internal-Api-Key",
+              "value": "={{ $('⚙️ Config').first().json.internalApiKey }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ status: \"classificando\", origem: $('Preparar arquivo').first().json.origem || \"app\", execucaoN8n: $execution.id }) }}"
       },
       "onError": "continueRegularOutput",
       "alwaysOutputData": true
@@ -395,7 +459,7 @@
             {
               "id": "sa-da-sucesso-4",
               "name": "mensagemUsuario",
-              "value": "={{ '✅ Extrato de ' + ($('Montar payload · sucesso').first().json.bancoDetectado || 'banco não identificado') + ' processado: ' + $('Montar payload · sucesso').first().json.totalLancamentos + ' lançamentos aguardando sua revisão no app.' }}",
+              "value": "={{ '✅ Extrato de ' + ($('Montar payload · sucesso').first().json.bancoDetectado || 'banco não identificado') + ' processado: ' + $('Montar payload · sucesso').first().json.totalLancamentos + ' lançamentos aguardando sua revisão na aba Extratos do app.' }}",
               "type": "string"
             },
             {
@@ -720,6 +784,11 @@
             "node": "Preparar arquivo",
             "type": "main",
             "index": 0
+          },
+          {
+            "node": "Status → validando",
+            "type": "main",
+            "index": 0
           }
         ]
       ]
@@ -742,22 +811,16 @@
             "node": "Status → extraindo",
             "type": "main",
             "index": 0
+          },
+          {
+            "node": "Gemini · Extrair + Classificar",
+            "type": "main",
+            "index": 0
           }
         ],
         [
           {
             "node": "Erro · formato",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Status → extraindo": {
-      "main": [
-        [
-          {
-            "node": "Gemini · Extrair + Classificar",
             "type": "main",
             "index": 0
           }
@@ -914,6 +977,11 @@
       "main": [
         [
           {
+            "node": "Status → classificando",
+            "type": "main",
+            "index": 0
+          },
+          {
             "node": "Normalizar transações",
             "type": "main",
             "index": 0
@@ -931,6 +999,11 @@
     "Gemini · Modelo reserva": {
       "main": [
         [
+          {
+            "node": "Status → classificando",
+            "type": "main",
+            "index": 0
+          },
           {
             "node": "Normalizar transações",
             "type": "main",

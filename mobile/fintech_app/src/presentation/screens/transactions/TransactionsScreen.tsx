@@ -156,7 +156,7 @@ export function TransactionsScreen() {
               size="sm"
               accessibilityLabel="Importar extrato"
               icon={<FileUp size={17} color={colors.primaryFg} />}
-              onPress={() => router.push("/extratos")}
+              onPress={() => router.push("/(tabs)/extratos")}
             />
             <View className="relative">
               <IconButton
@@ -183,7 +183,7 @@ export function TransactionsScreen() {
         value={busca}
         onChangeText={setBusca}
         placeholder="Buscar estabelecimento, categoria ou valor..."
-        className="mb-3"
+        className="mb-4"
       />
 
       {/* Horizontal Filter Chips */}
@@ -191,8 +191,8 @@ export function TransactionsScreen() {
         horizontal
         showsHorizontalScrollIndicator={false}
         style={{ flexGrow: 0 }}
-        className="mb-3.5"
-        contentContainerStyle={{ gap: 8, paddingRight: 4 }}
+        className="mb-5"
+        contentContainerStyle={{ gap: 12, paddingVertical: 4, paddingHorizontal: 2 }}
       >
         <Chip label="Todas" selected={aba === "TODAS"} onPress={() => setAba("TODAS")} />
         <Chip label="Receitas" selected={aba === "RECEITA"} onPress={() => setAba("RECEITA")} />
@@ -248,8 +248,8 @@ export function TransactionsScreen() {
       >
         <View className="gap-4">
           <View>
-            <Text className="mb-2 font-semibold text-[13px] text-foreground">Origem</Text>
-            <View className="flex-row flex-wrap gap-2">
+            <Text className="mb-2.5 font-semibold text-[13px] text-foreground">Origem</Text>
+            <View className="flex-row flex-wrap gap-3">
               {(
                 [
                   { id: "TODAS", label: "Todas" },

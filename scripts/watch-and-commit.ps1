@@ -2,7 +2,7 @@ $REPO    = Split-Path -Parent $PSScriptRoot
 $SCRIPT  = "$REPO\scripts\auto-commit.ps1"
 $DEBOUNCE = 30  # segundos de silencio antes de commitar apos ultima mudanca
 
-$IGNORE = @(".git","target","node_modules",".next","build","dist",".gradle","out")
+$IGNORE = @(".git",".codegraph","target","node_modules",".next","build","dist",".gradle","out")
 
 Write-Host "Monitorando $REPO..."
 Write-Host "Debounce: ${DEBOUNCE}s | Ctrl+C para parar"

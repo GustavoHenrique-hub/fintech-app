@@ -5,7 +5,8 @@ import { Tabs } from "expo-router";
 import { NativeTabs } from "expo-router/native-tabs";
 import { CustomTabBar, QuickActionSheet } from "@/presentation/components/domain";
 import { FabButton } from "@/presentation/components/ui";
-import { useTransacoes } from "@/presentation/hooks/useFinanceData";
+import { calcularResumoExtratos } from "@/domain/rules";
+import { useExtratos, useTransacoes } from "@/presentation/hooks/useFinanceData";
 import { useTheme } from "@/presentation/providers/ThemeProvider";
 
 export default function TabsLayout() {
@@ -13,6 +14,7 @@ export default function TabsLayout() {
   const { colors, isDark } = useTheme();
   const insets = useSafeAreaInsets();
   const { data: transacoes = [] } = useTransacoes();
+  const { data: extratos = [] } = useExtratos();
 
   const pendentesCount = transacoes.filter(
     (t) =>
@@ -21,6 +23,9 @@ export default function TabsLayout() {
       t.statusRevisao === "CLASSIFICADA",
   ).length;
 
+  const resumoExtratos = calcularResumoExtratos(extratos);
+  const extratosBadgeCount = resumoExtratos.emProcessamento + resumoExtratos.aguardandoRevisao;
+
   // iOS: usa a TabBar nativa do UIKit (Liquid Glass flutuante no iOS 26+ com lente deslizante)
   if (Platform.OS === "ios") {
     return (
@@ -28,7 +33,7 @@ export default function TabsLayout() {
         <NativeTabs
           tintColor={colors.primaryFg}
           iconColor={{ default: colors.mutedForeground, selected: colors.primaryFg }}
-          badgeBackgroundColor={colors.warning}
+          badgeBackgroundColor={resumoExtratos.emProcessamento > 0 ? colors.primary : colors.warning}
           blurEffect={isDark ? "systemChromeMaterialDark" : "systemChromeMaterialLight"}
           minimizeBehavior="onScrollDown"
         >
@@ -49,6 +54,14 @@ export default function TabsLayout() {
             <NativeTabs.Trigger.Label>Transações</NativeTabs.Trigger.Label>
             <NativeTabs.Trigger.Badge hidden={pendentesCount === 0}>
               {pendentesCount > 0 ? String(pendentesCount) : undefined}
+            </NativeTabs.Trigger.Badge>
+          </NativeTabs.Trigger>
+
+          <NativeTabs.Trigger name="extratos">
+            <NativeTabs.Trigger.Icon sf={{ default: "doc.text", selected: "doc.text.fill" }} />
+            <NativeTabs.Trigger.Label>Extratos</NativeTabs.Trigger.Label>
+            <NativeTabs.Trigger.Badge hidden={extratosBadgeCount === 0}>
+              {extratosBadgeCount > 0 ? String(extratosBadgeCount) : undefined}
             </NativeTabs.Trigger.Badge>
           </NativeTabs.Trigger>
 
@@ -79,9 +92,9 @@ export default function TabsLayout() {
     );
   }
 
-  // Android / Web: barra flutuante moderna inspirada no Material 3 Expressive
+  // Android / Web: barra flutuante moderna inspirada no Material 3 Expressive com 5 abas + FAB flutuante
   return (
-    <>
+    <View style={{ flex: 1 }}>
       <Tabs
         screenOptions={{ headerShown: false }}
         tabBar={(props) => (
@@ -91,6 +104,7 @@ export default function TabsLayout() {
         <Tabs.Screen name="index" options={{ title: "Início" }} />
         <Tabs.Screen name="analises" options={{ title: "Análises" }} />
         <Tabs.Screen name="transacoes" options={{ title: "Transações" }} />
+        <Tabs.Screen name="extratos" options={{ title: "Extratos" }} />
         <Tabs.Screen name="perfil" options={{ title: "Perfil" }} />
       </Tabs>
 
@@ -98,6 +112,6 @@ export default function TabsLayout() {
         visible={quickActionOpen}
         onClose={() => setQuickActionOpen(false)}
       />
-    </>
+    </View>
   );
 }

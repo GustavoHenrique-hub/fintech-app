@@ -208,12 +208,39 @@
       "onError": "continueErrorOutput"
     },
     {
+      "id": "tg-45",
+      "name": "Telegram · documento recebido",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1680,
+        540
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Montar contexto').first().json.chatId }}",
+        "text": "={{ '📄 *Documento recebido!* (' + String($('Montar contexto').first().json.arquivoNome || 'extrato').replace(/([_*`\\[])/g, '\\\\$1') + ')\\n\\n⏳ Seu extrato já está *em análise* pela nossa IA. Você pode acompanhar o andamento pelo aplicativo na aba *Extratos*.\\n\\nAssim que a análise terminar, eu aviso você por aqui!' }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "telegramFintech",
+          "name": "Telegram account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
       "id": "exec-40",
       "name": "Executar core IA",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        1680,
+        1920,
         540
       ],
       "parameters": {
@@ -225,10 +252,10 @@
         "workflowInputs": {
           "mappingMode": "defineBelow",
           "value": {
-            "extratoId": "={{ $json.id }}",
-            "extratoCode": "={{ $json.code }}",
-            "usuarioId": "={{ $json.usuarioId }}",
-            "contaId": "={{ $json.contaId }}",
+            "extratoId": "={{ $('Registrar extrato (dedup)').first().json.id }}",
+            "extratoCode": "={{ $('Registrar extrato (dedup)').first().json.code }}",
+            "usuarioId": "={{ $('Registrar extrato (dedup)').first().json.usuarioId }}",
+            "contaId": "={{ $('Registrar extrato (dedup)').first().json.contaId }}",
             "arquivoNome": "={{ $('Montar contexto').first().json.arquivoNome }}",
             "mimeType": "={{ $('Montar contexto').first().json.mimeType }}",
             "arquivoBase64": "={{ $('Montar contexto').first().json.arquivoBase64 }}",
@@ -343,7 +370,7 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        1920,
+        2160,
         540
       ],
       "parameters": {
@@ -755,6 +782,11 @@
     "Registrar extrato (dedup)": {
       "main": [
         [
+          {
+            "node": "Telegram · documento recebido",
+            "type": "main",
+            "index": 0
+          },
           {
             "node": "Executar core IA",
             "type": "main",

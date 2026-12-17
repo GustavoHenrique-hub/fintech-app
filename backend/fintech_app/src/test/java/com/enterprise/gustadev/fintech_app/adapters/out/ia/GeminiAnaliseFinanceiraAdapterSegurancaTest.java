@@ -64,4 +64,22 @@ class GeminiAnaliseFinanceiraAdapterSegurancaTest {
         assertFalse(Character.isHighSurrogate(cortado.charAt(cortado.length() - 2)));
         assertTrue(cortado.length() <= 10);
     }
+
+    @Test
+    void extrairTextoResposta_ignoraPartesThoughtEExtraiJsonReal() {
+        var mapper = JsonMapper.builder().build();
+        var parts = mapper.readTree("""
+                [
+                  {"thought": true, "text": "Pensando na análise do usuário..."},
+                  {"text": "{\\"scoreSaude\\": 82, \\"classificacaoSaude\\": \\"EXCELENTE\\", \\"resumoExecutivo\\": \\"Tudo em ordem.\\"}"}
+                ]
+                """);
+
+        String extraido = GeminiAnaliseFinanceiraAdapter.extrairTextoResposta(parts);
+        AnaliseFinanceiraIA analise = adapter.parsearResposta(extraido, "gemini-3.8-flash");
+
+        assertEquals(82, analise.scoreSaude());
+        assertEquals("EXCELENTE", analise.classificacaoSaude());
+        assertEquals("Tudo em ordem.", analise.resumoExecutivo());
+    }
 }

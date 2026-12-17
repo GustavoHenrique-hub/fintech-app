@@ -30,6 +30,8 @@ public class CorsConfig {
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of(
                 "Authorization",
+                "Accept",
+                "Cache-Control",
                 "Content-Type",
                 "X-XSRF-TOKEN",
                 "X-Internal-Api-Key",

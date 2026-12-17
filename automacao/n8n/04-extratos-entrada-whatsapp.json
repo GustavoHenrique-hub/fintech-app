@@ -217,12 +217,43 @@
       "onError": "continueErrorOutput"
     },
     {
+      "id": "http-59",
+      "name": "WhatsApp · documento recebido",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1460,
+        180
+      ],
+      "parameters": {
+        "options": {
+          "timeout": 15000
+        },
+        "method": "POST",
+        "url": "={{ $env.EVOLUTION_API_URL }}/message/sendText/{{ $env.EVOLUTION_INSTANCE }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "={{ $env.EVOLUTION_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ number: $('Montar contexto').first().json.numero, text: '📄 *Documento recebido!* (' + ($('Montar contexto').first().json.arquivoNome || 'extrato') + ')\\n\\n⏳ Seu extrato já está *em análise* pela nossa IA. Você pode acompanhar o andamento pelo aplicativo na aba *Extratos*.\\n\\nAssim que a análise terminar, eu aviso você por aqui!' }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
       "id": "exec-54",
       "name": "Executar core IA",
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        1460,
+        1700,
         180
       ],
       "parameters": {
@@ -234,10 +265,10 @@
         "workflowInputs": {
           "mappingMode": "defineBelow",
           "value": {
-            "extratoId": "={{ $json.id }}",
-            "extratoCode": "={{ $json.code }}",
-            "usuarioId": "={{ $json.usuarioId }}",
-            "contaId": "={{ $json.contaId }}",
+            "extratoId": "={{ $('Registrar extrato (dedup)').first().json.id }}",
+            "extratoCode": "={{ $('Registrar extrato (dedup)').first().json.code }}",
+            "usuarioId": "={{ $('Registrar extrato (dedup)').first().json.usuarioId }}",
+            "contaId": "={{ $('Registrar extrato (dedup)').first().json.contaId }}",
             "arquivoNome": "={{ $('Montar contexto').first().json.arquivoNome }}",
             "mimeType": "={{ $('Montar contexto').first().json.mimeType }}",
             "arquivoBase64": "={{ $('Montar contexto').first().json.arquivoBase64 }}",
@@ -352,7 +383,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1700,
+        1940,
         180
       ],
       "parameters": {
@@ -533,7 +564,7 @@
       "main": [
         [
           {
-            "node": "Executar core IA",
+            "node": "WhatsApp · documento recebido",
             "type": "main",
             "index": 0
           }
@@ -541,6 +572,17 @@
         [
           {
             "node": "WhatsApp · falha no upload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp · documento recebido": {
+      "main": [
+        [
+          {
+            "node": "Executar core IA",
             "type": "main",
             "index": 0
           }

@@ -120,8 +120,8 @@ backend Spring Boot junto, dobrando custo e escopo.
 
 ### Se o objetivo for URL pública gratuita
 
-1. **Cloudflare Tunnel** (gratuito, sem cartão) na frente do Docker local:
-   `https://algo.trycloudflare.com` → `localhost:5678`. Telegram e WhatsApp
+1. **ngrok** (gratuito, domínio estático) no próprio Docker Compose, serviço
+   `ngrok`: `https://<dominio>.ngrok-free.dev` → `n8n:5678`. Telegram e WhatsApp
    passam a funcionar e o `FINTECH_API_URL` continua válido, porque n8n e
    backend seguem na mesma máquina. **Menor esforço.**
 2. **Oracle Cloud Always Free** (VM ARM, 4 vCPU / 24GB, gratuito permanente) se

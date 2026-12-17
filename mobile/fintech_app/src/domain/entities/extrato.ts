@@ -32,6 +32,7 @@ export const EXTRATO_ERROR_STATUSES: ReadonlySet<StatusExtrato> = new Set([
   "erro_extracao",
   "erro_classificacao",
   "erro_timeout",
+  "cancelado",
 ]);
 
 export interface Extrato {
@@ -58,6 +59,7 @@ export interface UploadExtratoFile {
   name: string;
   type: string;
   size?: number;
+  webFile?: File;
 }
 
 export interface UploadExtratoInput {

@@ -9,7 +9,7 @@
 #    n8n       :5678  automação de extratos e bots (workflows em ../automacao/n8n)
 #    sandbox-* / searxng   apoio do n8n Assistant (só na rede interna)
 #    evolution :8085  Evolution API do bot de WhatsApp (opcional: --profile whatsapp)
-#    ngrok     :4040  túnel HTTPS fixo para webhooks do n8n (opcional: --profile tunnel)
+#    ngrok     :4040  túnel HTTPS EXCLUSIVO do n8n (webhook do Telegram; profile tunnel)
 #
 #  Ordem de subida (depends_on com condição, cada serviço tem healthcheck):
 #    postgres ─▶ backend ─▶ frontend
@@ -174,8 +174,9 @@ services:
       N8N_PROTOCOL: http
       WEBHOOK_URL: ${N8N_WEBHOOK_PUBLIC_URL:-http://localhost:5678/}
       N8N_WEBHOOK_URL: ${N8N_WEBHOOK_PUBLIC_URL:-http://localhost:5678/}   # nome novo no n8n 3.x; WEBHOOK_URL fica por compatibilidade
-      # Links gerados pelo editor (callback OAuth de credenciais, convites) usam a URL pública.
-      N8N_EDITOR_BASE_URL: ${N8N_WEBHOOK_PUBLIC_URL:-http://localhost:5678/}
+      # O editor só abre pela máquina (o ngrok devolve 404 fora dos webhooks), então
+      # os links que ele gera (callback OAuth de credenciais, convites) ficam no localhost.
+      N8N_EDITOR_BASE_URL: http://localhost:${N8N_HOST_PORT:-5678}/
       # O ngrok é 1 proxy na frente do n8n: confia no X-Forwarded-For dele.
       N8N_PROXY_HOPS: 1
       N8N_SECURE_COOKIE: "false"            # permite login via http em dev
@@ -228,7 +229,7 @@ services:
       META_WHATSAPP_ACCESS_TOKEN: ${META_WHATSAPP_ACCESS_TOKEN:-}
       META_WHATSAPP_VERIFY_TOKEN: ${META_WHATSAPP_VERIFY_TOKEN:-}
     ports:
-      # 127.0.0.1: editor do n8n só na máquina; o cloudflared roda no host e alcança.
+      # 127.0.0.1: editor do n8n só na máquina. De fora, só pelo serviço ngrok abaixo.
       - "127.0.0.1:${N8N_HOST_PORT:-5678}:5678"
     volumes:
       - n8n_data:/home/node/.n8n
@@ -411,13 +412,22 @@ services:
     environment:
       TZ: ${TZ:-America/Sao_Paulo}
 
-  # ── Túnel HTTPS público para o n8n (ngrok) — OPCIONAL ───────────────────────
-  # Expõe o n8n em HTTPS com domínio estático gratuito do ngrok para receber
-  # webhooks da WhatsApp Cloud API (Meta) e do Telegram.
-  # Suba com:
-  #     docker compose --profile tunnel up -d
-  # Preencha NGROK_AUTHTOKEN, NGROK_DOMAIN e N8N_WEBHOOK_PUBLIC_URL em infra/.env.
-  # Painel de inspeção de webhooks recebidos: http://localhost:4040
+  # ── Túnel HTTPS público do n8n (ngrok) ──────────────────────────────────────
+  # EXCLUSIVO do n8n: aponta para n8n:5678 e para nada mais (frontend e backend
+  # não saem por aqui). Existe para o Telegram alcançar o webhook do workflow 03
+  # (https://<NGROK_DOMAIN>/webhook/fintech-extratos-telegram/webhook) e a Meta
+  # alcançar o do 04-meta.
+  #
+  # Sobe junto com a stack quando infra/.env tem COMPOSE_PROFILES=tunnel; sem
+  # isso, suba à mão com:  docker compose --profile tunnel up -d
+  # Precisa em infra/.env: NGROK_AUTHTOKEN, NGROK_DOMAIN e
+  # N8N_WEBHOOK_PUBLIC_URL=https://<NGROK_DOMAIN>/ (o n8n registra o webhook do
+  # Telegram com essa URL quando o workflow 03 é ativado ou o n8n reinicia).
+  #
+  # A traffic policy (infra/ngrok/policy.yaml, copiada de policy.example.yaml)
+  # deixa passar só o webhook do Telegram (e só dos IPs do Telegram) e o da Meta.
+  # Todo o resto responde 404, inclusive o editor: use http://localhost:5678.
+  # Painel de inspeção das requisições recebidas: http://localhost:4040
   ngrok:
     image: ngrok/ngrok:latest
     container_name: fintech-ngrok
@@ -428,8 +438,6 @@ services:
         condition: service_healthy
     environment:
       NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:-}
-    # Traffic policy: login Google no editor do n8n, webhooks públicos.
-    # Crie infra/ngrok/policy.yaml a partir de infra/ngrok/policy.example.yaml.
     command: ["http", "--url=${NGROK_DOMAIN:-}", "--traffic-policy-file=/etc/ngrok/policy.yaml", "n8n:5678"]
     volumes:
       - ./ngrok/policy.yaml:/etc/ngrok/policy.yaml:ro
