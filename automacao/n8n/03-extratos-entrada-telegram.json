@@ -209,7 +209,7 @@
     },
     {
       "id": "tg-45",
-      "name": "Telegram · documento recebido",
+      "name": "Telegram · recebido (em análise)",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
@@ -220,7 +220,7 @@
         "resource": "message",
         "operation": "sendMessage",
         "chatId": "={{ $('Montar contexto').first().json.chatId }}",
-        "text": "={{ '📄 *Documento recebido!* (' + String($('Montar contexto').first().json.arquivoNome || 'extrato').replace(/([_*`\\[])/g, '\\\\$1') + ')\\n\\n⏳ Seu extrato já está *em análise* pela nossa IA. Você pode acompanhar o andamento pelo aplicativo na aba *Extratos*.\\n\\nAssim que a análise terminar, eu aviso você por aqui!' }}",
+        "text": "=📄 Recebemos seu documento ({{ String($('Montar contexto').first().json.arquivoNome || 'extrato').replace(/([_*`\\[])/g, '\\\\$1') }}) e ele já está *em análise*.\n\nVocê pode acompanhar o progresso pelo aplicativo na aba *Extratos*. Assim que concluir, eu te aviso por aqui.",
         "additionalFields": {
           "appendAttribution": false,
           "parse_mode": "Markdown"
@@ -783,7 +783,7 @@
       "main": [
         [
           {
-            "node": "Telegram · documento recebido",
+            "node": "Telegram · recebido (em análise)",
             "type": "main",
             "index": 0
           },

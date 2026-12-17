@@ -366,7 +366,7 @@
     },
     {
       "id": "http-meta-send-received",
-      "name": "Meta · documento recebido",
+      "name": "Meta · recebido (em análise)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -391,7 +391,7 @@
         "sendBody": true,
         "contentType": "json",
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', to: $('Montar contexto').first().json.numero, type: 'text', text: { body: '📄 *Documento recebido!* (' + ($('Montar contexto').first().json.arquivoNome || 'extrato') + ')\\n\\n⏳ Seu extrato já está *em análise* pela nossa IA. Você pode acompanhar o andamento pelo aplicativo na aba *Extratos*.\\n\\nAssim que a análise terminar, eu aviso você por aqui!' } }) }}"
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', to: $('Montar contexto').first().json.numero, type: 'text', text: { body: '📄 Recebemos seu documento (*' + String($('Montar contexto').first().json.arquivoNome || 'extrato').replace(/\\*/g, '') + '*) e ele já está *em análise*.\\n\\nVocê pode acompanhar o progresso pelo aplicativo na aba *Extratos*. Assim que concluir, eu te aviso por aqui.' } }) }}"
       },
       "onError": "continueRegularOutput"
     },
@@ -774,7 +774,7 @@
       "main": [
         [
           {
-            "node": "Meta · documento recebido",
+            "node": "Meta · recebido (em análise)",
             "type": "main",
             "index": 0
           },

@@ -218,7 +218,7 @@
     },
     {
       "id": "http-59",
-      "name": "WhatsApp · documento recebido",
+      "name": "WhatsApp · recebido (em análise)",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
@@ -243,7 +243,7 @@
         "sendBody": true,
         "contentType": "json",
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ number: $('Montar contexto').first().json.numero, text: '📄 *Documento recebido!* (' + ($('Montar contexto').first().json.arquivoNome || 'extrato') + ')\\n\\n⏳ Seu extrato já está *em análise* pela nossa IA. Você pode acompanhar o andamento pelo aplicativo na aba *Extratos*.\\n\\nAssim que a análise terminar, eu aviso você por aqui!' }) }}"
+        "jsonBody": "={{ JSON.stringify({ number: $('Montar contexto').first().json.numero, text: '📄 Recebemos seu documento (*' + String($('Montar contexto').first().json.arquivoNome || 'extrato').replace(/\\*/g, '') + '*) e ele já está *em análise*.\\n\\nVocê pode acompanhar o progresso pelo aplicativo na aba *Extratos*. Assim que concluir, eu te aviso por aqui.' }) }}"
       },
       "onError": "continueRegularOutput"
     },
@@ -564,7 +564,7 @@
       "main": [
         [
           {
-            "node": "WhatsApp · documento recebido",
+            "node": "WhatsApp · recebido (em análise)",
             "type": "main",
             "index": 0
           }
@@ -578,7 +578,7 @@
         ]
       ]
     },
-    "WhatsApp · documento recebido": {
+    "WhatsApp · recebido (em análise)": {
       "main": [
         [
           {
