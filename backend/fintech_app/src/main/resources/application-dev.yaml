@@ -4,3 +4,23 @@ spring:
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
+
+  # Dev: show-sql fica desligado para não duplicar o log do HibernateSqlOriginInspector,
+  # que imprime o SQL formatado junto com a origem Java e do cliente (sem valores de parâmetros).
+  jpa:
+    show-sql: false
+
+# Rotina da meia-noite: POST /dev/rotina-meia-noite roda na hora (só local).
+app:
+  logging:
+    sql:
+      enabled: true
+    http:
+      enabled: true
+  rotina:
+    endpoint-dev:
+      enabled: true
+
+logging:
+  pattern:
+    console: "%clr(%d{HH:mm:ss.SSS}){faint} %clr(%-5level) %clr([%X{reqId:-sys}]){cyan} %clr(%-20.20logger{18}){blue} : %msg%n"

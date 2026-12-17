@@ -3,11 +3,13 @@ package com.enterprise.gustadev.fintech_app.adapters.out.persistence.parserversa
 import com.enterprise.gustadev.fintech_app.domain.parserversao.model.ParserVersao;
 import com.enterprise.gustadev.fintech_app.domain.parserversao.port.ParserVersaoRepositoryPort;
 import org.springframework.stereotype.Component;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import java.util.List;
 import java.util.Optional;
 
 @Component
+@ConditionalOnProperty(name = "app.persistence.provider", havingValue = "jpa", matchIfMissing = true)
 public class ParserVersaoRepositoryAdapter implements ParserVersaoRepositoryPort {
 
     private final ParserVersaoJpaRepository jpaRepository;

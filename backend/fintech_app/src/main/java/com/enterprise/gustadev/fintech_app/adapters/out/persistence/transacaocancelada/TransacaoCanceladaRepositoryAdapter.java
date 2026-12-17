@@ -3,11 +3,13 @@ package com.enterprise.gustadev.fintech_app.adapters.out.persistence.transacaoca
 import com.enterprise.gustadev.fintech_app.domain.transacaocancelada.model.TransacaoCancelada;
 import com.enterprise.gustadev.fintech_app.domain.transacaocancelada.port.TransacaoCanceladaRepositoryPort;
 import org.springframework.stereotype.Component;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import java.util.List;
 import java.util.Optional;
 
 @Component
+@ConditionalOnProperty(name = "app.persistence.provider", havingValue = "jpa", matchIfMissing = true)
 public class TransacaoCanceladaRepositoryAdapter implements TransacaoCanceladaRepositoryPort {
 
     private final TransacaoCanceladaJpaRepository jpaRepository;

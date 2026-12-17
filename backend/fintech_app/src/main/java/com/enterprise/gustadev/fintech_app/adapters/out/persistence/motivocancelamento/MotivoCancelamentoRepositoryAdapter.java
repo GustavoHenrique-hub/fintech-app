@@ -3,11 +3,13 @@ package com.enterprise.gustadev.fintech_app.adapters.out.persistence.motivocance
 import com.enterprise.gustadev.fintech_app.domain.motivocancelamento.model.MotivoCancelamento;
 import com.enterprise.gustadev.fintech_app.domain.motivocancelamento.port.MotivoCancelamentoRepositoryPort;
 import org.springframework.stereotype.Component;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import java.util.List;
 import java.util.Optional;
 
 @Component
+@ConditionalOnProperty(name = "app.persistence.provider", havingValue = "jpa", matchIfMissing = true)
 public class MotivoCancelamentoRepositoryAdapter implements MotivoCancelamentoRepositoryPort {
 
     private final MotivoCancelamentoJpaRepository jpaRepository;

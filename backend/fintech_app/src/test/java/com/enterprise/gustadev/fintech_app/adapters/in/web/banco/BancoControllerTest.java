@@ -1,5 +1,7 @@
 package com.enterprise.gustadev.fintech_app.adapters.in.web.banco;
 
+import com.enterprise.gustadev.fintech_app.adapters.in.web.exception.GlobalExceptionHandler;
+import com.enterprise.gustadev.fintech_app.adapters.in.web.extrato.AutenticacaoCallbackN8n;
 import com.enterprise.gustadev.fintech_app.application.banco.usecase.BuscarBancoUseCase;
 import com.enterprise.gustadev.fintech_app.application.banco.usecase.CriarBancoUseCase;
 import com.enterprise.gustadev.fintech_app.application.banco.usecase.ListarBancosUseCase;
@@ -7,7 +9,6 @@ import com.enterprise.gustadev.fintech_app.domain.banco.model.Banco;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.MediaType;
@@ -19,6 +20,8 @@ import java.util.List;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -39,14 +42,17 @@ class BancoControllerTest {
     @Mock
     private BuscarBancoUseCase buscarUseCase;
 
-    @InjectMocks
-    private BancoController controller;
+    private static final String CHAVE_ADMIN = "chave-interna-de-teste-0123456789";
 
     private MockMvc mockMvc;
 
     @BeforeEach
     void setUp() {
-        mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
+        BancoController controller = new BancoController(criarUseCase, listarUseCase, buscarUseCase,
+                new AutenticacaoCallbackN8n(CHAVE_ADMIN, "", false));
+        mockMvc = MockMvcBuilders.standaloneSetup(controller)
+                .setControllerAdvice(new GlobalExceptionHandler())
+                .build();
     }
 
     private Banco bancoCompleto(Long id, String code, String nome) {
@@ -59,6 +65,7 @@ class BancoControllerTest {
         when(criarUseCase.executar(any())).thenReturn(salvo);
 
         mockMvc.perform(post("/bancos")
+                        .header("X-Internal-Api-Key", CHAVE_ADMIN)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
@@ -87,6 +94,30 @@ class BancoControllerTest {
                                 }
                                 """))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void criar_deveRetornar401_quandoUsuarioComumSemChaveDeAdministracao() throws Exception {
+        // "Digitar /admin": usuário logado comum não pode criar banco no catálogo global.
+        mockMvc.perform(post("/bancos")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                { "nome": "Banco Falso" }
+                                """))
+                .andExpect(status().isUnauthorized());
+        verify(criarUseCase, never()).executar(any());
+    }
+
+    @Test
+    void criar_deveRetornar401_quandoChaveDeAdministracaoErrada() throws Exception {
+        mockMvc.perform(post("/bancos")
+                        .header("X-Internal-Api-Key", "chave-errada-chave-errada-123")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                { "nome": "Banco Falso" }
+                                """))
+                .andExpect(status().isUnauthorized());
+        verify(criarUseCase, never()).executar(any());
     }
 
     @Test

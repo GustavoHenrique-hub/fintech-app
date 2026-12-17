@@ -1,0 +1,20 @@
+# Perfil Firebase / Cloud Firestore: substitui o PostgreSQL/JPA pelo Cloud Firestore.
+# Ative com SPRING_PROFILE=firebase (no Docker ou local).
+# - Com FIRESTORE_EMULATOR_HOST definido: conecta no Firebase Emulator local sem credenciais.
+# - Sem emulador: usa FIREBASE_CREDENTIALS_PATH (serviceAccountKey.json) ou ADC.
+spring:
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
+      - org.springframework.boot.hibernate.autoconfigure.HibernateJpaAutoConfiguration
+      - org.springframework.boot.data.jpa.autoconfigure.JpaRepositoriesAutoConfiguration
+
+app:
+  persistence:
+    provider: firestore
+
+firebase:
+  project-id: ${FIREBASE_PROJECT_ID:fintech-app-local}
+  database-id: ${FIREBASE_DATABASE_ID:(default)}
+  credentials-path: ${FIREBASE_CREDENTIALS_PATH:}
+  emulator-host: ${APP_FIRESTORE_EMULATOR_HOST:}

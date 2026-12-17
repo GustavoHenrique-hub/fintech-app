@@ -1,5 +1,6 @@
 package com.enterprise.gustadev.fintech_app.adapters.in.web.contafinanceira.dto;
 
+import jakarta.validation.constraints.Digits;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
@@ -31,7 +32,7 @@ public record ContaFinanceiraRequestDTO(
 
         @Schema(description = "Saldo inicial da conta (>= 0,00)", example = "1500.00",
                 requiredMode = Schema.RequiredMode.REQUIRED)
-        @NotNull @DecimalMin("0.00") BigDecimal saldoInicial,
+        @NotNull @Digits(integer = 13, fraction = 2) @DecimalMin("0.00") BigDecimal saldoInicial,
 
         @Schema(description = "Indica se esta é a conta padrão do usuário", example = "true")
         boolean padrao

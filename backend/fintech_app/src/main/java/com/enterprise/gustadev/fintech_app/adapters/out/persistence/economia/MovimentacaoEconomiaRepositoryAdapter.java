@@ -3,10 +3,12 @@ package com.enterprise.gustadev.fintech_app.adapters.out.persistence.economia;
 import com.enterprise.gustadev.fintech_app.domain.economia.model.MovimentacaoEconomia;
 import com.enterprise.gustadev.fintech_app.domain.economia.port.MovimentacaoEconomiaRepositoryPort;
 import org.springframework.stereotype.Component;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import java.util.List;
 
 @Component
+@ConditionalOnProperty(name = "app.persistence.provider", havingValue = "jpa", matchIfMissing = true)
 public class MovimentacaoEconomiaRepositoryAdapter implements MovimentacaoEconomiaRepositoryPort {
 
     private final MovimentacaoEconomiaJpaRepository jpaRepository;

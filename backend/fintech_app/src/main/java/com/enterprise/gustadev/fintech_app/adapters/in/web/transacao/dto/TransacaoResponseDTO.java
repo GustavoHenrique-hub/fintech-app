@@ -23,7 +23,19 @@ public record TransacaoResponseDTO(
         Short confiancaIa,
         boolean recorrente,
         OffsetDateTime criadoEm,
-        OffsetDateTime estornadoAt
+        OffsetDateTime estornadoAt,
+        String categoriaCode,
+        String observacao,
+        Long extratoId,
+        OffsetDateTime atualizadoEm,
+        boolean saldoAplicado,
+        /** Preenchido só em estornos (indEstorno='S'): id da transação original revertida. */
+        Long transacaoEstornadaId,
+        /** NENHUM, META_DEPOSITO, META_RETIRADA ou CAIXINHA_DEBITO_AUTO. */
+        String vinculo,
+        /** id/code da meta ou caixinha que gerou a linha (quando vinculo != NENHUM). */
+        Long vinculoId,
+        String vinculoCode
 ) {
     public static TransacaoResponseDTO fromDomain(Transacao domain) {
         return new TransacaoResponseDTO(
@@ -43,7 +55,16 @@ public record TransacaoResponseDTO(
                 domain.getConfiancaIa(),
                 domain.isRecorrente(),
                 domain.getCriadoEm(),
-                domain.getEstornadoAt()
+                domain.getEstornadoAt(),
+                domain.getCategoriaCode(),
+                domain.getObservacao(),
+                domain.getExtratoId(),
+                domain.getAtualizadoEm(),
+                domain.saldoJaAplicado(),
+                domain.getTransacaoEstornadaId(),
+                domain.vinculoEfetivo().name(),
+                domain.getVinculoId(),
+                domain.getVinculoCode()
         );
     }
 }

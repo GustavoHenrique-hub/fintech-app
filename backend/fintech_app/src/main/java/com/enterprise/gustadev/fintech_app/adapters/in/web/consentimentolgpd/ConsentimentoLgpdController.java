@@ -1,5 +1,9 @@
 package com.enterprise.gustadev.fintech_app.adapters.in.web.consentimentolgpd;
 
+import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.web.bind.annotation.RequestAttribute;
+import com.enterprise.gustadev.fintech_app.domain.auth.model.SessaoToken;
+import com.enterprise.gustadev.fintech_app.adapters.in.web.seguranca.ControleAcesso;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.consentimentolgpd.dto.ConsentimentoLgpdRequestDTO;
 import com.enterprise.gustadev.fintech_app.adapters.in.web.consentimentolgpd.dto.ConsentimentoLgpdResponseDTO;
 import com.enterprise.gustadev.fintech_app.application.consentimentolgpd.usecase.ListarConsentimentosLgpdUseCase;
@@ -28,11 +32,15 @@ import java.util.List;
 @RequestMapping("/consentimentos")
 public class ConsentimentoLgpdController {
 
+    private final ControleAcesso controleAcesso;
+
     private final RegistrarConsentimentoLgpdUseCase registrarUseCase;
     private final ListarConsentimentosLgpdUseCase listarUseCase;
 
     public ConsentimentoLgpdController(RegistrarConsentimentoLgpdUseCase registrarUseCase,
-                                        ListarConsentimentosLgpdUseCase listarUseCase) {
+                                        ListarConsentimentosLgpdUseCase listarUseCase,
+            ControleAcesso controleAcesso) {
+        this.controleAcesso = controleAcesso;
         this.registrarUseCase = registrarUseCase;
         this.listarUseCase = listarUseCase;
     }
@@ -43,14 +51,17 @@ public class ConsentimentoLgpdController {
             @ApiResponse(responseCode = "400", description = "Dados inválidos na requisição")
     })
     @PostMapping
-    public ResponseEntity<ConsentimentoLgpdResponseDTO> registrar(@Valid @RequestBody ConsentimentoLgpdRequestDTO dto) {
+    public ResponseEntity<ConsentimentoLgpdResponseDTO> registrar(@Valid @RequestBody ConsentimentoLgpdRequestDTO dto,
+                                                                  @RequestAttribute("sessaoToken") SessaoToken sessao,
+                                                                  HttpServletRequest request) {
+        controleAcesso.exigirProprioUsuario(sessao, dto.usuarioId());
         ConsentimentoLgpd consentimento = new ConsentimentoLgpd(
                 dto.usuarioId(),
                 null,
                 TipoConsentimentoLgpd.valueOf(dto.tipo()),
                 dto.versaoPolitica(),
                 dto.consentido(),
-                dto.ipOrigem()
+                request.getRemoteAddr() // prova do consentimento (LGPD art. 8º): IP da conexão, não do corpo
         );
         ConsentimentoLgpdResponseDTO response = ConsentimentoLgpdResponseDTO.fromDomain(registrarUseCase.executar(consentimento));
         return ResponseEntity.created(URI.create("/consentimentos/" + response.id())).body(response);
@@ -60,7 +71,9 @@ public class ConsentimentoLgpdController {
     @ApiResponse(responseCode = "200", description = "Lista de consentimentos retornada com sucesso")
     @GetMapping("/usuario/{usuarioId}")
     public ResponseEntity<List<ConsentimentoLgpdResponseDTO>> listarPorUsuario(
-            @Parameter(description = "ID do usuário") @PathVariable Long usuarioId) {
+            @Parameter(description = "ID do usuário") @PathVariable Long usuarioId,
+            @RequestAttribute("sessaoToken") SessaoToken sessao) {
+        controleAcesso.exigirProprioUsuario(sessao, usuarioId);
         return ResponseEntity.ok(listarUseCase.executar(usuarioId).stream()
                 .map(ConsentimentoLgpdResponseDTO::fromDomain).toList());
     }

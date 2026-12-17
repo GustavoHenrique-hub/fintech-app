@@ -1,0 +1,828 @@
+{
+  "name": "Extratos · Entrada WhatsApp (Meta Cloud API)",
+  "nodes": [
+    {
+      "id": "sticky-meta-1",
+      "name": "Nota WhatsApp Meta",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -640,
+        -120
+      ],
+      "parameters": {
+        "content": "## Entrada 3 · WhatsApp Oficial (Meta Cloud API)\n\nUsa a **API oficial da Meta** + túnel HTTPS fixo (**ngrok**).\n\n### Callback URL no portal Meta Developers\n`https://<SEU_NGROK_DOMAIN>/webhook/extratos/whatsapp-meta`\n\n### Env vars no n8n (via `infra/.env`)\n```\nMETA_WHATSAPP_API_VERSION      v22.0\nMETA_WHATSAPP_PHONE_NUMBER_ID  Phone number ID da Meta\nMETA_WHATSAPP_ACCESS_TOKEN     Token permanente (System User) ou teste 24h\nMETA_WHATSAPP_VERIFY_TOKEN     Verify token configurado na Meta\nN8N_WEBHOOK_PUBLIC_URL         https://<SEU_NGROK_DOMAIN>/\n```\n\n### Depois de importar\n1. Abra o nó **Executar core IA** e selecione o workflow `Extratos · Core IA`.\n2. **Ative** este workflow antes de clicar em *Verify and save* na Meta.\n3. No portal da Meta, assine o campo **`messages`** em *Webhook fields*.",
+        "height": 620,
+        "width": 470,
+        "color": 4
+      }
+    },
+    {
+      "id": "webhook-meta-get",
+      "name": "Webhook · Verificação Meta (GET)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -120,
+        -40
+      ],
+      "webhookId": "fintech-extratos-whatsapp-meta-verify",
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "extratos/whatsapp-meta",
+        "responseMode": "responseNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "if-meta-verify",
+      "name": "Verify Token válido?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        120,
+        -40
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-meta-verify",
+              "leftValue": "={{ $json.query['hub.mode'] === 'subscribe' && Boolean($env.META_WHATSAPP_VERIFY_TOKEN) && $json.query['hub.verify_token'] === $env.META_WHATSAPP_VERIFY_TOKEN }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "respond-meta-ok",
+      "name": "Responder challenge (200)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        360,
+        -120
+      ],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "={{ $json.query['hub.challenge'] }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "respond-meta-403",
+      "name": "Recusar verificação (403)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        360,
+        40
+      ],
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "Forbidden",
+        "options": {
+          "responseCode": 403
+        }
+      }
+    },
+    {
+      "id": "webhook-meta-post",
+      "name": "Webhook · WhatsApp Meta (POST)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -120,
+        320
+      ],
+      "webhookId": "fintech-extratos-whatsapp-meta",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "extratos/whatsapp-meta",
+        "responseMode": "onReceived",
+        "responseData": "noData",
+        "options": {}
+      }
+    },
+    {
+      "id": "code-meta-extract",
+      "name": "Extrair mensagem (Meta)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        100,
+        320
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Extrai a mensagem recebida do webhook oficial da WhatsApp Cloud API (Meta).\n// Ignora eventos de status (sent, delivered, read) que nao trazem `messages`.\nconst body = $input.first().json.body || {};\nconst value = body.entry?.[0]?.changes?.[0]?.value || {};\nconst msg = Array.isArray(value.messages) ? value.messages[0] : null;\n\nif (!msg) {\n  return [{ json: { temMidia: false, ignorarMotivo: 'evento_sem_mensagem' } }];\n}\n\nconst doc = msg.type === 'document' ? msg.document : null;\nconst img = msg.type === 'image' ? msg.image : null;\nconst media = doc || img;\nconst numero = String(msg.from || '').replace(/\\D/g, '');\nconst phoneNumberId = String(value.metadata?.phone_number_id || $env.META_WHATSAPP_PHONE_NUMBER_ID || '');\n\nif (!media?.id) {\n  return [{\n    json: {\n      temMidia: false,\n      ignorarMotivo: 'mensagem_sem_midia',\n      numero,\n      phoneNumberId,\n      tipoMensagem: msg.type || 'desconhecido'\n    }\n  }];\n}\n\nconst mimeType = media.mime_type || (img ? 'image/jpeg' : 'application/pdf');\nconst ext = mimeType.includes('png')\n  ? '.png'\n  : mimeType.includes('webp')\n    ? '.webp'\n    : img\n      ? '.jpg'\n      : '.pdf';\nconst arquivoNome = doc?.filename || ('extrato-' + Date.now() + ext);\n\nreturn [{\n  json: {\n    temMidia: true,\n    numero,\n    phoneNumberId,\n    messageId: msg.id || '',\n    mediaId: media.id,\n    arquivoNome,\n    mimeType\n  }\n}];"
+      }
+    },
+    {
+      "id": "if-meta-media",
+      "name": "Tem mídia?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        320,
+        320
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cond-meta-media",
+              "leftValue": "={{ $json.temMidia === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "http-meta-user",
+      "name": "Resolver usuário pelo número",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        560,
+        220
+      ],
+      "parameters": {
+        "options": {
+          "timeout": 10000
+        },
+        "method": "GET",
+        "url": "={{ $env.FINTECH_API_URL || 'http://backend:8082' }}/usuarios/whatsapp/{{ $json.numero }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Internal-Api-Key",
+              "value": "={{ $env.INTERNAL_API_KEY }}"
+            }
+          ]
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "http-meta-media-url",
+      "name": "Meta · Obter URL da mídia",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        800,
+        140
+      ],
+      "parameters": {
+        "options": {
+          "timeout": 20000
+        },
+        "method": "GET",
+        "url": "=https://graph.facebook.com/{{ $env.META_WHATSAPP_API_VERSION || 'v22.0' }}/{{ $('Extrair mensagem (Meta)').first().json.mediaId }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.META_WHATSAPP_ACCESS_TOKEN }}"
+            }
+          ]
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 2000
+    },
+    {
+      "id": "http-meta-download",
+      "name": "Meta · Baixar arquivo binário",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1020,
+        140
+      ],
+      "parameters": {
+        "options": {
+          "timeout": 60000,
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        },
+        "method": "GET",
+        "url": "={{ $json.url }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.META_WHATSAPP_ACCESS_TOKEN }}"
+            }
+          ]
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "extract-meta-b64",
+      "name": "Arquivo → base64",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1240,
+        140
+      ],
+      "parameters": {
+        "operation": "binaryToPropery",
+        "binaryPropertyName": "data",
+        "destinationKey": "arquivoBase64",
+        "options": {}
+      }
+    },
+    {
+      "id": "code-meta-ctx",
+      "name": "Montar contexto",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1460,
+        140
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Junta metadados da Meta + usuario resolvido no backend + base64 do arquivo.\nconst meta = $('Extrair mensagem (Meta)').first().json;\nconst u = $('Resolver usuário pelo número').first().json;\nconst arq = $input.first().json;\n\nif (!u.id && !u.usuarioId) {\n  throw new Error('Backend nao retornou usuario para o numero ' + meta.numero);\n}\nif (!arq.arquivoBase64) {\n  throw new Error('Falha ao converter arquivo da Meta para base64.');\n}\n\nreturn [{\n  json: {\n    numero: meta.numero,\n    phoneNumberId: meta.phoneNumberId,\n    usuarioId: u.usuarioId ?? u.id,\n    contaId: u.contaPadraoId ?? u.contaId ?? null,\n    arquivoNome: meta.arquivoNome,\n    mimeType: meta.mimeType,\n    arquivoBase64: arq.arquivoBase64\n  }\n}];"
+      }
+    },
+    {
+      "id": "tobin-meta",
+      "name": "base64 → binário",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1680,
+        140
+      ],
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "arquivoBase64",
+        "options": {
+          "fileName": "={{ $json.arquivoNome }}",
+          "mimeType": "={{ $json.mimeType }}"
+        }
+      }
+    },
+    {
+      "id": "http-meta-upload",
+      "name": "Registrar extrato (dedup)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1900,
+        140
+      ],
+      "parameters": {
+        "options": {
+          "timeout": 30000
+        },
+        "method": "POST",
+        "url": "={{ $env.FINTECH_API_URL || 'http://backend:8082' }}/extratos/upload",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "usuarioId",
+              "value": "={{ $('Montar contexto').first().json.usuarioId }}"
+            },
+            {
+              "name": "contaId",
+              "value": "={{ $('Montar contexto').first().json.contaId }}"
+            },
+            {
+              "name": "assincrono",
+              "value": "true"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Internal-Api-Key",
+              "value": "={{ $env.INTERNAL_API_KEY }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "parameterType": "formBinaryData",
+              "name": "arquivo",
+              "inputDataFieldName": "data"
+            }
+          ]
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "id": "http-meta-send-received",
+      "name": "Meta · recebido (em análise)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2140,
+        140
+      ],
+      "parameters": {
+        "options": {
+          "timeout": 15000
+        },
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $env.META_WHATSAPP_API_VERSION || 'v22.0' }}/{{ $env.META_WHATSAPP_PHONE_NUMBER_ID || $('Montar contexto').first().json.phoneNumberId }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.META_WHATSAPP_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', to: $('Montar contexto').first().json.numero, type: 'text', text: { body: '📄 Recebemos seu documento (*' + String($('Montar contexto').first().json.arquivoNome || 'extrato').replace(/\\*/g, '') + '*) e ele já está *em análise*.\\n\\nVocê pode acompanhar o progresso pelo aplicativo na aba *Extratos*. Assim que concluir, eu te aviso por aqui.' } }) }}"
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "exec-meta-core",
+      "name": "Executar core IA",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2380,
+        140
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "COLE_AQUI_O_ID_DO_WORKFLOW_CORE",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "extratoId": "={{ $('Registrar extrato (dedup)').first().json.id }}",
+            "extratoCode": "={{ $('Registrar extrato (dedup)').first().json.code }}",
+            "usuarioId": "={{ $('Registrar extrato (dedup)').first().json.usuarioId }}",
+            "contaId": "={{ $('Registrar extrato (dedup)').first().json.contaId }}",
+            "arquivoNome": "={{ $('Montar contexto').first().json.arquivoNome }}",
+            "mimeType": "={{ $('Montar contexto').first().json.mimeType }}",
+            "arquivoBase64": "={{ $('Montar contexto').first().json.arquivoBase64 }}",
+            "origem": "whatsapp",
+            "canalRetorno": "whatsapp",
+            "chatIdRetorno": "={{ $('Montar contexto').first().json.numero }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "extratoId",
+              "displayName": "extratoId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "extratoCode",
+              "displayName": "extratoCode",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "usuarioId",
+              "displayName": "usuarioId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "contaId",
+              "displayName": "contaId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "arquivoNome",
+              "displayName": "arquivoNome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "mimeType",
+              "displayName": "mimeType",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "arquivoBase64",
+              "displayName": "arquivoBase64",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "origem",
+              "displayName": "origem",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "canalRetorno",
+              "displayName": "canalRetorno",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "chatIdRetorno",
+              "displayName": "chatIdRetorno",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": true,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "http-meta-send-ok",
+      "name": "Meta · resultado",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2620,
+        140
+      ],
+      "parameters": {
+        "options": {
+          "timeout": 15000
+        },
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $env.META_WHATSAPP_API_VERSION || 'v22.0' }}/{{ $env.META_WHATSAPP_PHONE_NUMBER_ID || $('Montar contexto').first().json.phoneNumberId }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.META_WHATSAPP_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', to: $('Montar contexto').first().json.numero, type: 'text', text: { body: $json.mensagemUsuario } }) }}"
+      }
+    },
+    {
+      "id": "http-meta-send-unlinked",
+      "name": "Meta · conta não vinculada",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        800,
+        420
+      ],
+      "parameters": {
+        "options": {
+          "timeout": 15000
+        },
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $env.META_WHATSAPP_API_VERSION || 'v22.0' }}/{{ $env.META_WHATSAPP_PHONE_NUMBER_ID || $('Extrair mensagem (Meta)').first().json.phoneNumberId }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.META_WHATSAPP_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', to: $('Extrair mensagem (Meta)').first().json.numero, type: 'text', text: { body: 'Não encontrei uma conta vinculada a este número. Abra o app em Perfil → Integrações, vincule seu WhatsApp e aceite o consentimento de comunicação.' } }) }}"
+      }
+    },
+    {
+      "id": "http-meta-send-err",
+      "name": "Meta · falha no upload",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2140,
+        420
+      ],
+      "parameters": {
+        "options": {
+          "timeout": 15000
+        },
+        "method": "POST",
+        "url": "=https://graph.facebook.com/{{ $env.META_WHATSAPP_API_VERSION || 'v22.0' }}/{{ $env.META_WHATSAPP_PHONE_NUMBER_ID || $('Montar contexto').first().json.phoneNumberId }}/messages",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.META_WHATSAPP_ACCESS_TOKEN }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ messaging_product: 'whatsapp', recipient_type: 'individual', to: $('Montar contexto').first().json.numero, type: 'text', text: { body: (() => { const e = JSON.stringify($json.error ?? $json ?? {}).toLowerCase(); if (e.includes('duplicado')) return 'Esse arquivo já foi importado antes. Ele está em Extratos no app, e por lá dá para reprocessar se precisar.'; if (e.includes('contaid')) return 'Para receber extratos, sua conta precisa de um banco vinculado. Vincule em Perfil → Contas vinculadas e mande de novo.'; if (/(^|[^0-9])413([^0-9]|$)/.test(e) || e.includes('too large') || e.includes('10mb')) return 'Esse arquivo passa de 10 MB. Mande um arquivo menor, ou só as páginas do período que você quer.'; if (/(^|[^0-9])(400|415)([^0-9]|$)/.test(e)) return 'Não consegui ler esse arquivo. Mande o extrato em PDF, foto, CSV, TXT ou planilha (XLS/XLSX).'; return 'Tive um problema do nosso lado ao registrar o extrato. Tente de novo em alguns minutos.'; })() } }) }}"
+      }
+    },
+    {
+      "id": "noop-meta",
+      "name": "Ignorar (status ou sem mídia)",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        560,
+        480
+      ],
+      "parameters": {}
+    }
+  ],
+  "connections": {
+    "Webhook · Verificação Meta (GET)": {
+      "main": [
+        [
+          {
+            "node": "Verify Token válido?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Token válido?": {
+      "main": [
+        [
+          {
+            "node": "Responder challenge (200)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Recusar verificação (403)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook · WhatsApp Meta (POST)": {
+      "main": [
+        [
+          {
+            "node": "Extrair mensagem (Meta)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extrair mensagem (Meta)": {
+      "main": [
+        [
+          {
+            "node": "Tem mídia?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tem mídia?": {
+      "main": [
+        [
+          {
+            "node": "Resolver usuário pelo número",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ignorar (status ou sem mídia)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resolver usuário pelo número": {
+      "main": [
+        [
+          {
+            "node": "Meta · Obter URL da mídia",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Meta · conta não vinculada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meta · Obter URL da mídia": {
+      "main": [
+        [
+          {
+            "node": "Meta · Baixar arquivo binário",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Meta · Baixar arquivo binário": {
+      "main": [
+        [
+          {
+            "node": "Arquivo → base64",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Arquivo → base64": {
+      "main": [
+        [
+          {
+            "node": "Montar contexto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar contexto": {
+      "main": [
+        [
+          {
+            "node": "base64 → binário",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "base64 → binário": {
+      "main": [
+        [
+          {
+            "node": "Registrar extrato (dedup)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Registrar extrato (dedup)": {
+      "main": [
+        [
+          {
+            "node": "Meta · recebido (em análise)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Executar core IA",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Meta · falha no upload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Executar core IA": {
+      "main": [
+        [
+          {
+            "node": "Meta · resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {},
+  "meta": {
+    "instanceId": "fintech-app"
+  },
+  "tags": [
+    {
+      "name": "fintech"
+    },
+    {
+      "name": "extratos"
+    },
+    {
+      "name": "whatsapp-meta"
+    }
+  ]
+}

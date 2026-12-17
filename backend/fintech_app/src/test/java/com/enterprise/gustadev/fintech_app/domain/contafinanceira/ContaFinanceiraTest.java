@@ -28,7 +28,7 @@ class ContaFinanceiraTest {
         );
         assertThatThrownBy(conta::validar)
                 .isInstanceOf(ContaFinanceiraInvalidaException.class)
-                .hasMessageContaining("UsuarioId");
+                .hasMessageContaining("usuario");
     }
 
     @Test

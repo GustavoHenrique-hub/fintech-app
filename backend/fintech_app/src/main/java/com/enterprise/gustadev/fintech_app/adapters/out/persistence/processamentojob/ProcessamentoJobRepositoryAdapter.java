@@ -4,11 +4,13 @@ import com.enterprise.gustadev.fintech_app.domain.processamentojob.model.Process
 import com.enterprise.gustadev.fintech_app.domain.processamentojob.port.ProcessamentoJobRepositoryPort;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.StatusJob;
 import org.springframework.stereotype.Component;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import java.util.List;
 import java.util.Optional;
 
 @Component
+@ConditionalOnProperty(name = "app.persistence.provider", havingValue = "jpa", matchIfMissing = true)
 public class ProcessamentoJobRepositoryAdapter implements ProcessamentoJobRepositoryPort {
 
     private final ProcessamentoJobJpaRepository jpaRepository;

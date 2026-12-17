@@ -1,6 +1,7 @@
 package com.enterprise.gustadev.fintech_app.adapters.out.persistence.categoria;
 
 import com.enterprise.gustadev.fintech_app.domain.categoria.model.Categoria;
+import com.enterprise.gustadev.fintech_app.domain.shared.enums.NaturezaCategoria;
 import com.enterprise.gustadev.fintech_app.domain.shared.enums.TipoCategoria;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -47,6 +48,13 @@ public class CategoriaEntity {
     @Column
     private Boolean padrao = false;
 
+    @Enumerated(EnumType.STRING)
+    @Column(length = 10)
+    private NaturezaCategoria natureza;
+
+    @Column(columnDefinition = "BOOLEAN DEFAULT FALSE")
+    private Boolean sistema = false;
+
     @Column(name = "criado_em", nullable = false)
     private OffsetDateTime criadoEm;
 
@@ -59,6 +67,8 @@ public class CategoriaEntity {
         entity.icone = domain.getIcone();
         entity.corHex = domain.getCorHex();
         entity.padrao = domain.isPadrao();
+        entity.natureza = domain.getNatureza();
+        entity.sistema = domain.isSistema();
         entity.criadoEm = domain.getCriadoEm();
         return entity;
     }
@@ -67,6 +77,8 @@ public class CategoriaEntity {
         Categoria c = new Categoria(id, nome, tipo, icone, corHex,
                 padrao != null && padrao, criadoEm);
         c.setCode(code);
+        c.setNatureza(natureza);
+        c.setSistema(sistema != null && sistema);
         return c;
     }
 }

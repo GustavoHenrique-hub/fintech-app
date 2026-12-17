@@ -110,6 +110,122 @@ public class Extrato {
         this.atualizadoEm = OffsetDateTime.now();
     }
 
+    /**
+     * Reflete lançamentos que a leitura do extrato já confirmou sozinha (confiança da
+     * IA acima do limiar): saem de pendente direto para confirmado.
+     */
+    public void confirmarLancamentosAutomaticos(int quantidade) {
+        if (quantidade <= 0) return;
+        if (quantidade > lancamentosPendentes) {
+            throw new ExtratoInvalidoException("Extrato não possui " + quantidade + " lançamentos pendentes de revisão");
+        }
+        this.lancamentosPendentes -= quantidade;
+        this.lancamentosConfirmados += quantidade;
+        this.status = lancamentosPendentes == 0 ? StatusExtrato.concluido : StatusExtrato.parcialmente_revisado;
+        this.atualizadoEm = OffsetDateTime.now();
+    }
+
+    /**
+     * Reflete o estorno da revisão de um lançamento confirmado: ele volta a ser
+     * pendente e o extrato deixa de estar concluído.
+     */
+    public void reabrirLancamento() {
+        if (lancamentosConfirmados <= 0) {
+            throw new ExtratoInvalidoException("Extrato não possui lançamentos confirmados");
+        }
+        this.lancamentosConfirmados--;
+        this.lancamentosPendentes++;
+        this.status = StatusExtrato.parcialmente_revisado;
+        this.atualizadoEm = OffsetDateTime.now();
+    }
+
+    /**
+     * Reflete a decisão do usuário de tirar um lançamento pendente de receitas/gastos
+     * (ex.: marcou como "economias"): sai de pendente e entra em ignorados, sem contar
+     * como confirmado. O status agregado segue a mesma regra de
+     * {@link #confirmarLancamento()} — o que importa é não sobrar pendente.
+     */
+    public void ignorarLancamento() {
+        if (lancamentosPendentes <= 0) {
+            throw new ExtratoInvalidoException("Extrato não possui lançamentos pendentes de revisão");
+        }
+        this.lancamentosPendentes--;
+        this.lancamentosIgnorados++;
+        this.status = lancamentosPendentes == 0 ? StatusExtrato.concluido : StatusExtrato.parcialmente_revisado;
+        this.atualizadoEm = OffsetDateTime.now();
+    }
+
+    /**
+     * Aplica o resultado da extração feita pela automação externa (N8N + IA):
+     * metadados do documento + contadores, deixando o extrato pronto para a revisão
+     * manual. Só faz sentido a partir de um extrato ainda em processamento.
+     */
+    public void registrarResultadoProcessamento(String bancoDetectado, LocalDate periodoInicio,
+                                                 LocalDate periodoFim, int totalLancamentos) {
+        this.bancoDetectado = bancoDetectado;
+        this.periodoInicio = periodoInicio;
+        this.periodoFim = periodoFim;
+        this.totalLancamentos = totalLancamentos;
+        this.lancamentosPendentes = totalLancamentos;
+        this.lancamentosConfirmados = 0;
+        this.lancamentosIgnorados = 0;
+        this.status = totalLancamentos > 0 ? StatusExtrato.pendente_revisao : StatusExtrato.erro_extracao;
+        this.atualizadoEm = OffsetDateTime.now();
+    }
+
+    /** Registra que o processamento externo terminou em erro (erro_extracao, erro_timeout...). */
+    public void registrarErroProcessamento(StatusExtrato statusErro) {
+        this.status = statusErro;
+        this.atualizadoEm = OffsetDateTime.now();
+    }
+
+    /**
+     * Interrompe, a pedido do usuário, um extrato que ficou preso no processamento.
+     * Vai para {@code erro_classificacao} para poder ser reenviado depois; um callback
+     * atrasado da automação é descartado porque o extrato saiu do processamento.
+     */
+    public void cancelarProcessamento() {
+        if (!emProcessamento()) {
+            throw new ExtratoInvalidoException("Só é possível cancelar um extrato em processamento (status atual: " + status + ")");
+        }
+        this.status = StatusExtrato.erro_classificacao;
+        this.atualizadoEm = OffsetDateTime.now();
+    }
+
+    /**
+     * {@code true} quando o processamento terminou em erro (ou foi cancelado) sem gerar
+     * lançamentos — só assim o reenvio não corre o risco de duplicar transações.
+     */
+    public boolean podeSerReenviado() {
+        boolean statusFinalComErro = status == StatusExtrato.erro_formato
+                || status == StatusExtrato.erro_extracao
+                || status == StatusExtrato.erro_classificacao
+                || status == StatusExtrato.erro_timeout
+                || status == StatusExtrato.cancelado;
+        return statusFinalComErro && totalLancamentos == 0;
+    }
+
+    /** Devolve o extrato ao processamento para uma nova tentativa com o mesmo arquivo. */
+    public void prepararReenvio() {
+        if (!podeSerReenviado()) {
+            throw new ExtratoInvalidoException("Só é possível reenviar um extrato com erro e sem lançamentos (status atual: " + status + ")");
+        }
+        this.status = StatusExtrato.reprocessando;
+        this.versao++;
+        this.atualizadoEm = OffsetDateTime.now();
+    }
+
+    /** {@code true} enquanto o extrato ainda está em alguma etapa de processamento. */
+    public boolean emProcessamento() {
+        return status == StatusExtrato.upload_recebido
+                || status == StatusExtrato.validando
+                || status == StatusExtrato.na_fila
+                || status == StatusExtrato.extraindo
+                || status == StatusExtrato.classificando
+                || status == StatusExtrato.aguardando_ia
+                || status == StatusExtrato.reprocessando;
+    }
+
     public void validar() {
         if (usuarioId == null) {
             throw new ExtratoInvalidoException("UsuarioId é obrigatório");

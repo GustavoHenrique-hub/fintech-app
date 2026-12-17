@@ -3,11 +3,13 @@ package com.enterprise.gustadev.fintech_app.adapters.out.persistence.banco;
 import com.enterprise.gustadev.fintech_app.domain.banco.model.Banco;
 import com.enterprise.gustadev.fintech_app.domain.banco.port.BancoRepositoryPort;
 import org.springframework.stereotype.Component;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import java.util.List;
 import java.util.Optional;
 
 @Component
+@ConditionalOnProperty(name = "app.persistence.provider", havingValue = "jpa", matchIfMissing = true)
 public class BancoRepositoryAdapter implements BancoRepositoryPort {
 
     private final BancoJpaRepository jpaRepository;

@@ -1,0 +1,52 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 936 >>
+stream
+BT
+/F1 10 Tf
+14 TL
+50 790 Td
+(EXTRATO FICTICIO - SOMENTE PARA TESTE DO FINSIGHT) Tj T*
+(Periodo: 01/10/2026 a 31/10/2026) Tj T*
+() Tj T*
+(Data        Descricao                              Valor) Tj T*
+(01/10/2026  Aluguel apartamento                   -1.800,00) Tj T*
+(03/10/2026  Supermercado Carrefour                  -287,45) Tj T*
+(05/10/2026  Condominio                              -650,00) Tj T*
+(08/10/2026  Supermercado Assai                      -431,20) Tj T*
+(10/10/2026  IPTU parcela 10                         -145,30) Tj T*
+(14/10/2026  Supermercado Dia                         -93,80) Tj T*
+(15/10/2026  Internet fibra                           -99,90) Tj T*
+(20/10/2026  Supermercado Extra                      -176,55) Tj T*
+(27/10/2026  Supermercado Pao de Acucar              -219,90) Tj T*
+(30/10/2026  Pix recebido Joao Exemplo                200,00) Tj T*
+() Tj T*
+(Saldo final do periodo: -4.404,10) Tj T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001227 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1322
+%%EOF

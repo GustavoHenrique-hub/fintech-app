@@ -4,3 +4,6 @@ spring:
     username: ${DB_USERNAME}
     password: ${DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
+
+n8n:
+  exigir-assinatura: ${N8N_EXIGIR_ASSINATURA:true}

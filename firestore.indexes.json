@@ -1,0 +1,21 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "aprendizado_classificacao",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "usuarioId", "order": "ASCENDING" },
+        { "fieldPath": "chave", "order": "ASCENDING" }
+      ]
+    },
+    {
+      "collectionGroup": "parser_versoes",
+      "queryScope": "COLLECTION",
+      "fields": [
+        { "fieldPath": "banco", "order": "ASCENDING" },
+        { "fieldPath": "versao", "order": "ASCENDING" }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

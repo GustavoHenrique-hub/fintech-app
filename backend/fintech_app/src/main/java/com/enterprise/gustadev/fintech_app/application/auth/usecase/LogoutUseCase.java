@@ -1,5 +1,6 @@
 package com.enterprise.gustadev.fintech_app.application.auth.usecase;
 
+import com.enterprise.gustadev.fintech_app.domain.auth.model.SessaoToken;
 import com.enterprise.gustadev.fintech_app.domain.auth.port.SessaoTokenRepositoryPort;
 
 public class LogoutUseCase {
@@ -10,7 +11,9 @@ public class LogoutUseCase {
         this.sessaoRepository = sessaoRepository;
     }
 
-    public void executar(String token) {
-        sessaoRepository.deletarPorToken(token);
+    /** Recebe o token bruto (do header) e apaga a sessão pelo hash. */
+    public void executar(String tokenBruto) {
+        if (tokenBruto == null || tokenBruto.isBlank()) return;
+        sessaoRepository.deletarPorToken(SessaoToken.hash(tokenBruto));
     }
 }

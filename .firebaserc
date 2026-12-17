@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "default": "finsight-fintech-test",
+    "test": "finsight-fintech-test",
+    "prod": "finsight-fintech-prod"
+  }
+}

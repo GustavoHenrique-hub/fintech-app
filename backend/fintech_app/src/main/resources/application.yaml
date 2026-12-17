@@ -1,5 +1,14 @@
 server:
   port: ${SERVER_PORT:8082}
+  # Atrás do nginx: usa X-Forwarded-For/Proto só quando vêm de proxy interno (IP privado).
+  # Sem isso todo cliente teria o IP do nginx (rate limit e auditoria inúteis).
+  forward-headers-strategy: native
+  # Erro nunca devolve stack trace, mensagem de exceção interna ou binding errors crus.
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+    include-exception: false
 
 spring:
   application:
@@ -9,7 +18,9 @@ spring:
 
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
-    show-sql: true
+    # SQL no console só no perfil dev (application-dev.yaml). Parâmetros (BasicBinder/
+    # orm.jdbc.bind) NUNCA em TRACE: vazariam senha, token, CPF e valores para o log.
+    show-sql: false
     hibernate:
       ddl-auto: update
     properties:
@@ -24,16 +35,95 @@ spring:
       max-file-size: 10MB
       max-request-size: 10MB
 
+  # E-mail SMTP real (Spring Mail — usado quando app.notificacoes.email.provider=smtp).
+  # Compatível com Gmail App Password, Brevo, Resend SMTP, Amazon SES ou Mailpit local.
+  mail:
+    host: ${MAIL_HOST:}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:true}
+          starttls:
+            enable: ${MAIL_SMTP_STARTTLS:true}
+          connectiontimeout: 10000
+          timeout: 10000
+          writetimeout: 10000
+
 app:
+  logging:
+    # SQL formatado com origem (Controller -> UseCase -> Adapter) só no perfil dev.
+    sql:
+      enabled: ${APP_LOG_SQL_ENABLED:false}
+    http:
+      enabled: ${APP_LOG_HTTP_ENABLED:true}
   upload:
     dir: ${APP_UPLOAD_DIR:./uploads/extratos}
+  sessao:
+    # Validade absoluta do token de login (horas). Padrão: 7 dias.
+    duracao-horas: ${SESSAO_DURACAO_HORAS:168}
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173,capacitor://localhost,http://localhost,https://localhost}
+  notificacoes:
+    # Fila/outbox roda a cada 1 hora (3600000 ms). Notificações ALTA/URGENTE furam a fila
+    # e disparam imediatamente de forma assíncrona, além de irem primeiro na fila em caso de retry.
+    outbox-enabled: ${NOTIFICACOES_OUTBOX_ENABLED:true}
+    outbox-interval-ms: ${NOTIFICACOES_OUTBOX_INTERVAL_MS:3600000}
+    outbox-initial-delay-ms: ${NOTIFICACOES_OUTBOX_INITIAL_DELAY_MS:60000}
+    email:
+      # smtp (padrão) | resend | firebase
+      provider: ${EMAIL_PROVIDER:smtp}
+      from: ${EMAIL_FROM:${MAIL_USERNAME:}}
+      from-name: ${EMAIL_FROM_NAME:FinSight}
+      resend:
+        api-key: ${RESEND_API_KEY:}
+
+# Actuator: só o health (usado pelo healthcheck do Docker), sem detalhes de banco/disco.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+# Automação de extratos (N8N + IA). O backend empurra o PDF para o webhook e o N8N
+# devolve o resultado em PATCH /extratos/{id}/status e POST /extratos/{id}/callback.
+#
+# Do outro lado (variáveis de ambiente do n8n) precisam bater:
+#   FINTECH_API_URL    = http://localhost:8082   (onde esta API responde)
+#   INTERNAL_API_KEY   = mesmo valor de n8n.internal-api-key
+#   N8N_CALLBACK_SECRET= mesmo valor de n8n.callback-secret
+#
+# INTERNAL_API_KEY é OBRIGATÓRIA (mín. 16 caracteres): sem ela as rotas da automação
+# recusam tudo (fail-closed). A assinatura HMAC do callback é exigida quando
+# N8N_CALLBACK_SECRET está definido ou quando N8N_EXIGIR_ASSINATURA=true (padrão em hml/prd).
+n8n:
+  enabled: ${N8N_ENABLED:true}
+  webhook-url: ${N8N_WEBHOOK_URL:http://localhost:5678/webhook/extratos/processar}
+  internal-api-key: ${INTERNAL_API_KEY:}
+  callback-secret: ${N8N_CALLBACK_SECRET:}
+  exigir-assinatura: ${N8N_EXIGIR_ASSINATURA:false}
+  timeout-ms: ${N8N_TIMEOUT_MS:10000}
+
+# Bot do Telegram (workflow 03). Só o username: o token fica na credencial do n8n.
+telegram:
+  bot-username: ${TELEGRAM_BOT_USERNAME:}
+
+# Análise financeira com IA real (Google Gemini API — reutiliza GEMINI_API_KEY de infra/.env).
+gemini:
+  api-key: ${GEMINI_API_KEY:}
+  model: ${GEMINI_MODEL:gemini-3.8-flash}
+  fallback-model: ${GEMINI_FALLBACK_MODEL:gemini-3.5-flash-lite}
+  base-url: ${GEMINI_BASE_URL:https://generativelanguage.googleapis.com/v1beta}
+  timeout-ms: ${GEMINI_TIMEOUT_MS:30000}
 
 logging:
   level:
     org:
       hibernate:
-        SQL: DEBUG
-      type:
-        descriptor:
-          sql:
-            BasicBinder: TRACE
+        SQL: INFO

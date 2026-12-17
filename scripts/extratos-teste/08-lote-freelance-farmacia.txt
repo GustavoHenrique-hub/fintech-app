@@ -1,0 +1,10 @@
+DATA|HISTÓRICO (EXTRATO FICTÍCIO - TESTE)|VALOR
+03/11/26|Pix recebido freela site institucional|R$ 1.800,00 C
+05/11/26|Drogasil medicamentos|R$ 84,90 D
+09/11/26|Pix recebido freela identidade visual|R$ 950,00 C
+12/11/26|Droga Raia vitaminas|R$ 112,40 D
+17/11/26|Pix recebido freela manutenção app|R$ 620,00 C
+20/11/26|Farmácia São Paulo|R$ 46,75 D
+24/11/26|Pix recebido freela landing page|R$ 1.150,00 C
+27/11/26|Drogaria Pacheco|R$ 29,90 D
+30/11/26|Consulta dermatologista|R$ 350,00 D

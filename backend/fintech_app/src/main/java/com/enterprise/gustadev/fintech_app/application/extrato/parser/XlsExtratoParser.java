@@ -9,6 +9,7 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import org.apache.poi.ss.usermodel.WorkbookFactory;
+import org.apache.poi.openxml4j.util.ZipSecureFile;
 import org.springframework.stereotype.Component;
 
 import java.io.ByteArrayInputStream;
@@ -23,6 +24,17 @@ import java.util.Optional;
 @Component
 public class XlsExtratoParser implements ExtratoParser {
 
+    static final int MAX_LINHAS = 50_000;
+
+    static {
+        // Defesa contra "zip bomb" no XLSX (que é um ZIP): taxa mínima de compressão,
+        // tamanho máximo descomprimido por entrada e número máximo de entradas.
+        // XXE: a POI 5.x já usa parsers XML com DTD/entidades externas desligados.
+        ZipSecureFile.setMinInflateRatio(0.01);
+        ZipSecureFile.setMaxEntrySize(100L * 1024 * 1024);
+        ZipSecureFile.setMaxFileCount(1_000);
+    }
+
     @Override
     public boolean suporta(FormatoExtrato formato) {
         return formato == FormatoExtrato.XLS || formato == FormatoExtrato.XLSX;
@@ -33,12 +45,19 @@ public class XlsExtratoParser implements ExtratoParser {
         List<LancamentoExtraido> lancamentos = new ArrayList<>();
         try (Workbook workbook = WorkbookFactory.create(new ByteArrayInputStream(conteudo))) {
             Sheet sheet = workbook.getSheetAt(0);
+            int linhas = 0;
             for (Row row : sheet) {
+                if (++linhas > MAX_LINHAS) {
+                    throw new ExtratoInvalidoException("Planilha com linhas demais (máximo de " + MAX_LINHAS + ")");
+                }
                 LancamentoExtraido lancamento = interpretar(row);
                 if (lancamento != null) lancamentos.add(lancamento);
             }
+        } catch (ExtratoInvalidoException e) {
+            throw e;
         } catch (IOException | RuntimeException e) {
-            throw new ExtratoInvalidoException("Não foi possível ler a planilha: " + e.getMessage());
+            // Mensagem genérica: a da POI pode trazer detalhes internos (classes, caminhos).
+            throw new ExtratoInvalidoException("Não foi possível ler a planilha (arquivo corrompido ou fora do padrão)");
         }
 
         if (lancamentos.isEmpty()) {
